@@ -8,6 +8,8 @@ export function mountSettingsPanel(store: RendererStore): void {
   const diagPipe = document.getElementById('diag-pipe') as HTMLElement;
   const diagAck = document.getElementById('diag-ack') as HTMLElement;
   const diagLogs = document.getElementById('diag-logs') as HTMLElement;
+  const telemetryDot = document.getElementById('telemetry-dot') as HTMLElement;
+  const telemetryText = document.getElementById('telemetry-text') as HTMLElement;
 
   const themeSelect = document.getElementById('select-theme') as HTMLSelectElement;
   const minTrayChk = document.getElementById('chk-minimize-tray') as HTMLInputElement;
@@ -128,6 +130,26 @@ export function mountSettingsPanel(store: RendererStore): void {
     diagUser.textContent = s?.discordUser ?? '—';
     diagPipe.textContent = s && s.pipeIndex >= 0 ? `discord-ipc-${s.pipeIndex}` : 'Disconnected';
     diagAck.textContent = s?.lastAckMs != null ? `${s.lastAckMs} ms` : '—';
+
+    telemetryDot.className = `status-dot${
+      s?.status === 'active'
+        ? ' live'
+        : s?.status === 'paused' || s?.status === 'reconnecting'
+          ? ' paused'
+          : s?.status === 'error'
+            ? ' error'
+            : ''
+    }`;
+    telemetryText.textContent =
+      s?.status === 'active' && s.pipeIndex >= 0
+        ? `discord-ipc-${s.pipeIndex} · ${s.lastAckMs ?? 0}ms`
+        : s?.status === 'paused'
+          ? `Paused (${s.pauseReason.replace(/_/g, ' ')})`
+          : s?.status === 'reconnecting'
+            ? 'Reconnecting to Discord...'
+            : s?.status === 'error'
+              ? `Error: ${s.errorCode ?? 'RPC'}`
+              : 'Discord IPC Idle';
 
     const logs = await window.presenceApi.getLogs();
     diagLogs.textContent = '';

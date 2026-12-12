@@ -1,4 +1,5 @@
 import type { RendererStore } from '../state/store';
+import { ICONS, renderIconButtonContent } from '../utils/icons';
 
 export function mountDiagnosticsDrawer(store: RendererStore): void {
   const libSlot = document.getElementById('v26-library-slot');
@@ -11,12 +12,12 @@ export function mountDiagnosticsDrawer(store: RendererStore): void {
     const exportGameBtn = document.createElement('button');
     exportGameBtn.type = 'button';
     exportGameBtn.className = 'btn btn-ghost btn-sm';
-    exportGameBtn.textContent = 'Export Game Pack';
+    renderIconButtonContent(exportGameBtn, ICONS.Download, 'Export Game', 13);
 
     const importCrpBtn = document.createElement('button');
     importCrpBtn.type = 'button';
     importCrpBtn.className = 'btn btn-ghost btn-sm';
-    importCrpBtn.textContent = 'Import .crp';
+    renderIconButtonContent(importCrpBtn, ICONS.Upload, 'Import .crp', 13);
 
     const crpStatus = document.createElement('div');
     crpStatus.className = 'muted-small hidden';
@@ -61,12 +62,12 @@ export function mountDiagnosticsDrawer(store: RendererStore): void {
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
   copyBtn.className = 'btn btn-secondary btn-sm';
-  copyBtn.textContent = 'Copy Debug Bundle';
+  renderIconButtonContent(copyBtn, ICONS.Copy, 'Copy Bundle', 13);
 
   const logsFolderBtn = document.createElement('button');
   logsFolderBtn.type = 'button';
   logsFolderBtn.className = 'btn btn-ghost btn-sm';
-  logsFolderBtn.textContent = 'Open Logs Folder';
+  renderIconButtonContent(logsFolderBtn, ICONS.FolderOpen, 'Logs Folder', 13);
 
   btnRow.append(copyBtn, logsFolderBtn);
 
@@ -79,9 +80,9 @@ export function mountDiagnosticsDrawer(store: RendererStore): void {
 
   copyBtn.addEventListener('click', async () => {
     await window.presenceApi.copyDebugBundle();
-    copyBtn.textContent = 'Copied!';
+    renderIconButtonContent(copyBtn, ICONS.Check, 'Copied!', 13);
     window.setTimeout(() => {
-      copyBtn.textContent = 'Copy Debug Bundle';
+      renderIconButtonContent(copyBtn, ICONS.Copy, 'Copy Bundle', 13);
     }, 2000);
   });
 

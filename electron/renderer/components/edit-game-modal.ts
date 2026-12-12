@@ -1,9 +1,13 @@
 import type { RendererStore } from '../state/store';
 import type { ActivityType, StatusDisplayType } from '../types';
+import { ICONS, renderIconButtonContent } from '../utils/icons';
+import { animateModalOpen } from '../utils/motion';
 
 export function mountEditGameModal(store: RendererStore): { open: () => void } {
   const backdrop = document.getElementById('modal-edit') as HTMLElement;
+  const dialog = document.getElementById('modal-edit-dialog') as HTMLElement;
   const closeBtn = document.getElementById('btn-close-edit') as HTMLButtonElement;
+  renderIconButtonContent(closeBtn, ICONS.X, undefined, 16);
   const nameInput = document.getElementById('edit-name') as HTMLInputElement;
   const clientIdInput = document.getElementById('edit-client-id') as HTMLInputElement;
   const iconUrlInput = document.getElementById('edit-icon-url') as HTMLInputElement;
@@ -33,6 +37,7 @@ export function mountEditGameModal(store: RendererStore): { open: () => void } {
     errEl.classList.add('hidden');
     errEl.textContent = '';
     backdrop.classList.remove('hidden');
+    animateModalOpen(dialog);
     nameInput.focus();
   }
 

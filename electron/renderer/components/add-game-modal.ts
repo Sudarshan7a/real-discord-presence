@@ -1,9 +1,13 @@
 import type { RendererStore } from '../state/store';
 import type { CatalogGame } from '../types';
+import { ICONS, renderIconButtonContent } from '../utils/icons';
+import { animateModalOpen, animateStaggerItems, enableAutoAnimate } from '../utils/motion';
 
 export function mountAddGameModal(store: RendererStore): { open: () => void } {
   const backdrop = document.getElementById('modal-add') as HTMLElement;
+  const dialog = document.getElementById('modal-add-dialog') as HTMLElement;
   const closeBtn = document.getElementById('btn-close-add') as HTMLButtonElement;
+  renderIconButtonContent(closeBtn, ICONS.X, undefined, 16);
   const tabCatalog = document.getElementById('tab-catalog') as HTMLButtonElement;
   const tabCustom = document.getElementById('tab-custom') as HTMLButtonElement;
   const paneCatalog = document.getElementById('pane-catalog') as HTMLElement;
@@ -11,6 +15,7 @@ export function mountAddGameModal(store: RendererStore): { open: () => void } {
 
   const searchInput = document.getElementById('input-catalog-search') as HTMLInputElement;
   const resultsEl = document.getElementById('catalog-results') as HTMLElement;
+  enableAutoAnimate(resultsEl, 160);
 
   const customName = document.getElementById('custom-name') as HTMLInputElement;
   const customClientId = document.getElementById('custom-client-id') as HTMLInputElement;
@@ -38,6 +43,7 @@ export function mountAddGameModal(store: RendererStore): { open: () => void } {
     customErr.textContent = '';
     setTab('catalog');
     backdrop.classList.remove('hidden');
+    animateModalOpen(dialog);
     void runSearch('');
   }
 
@@ -100,6 +106,7 @@ export function mountAddGameModal(store: RendererStore): { open: () => void } {
       row.appendChild(addBtn);
       resultsEl.appendChild(row);
     }
+    animateStaggerItems(Array.from(resultsEl.children).slice(0, 10));
   }
 
   tabCatalog.addEventListener('click', () => setTab('catalog'));

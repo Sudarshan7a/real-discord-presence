@@ -1,5 +1,7 @@
 import type { RendererStore } from '../state/store';
 import type { ActivityType, PresenceButton, StatusDisplayType, TimerMode } from '../types';
+import { ICONS, makeIcon, renderIconButtonContent } from '../utils/icons';
+import { animateStageEnter, enableAutoAnimate } from '../utils/motion';
 
 export function mountEditor(
   store: RendererStore,
@@ -7,12 +9,19 @@ export function mountEditor(
 ): void {
   const emptyEl = document.getElementById('empty-selection') as HTMLElement;
   const panelEl = document.getElementById('editor-panel') as HTMLElement;
+  const heroAmbient = document.getElementById('hero-ambient-bg') as HTMLElement;
   const heroIcon = document.getElementById('hero-icon') as HTMLImageElement;
   const heroFallback = document.getElementById('hero-icon-fallback') as HTMLElement;
   const heroTitle = document.getElementById('hero-title') as HTMLElement;
+  const heroRegion = document.getElementById('hero-region-badge') as HTMLElement;
   const heroSource = document.getElementById('hero-source-badge') as HTMLElement;
   const heroLive = document.getElementById('hero-live-badge') as HTMLElement;
   const heroAppId = document.getElementById('hero-app-id') as HTMLElement;
+
+  const editBtn = document.getElementById('btn-edit-game') as HTMLButtonElement;
+  const pinBtn = document.getElementById('btn-pin-game') as HTMLButtonElement;
+  const hideBtn = document.getElementById('btn-hide-game') as HTMLButtonElement;
+  const deleteBtn = document.getElementById('btn-delete-game') as HTMLButtonElement;
   const toggleBtn = document.getElementById('btn-toggle-presence') as HTMLButtonElement;
   const afkBtn = document.getElementById('btn-toggle-afk') as HTMLButtonElement;
   const alertBanner = document.getElementById('alert-banner') as HTMLElement;
@@ -28,6 +37,10 @@ export function mountEditor(
 
   const detailsInput = document.getElementById('input-details') as HTMLInputElement;
   const stateInput = document.getElementById('input-state') as HTMLInputElement;
+  const detailsCounter = document.getElementById('count-details') as HTMLElement;
+  const stateCounter = document.getElementById('count-state') as HTMLElement;
+  const syncHint = document.getElementById('sync-status-hint') as HTMLElement;
+
   const timerSelect = document.getElementById('select-timer-mode') as HTMLSelectElement;
   const offsetWrap = document.getElementById('offset-field') as HTMLElement;
   const offsetInput = document.getElementById('input-offset-min') as HTMLInputElement;
@@ -40,6 +53,7 @@ export function mountEditor(
   const autoRotateChk = document.getElementById('chk-auto-rotate') as HTMLInputElement;
   const rotateMinInput = document.getElementById('input-rotate-min') as HTMLInputElement;
   const applyBtn = document.getElementById('btn-apply-live') as HTMLButtonElement;
+  const cooldownBar = document.getElementById('btn-apply-cooldown-bar') as HTMLElement;
 
   const activityTypeSel = document.getElementById('select-activity-type') as HTMLSelectElement;
   const statusDisplaySel = document.getElementById('select-status-display') as HTMLSelectElement;
@@ -56,24 +70,26 @@ export function mountEditor(
   const btn2Url = document.getElementById('input-btn2-url') as HTMLInputElement;
   const btnHintCaption = document.getElementById('buttons-self-caption') as HTMLElement;
 
-  document.getElementById('btn-edit-game')?.addEventListener('click', callbacks.onOpenEditModal);
+  renderIconButtonContent(editBtn, ICONS.Pencil, 'Edit', 12);
+  renderIconButtonContent(deleteBtn, ICONS.Trash2, 'Remove', 12);
+  renderIconButtonContent(toggleNewPresetBtn, ICONS.Plus, 'Save Preset', 13);
+  enableAutoAnimate(presetChips, 160);
 
-  document.getElementById('btn-pin-game')?.addEventListener('click', async () => {
+  let lastSelectedId: string | null = null;
+  let cooldownRaf: number | null = null;
+
+  editBtn.addEventListener('click', callbacks.onOpenEditModal);
+  pinBtn.addEventListener('click', async () => {
     const game = store.getSelectedGame();
-    if (!game) return;
-    await window.presenceApi.updateGame(game.id, { pinned: !game.pinned });
+    if (game) await window.presenceApi.updateGame(game.id, { pinned: !game.pinned });
   });
-
-  document.getElementById('btn-hide-game')?.addEventListener('click', async () => {
+  hideBtn.addEventListener('click', async () => {
     const game = store.getSelectedGame();
-    if (!game) return;
-    await window.presenceApi.updateGame(game.id, { enabled: !game.enabled });
+    if (game) await window.presenceApi.updateGame(game.id, { enabled: !game.enabled });
   });
-
-  document.getElementById('btn-delete-game')?.addEventListener('click', async () => {
+  deleteBtn.addEventListener('click', async () => {
     const game = store.getSelectedGame();
-    if (!game) return;
-    await window.presenceApi.removeGame(game.id);
+    if (game) await window.presenceApi.removeGame(game.id);
   });
 
   function collectButtons(): PresenceButton[] {
@@ -87,7 +103,13 @@ export function mountEditor(
     return list;
   }
 
+  function updateCounters(): void {
+    detailsCounter.textContent = `${detailsInput.value.length}/128`;
+    stateCounter.textContent = `${stateInput.value.length}/128`;
+  }
+
   function syncInputsToDraft(): void {
+    updateCounters();
     const buttons = collectButtons();
     btnHintCaption.classList.toggle('hidden', buttons.length === 0);
     store.updateDraft({
@@ -114,23 +136,9 @@ export function mountEditor(
   }
 
   for (const el of [
-    detailsInput,
-    stateInput,
-    offsetInput,
-    countdownInput,
-    partyCur,
-    partyMax,
-    rotateMinInput,
-    smallImageInput,
-    smallTextInput,
-    detailsUrlInput,
-    stateUrlInput,
-    largeUrlInput,
-    smallUrlInput,
-    btn1Label,
-    btn1Url,
-    btn2Label,
-    btn2Url,
+    detailsInput, stateInput, offsetInput, countdownInput, partyCur, partyMax,
+    rotateMinInput, smallImageInput, smallTextInput, detailsUrlInput, stateUrlInput,
+    largeUrlInput, smallUrlInput, btn1Label, btn1Url, btn2Label, btn2Url,
   ]) {
     el.addEventListener('input', syncInputsToDraft);
   }
@@ -143,9 +151,7 @@ export function mountEditor(
   }
 
   smallBadgeSel.addEventListener('change', () => {
-    const val = smallBadgeSel.value;
-    if (!val) return;
-    const preset = store.smallBadges.find((b) => b.id === val);
+    const preset = store.smallBadges.find((b) => b.id === smallBadgeSel.value);
     if (preset) {
       smallImageInput.value = preset.imageUrl;
       smallTextInput.value = preset.smallText;
@@ -180,22 +186,13 @@ export function mountEditor(
   toggleBtn.addEventListener('click', async () => {
     const game = store.getSelectedGame();
     if (!game) return;
-    const isThisActive =
-      store.session?.activeGameId === game.id && store.session.status !== 'idle';
-    if (isThisActive) {
-      await window.presenceApi.turnOff();
-    } else {
-      await window.presenceApi.turnOn({ gameId: game.id, ...buildPayloadOpts() });
-    }
+    const isThisActive = store.session?.activeGameId === game.id && store.session.status !== 'idle';
+    if (isThisActive) await window.presenceApi.turnOff();
+    else await window.presenceApi.turnOn({ gameId: game.id, ...buildPayloadOpts() });
   });
 
-  afkBtn.addEventListener('click', async () => {
-    await window.presenceApi.toggleAfk();
-  });
-
-  resumeBtn.addEventListener('click', async () => {
-    await window.presenceApi.resumePresence();
-  });
+  afkBtn.addEventListener('click', () => void window.presenceApi.toggleAfk());
+  resumeBtn.addEventListener('click', () => void window.presenceApi.resumePresence());
 
   applyBtn.addEventListener('click', async () => {
     const game = store.getSelectedGame();
@@ -239,11 +236,38 @@ export function mountEditor(
 
   function renderTimerVisibility(): void {
     offsetWrap.classList.toggle('hidden', timerSelect.value !== 'offset');
-    countdownWrap.classList.toggle(
-      'hidden',
-      timerSelect.value !== 'countdown' && timerSelect.value !== 'progress'
-    );
+    countdownWrap.classList.toggle('hidden', timerSelect.value !== 'countdown' && timerSelect.value !== 'progress');
     partyInputs.classList.toggle('disabled', !partyChk.checked);
+  }
+
+  function renderCooldown(): void {
+    if (cooldownRaf !== null) {
+      cancelAnimationFrame(cooldownRaf);
+      cooldownRaf = null;
+    }
+    const until = store.session?.rateLimitUntil;
+    if (!until || until <= Date.now()) {
+      cooldownBar.classList.add('hidden');
+      syncHint.textContent = store.session?.status === 'active' ? 'Live' : 'Ready';
+      return;
+    }
+
+    const total = Math.max(1000, until - Date.now());
+    cooldownBar.classList.remove('hidden');
+
+    const tick = () => {
+      const rem = until - Date.now();
+      if (rem <= 0) {
+        cooldownBar.classList.add('hidden');
+        syncHint.textContent = 'Synced';
+        return;
+      }
+      const ratio = Math.max(0, Math.min(1, rem / total));
+      cooldownBar.style.transform = `scaleX(${ratio})`;
+      syncHint.textContent = `Syncing in ${Math.ceil(rem / 1000)}s`;
+      cooldownRaf = requestAnimationFrame(tick);
+    };
+    cooldownRaf = requestAnimationFrame(tick);
   }
 
   function renderBadgesDropdown(): void {
@@ -268,30 +292,51 @@ export function mountEditor(
     panelEl.classList.toggle('hidden', !game);
     if (!game) return;
 
+    if (lastSelectedId !== game.id) {
+      lastSelectedId = game.id;
+      animateStageEnter(panelEl);
+    }
+
     heroTitle.textContent = game.name;
     heroSource.textContent = game.source === 'catalog' ? 'Catalog' : 'Custom';
+    heroRegion.textContent = game.regionTag ?? '';
+    heroRegion.classList.toggle('hidden', !game.regionTag);
     heroAppId.textContent = game.clientId ? `App ID: ${game.clientId}` : 'App ID: Not Set';
     heroFallback.textContent = game.name.slice(0, 1).toUpperCase();
+    renderIconButtonContent(pinBtn, ICONS.Pin, game.pinned ? 'Unpin' : 'Pin', 12);
+    renderIconButtonContent(hideBtn, game.enabled ? ICONS.EyeOff : ICONS.Eye, game.enabled ? 'Hide' : 'Unhide', 12);
+
     if (game.iconUrl && (game.iconUrl.startsWith('https://') || game.iconUrl.startsWith('data:'))) {
       heroIcon.src = game.iconUrl;
       heroIcon.classList.remove('hidden');
       heroFallback.classList.add('hidden');
+      heroAmbient.style.backgroundImage = `url("${game.iconUrl}")`;
     } else {
       heroIcon.classList.add('hidden');
       heroFallback.classList.remove('hidden');
+      heroAmbient.style.backgroundImage = '';
     }
 
     const s = store.session;
     const isThisGame = Boolean(s && s.activeGameId === game.id && s.status !== 'idle');
     heroLive.classList.toggle('hidden', !(isThisGame && s?.status === 'active'));
-    toggleBtn.textContent = isThisGame ? 'Turn Off Presence' : 'Turn On Discord Presence';
+    renderIconButtonContent(
+      toggleBtn,
+      isThisGame ? ICONS.Square : ICONS.Play,
+      isThisGame ? 'Turn Off' : 'Turn On Presence',
+      14
+    );
     toggleBtn.classList.toggle('stop', isThisGame);
     afkBtn.classList.toggle('hidden', !isThisGame);
-    afkBtn.textContent = s?.status === 'paused' ? 'Resume' : 'Quick-AFK';
+    renderIconButtonContent(
+      afkBtn,
+      s?.status === 'paused' ? ICONS.Play : ICONS.Moon,
+      s?.status === 'paused' ? 'Resume' : 'Quick-AFK',
+      14
+    );
 
-    // Banner
     alertBanner.classList.add('hidden');
-    alertBanner.classList.remove('warn', 'ok');
+    alertBanner.classList.remove('warn');
     resumeBtn.classList.add('hidden');
     if (s?.status === 'paused') {
       alertBanner.classList.remove('hidden');
@@ -309,12 +354,10 @@ export function mountEditor(
       alertText.textContent = s.errorMessage;
     }
 
-    // Presets
     presetChips.textContent = '';
     for (const p of game.presets) {
       const wrap = document.createElement('div');
       wrap.className = `preset-chip${store.draft.presetId === p.id ? ' active' : ''}`;
-
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'preset-chip-btn';
@@ -343,18 +386,18 @@ export function mountEditor(
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'preset-chip-del';
-        del.textContent = '×';
         del.title = 'Remove preset';
-        del.addEventListener('click', () => window.presenceApi.removePreset(game.id, p.id));
+        del.appendChild(makeIcon(ICONS.X, 11));
+        del.addEventListener('click', () => void window.presenceApi.removePreset(game.id, p.id));
         wrap.appendChild(del);
       }
       presetChips.appendChild(wrap);
     }
 
-    // Sync fields from draft
     const d = store.draft;
     detailsInput.value = d.details;
     stateInput.value = d.state;
+    updateCounters();
     timerSelect.value = d.timerMode;
     offsetInput.value = String(d.offsetMinutes);
     countdownInput.value = String(d.countdownMinutes);
@@ -377,6 +420,7 @@ export function mountEditor(
     btn2Url.value = d.buttons[1]?.url ?? '';
     btnHintCaption.classList.toggle('hidden', d.buttons.length === 0);
     renderTimerVisibility();
+    renderCooldown();
   }
 
   store.subscribe((topics) => {

@@ -10,109 +10,123 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- LEFT SIDEBAR: MY GAMES LAUNCHER -->
+    <!-- LEFT RAIL: 256px -->
     <aside class="sidebar">
       <div class="sidebar-top">
-        <div class="brand">
-          <div class="brand-mark"></div>
-          <div>
-            <h1>Presence Launcher</h1>
-            <span id="sidebar-status-text" class="sub-status">Idle</span>
+        <div class="brand-row">
+          <div class="brand">
+            <div class="brand-mark" id="brand-icon-slot"></div>
+            <div>
+              <h1>Presence</h1>
+              <span id="sidebar-status-text" class="sub-status">Idle</span>
+            </div>
           </div>
+          <button id="btn-open-add-modal" class="btn btn-primary btn-sm" title="Add Game">Add</button>
         </div>
-        <div class="sidebar-action-row">
-          <button id="btn-open-add-modal" class="btn btn-primary">+ Add Game</button>
-          <button id="btn-open-palette" class="btn btn-ghost btn-sm" title="Command Palette (Ctrl+K)">Ctrl+K</button>
+
+        <div class="search-wrap">
+          <span id="sidebar-search-icon" class="search-icon-slot"></span>
+          <input id="input-filter-games" type="text" placeholder="Search games..." autocomplete="off" aria-label="Filter saved games" />
+          <button id="btn-open-palette" class="kbd-badge" type="button" title="Command Palette (Ctrl+K)">Ctrl+K</button>
         </div>
-        <div class="sidebar-controls">
-          <input id="input-filter-games" type="text" placeholder="Filter my games..." autocomplete="off" />
-          <div id="sidebar-filter-chips" class="filter-chips"></div>
-          <label class="checkbox-inline">
-            <input id="chk-show-hidden" type="checkbox" />
-            <span>Show hidden</span>
-          </label>
-        </div>
+
+        <div id="sidebar-filter-chips" class="filter-chips"></div>
+
+        <label class="checkbox-inline sidebar-hidden-toggle">
+          <input id="chk-show-hidden" type="checkbox" />
+          <span>Show hidden games</span>
+        </label>
       </div>
 
       <div id="game-list" class="game-list"></div>
 
       <div class="sidebar-footer">
         <span id="catalog-count-badge" class="muted-small">Catalog loading...</span>
-        <button id="btn-refresh-catalog" class="btn-link" title="Refresh Discord official game catalog">Refresh</button>
+        <button id="btn-refresh-catalog" class="btn-icon-inline" type="button" title="Refresh Discord official game catalog">Refresh</button>
       </div>
     </aside>
 
-    <!-- CENTER WORKSPACE: GAME CONTROLS -->
+    <!-- CENTER WORKSPACE: FLUID 1fr (max 760px inner) -->
     <main class="workspace">
       <div id="empty-selection" class="empty-state hidden">
         <h2>Select a game to begin</h2>
-        <p>Pick a game from the left launcher or click <strong>+ Add Game</strong> to search 19,000+ Discord-recognized games.</p>
+        <p>Pick a game from your library or click <strong>Add</strong> to search 19,000+ Discord-recognized games.</p>
       </div>
 
       <div id="editor-panel" class="editor-panel">
-        <header class="game-header">
-          <div class="game-header-left">
-            <div class="game-hero-icon-wrap">
-              <img id="hero-icon" class="game-hero-icon hidden" alt="" />
-              <div id="hero-icon-fallback" class="game-hero-fallback">G</div>
-            </div>
-            <div>
-              <div class="title-row">
-                <h2 id="hero-title">Game Title</h2>
-                <span id="hero-source-badge" class="badge">Catalog</span>
-                <span id="hero-live-badge" class="badge badge-live hidden">LIVE ON DISCORD</span>
+        <header class="game-hero">
+          <div id="hero-ambient-bg" class="hero-ambient-backdrop"></div>
+          <div class="game-hero-content">
+            <div class="game-header-left">
+              <div class="game-hero-icon-wrap">
+                <img id="hero-icon" class="game-hero-icon hidden" alt="" />
+                <div id="hero-icon-fallback" class="game-hero-fallback">G</div>
               </div>
-              <div class="meta-row">
-                <span id="hero-app-id" class="mono-muted">App ID: —</span>
-                <button id="btn-edit-game" class="btn-link">Edit / Set App ID</button>
-                <button id="btn-pin-game" class="btn-link">Pin</button>
-                <button id="btn-hide-game" class="btn-link">Hide</button>
-                <button id="btn-delete-game" class="btn-link danger">Remove</button>
+              <div class="hero-meta-col">
+                <div class="title-row">
+                  <h2 id="hero-title">Game Title</h2>
+                  <span id="hero-region-badge" class="badge hidden">Global</span>
+                  <span id="hero-source-badge" class="badge">Catalog</span>
+                  <span id="hero-live-badge" class="badge badge-live hidden">LIVE</span>
+                </div>
+                <div class="meta-row">
+                  <span id="hero-app-id" class="mono-muted">App ID: —</span>
+                  <button id="btn-edit-game" class="btn-link" type="button">Edit</button>
+                  <button id="btn-pin-game" class="btn-link" type="button">Pin</button>
+                  <button id="btn-hide-game" class="btn-link" type="button">Hide</button>
+                  <button id="btn-delete-game" class="btn-link danger" type="button">Remove</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="game-header-actions">
-            <button id="btn-toggle-afk" class="btn btn-secondary hidden">Quick-AFK</button>
-            <button id="btn-toggle-presence" class="btn btn-launch">Turn On Discord Presence</button>
+            <div class="game-header-actions">
+              <button id="btn-toggle-afk" class="btn btn-secondary hidden" type="button">Quick-AFK</button>
+              <button id="btn-toggle-presence" class="btn btn-launch" type="button">Turn On Presence</button>
+            </div>
           </div>
         </header>
 
         <!-- ACTIONABLE STATUS / PAUSE / ERROR BANNER -->
         <div id="alert-banner" class="alert-banner hidden">
           <span id="alert-text"></span>
-          <button id="btn-resume-now" class="btn btn-secondary btn-sm hidden">Resume Now</button>
+          <button id="btn-resume-now" class="btn btn-secondary btn-sm hidden" type="button">Resume Now</button>
         </div>
 
-        <!-- PRESETS SECTION -->
-        <section class="card">
+        <!-- QUICK PRESETS -->
+        <section class="panel-card">
           <div class="card-header">
-            <h3>Activity Presets</h3>
-            <button id="btn-toggle-new-preset" class="btn btn-ghost btn-sm">+ Save Current as Preset</button>
+            <h3 class="section-heading">Quick Presets</h3>
+            <button id="btn-toggle-new-preset" class="btn btn-ghost btn-sm" type="button">Save Preset</button>
           </div>
           <div id="preset-chips" class="preset-chips"></div>
           <div id="new-preset-row" class="inline-form hidden">
             <input id="input-new-preset-label" type="text" maxlength="40" placeholder="Preset name (e.g. Ranked Queue)" />
-            <button id="btn-save-preset" class="btn btn-primary btn-sm">Save Preset</button>
-            <button id="btn-cancel-preset" class="btn btn-ghost btn-sm">Cancel</button>
+            <button id="btn-save-preset" class="btn btn-primary btn-sm" type="button">Save</button>
+            <button id="btn-cancel-preset" class="btn btn-ghost btn-sm" type="button">Cancel</button>
           </div>
         </section>
 
-        <!-- CORE LIVE ACTIVITY FIELDS -->
-        <section class="card">
+        <!-- ACTIVITY COMPOSER -->
+        <section class="panel-card">
           <div class="card-header">
-            <h3>Presence Details</h3>
-            <span id="sync-status-hint" class="muted-small">Changes apply on Apply Update</span>
+            <h3 class="section-heading">Activity Composer</h3>
+            <span id="sync-status-hint" class="muted-small tabular">Ready</span>
           </div>
 
           <div class="form-grid">
-            <div class="field">
-              <label for="input-details">Details <span class="muted-small">(Line 1)</span></label>
+            <div class="field field-counted">
+              <div class="label-row">
+                <label for="input-details">Details <span class="muted-small">(Line 1)</span></label>
+                <span id="count-details" class="char-counter tabular">0/128</span>
+              </div>
               <input id="input-details" type="text" maxlength="128" placeholder="e.g. Exploring Solaris-3" />
             </div>
 
-            <div class="field">
-              <label for="input-state">State <span class="muted-small">(Line 2)</span></label>
+            <div class="field field-counted">
+              <div class="label-row">
+                <label for="input-state">State <span class="muted-small">(Line 2)</span></label>
+                <span id="count-state" class="char-counter tabular">0/128</span>
+              </div>
               <input id="input-state" type="text" maxlength="128" placeholder="e.g. In Co-op" />
             </div>
           </div>
@@ -130,37 +144,40 @@
             </div>
 
             <div id="offset-field" class="field hidden">
-              <label for="input-offset-min">Started Ago (minutes)</label>
+              <label for="input-offset-min">Started Ago (min)</label>
               <input id="input-offset-min" type="number" min="1" max="1440" value="25" />
             </div>
 
             <div id="countdown-field" class="field hidden">
-              <label for="input-countdown-min">Duration (minutes)</label>
+              <label for="input-countdown-min">Duration (min)</label>
               <input id="input-countdown-min" type="number" min="1" max="1440" value="25" />
             </div>
 
             <div class="field">
               <label class="checkbox-inline label-top">
                 <input id="chk-party" type="checkbox" />
-                <span>Show Party Size</span>
+                <span>Party Size</span>
               </label>
               <div id="party-inputs" class="party-row disabled">
-                <input id="input-party-cur" type="number" min="1" max="99" value="1" />
-                <span>of</span>
-                <input id="input-party-max" type="number" min="1" max="99" value="4" />
+                <input id="input-party-cur" type="number" min="1" max="99" value="1" aria-label="Current party size" />
+                <span class="muted-small">of</span>
+                <input id="input-party-max" type="number" min="1" max="99" value="4" aria-label="Max party size" />
               </div>
             </div>
           </div>
 
           <div class="card-footer-row">
-            <span class="muted-small">Supports templates: {region}, {rank}, {time}, {step}/{totalSteps}</span>
-            <button id="btn-apply-live" class="btn btn-secondary">Apply Update</button>
+            <span class="muted-small">Tokens: <code>{region}</code> <code>{rank}</code> <code>{time}</code> <code>{step}/{totalSteps}</code></span>
+            <button id="btn-apply-live" class="btn btn-secondary btn-cooldown-host" type="button">
+              <span id="btn-apply-live-label">Update Activity</span>
+              <span id="btn-apply-cooldown-bar" class="cooldown-bar hidden"></span>
+            </button>
           </div>
         </section>
 
-        <!-- PROGRESSIVE DISCLOSURE 1: RICH CARD EXTRAS -->
-        <details class="card collapsible-card">
-          <summary class="collapsible-summary">Rich Card Extras (Type, Badge, URLs, Buttons)</summary>
+        <!-- PROGRESSIVE DISCLOSURE 1: SMALL BADGE & ARTWORK -->
+        <details class="panel-card collapsible-card">
+          <summary class="collapsible-summary">Small Badge &amp; Display Mode</summary>
           <div class="collapsible-body">
             <div class="form-grid">
               <div class="field">
@@ -196,7 +213,13 @@
                 <input id="input-small-text" type="text" maxlength="128" placeholder="e.g. Playing on PC" />
               </div>
             </div>
+          </div>
+        </details>
 
+        <!-- PROGRESSIVE DISCLOSURE 2: CLICKABLE LINKS & BUTTONS -->
+        <details class="panel-card collapsible-card">
+          <summary class="collapsible-summary">Clickable Links &amp; Profile Buttons</summary>
+          <div class="collapsible-body">
             <div class="form-grid">
               <div class="field">
                 <label for="input-details-url">Details Click URL</label>
@@ -240,25 +263,25 @@
           </div>
         </details>
 
-        <!-- PROGRESSIVE DISCLOSURE 2: AUTOMATION & PRIVACY -->
-        <details class="card collapsible-card">
-          <summary class="collapsible-summary">Automation &amp; Sequence Cycle</summary>
+        <!-- PROGRESSIVE DISCLOSURE 3: AUTOMATION / SESSION FLOW -->
+        <details class="panel-card collapsible-card">
+          <summary class="collapsible-summary">Automation &amp; Session Flow</summary>
           <div class="collapsible-body">
             <label class="checkbox-inline">
               <input id="chk-auto-rotate" type="checkbox" />
               <span>Weighted scenario cycle every</span>
               <input id="input-rotate-min" type="number" min="1" max="180" value="3" class="mini-num" />
-              <span>min (uses preset durationMinutes if configured)</span>
+              <span>min (uses preset durationMinutes if set)</span>
             </label>
           </div>
         </details>
       </div>
     </main>
 
-    <!-- RIGHT PANEL: DUAL LIVE DISCORD PREVIEW & SETTINGS -->
+    <!-- RIGHT LIVE PREVIEW RAIL: 312px -->
     <aside class="right-rail">
       <section class="preview-block">
-        <div class="section-label">LIVE DISCORD PREVIEW</div>
+        <div class="section-heading">Live Discord Preview</div>
         <div class="discord-card">
           <div id="preview-header" class="dc-header">PLAYING A GAME</div>
           <div class="dc-body">
@@ -276,14 +299,14 @@
               <div id="preview-progress-wrap" class="dc-progress-wrap hidden">
                 <div id="preview-progress-fill" class="dc-progress-fill"></div>
               </div>
-              <div id="preview-timer" class="dc-line dc-timer">00:00 elapsed</div>
+              <div id="preview-timer" class="dc-line dc-timer tabular">00:00 elapsed</div>
             </div>
           </div>
           <div id="preview-buttons" class="dc-buttons hidden"></div>
         </div>
 
         <div class="compact-preview">
-          <span class="compact-label">Member List Row:</span>
+          <span class="compact-label">Member List Row</span>
           <div class="compact-row">
             <span id="preview-compact-prefix" class="compact-prefix">Playing </span>
             <strong id="preview-compact-target">Wuthering Waves</strong>
@@ -294,13 +317,19 @@
         <div id="preview-image-warn" class="warn-note hidden"></div>
       </section>
 
+      <!-- CONNECTION TELEMETRY PILL -->
+      <div id="telemetry-pill" class="telemetry-pill">
+        <span id="telemetry-dot" class="status-dot"></span>
+        <span id="telemetry-text" class="mono-muted tabular">Disconnected</span>
+      </div>
+
       <details class="accordion">
         <summary>Not showing on Discord?</summary>
         <ol class="checklist">
-          <li>Open Discord Desktop (the browser version does not expose local RPC pipes).</li>
-          <li>In Discord, go to <strong>User Settings &rarr; Activity Privacy</strong> and turn ON <strong>Share your detected activity</strong>.</li>
-          <li>Make sure your Discord status is not set to <strong>Invisible</strong>.</li>
-          <li>If Discord is running as Administrator, restart Discord normally or run this launcher as Admin.</li>
+          <li>Open Discord Desktop (browser version does not expose local RPC pipes).</li>
+          <li>In Discord, open <strong>User Settings &rarr; Activity Privacy</strong> and turn ON <strong>Share your detected activity</strong>.</li>
+          <li>Ensure your Discord status is not set to <strong>Invisible</strong>.</li>
+          <li>If Discord runs as Administrator, restart Discord normally or run this launcher as Admin.</li>
         </ol>
       </details>
 
@@ -359,7 +388,7 @@
 
           <label class="checkbox-inline">
             <input id="chk-conflict-enabled" type="checkbox" />
-            <span>Pause when real game runs (opt-in)</span>
+            <span>Pause when real game runs</span>
           </label>
           <input id="input-conflict-exes" type="text" placeholder="e.g. VALORANT-Win64-Shipping.exe" />
 
@@ -367,12 +396,12 @@
           <div class="divider"></div>
 
           <div class="diag-kv"><span>Discord User</span><strong id="diag-user">—</strong></div>
-          <div class="diag-kv"><span>IPC Pipe</span><strong id="diag-pipe">Disconnected</strong></div>
-          <div class="diag-kv"><span>Last ACK</span><strong id="diag-ack">—</strong></div>
+          <div class="diag-kv"><span>IPC Pipe</span><strong id="diag-pipe" class="tabular">Disconnected</strong></div>
+          <div class="diag-kv"><span>Last ACK</span><strong id="diag-ack" class="tabular">—</strong></div>
 
           <div class="tool-buttons">
-            <button id="btn-export-lib" class="btn btn-ghost btn-sm">Export JSON</button>
-            <button id="btn-import-lib" class="btn btn-ghost btn-sm">Import JSON</button>
+            <button id="btn-export-lib" class="btn btn-ghost btn-sm" type="button">Export Pack</button>
+            <button id="btn-import-lib" class="btn btn-ghost btn-sm" type="button">Import Pack</button>
           </div>
           <div id="v26-library-slot"></div>
 
@@ -384,17 +413,17 @@
     </aside>
   </div>
 
-  <!-- MODAL: ADD GAME (CATALOG SEARCH + CUSTOM GAME) -->
+  <!-- MODAL: ADD GAME -->
   <div id="modal-add" class="modal-backdrop hidden">
-    <div class="modal">
+    <div class="modal" id="modal-add-dialog">
       <div class="modal-header">
         <h3>Add Game to Launcher</h3>
-        <button id="btn-close-add" class="btn-icon">&times;</button>
+        <button id="btn-close-add" class="btn-icon" type="button" aria-label="Close"></button>
       </div>
 
       <div class="tabs">
-        <button id="tab-catalog" class="tab active">Search Discord Catalog</button>
-        <button id="tab-custom" class="tab">Custom App ID</button>
+        <button id="tab-catalog" class="tab active" type="button">Search Discord Catalog</button>
+        <button id="tab-custom" class="tab" type="button">Custom App ID</button>
       </div>
 
       <div id="pane-catalog" class="tab-pane">
@@ -436,18 +465,18 @@
         </div>
         <div id="custom-error" class="warn-note hidden"></div>
         <div class="modal-footer">
-          <button id="btn-save-custom-game" class="btn btn-primary">Add Custom Game</button>
+          <button id="btn-save-custom-game" class="btn btn-primary" type="button">Add Custom Game</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: EDIT EXISTING GAME -->
+  <!-- MODAL: EDIT GAME -->
   <div id="modal-edit" class="modal-backdrop hidden">
-    <div class="modal">
+    <div class="modal" id="modal-edit-dialog">
       <div class="modal-header">
         <h3>Edit Game Profile</h3>
-        <button id="btn-close-edit" class="btn-icon">&times;</button>
+        <button id="btn-close-edit" class="btn-icon" type="button" aria-label="Close"></button>
       </div>
       <div class="tab-pane">
         <div class="field">
@@ -508,7 +537,7 @@
 
   <!-- MODAL: CTRL+K COMMAND PALETTE -->
   <div id="modal-palette" class="modal-backdrop hidden">
-    <div class="modal palette-modal">
+    <div class="modal palette-modal" id="modal-palette-dialog">
       <div class="tab-pane">
         <input id="input-palette-query" type="text" placeholder="Jump to game, Toggle AFK, Turn Off, or Add Game..." autocomplete="off" />
         <div id="palette-results" class="palette-results"></div>

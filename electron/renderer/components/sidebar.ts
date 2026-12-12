@@ -1,5 +1,7 @@
 import type { RendererStore } from '../state/store';
 import type { SavedGame } from '../types';
+import { ICONS, makeIcon, renderIconButtonContent } from '../utils/icons';
+import { enableAutoAnimate } from '../utils/motion';
 
 function makeChip(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
   const btn = document.createElement('button');
@@ -24,6 +26,15 @@ export function mountSidebar(
   const addBtn = document.getElementById('btn-open-add-modal') as HTMLButtonElement;
   const paletteBtn = document.getElementById('btn-open-palette') as HTMLButtonElement;
 
+  const brandSlot = document.getElementById('brand-icon-slot');
+  const searchSlot = document.getElementById('sidebar-search-icon');
+  if (brandSlot) brandSlot.appendChild(makeIcon(ICONS.Gamepad2, 16));
+  if (searchSlot) searchSlot.appendChild(makeIcon(ICONS.Search, 14));
+  renderIconButtonContent(addBtn, ICONS.Plus, 'Add', 14);
+  renderIconButtonContent(refreshBtn, ICONS.RefreshCw, 'Refresh', 13);
+
+  enableAutoAnimate(listEl, 180);
+
   addBtn.addEventListener('click', callbacks.onOpenAddModal);
   paletteBtn.addEventListener('click', callbacks.onOpenCommandPalette);
 
@@ -39,14 +50,14 @@ export function mountSidebar(
 
   refreshBtn.addEventListener('click', async () => {
     refreshBtn.disabled = true;
-    catalogBadge.textContent = 'Refreshing catalog...';
+    catalogBadge.textContent = 'Refreshing...';
     try {
       const res = await window.presenceApi.refreshCatalog();
       store.catalogStatus = res.status;
       store.setGames(await window.presenceApi.getGames(true));
       renderCatalog();
     } catch {
-      catalogBadge.textContent = 'Catalog refresh failed';
+      catalogBadge.textContent = 'Refresh failed';
     } finally {
       refreshBtn.disabled = false;
     }
@@ -72,7 +83,7 @@ export function mountSidebar(
       })
     );
 
-    for (const r of [...regions].slice(0, 4)) {
+    for (const r of [...regions].slice(0, 3)) {
       chipRow.appendChild(
         makeChip(r, store.filters.region === r, () => {
           store.filters.region = store.filters.region === r ? null : r;
@@ -82,7 +93,7 @@ export function mountSidebar(
       );
     }
 
-    for (const t of [...tags].slice(0, 6)) {
+    for (const t of [...tags].slice(0, 5)) {
       chipRow.appendChild(
         makeChip(t, store.filters.tag === t, () => {
           store.filters.tag = store.filters.tag === t ? null : t;
@@ -91,6 +102,13 @@ export function mountSidebar(
         })
       );
     }
+  }
+
+  function appendSectionLabel(text: string): void {
+    const lbl = document.createElement('div');
+    lbl.className = 'sidebar-section-label';
+    lbl.textContent = text;
+    listEl.appendChild(lbl);
   }
 
   function renderList(): void {
@@ -108,26 +126,37 @@ export function mountSidebar(
 
     if (filtered.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'muted-small empty-list-note';
-      empty.textContent = 'No games match current filters.';
+      empty.className = 'muted-small';
+      empty.style.padding = '12px 8px';
+      empty.textContent = 'No games match filters.';
       listEl.appendChild(empty);
       return;
     }
 
-    for (const game of filtered) {
-      listEl.appendChild(buildGameRow(game));
+    const pinned = filtered.filter((g) => g.pinned);
+    const others = filtered.filter((g) => !g.pinned);
+
+    if (pinned.length > 0 && others.length > 0) {
+      appendSectionLabel('Pinned');
+      for (const g of pinned) listEl.appendChild(buildGameRow(g));
+      appendSectionLabel('Library');
+      for (const g of others) listEl.appendChild(buildGameRow(g));
+    } else {
+      for (const g of filtered) listEl.appendChild(buildGameRow(g));
     }
   }
 
   function buildGameRow(game: SavedGame): HTMLElement {
     const row = document.createElement('button');
     row.type = 'button';
+    row.dataset.id = game.id;
     const isSelected = game.id === store.selectedGameId;
-    const isLive =
+    const isActiveSession =
       store.session?.activeGameId === game.id &&
       (store.session.status === 'active' || store.session.status === 'paused');
+    const isLive = store.session?.activeGameId === game.id && store.session.status === 'active';
 
-    row.className = `game-item${isSelected ? ' selected' : ''}${!game.enabled ? ' dimmed' : ''}`;
+    row.className = `game-item${isSelected ? ' selected' : ''}${isLive ? ' is-live' : ''}${!game.enabled ? ' dimmed' : ''}`;
     row.addEventListener('click', () => store.selectGame(game.id));
 
     if (game.iconUrl && (game.iconUrl.startsWith('https://') || game.iconUrl.startsWith('data:'))) {
@@ -157,16 +186,15 @@ export function mountSidebar(
     meta.appendChild(sub);
     row.appendChild(meta);
 
-    if (isLive) {
+    if (isActiveSession) {
       const dot = document.createElement('span');
       dot.className = `status-dot ${store.session?.status === 'paused' ? 'paused' : 'live'}`;
       dot.title = store.session?.status === 'paused' ? 'Paused' : 'Live';
       row.appendChild(dot);
     } else if (game.pinned) {
-      const pin = document.createElement('span');
-      pin.className = 'pin-tag';
-      pin.textContent = 'PIN';
-      row.appendChild(pin);
+      const pinIcon = makeIcon(ICONS.Pin, 12);
+      pinIcon.style.opacity = '0.55';
+      row.appendChild(pinIcon);
     }
 
     return row;
@@ -174,27 +202,20 @@ export function mountSidebar(
 
   function renderStatus(): void {
     const s = store.session;
-    if (!s || s.status === 'idle') {
-      statusEl.textContent = 'Idle';
-    } else if (s.status === 'active') {
-      statusEl.textContent = `Live: ${s.activeGameName ?? ''}`;
-    } else if (s.status === 'paused') {
-      statusEl.textContent = `Paused (${s.pauseReason.replace(/_/g, ' ')})`;
-    } else if (s.status === 'reconnecting') {
-      statusEl.textContent = 'Reconnecting...';
-    } else if (s.status === 'error') {
-      statusEl.textContent = 'Discord Error';
-    } else {
-      statusEl.textContent = 'Connecting...';
-    }
+    if (!s || s.status === 'idle') statusEl.textContent = 'Idle';
+    else if (s.status === 'active') statusEl.textContent = `Live · ${s.activeGameName ?? ''}`;
+    else if (s.status === 'paused') statusEl.textContent = `Paused · ${s.pauseReason.replace(/_/g, ' ')}`;
+    else if (s.status === 'reconnecting') statusEl.textContent = 'Reconnecting...';
+    else if (s.status === 'error') statusEl.textContent = 'Discord Error';
+    else statusEl.textContent = 'Connecting...';
   }
 
   function renderCatalog(): void {
     const st = store.catalogStatus;
     if (!st) return;
     catalogBadge.textContent = st.totalGames > 0
-      ? `${st.totalGames.toLocaleString()} catalog games`
-      : 'Offline fallback catalog';
+      ? `${st.totalGames.toLocaleString()} games`
+      : 'Offline catalog';
   }
 
   store.subscribe((topics) => {

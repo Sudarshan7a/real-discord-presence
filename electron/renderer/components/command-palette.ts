@@ -1,4 +1,5 @@
 import type { RendererStore } from '../state/store';
+import { animateModalOpen } from '../utils/motion';
 
 interface PaletteItem {
   id: string;
@@ -12,6 +13,7 @@ export function mountCommandPalette(
   callbacks: { onOpenAddModal: () => void }
 ): { open: () => void } {
   const backdrop = document.getElementById('modal-palette') as HTMLElement;
+  const dialog = document.getElementById('modal-palette-dialog') as HTMLElement;
   const input = document.getElementById('input-palette-query') as HTMLInputElement;
   const list = document.getElementById('palette-results') as HTMLElement;
 
@@ -108,6 +110,7 @@ export function mountCommandPalette(
     selectedIdx = 0;
     render();
     backdrop.classList.remove('hidden');
+    animateModalOpen(dialog);
     input.focus();
   }
 
