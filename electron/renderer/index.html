@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Game Presence Launcher</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: MY GAMES LAUNCHER -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div>
+            <h1>Presence Launcher</h1>
+            <span id="sidebar-status-text" class="sub-status">Idle</span>
+          </div>
+        </div>
+        <button id="btn-open-add-modal" class="btn btn-primary btn-full">+ Add Game</button>
+        <div class="sidebar-controls">
+          <input id="input-filter-games" type="text" placeholder="Filter my games..." autocomplete="off" />
+          <label class="checkbox-inline">
+            <input id="chk-show-hidden" type="checkbox" />
+            <span>Show hidden</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="game-list" class="game-list"></div>
+
+      <div class="sidebar-footer">
+        <span id="catalog-count-badge" class="muted-small">Catalog loading...</span>
+        <button id="btn-refresh-catalog" class="btn-link" title="Refresh Discord official game catalog">Refresh</button>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE: GAME CONTROLS -->
+    <main class="workspace">
+      <div id="empty-selection" class="empty-state hidden">
+        <h2>Select a game to begin</h2>
+        <p>Pick a game from the left launcher or click <strong>+ Add Game</strong> to search 19,000+ Discord-recognized games.</p>
+      </div>
+
+      <div id="editor-panel" class="editor-panel">
+        <header class="game-header">
+          <div class="game-header-left">
+            <div class="game-hero-icon-wrap">
+              <img id="hero-icon" class="game-hero-icon hidden" alt="" />
+              <div id="hero-icon-fallback" class="game-hero-fallback">G</div>
+            </div>
+            <div>
+              <div class="title-row">
+                <h2 id="hero-title">Game Title</h2>
+                <span id="hero-source-badge" class="badge">Catalog</span>
+                <span id="hero-live-badge" class="badge badge-live hidden">LIVE ON DISCORD</span>
+              </div>
+              <div class="meta-row">
+                <span id="hero-app-id" class="mono-muted">App ID: —</span>
+                <button id="btn-edit-game" class="btn-link">Edit / Set App ID</button>
+                <button id="btn-pin-game" class="btn-link">Pin</button>
+                <button id="btn-hide-game" class="btn-link">Hide</button>
+                <button id="btn-delete-game" class="btn-link danger">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-header-actions">
+            <button id="btn-toggle-presence" class="btn btn-launch">Turn On Discord Presence</button>
+          </div>
+        </header>
+
+        <!-- ACTIONABLE STATUS / ERROR BANNER -->
+        <div id="alert-banner" class="alert-banner hidden">
+          <span id="alert-text"></span>
+        </div>
+
+        <!-- PRESETS SECTION -->
+        <section class="card">
+          <div class="card-header">
+            <h3>Activity Presets</h3>
+            <button id="btn-toggle-new-preset" class="btn btn-ghost btn-sm">+ Save Current as Preset</button>
+          </div>
+          <div id="preset-chips" class="preset-chips"></div>
+          <div id="new-preset-row" class="inline-form hidden">
+            <input id="input-new-preset-label" type="text" maxlength="40" placeholder="Preset name (e.g. Ranked Queue)" />
+            <button id="btn-save-preset" class="btn btn-primary btn-sm">Save Preset</button>
+            <button id="btn-cancel-preset" class="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+        </section>
+
+        <!-- LIVE ACTIVITY FIELDS -->
+        <section class="card">
+          <div class="card-header">
+            <h3>Presence Details</h3>
+            <span id="sync-status-hint" class="muted-small">Changes apply immediately when live</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-details">Details <span class="muted-small">(Line 1)</span></label>
+              <input id="input-details" type="text" maxlength="128" placeholder="e.g. Exploring Solaris-3" />
+            </div>
+
+            <div class="field">
+              <label for="input-state">State <span class="muted-small">(Line 2)</span></label>
+              <input id="input-state" type="text" maxlength="128" placeholder="e.g. In Co-op" />
+            </div>
+          </div>
+
+          <div class="form-grid three-col">
+            <div class="field">
+              <label for="select-timer-mode">Session Timer</label>
+              <select id="select-timer-mode">
+                <option value="elapsed">Elapsed (00:00)</option>
+                <option value="offset">Custom Start Offset</option>
+                <option value="none">Hide Timer</option>
+              </select>
+            </div>
+
+            <div id="offset-field" class="field hidden">
+              <label for="input-offset-min">Started Ago (minutes)</label>
+              <input id="input-offset-min" type="number" min="1" max="1440" value="25" />
+            </div>
+
+            <div class="field">
+              <label class="checkbox-inline label-top">
+                <input id="chk-party" type="checkbox" />
+                <span>Show Party Size</span>
+              </label>
+              <div id="party-inputs" class="party-row disabled">
+                <input id="input-party-cur" type="number" min="1" max="99" value="1" />
+                <span>of</span>
+                <input id="input-party-max" type="number" min="1" max="99" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <label class="checkbox-inline">
+              <input id="chk-auto-rotate" type="checkbox" />
+              <span>Auto-cycle presets every</span>
+              <input id="input-rotate-min" type="number" min="1" max="120" value="3" class="mini-num" />
+              <span>min</span>
+            </label>
+
+            <button id="btn-apply-live" class="btn btn-secondary">Apply Update</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: LIVE DISCORD PREVIEW & DIAGNOSTICS -->
+    <aside class="right-rail">
+      <section class="preview-block">
+        <div class="section-label">LIVE DISCORD PREVIEW</div>
+        <div class="discord-card">
+          <div class="dc-header">PLAYING A GAME</div>
+          <div class="dc-body">
+            <div class="dc-art-wrap">
+              <img id="preview-art" class="dc-art hidden" alt="" />
+              <div id="preview-art-fallback" class="dc-art-fallback">G</div>
+            </div>
+            <div class="dc-info">
+              <div id="preview-game-name" class="dc-title">Wuthering Waves</div>
+              <div id="preview-details" class="dc-line">Exploring Solaris-3</div>
+              <div id="preview-state" class="dc-line">Solo World</div>
+              <div id="preview-timer" class="dc-line dc-timer">00:00 elapsed</div>
+            </div>
+          </div>
+        </div>
+        <div id="preview-image-warn" class="warn-note hidden">
+          Image URL failed to load locally. Discord may fall back to the default app icon.
+        </div>
+      </section>
+
+      <details class="accordion">
+        <summary>Not showing on Discord?</summary>
+        <ol class="checklist">
+          <li>Open Discord Desktop (the browser version does not expose local RPC pipes).</li>
+          <li>In Discord, go to <strong>User Settings &rarr; Activity Privacy</strong> and turn ON <strong>Share your detected activity</strong>.</li>
+          <li>Make sure your Discord status is not set to <strong>Invisible</strong>.</li>
+          <li>If Discord is running as Administrator, restart Discord normally or run this launcher as Admin.</li>
+        </ol>
+      </details>
+
+      <details class="accordion" open>
+        <summary>Settings &amp; Diagnostics</summary>
+        <div class="diag-body">
+          <div class="diag-kv"><span>Discord User</span><strong id="diag-user">—</strong></div>
+          <div class="diag-kv"><span>IPC Pipe</span><strong id="diag-pipe">Disconnected</strong></div>
+          <div class="diag-kv"><span>Last ACK</span><strong id="diag-ack">—</strong></div>
+
+          <div class="divider"></div>
+
+          <label class="checkbox-inline">
+            <input id="chk-minimize-tray" type="checkbox" checked />
+            <span>Minimize to system tray on close</span>
+          </label>
+          <label class="checkbox-inline">
+            <input id="chk-start-windows" type="checkbox" />
+            <span>Launch on Windows startup</span>
+          </label>
+
+          <div class="tool-buttons">
+            <button id="btn-export-lib" class="btn btn-ghost btn-sm">Export JSON</button>
+            <button id="btn-import-lib" class="btn btn-ghost btn-sm">Import JSON</button>
+          </div>
+
+          <div class="log-box" id="diag-logs"></div>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <!-- MODAL: ADD GAME (CATALOG SEARCH + CUSTOM GAME) -->
+  <div id="modal-add" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Game to Launcher</h3>
+        <button id="btn-close-add" class="btn-icon">&times;</button>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-catalog" class="tab active">Search Discord Catalog</button>
+        <button id="tab-custom" class="tab">Custom App ID</button>
+      </div>
+
+      <div id="pane-catalog" class="tab-pane">
+        <input id="input-catalog-search" type="text" placeholder="Search 19,000+ games (e.g. Valorant, Elden Ring, GTA V)..." autocomplete="off" />
+        <div id="catalog-results" class="catalog-results"></div>
+      </div>
+
+      <div id="pane-custom" class="tab-pane hidden">
+        <p class="helper-text">
+          Use this for unreleased or custom games: create an app in the Discord Developer Portal, name it after the game, and paste its Application ID below.
+        </p>
+        <div class="field">
+          <label for="custom-name">Game Name</label>
+          <input id="custom-name" type="text" maxlength="80" placeholder="e.g. Petit Planet" />
+        </div>
+        <div class="field">
+          <label for="custom-client-id">Discord Application ID (17–20 digits)</label>
+          <input id="custom-client-id" type="text" maxlength="20" placeholder="e.g. 123456789012345678" />
+        </div>
+        <div class="field">
+          <label for="custom-icon-url">Cover Image HTTPS URL (optional)</label>
+          <input id="custom-icon-url" type="text" maxlength="256" placeholder="https://..." />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="custom-details">Default Details</label>
+            <input id="custom-details" type="text" maxlength="128" value="In Game" />
+          </div>
+          <div class="field">
+            <label for="custom-state">Default State</label>
+            <input id="custom-state" type="text" maxlength="128" value="Playing" />
+          </div>
+        </div>
+        <div id="custom-error" class="warn-note hidden"></div>
+        <div class="modal-footer">
+          <button id="btn-save-custom-game" class="btn btn-primary">Add Custom Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT EXISTING GAME -->
+  <div id="modal-edit" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Game Profile</h3>
+        <button id="btn-close-edit" class="btn-icon">&times;</button>
+      </div>
+      <div class="tab-pane">
+        <div class="field">
+          <label for="edit-name">Display Name</label>
+          <input id="edit-name" type="text" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="edit-client-id">Discord Application ID (17–20 digits)</label>
+          <input id="edit-client-id" type="text" maxlength="20" placeholder="Paste official or Developer Portal ID" />
+        </div>
+        <div class="field">
+          <label for="edit-icon-url">Cover Image HTTPS URL or Asset Key</label>
+          <input id="edit-icon-url" type="text" maxlength="256" placeholder="https://..." />
+        </div>
+        <div id="edit-error" class="warn-note hidden"></div>
+        <div class="modal-footer">
+          <button id="btn-save-edit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

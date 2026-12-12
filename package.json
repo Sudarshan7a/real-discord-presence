@@ -1,0 +1,27 @@
+{
+  "name": "game-presence-emulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight Windows Discord Rich Presence desktop launcher",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.json",
+    "build:renderer": "tsc -p tsconfig.renderer.json",
+    "copy:assets": "node scripts/copy-assets.js",
+    "build": "pnpm run build:main && pnpm run build:renderer && pnpm run copy:assets",
+    "start": "pnpm run build && electron dist/electron/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "test": "vitest run",
+    "dist:win": "pnpm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
