@@ -64,6 +64,9 @@ const api = {
   turnOff: () => invokeIpc('presence:turnOff'),
   toggleAfk: () => invokeIpc('presence:toggleAfk'),
   resumePresence: () => invokeIpc('presence:resume'),
+  discoverPipes: () => invokeIpc('ipc:discoverPipes'),
+  updateHotkeys: (patch: IpcInvokeMap['hotkeys:update']['args'][0]) =>
+    invokeIpc('hotkeys:update', patch),
 
   // Settings, diagnostics & import/export
   getSettings: () => invokeIpc('settings:get'),

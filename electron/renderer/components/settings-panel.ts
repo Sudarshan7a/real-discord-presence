@@ -1,7 +1,9 @@
 import type { RendererStore } from '../state/store';
 import type { AppSettings } from '../types';
+import { mountV25Controls } from './v25-controls';
 
 export function mountSettingsPanel(store: RendererStore): void {
+  const v25 = mountV25Controls(store);
   const diagUser = document.getElementById('diag-user') as HTMLElement;
   const diagPipe = document.getElementById('diag-pipe') as HTMLElement;
   const diagAck = document.getElementById('diag-ack') as HTMLElement;
@@ -118,6 +120,7 @@ export function mountSettingsPanel(store: RendererStore): void {
     varRank.value = st.templateVars.rank;
     conflictChk.checked = st.conflictPause.enabled;
     conflictExes.value = st.conflictPause.watchedProcesses.join(', ');
+    v25.syncFromSettings(st);
   }
 
   async function renderSessionDiagnostics(): Promise<void> {

@@ -6,6 +6,7 @@ import type {
   CatalogGame,
   CatalogStatus,
   DiagnosticEvent,
+  DiscoveredPipe,
   ImageValidationResult,
   PortalAsset,
   PresenceButton,
@@ -25,6 +26,7 @@ export type {
   CatalogGame,
   CatalogStatus,
   DiagnosticEvent,
+  DiscoveredPipe,
   ImageValidationResult,
   PortalAsset,
   PresenceButton,
@@ -61,6 +63,10 @@ export interface PresenceApi {
   turnOff(): Promise<SessionSnapshot>;
   toggleAfk(): Promise<SessionSnapshot>;
   resumePresence(): Promise<SessionSnapshot>;
+  discoverPipes(): Promise<DiscoveredPipe[]>;
+  updateHotkeys(
+    patch: IpcInvokeMap['hotkeys:update']['args'][0]
+  ): Promise<IpcInvokeMap['hotkeys:update']['result']>;
   getSettings(): Promise<AppSettings>;
   updateSettings(patch: Partial<AppSettings>): Promise<AppSettings>;
   getLogs(): Promise<DiagnosticEvent[]>;

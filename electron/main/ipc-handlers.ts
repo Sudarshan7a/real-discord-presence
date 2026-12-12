@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import { app, BrowserWindow, dialog, ipcMain, IpcMainInvokeEvent } from 'electron';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PresenceManager } from '../../src/core/presence-manager';
+import { discoverDiscordPipes } from '../../src/discord/pipe-discovery';
 import type { AssetInspector } from '../../src/games/asset-inspector';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { validateImageInput } from '../../src/games/image-validator';
 import type { LibraryStore } from '../../src/games/library-store';
 import { getSmallBadgePresets } from '../../src/games/small-badges';
 import type { IpcInvokeChannel, IpcInvokeMap } from '../../src/shared/ipc-contract';
+import type { HotkeyManager } from './hotkeys';
 
 export function handleIpc<C extends IpcInvokeChannel>(
   channel: C,
@@ -26,13 +28,14 @@ export interface IpcHandlerDependencies {
   catalog: DiscordGameCatalog;
   assetInspector: AssetInspector;
   presence: PresenceManager;
+  hotkeys: HotkeyManager;
   logger: StructuredLogger;
   getMainWindow: () => BrowserWindow | null;
   notifyGamesUpdated: () => void;
 }
 
 export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
-  const { store, catalog, assetInspector, presence, logger, getMainWindow, notifyGamesUpdated } = deps;
+  const { store, catalog, assetInspector, presence, hotkeys, logger, getMainWindow, notifyGamesUpdated } = deps;
 
   handleIpc('games:list', (_e, includeHidden) => store.getGames(includeHidden ?? true));
 
@@ -109,6 +112,15 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   handleIpc('presence:turnOff', () => presence.turnOff());
   handleIpc('presence:toggleAfk', () => presence.toggleAfk());
   handleIpc('presence:resume', () => presence.resume());
+
+  handleIpc('ipc:discoverPipes', () => {
+    const probeClientId =
+      store.getGames(true).find((g) => /^\d{17,20}$/.test(g.clientId))?.clientId ??
+      '1247227126416146462';
+    return discoverDiscordPipes(probeClientId);
+  });
+
+  handleIpc('hotkeys:update', (_e, patch) => hotkeys.updateHotkeys(patch));
 
   handleIpc('settings:get', () => store.getSettings());
   handleIpc('settings:update', (_e, patch) => {

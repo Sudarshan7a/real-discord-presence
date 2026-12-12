@@ -5,6 +5,7 @@ import type {
   CatalogGame,
   CatalogStatus,
   DiagnosticEvent,
+  DiscoveredPipe,
   ImageValidationResult,
   PortalAsset,
   SavedGame,
@@ -56,6 +57,15 @@ export interface IpcInvokeMap {
   'presence:turnOff': { args: []; result: SessionSnapshot };
   'presence:toggleAfk': { args: []; result: SessionSnapshot };
   'presence:resume': { args: []; result: SessionSnapshot };
+
+  'ipc:discoverPipes': { args: []; result: DiscoveredPipe[] };
+  'hotkeys:update': {
+    args: [patch: { globalToggleHotkey?: string; globalAfkHotkey?: string }];
+    result: {
+      settings: AppSettings;
+      errors: Partial<Record<'globalToggleHotkey' | 'globalAfkHotkey', string>>;
+    };
+  };
 
   'settings:get': { args: []; result: AppSettings };
   'settings:update': { args: [patch: Partial<AppSettings>]; result: AppSettings };

@@ -5,6 +5,7 @@ import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
 import type { SessionSnapshot } from '../../src/shared/types';
+import { HotkeyManager } from './hotkeys';
 import { registerIpcHandlers } from './ipc-handlers';
 import { TrayController } from './tray';
 import {
@@ -26,6 +27,7 @@ let store: LibraryStore;
 let catalog: DiscordGameCatalog;
 let assetInspector: AssetInspector;
 let presence: PresenceManager;
+let hotkeys: HotkeyManager;
 let logger: StructuredLogger;
 let trayController: TrayController;
 let automationTimer: NodeJS.Timeout | null = null;
@@ -57,6 +59,7 @@ if (gotLock) {
     catalog = new DiscordGameCatalog(userDataDir);
     assetInspector = new AssetInspector();
     presence = new PresenceManager(store);
+    hotkeys = new HotkeyManager(store, presence, logger);
 
     trayController = new TrayController({
       store,
@@ -83,6 +86,7 @@ if (gotLock) {
       catalog,
       assetInspector,
       presence,
+      hotkeys,
       logger,
       getMainWindow,
       notifyGamesUpdated,
@@ -90,6 +94,19 @@ if (gotLock) {
 
     createMainWindow(windowOptions);
     trayController.setup();
+    hotkeys.applyFromSettings();
+
+    const startupSettings = store.getSettings();
+    if (startupSettings.startupBehavior === 'resume_last' && startupSettings.lastActiveGameId) {
+      const targetId = startupSettings.lastActiveGameId;
+      const resumeTimer = setTimeout(() => {
+        if (!isQuitting && store.getById(targetId)?.clientId) {
+          logger.info('main', 'Auto-resuming last active game after startup delay', { targetId });
+          presence.turnOn({ gameId: targetId }).catch(() => {});
+        }
+      }, 3000);
+      resumeTimer.unref();
+    }
 
     automationTimer = setInterval(() => {
       const idleSeconds = powerMonitor.getSystemIdleTime();
@@ -129,6 +146,10 @@ app.on('before-quit', async (e) => {
       app.quit();
     }
   }
+});
+
+app.on('will-quit', () => {
+  hotkeys?.unregisterAll();
 });
 
 app.on('window-all-closed', () => {
