@@ -46,6 +46,8 @@ Replace the single ~35 KB `electron/renderer/app.ts` file with clean, modular Ty
 
 ## 3. UI & Design Guardrails
 
+> **Visual Guardrail:** Keep a flat matte-dark layout with clean 1px borders and no decorative gradients or extra card clutter.
+
 1. **Restrained Visual Aesthetic:**
    - Matte dark surfaces, crisp 1px borders, clean typography, zero loud neon gradients or cluttered dashboard widgets.
    - Maintain clear 3-column desktop ergonomics: `270px` Launcher Sidebar | Fluid Workspace | `320px` Live Preview & Rail.

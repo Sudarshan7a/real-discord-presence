@@ -1,74 +1,74 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import {
-  ActivityPreset,
-  AppSettings,
-  CatalogGame,
-  CatalogStatus,
-  DiagnosticEvent,
-  SavedGame,
-  SessionSnapshot,
-  TurnOnOptions,
-  UpdateActivityOptions,
-} from '../src/shared/types';
+import type {
+  IpcEventChannel,
+  IpcEventMap,
+  IpcInvokeChannel,
+  IpcInvokeMap,
+} from '../src/shared/ipc-contract';
+
+function invokeIpc<C extends IpcInvokeChannel>(
+  channel: C,
+  ...args: IpcInvokeMap[C]['args']
+): Promise<IpcInvokeMap[C]['result']> {
+  return ipcRenderer.invoke(channel, ...args) as Promise<IpcInvokeMap[C]['result']>;
+}
+
+function onIpcEvent<C extends IpcEventChannel>(
+  channel: C,
+  cb: (payload: IpcEventMap[C]) => void
+): () => void {
+  const listener = (_e: Electron.IpcRendererEvent, payload: unknown) => {
+    cb(payload as IpcEventMap[C]);
+  };
+  ipcRenderer.on(channel, listener);
+  return () => ipcRenderer.removeListener(channel, listener);
+}
 
 const api = {
   // Games library
-  getGames: (includeHidden?: boolean): Promise<SavedGame[]> =>
-    ipcRenderer.invoke('games:list', includeHidden ?? true),
-  addCatalogGame: (game: CatalogGame): Promise<SavedGame> =>
-    ipcRenderer.invoke('games:addCatalog', game),
-  addCustomGame: (input: {
-    name: string;
-    clientId: string;
-    iconUrl?: string | null;
-    details?: string;
-    state?: string;
-  }): Promise<SavedGame> => ipcRenderer.invoke('games:addCustom', input),
-  updateGame: (id: string, patch: Partial<Omit<SavedGame, 'id'>>): Promise<SavedGame> =>
-    ipcRenderer.invoke('games:update', id, patch),
-  removeGame: (id: string): Promise<void> => ipcRenderer.invoke('games:remove', id),
-  addPreset: (gameId: string, preset: Omit<ActivityPreset, 'id'>): Promise<SavedGame> =>
-    ipcRenderer.invoke('games:addPreset', gameId, preset),
-  removePreset: (gameId: string, presetId: string): Promise<SavedGame> =>
-    ipcRenderer.invoke('games:removePreset', gameId, presetId),
+  getGames: (includeHidden?: boolean) => invokeIpc('games:list', includeHidden ?? true),
+  addCatalogGame: (game: IpcInvokeMap['games:addCatalog']['args'][0]) =>
+    invokeIpc('games:addCatalog', game),
+  addCustomGame: (input: IpcInvokeMap['games:addCustom']['args'][0]) =>
+    invokeIpc('games:addCustom', input),
+  updateGame: (
+    id: IpcInvokeMap['games:update']['args'][0],
+    patch: IpcInvokeMap['games:update']['args'][1]
+  ) => invokeIpc('games:update', id, patch),
+  removeGame: (id: string) => invokeIpc('games:remove', id),
+  addPreset: (
+    gameId: string,
+    preset: IpcInvokeMap['games:addPreset']['args'][1]
+  ) => invokeIpc('games:addPreset', gameId, preset),
+  removePreset: (gameId: string, presetId: string) =>
+    invokeIpc('games:removePreset', gameId, presetId),
 
   // Discord catalog
-  searchCatalog: (query: string): Promise<CatalogGame[]> =>
-    ipcRenderer.invoke('catalog:search', query),
-  getCatalogStatus: (): Promise<CatalogStatus> =>
-    ipcRenderer.invoke('catalog:status'),
-  refreshCatalog: (): Promise<{ status: CatalogStatus; resolvedCount: number }> =>
-    ipcRenderer.invoke('catalog:refresh'),
+  searchCatalog: (query: string) => invokeIpc('catalog:search', query),
+  getCatalogStatus: () => invokeIpc('catalog:status'),
+  refreshCatalog: () => invokeIpc('catalog:refresh'),
 
   // Presence controller
-  getSession: (): Promise<SessionSnapshot> => ipcRenderer.invoke('presence:get'),
-  turnOn: (opts: TurnOnOptions): Promise<SessionSnapshot> =>
-    ipcRenderer.invoke('presence:turnOn', opts),
-  updateActivity: (opts: UpdateActivityOptions): Promise<SessionSnapshot> =>
-    ipcRenderer.invoke('presence:update', opts),
-  turnOff: (): Promise<SessionSnapshot> => ipcRenderer.invoke('presence:turnOff'),
+  getSession: () => invokeIpc('presence:get'),
+  turnOn: (opts: IpcInvokeMap['presence:turnOn']['args'][0]) =>
+    invokeIpc('presence:turnOn', opts),
+  updateActivity: (opts: IpcInvokeMap['presence:update']['args'][0]) =>
+    invokeIpc('presence:update', opts),
+  turnOff: () => invokeIpc('presence:turnOff'),
 
   // Settings, diagnostics & import/export
-  getSettings: (): Promise<AppSettings> => ipcRenderer.invoke('settings:get'),
-  updateSettings: (patch: Partial<AppSettings>): Promise<AppSettings> =>
-    ipcRenderer.invoke('settings:update', patch),
-  getLogs: (): Promise<DiagnosticEvent[]> => ipcRenderer.invoke('diagnostics:logs'),
-  exportLibrary: (): Promise<{ saved: boolean; path?: string }> =>
-    ipcRenderer.invoke('library:export'),
-  importLibrary: (): Promise<{ imported: boolean; added: number; updated: number }> =>
-    ipcRenderer.invoke('library:import'),
+  getSettings: () => invokeIpc('settings:get'),
+  updateSettings: (patch: IpcInvokeMap['settings:update']['args'][0]) =>
+    invokeIpc('settings:update', patch),
+  getLogs: () => invokeIpc('diagnostics:logs'),
+  exportLibrary: () => invokeIpc('library:export'),
+  importLibrary: () => invokeIpc('library:import'),
 
   // Push events from main
-  onSessionChange: (cb: (snapshot: SessionSnapshot) => void): (() => void) => {
-    const listener = (_e: Electron.IpcRendererEvent, snapshot: SessionSnapshot) => cb(snapshot);
-    ipcRenderer.on('presence:changed', listener);
-    return () => ipcRenderer.removeListener('presence:changed', listener);
-  },
-  onGamesUpdated: (cb: () => void): (() => void) => {
-    const listener = () => cb();
-    ipcRenderer.on('games:updated', listener);
-    return () => ipcRenderer.removeListener('games:updated', listener);
-  },
+  onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>
+    onIpcEvent('presence:changed', cb),
+  onGamesUpdated: (cb: () => void): (() => void) =>
+    onIpcEvent('games:updated', () => cb()),
 };
 
 contextBridge.exposeInMainWorld('presenceApi', api);

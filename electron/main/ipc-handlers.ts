@@ -1,0 +1,136 @@
+import fs from 'node:fs';
+import { app, BrowserWindow, dialog, ipcMain, IpcMainInvokeEvent } from 'electron';
+import type { StructuredLogger } from '../../src/core/logger';
+import type { PresenceManager } from '../../src/core/presence-manager';
+import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
+import type { LibraryStore } from '../../src/games/library-store';
+import type { IpcInvokeChannel, IpcInvokeMap } from '../../src/shared/ipc-contract';
+
+export function handleIpc<C extends IpcInvokeChannel>(
+  channel: C,
+  handler: (
+    event: IpcMainInvokeEvent,
+    ...args: IpcInvokeMap[C]['args']
+  ) => Promise<IpcInvokeMap[C]['result']> | IpcInvokeMap[C]['result']
+): void {
+  ipcMain.handle(channel, (event, ...rawArgs) =>
+    handler(event, ...(rawArgs as IpcInvokeMap[C]['args']))
+  );
+}
+
+export interface IpcHandlerDependencies {
+  store: LibraryStore;
+  catalog: DiscordGameCatalog;
+  presence: PresenceManager;
+  logger: StructuredLogger;
+  getMainWindow: () => BrowserWindow | null;
+  notifyGamesUpdated: () => void;
+}
+
+export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
+  const { store, catalog, presence, logger, getMainWindow, notifyGamesUpdated } = deps;
+
+  handleIpc('games:list', (_e, includeHidden) => store.getGames(includeHidden ?? true));
+
+  handleIpc('games:addCatalog', (_e, game) => {
+    const saved = store.addFromCatalog(game);
+    logger.info('games', 'Added catalog game', { id: saved.id, clientId: saved.clientId });
+    notifyGamesUpdated();
+    return saved;
+  });
+
+  handleIpc('games:addCustom', (_e, input) => {
+    const saved = store.addCustomGame({ ...input, source: 'custom' });
+    logger.info('games', 'Added custom game', { id: saved.id, clientId: saved.clientId });
+    notifyGamesUpdated();
+    return saved;
+  });
+
+  handleIpc('games:update', (_e, id, patch) => {
+    const updated = store.updateGame(id, patch);
+    notifyGamesUpdated();
+    return updated;
+  });
+
+  handleIpc('games:remove', async (_e, id) => {
+    if (presence.getSnapshot().activeGameId === id) {
+      await presence.turnOff();
+    }
+    store.removeGame(id);
+    logger.info('games', 'Removed game', { id });
+    notifyGamesUpdated();
+  });
+
+  handleIpc('games:addPreset', (_e, gameId, preset) => {
+    const updated = store.addPreset(gameId, preset);
+    notifyGamesUpdated();
+    return updated;
+  });
+
+  handleIpc('games:removePreset', (_e, gameId, presetId) => {
+    const updated = store.removePreset(gameId, presetId);
+    notifyGamesUpdated();
+    return updated;
+  });
+
+  handleIpc('catalog:search', (_e, query) => catalog.search(query, 35));
+  handleIpc('catalog:status', () => catalog.getStatus());
+  handleIpc('catalog:refresh', async () => {
+    const status = await catalog.refresh();
+    const resolvedCount = store.resolveFromCatalog(catalog);
+    if (resolvedCount > 0) notifyGamesUpdated();
+    logger.info('catalog', 'Catalog refreshed', {
+      totalGames: status.totalGames,
+      resolvedCount,
+    });
+    return { status, resolvedCount };
+  });
+
+  handleIpc('presence:get', () => presence.getSnapshot());
+  handleIpc('presence:turnOn', (_e, opts) => presence.turnOn(opts));
+  handleIpc('presence:update', (_e, opts) => presence.updateActivity(opts));
+  handleIpc('presence:turnOff', () => presence.turnOff());
+
+  handleIpc('settings:get', () => store.getSettings());
+  handleIpc('settings:update', (_e, patch) => {
+    const updated = store.updateSettings(patch);
+    if (patch.startWithWindows !== undefined && app.isPackaged) {
+      app.setLoginItemSettings({ openAtLogin: updated.startWithWindows });
+    }
+    return updated;
+  });
+
+  handleIpc('diagnostics:logs', () => presence.getLogs());
+
+  handleIpc('library:export', async () => {
+    const win = getMainWindow();
+    if (!win) return { saved: false };
+    const result = await dialog.showSaveDialog(win, {
+      title: 'Export Game Library',
+      defaultPath: 'game-presence-library.json',
+      filters: [{ name: 'JSON Files', extensions: ['json'] }],
+    });
+    if (result.canceled || !result.filePath) return { saved: false };
+    fs.writeFileSync(result.filePath, store.exportJson(), 'utf8');
+    logger.info('library', 'Exported library JSON', { path: result.filePath });
+    return { saved: true, path: result.filePath };
+  });
+
+  handleIpc('library:import', async () => {
+    const win = getMainWindow();
+    if (!win) return { imported: false, added: 0, updated: 0 };
+    const result = await dialog.showOpenDialog(win, {
+      title: 'Import Game Library',
+      filters: [{ name: 'JSON Files', extensions: ['json'] }],
+      properties: ['openFile'],
+    });
+    if (result.canceled || !result.filePaths[0]) {
+      return { imported: false, added: 0, updated: 0 };
+    }
+    const raw = fs.readFileSync(result.filePaths[0], 'utf8');
+    const counts = store.importJson(raw);
+    logger.info('library', 'Imported library JSON', counts);
+    notifyGamesUpdated();
+    return { imported: true, ...counts };
+  });
+}

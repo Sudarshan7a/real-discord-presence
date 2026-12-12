@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "Lightweight Windows Discord Rich Presence desktop launcher",
-  "main": "dist/electron/main.js",
+  "main": "dist/electron/main/index.js",
   "scripts": {
     "build:main": "tsc -p tsconfig.json",
-    "build:renderer": "tsc -p tsconfig.renderer.json",
+    "build:renderer": "node scripts/build-renderer.mjs",
     "copy:assets": "node scripts/copy-assets.js",
     "build": "pnpm run build:main && pnpm run build:renderer && pnpm run copy:assets",
     "start": "pnpm run build && electron dist/electron/main.js",
@@ -21,6 +21,7 @@
     "@types/node": "^22.10.0",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

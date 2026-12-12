@@ -1,44 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { z } from 'zod';
 import { AppSettings, ActivityPreset, CatalogGame, SavedGame } from '../shared/types';
 import { ActivityPresetSchema, AppSettingsSchema, SavedGameSchema } from './schema';
 import { STARTER_GAMES } from './defaults';
 import { DiscordGameCatalog } from './discord-catalog';
-
-const SavedGameListSchema = z.array(SavedGameSchema);
-
-function atomicWriteJson(filePath: string, data: unknown): void {
-  const dir = path.dirname(filePath);
-  fs.mkdirSync(dir, { recursive: true });
-
-  const tmpPath = `${filePath}.tmp`;
-  const bakPath = `${filePath}.bak`;
-
-  if (fs.existsSync(filePath)) {
-    try {
-      fs.copyFileSync(filePath, bakPath);
-    } catch {
-      // Non-fatal backup failure
-    }
-  }
-
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-  fs.renameSync(tmpPath, filePath);
-}
-
-function readJsonWithRecovery<T>(filePath: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>): T | null {
-  for (const candidate of [filePath, `${filePath}.bak`]) {
-    try {
-      if (!fs.existsSync(candidate)) continue;
-      const parsed = JSON.parse(fs.readFileSync(candidate, 'utf8'));
-      return schema.parse(parsed);
-    } catch {
-      // Try backup next
-    }
-  }
-  return null;
-}
+import type { StructuredLogger } from '../core/logger';
+import {
+  atomicWriteJson,
+  createLibraryEnvelope,
+  readAndMigrateLibrary,
+  readJsonWithRecovery,
+} from '../storage/migrations';
 
 export class LibraryStore {
   private readonly libraryPath: string;
@@ -46,7 +18,7 @@ export class LibraryStore {
   private games: SavedGame[] = [];
   private settings: AppSettings = { minimizeToTray: true, startWithWindows: false };
 
-  constructor(userDataDir: string) {
+  constructor(userDataDir: string, private readonly logger?: StructuredLogger) {
     fs.mkdirSync(userDataDir, { recursive: true });
     this.libraryPath = path.join(userDataDir, 'library.json');
     this.settingsPath = path.join(userDataDir, 'settings.json');
@@ -54,12 +26,12 @@ export class LibraryStore {
   }
 
   private load(): void {
-    const loadedGames = readJsonWithRecovery(this.libraryPath, SavedGameListSchema);
+    const loadedGames = readAndMigrateLibrary(this.libraryPath, SavedGameSchema, this.logger);
     if (loadedGames && loadedGames.length > 0) {
       this.games = loadedGames;
     } else {
       this.games = structuredClone(STARTER_GAMES);
-      this.saveGames();
+      this.saveGames(false);
     }
 
     const loadedSettings = readJsonWithRecovery(this.settingsPath, AppSettingsSchema);
@@ -70,8 +42,8 @@ export class LibraryStore {
     }
   }
 
-  private saveGames(): void {
-    atomicWriteJson(this.libraryPath, this.games);
+  private saveGames(backupExisting = true): void {
+    atomicWriteJson(this.libraryPath, createLibraryEnvelope(this.games), { backupExisting });
   }
 
   private saveSettings(): void {
@@ -242,8 +214,15 @@ export class LibraryStore {
   }
 
   public importJson(rawText: string): { added: number; updated: number } {
-    const parsed = JSON.parse(rawText);
-    const incoming = Array.isArray(parsed) ? parsed : [parsed];
+    const parsed: unknown = JSON.parse(rawText);
+    const incoming = Array.isArray(parsed)
+      ? parsed
+      : typeof parsed === 'object' &&
+          parsed !== null &&
+          'data' in parsed &&
+          Array.isArray((parsed as Record<string, unknown>).data)
+        ? ((parsed as Record<string, unknown>).data as unknown[])
+        : [parsed];
     let added = 0;
     let updated = 0;
 

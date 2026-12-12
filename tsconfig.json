@@ -17,7 +17,7 @@
   },
   "include": [
     "src/**/*.ts",
-    "electron/main.ts",
+    "electron/main/**/*.ts",
     "electron/preload.ts"
   ],
   "exclude": [
