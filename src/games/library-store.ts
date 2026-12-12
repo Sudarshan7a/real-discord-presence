@@ -16,7 +16,7 @@ export class LibraryStore {
   private readonly libraryPath: string;
   private readonly settingsPath: string;
   private games: SavedGame[] = [];
-  private settings: AppSettings = { minimizeToTray: true, startWithWindows: false };
+  private settings: AppSettings = AppSettingsSchema.parse({});
 
   constructor(userDataDir: string, private readonly logger?: StructuredLogger) {
     fs.mkdirSync(userDataDir, { recursive: true });

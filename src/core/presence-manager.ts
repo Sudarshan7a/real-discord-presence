@@ -1,27 +1,45 @@
 import { EventEmitter } from 'node:events';
-import { HardenedDiscordIpc } from '../discord/ipc-client';
-import { sanitizeActivity } from '../discord/payload-sanitizer';
+import { HardenedDiscordIpc, type DiscordIpcOptions } from '../discord/ipc-client';
+import type { LibraryStore } from '../games/library-store';
 import { DiscordIpcError } from '../shared/errors';
-import {
+import type {
   DiagnosticEvent,
+  IpcTraceEntry,
+  PauseReason,
   SavedGame,
   SessionSnapshot,
   TimerMode,
   TurnOnOptions,
   UpdateActivityOptions,
 } from '../shared/types';
-import { LibraryStore } from '../games/library-store';
+import { buildPresencePayload, computeSessionTimestamps } from './activity-builder';
+import { ConflictWatcher } from './conflict-watcher';
+import { isWithinQuietHours, shouldTriggerIdleAfk } from './privacy-guard';
+import { getNextScenarioStep } from './scenario-runner';
+import { usesDynamicTimeToken } from './template-engine';
 
 const MIN_UPDATE_INTERVAL_MS = 15_500;
 const MAX_DIAGNOSTIC_LOGS = 30;
+const DYNAMIC_TIME_REFRESH_MS = 60_000;
+
+export interface PresenceManagerOptions {
+  ipc?: HardenedDiscordIpc;
+  ipcOptions?: DiscordIpcOptions;
+  conflictWatcher?: ConflictWatcher;
+  now?: () => number;
+}
 
 export class PresenceManager extends EventEmitter {
-  private readonly ipc = new HardenedDiscordIpc();
+  private readonly ipc: HardenedDiscordIpc;
+  private readonly conflictWatcher: ConflictWatcher;
+  private readonly nowFn: () => number;
   private activeGame: SavedGame | null = null;
   private lastPushAt = 0;
   private flushTimer: NodeJS.Timeout | null = null;
   private reconnectTimer: NodeJS.Timeout | null = null;
   private rotateTimer: NodeJS.Timeout | null = null;
+  private timeRefreshTimer: NodeJS.Timeout | null = null;
+  private conflictTimer: NodeJS.Timeout | null = null;
   private reconnectAttempt = 0;
   private sessionGen = 0;
   private opQueue: Promise<void> = Promise.resolve();
@@ -29,26 +47,34 @@ export class PresenceManager extends EventEmitter {
 
   private snapshot: SessionSnapshot = {
     status: 'idle',
+    pauseReason: 'none',
     activeGameId: null,
     activeGameName: null,
     activePresetId: null,
     pipeIndex: -1,
     lastAckMs: null,
+    activityType: 0,
+    statusDisplayType: 0,
     details: '',
     state: '',
     timerMode: 'elapsed',
     offsetMinutes: 0,
+    countdownMinutes: 25,
     startTimestamp: null,
+    endTimestamp: null,
     rateLimitUntil: null,
     autoRotate: false,
     autoRotateMinutes: 3,
   };
 
-  constructor(private readonly store: LibraryStore) {
+  constructor(private readonly store: LibraryStore, options: PresenceManagerOptions = {}) {
     super();
+    this.ipc = options.ipc ?? new HardenedDiscordIpc(options.ipcOptions);
+    this.conflictWatcher = options.conflictWatcher ?? new ConflictWatcher();
+    this.nowFn = options.now ?? (() => Date.now());
 
     this.ipc.on('disconnected', () => {
-      if (this.activeGame) {
+      if (this.activeGame && this.snapshot.status !== 'paused') {
         this.log('warn', 'Discord IPC pipe disconnected. Scheduling auto-reconnect...');
         this.snapshot.status = 'reconnecting';
         this.snapshot.pipeIndex = -1;
@@ -67,12 +93,16 @@ export class PresenceManager extends EventEmitter {
     return [...this.logs];
   }
 
+  public getIpcTrace(): IpcTraceEntry[] {
+    return this.ipc.getTrace();
+  }
+
   public handleSystemResume(): void {
-    if (!this.activeGame) return;
+    if (!this.activeGame || this.snapshot.status === 'paused') return;
     const gen = this.sessionGen;
     this.log('info', 'Windows resumed from sleep. Refreshing Discord IPC connection...');
     this.enqueue(() => this.ipc.disconnect()).finally(() => {
-      if (!this.activeGame || gen !== this.sessionGen) return;
+      if (!this.activeGame || gen !== this.sessionGen || this.snapshot.status === 'paused') return;
       this.snapshot.status = 'reconnecting';
       this.emitChange();
       this.scheduleReconnect(1000);
@@ -93,7 +123,6 @@ export class PresenceManager extends EventEmitter {
 
     this.clearTimers();
     const gen = ++this.sessionGen;
-
     const preset = game.presets.find((p) => p.id === opts.presetId) ?? game.presets[0];
     const isSameGame =
       this.activeGame?.id === game.id &&
@@ -102,40 +131,58 @@ export class PresenceManager extends EventEmitter {
 
     const timerMode: TimerMode = opts.timerMode ?? 'elapsed';
     const offsetMinutes = Math.max(0, Math.min(1440, Math.floor(opts.offsetMinutes ?? 0)));
+    const countdownMinutes = Math.max(1, Math.min(1440, Math.floor(opts.countdownMinutes ?? 25)));
 
-    let startTimestamp: number | null = null;
-    if (timerMode === 'elapsed') {
-      startTimestamp = isSameGame && this.snapshot.startTimestamp
-        ? this.snapshot.startTimestamp
-        : Math.floor(Date.now() / 1000);
-    } else if (timerMode === 'offset') {
-      startTimestamp = Math.floor(Date.now() / 1000) - offsetMinutes * 60;
-    }
+    const { startTimestamp, endTimestamp } = computeSessionTimestamps({
+      mode: timerMode,
+      offsetMinutes,
+      countdownMinutes,
+      existingStartTimestamp: this.snapshot.startTimestamp,
+      preserveElapsedStart: isSameGame,
+      nowMs: this.nowFn(),
+    });
 
     this.activeGame = game;
     this.snapshot = {
       ...this.snapshot,
       status: 'connecting',
+      pauseReason: 'none',
       activeGameId: game.id,
       activeGameName: game.name,
       activePresetId: preset?.id ?? null,
+      activityType: opts.activityType ?? preset?.activityType ?? game.defaultActivityType ?? 0,
+      statusDisplayType:
+        opts.statusDisplayType ?? preset?.statusDisplayType ?? game.defaultStatusDisplayType ?? 0,
       details: opts.details ?? preset?.details ?? '',
+      detailsUrl: opts.detailsUrl ?? preset?.detailsUrl,
       state: opts.state ?? preset?.state ?? '',
+      stateUrl: opts.stateUrl ?? preset?.stateUrl,
+      largeUrl: opts.largeUrl ?? preset?.largeUrl ?? game.largeUrl,
+      smallImage: opts.smallImage !== undefined ? opts.smallImage : (preset?.smallImage ?? game.smallImage),
+      smallText: opts.smallText ?? preset?.smallText ?? game.smallText,
+      smallUrl: opts.smallUrl ?? preset?.smallUrl ?? game.smallUrl,
       partySize: opts.partySize ?? preset?.partySize,
+      buttons: opts.buttons ?? game.buttons,
       timerMode,
       offsetMinutes,
+      countdownMinutes,
       startTimestamp,
+      endTimestamp,
       rateLimitUntil: null,
       autoRotate: opts.autoRotate ?? false,
-      autoRotateMinutes: Math.max(1, Math.min(120, Math.floor(opts.autoRotateMinutes ?? 3))),
+      autoRotateMinutes: Math.max(1, Math.min(180, Math.floor(opts.autoRotateMinutes ?? 3))),
+      stepIndex: preset ? game.presets.indexOf(preset) + 1 : 1,
+      totalSteps: Math.max(1, game.presets.length),
+      conflictProcessName: undefined,
       errorCode: undefined,
       errorMessage: undefined,
     };
 
+    this.store.updateSettings({ lastActiveGameId: game.id });
     this.log('info', `Starting presence for ${game.name} (App ID ${game.clientId})`);
     this.emitChange();
 
-    this.syncAutoRotateTimer();
+    this.syncTimers();
     await this.enqueue(() => this.pushNow(gen));
     return this.getSnapshot();
   }
@@ -145,58 +192,143 @@ export class PresenceManager extends EventEmitter {
       throw new Error('Turn on presence first before updating live activity.');
     }
 
-    // Refresh latest saved icon/metadata
     const fresh = this.store.getById(this.activeGame.id);
     if (fresh) this.activeGame = fresh;
 
     const timerMode = opts.timerMode ?? this.snapshot.timerMode;
     const offsetMinutes = Math.max(0, Math.min(1440, Math.floor(opts.offsetMinutes ?? this.snapshot.offsetMinutes)));
+    const countdownMinutes = Math.max(1, Math.min(1440, Math.floor(opts.countdownMinutes ?? this.snapshot.countdownMinutes)));
 
-    let startTimestamp = this.snapshot.startTimestamp;
-    if (timerMode === 'none') {
-      startTimestamp = null;
-    } else if (timerMode === 'offset') {
-      startTimestamp = Math.floor(Date.now() / 1000) - offsetMinutes * 60;
-    } else if (timerMode === 'elapsed' && !startTimestamp) {
-      startTimestamp = Math.floor(Date.now() / 1000);
-    }
+    const { startTimestamp, endTimestamp } = computeSessionTimestamps({
+      mode: timerMode,
+      offsetMinutes,
+      countdownMinutes,
+      existingStartTimestamp: this.snapshot.startTimestamp,
+      preserveElapsedStart: timerMode === 'elapsed',
+      nowMs: this.nowFn(),
+    });
+
+    const nextPresetId =
+      opts.presetId !== undefined ? opts.presetId : this.snapshot.activePresetId;
+    const presetIdx = nextPresetId
+      ? this.activeGame.presets.findIndex((p) => p.id === nextPresetId)
+      : -1;
 
     this.snapshot = {
       ...this.snapshot,
-      activePresetId: opts.presetId !== undefined ? opts.presetId : this.snapshot.activePresetId,
+      activePresetId: nextPresetId,
+      activityType: opts.activityType ?? this.snapshot.activityType,
+      statusDisplayType: opts.statusDisplayType ?? this.snapshot.statusDisplayType,
       details: opts.details,
+      detailsUrl: opts.detailsUrl ?? this.snapshot.detailsUrl,
       state: opts.state,
+      stateUrl: opts.stateUrl ?? this.snapshot.stateUrl,
+      largeUrl: opts.largeUrl ?? this.snapshot.largeUrl,
+      smallImage: opts.smallImage !== undefined ? opts.smallImage : this.snapshot.smallImage,
+      smallText: opts.smallText !== undefined ? opts.smallText : this.snapshot.smallText,
+      smallUrl: opts.smallUrl !== undefined ? opts.smallUrl : this.snapshot.smallUrl,
       partySize: opts.partySize,
+      buttons: opts.buttons ?? this.snapshot.buttons,
       timerMode,
       offsetMinutes,
+      countdownMinutes,
       startTimestamp,
+      endTimestamp,
       autoRotate: opts.autoRotate ?? this.snapshot.autoRotate,
-      autoRotateMinutes: Math.max(1, Math.min(120, Math.floor(opts.autoRotateMinutes ?? this.snapshot.autoRotateMinutes))),
+      autoRotateMinutes: Math.max(1, Math.min(180, Math.floor(opts.autoRotateMinutes ?? this.snapshot.autoRotateMinutes))),
+      stepIndex: presetIdx >= 0 ? presetIdx + 1 : this.snapshot.stepIndex,
+      totalSteps: Math.max(1, this.activeGame.presets.length),
     };
 
-    this.syncAutoRotateTimer();
-    const gen = this.sessionGen;
-
-    const elapsed = Date.now() - this.lastPushAt;
-    if (elapsed >= MIN_UPDATE_INTERVAL_MS) {
-      this.snapshot.rateLimitUntil = null;
+    this.syncTimers();
+    if (this.snapshot.status === 'paused') {
       this.emitChange();
-      await this.enqueue(() => this.pushNow(gen));
-    } else {
-      const waitMs = MIN_UPDATE_INTERVAL_MS - elapsed;
-      this.snapshot.rateLimitUntil = Date.now() + waitMs;
-      this.log('info', `Coalescing update for ${Math.ceil(waitMs / 1000)}s to respect Discord rate limit.`);
-      this.emitChange();
-
-      if (this.flushTimer) clearTimeout(this.flushTimer);
-      this.flushTimer = setTimeout(() => {
-        this.flushTimer = null;
-        this.snapshot.rateLimitUntil = null;
-        this.enqueue(() => this.pushNow(gen)).catch(() => {});
-      }, waitMs);
+      return this.getSnapshot();
     }
 
+    await this.scheduleCoalescedPush();
     return this.getSnapshot();
+  }
+
+  public async toggleAfk(): Promise<SessionSnapshot> {
+    if (!this.activeGame) return this.getSnapshot();
+    if (this.snapshot.status === 'paused') {
+      return this.resume();
+    }
+    await this.pauseSession('manual_afk');
+    return this.getSnapshot();
+  }
+
+  public async resume(): Promise<SessionSnapshot> {
+    if (!this.activeGame || this.snapshot.status !== 'paused') {
+      return this.getSnapshot();
+    }
+
+    const resetTimer =
+      this.snapshot.pauseReason === 'quiet_hours' && this.snapshot.timerMode === 'elapsed';
+    if (resetTimer) {
+      this.snapshot.startTimestamp = Math.floor(this.nowFn() / 1000);
+    }
+
+    this.snapshot.pauseReason = 'none';
+    this.snapshot.conflictProcessName = undefined;
+    this.snapshot.status = 'connecting';
+    this.log('info', `Resuming presence for ${this.activeGame.name}.`);
+    this.emitChange();
+    this.syncTimers();
+
+    const gen = this.sessionGen;
+    await this.enqueue(() => this.pushNow(gen));
+    return this.getSnapshot();
+  }
+
+  public async evaluateAutomation(now = new Date(), systemIdleSeconds = 0): Promise<void> {
+    if (!this.activeGame) return;
+    const settings = this.store.getSettings();
+
+    // 1. Quiet Hours priority
+    if (settings.quietHours.enabled) {
+      const inQuiet = isWithinQuietHours(now, settings.quietHours.startHHMM, settings.quietHours.endHHMM);
+      if (inQuiet && this.snapshot.status === 'active') {
+        await this.pauseSession('quiet_hours');
+        return;
+      }
+      if (!inQuiet && this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'quiet_hours') {
+        await this.resume();
+        return;
+      }
+    } else if (this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'quiet_hours') {
+      await this.resume();
+      return;
+    }
+
+    // 2. Windows Idle / AFK policy
+    if (settings.idleAfk.enabled) {
+      const isIdle = shouldTriggerIdleAfk(systemIdleSeconds, settings.idleAfk);
+      if (isIdle && this.snapshot.status === 'active') {
+        await this.pauseSession('system_idle');
+        return;
+      }
+      if (!isIdle && this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'system_idle') {
+        await this.resume();
+        return;
+      }
+    } else if (this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'system_idle') {
+      await this.resume();
+      return;
+    }
+
+    // 3. Opt-in real-game conflict pause
+    await this.checkConflictWatcher();
+  }
+
+  public async reconnectPreferredPipe(): Promise<void> {
+    if (!this.activeGame || this.snapshot.status === 'paused') return;
+    const gen = this.sessionGen;
+    await this.enqueue(async () => {
+      await this.ipc.disconnect();
+      await this.pushNow(gen);
+    });
   }
 
   public async turnOff(): Promise<SessionSnapshot> {
@@ -211,18 +343,24 @@ export class PresenceManager extends EventEmitter {
 
     this.snapshot = {
       status: 'idle',
+      pauseReason: 'none',
       activeGameId: null,
       activeGameName: null,
       activePresetId: null,
       discordUser: this.snapshot.discordUser,
       pipeIndex: -1,
       lastAckMs: null,
+      activityType: 0,
+      statusDisplayType: 0,
       details: '',
       state: '',
       partySize: undefined,
+      buttons: undefined,
       timerMode: 'elapsed',
       offsetMinutes: 0,
+      countdownMinutes: this.snapshot.countdownMinutes,
       startTimestamp: null,
+      endTimestamp: null,
       rateLimitUntil: null,
       autoRotate: false,
       autoRotateMinutes: this.snapshot.autoRotateMinutes,
@@ -244,38 +382,133 @@ export class PresenceManager extends EventEmitter {
     return this.getSnapshot();
   }
 
+  private async pauseSession(reason: PauseReason, conflictProcess?: string): Promise<void> {
+    if (!this.activeGame) return;
+    if (this.flushTimer) {
+      clearTimeout(this.flushTimer);
+      this.flushTimer = null;
+    }
+    if (this.rotateTimer) {
+      clearTimeout(this.rotateTimer);
+      this.rotateTimer = null;
+    }
+
+    this.snapshot.status = 'paused';
+    this.snapshot.pauseReason = reason;
+    this.snapshot.rateLimitUntil = null;
+    this.snapshot.conflictProcessName = conflictProcess;
+    this.log('info', `Paused presence (${reason}${conflictProcess ? `: ${conflictProcess}` : ''}).`);
+    this.emitChange();
+
+    const settings = this.store.getSettings();
+    const game = this.activeGame;
+    const gen = this.sessionGen;
+
+    await this.enqueue(async () => {
+      if (!this.activeGame || gen !== this.sessionGen) return;
+      try {
+        if (reason === 'system_idle' && settings.idleAfk.behavior === 'afk_status') {
+          if (!this.ipc.connected) {
+            await this.ipc.connect(game.clientId, settings.preferredPipeIndex);
+          }
+          await this.ipc.setActivity(
+            buildPresencePayload(game, this.snapshot, settings, new Date(this.nowFn()))
+          );
+          this.lastPushAt = this.nowFn();
+        } else if (this.ipc.connected) {
+          await this.ipc.setActivity(null);
+        }
+      } catch {
+        // Ignore transient errors while pausing
+      }
+    });
+  }
+
+  private async checkConflictWatcher(): Promise<void> {
+    if (!this.activeGame) return;
+    const settings = this.store.getSettings();
+    if (!settings.conflictPause.enabled) {
+      if (this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'real_game_conflict') {
+        await this.resume();
+      }
+      return;
+    }
+
+    if (
+      this.snapshot.status !== 'active' &&
+      !(this.snapshot.status === 'paused' && this.snapshot.pauseReason === 'real_game_conflict')
+    ) {
+      return;
+    }
+
+    const match = await this.conflictWatcher.findRunningConflict(settings.conflictPause);
+    if (match && this.snapshot.status === 'active') {
+      await this.pauseSession('real_game_conflict', match);
+    } else if (
+      !match &&
+      this.snapshot.status === 'paused' &&
+      this.snapshot.pauseReason === 'real_game_conflict'
+    ) {
+      await this.resume();
+    }
+  }
+
+  private async scheduleCoalescedPush(): Promise<void> {
+    const gen = this.sessionGen;
+    const elapsed = this.nowFn() - this.lastPushAt;
+    if (elapsed >= MIN_UPDATE_INTERVAL_MS) {
+      this.snapshot.rateLimitUntil = null;
+      this.emitChange();
+      await this.enqueue(() => this.pushNow(gen));
+      return;
+    }
+
+    const waitMs = MIN_UPDATE_INTERVAL_MS - elapsed;
+    this.snapshot.rateLimitUntil = this.nowFn() + waitMs;
+    this.log('info', `Coalescing update for ${Math.ceil(waitMs / 1000)}s to respect Discord rate limit.`);
+    this.emitChange();
+
+    if (this.flushTimer) clearTimeout(this.flushTimer);
+    this.flushTimer = setTimeout(() => {
+      this.flushTimer = null;
+      this.snapshot.rateLimitUntil = null;
+      this.enqueue(() => this.pushNow(gen)).catch(() => {});
+    }, waitMs);
+  }
+
   private enqueue(task: () => Promise<void>): Promise<void> {
     const run = this.opQueue.then(task, task);
     this.opQueue = run.catch(() => {});
     return run;
   }
 
+  private isPausedOrStale(gen: number): boolean {
+    return !this.activeGame || gen !== this.sessionGen || this.snapshot.status === 'paused';
+  }
+
   private async pushNow(gen: number): Promise<void> {
     const game = this.activeGame;
-    if (!game || gen !== this.sessionGen) return;
+    if (!game || this.isPausedOrStale(gen)) return;
 
+    const settings = this.store.getSettings();
     try {
-      const info = await this.ipc.connect(game.clientId);
-      if (!this.activeGame || gen !== this.sessionGen) return;
+      const info = await this.ipc.connect(game.clientId, settings.preferredPipeIndex);
+      if (this.isPausedOrStale(gen)) return;
 
       if (info.username) this.snapshot.discordUser = info.username;
       this.snapshot.pipeIndex = info.pipeIndex;
 
-      const payload = sanitizeActivity({
-        type: 0,
-        details: this.snapshot.details,
-        state: this.snapshot.state,
-        startTimestamp: this.snapshot.startTimestamp ?? undefined,
-        largeImage: game.iconUrl ?? undefined,
-        largeText: game.name,
-        partySize: this.snapshot.partySize,
-        buttons: game.buttons,
-      });
+      const payload = buildPresencePayload(
+        game,
+        this.snapshot,
+        settings,
+        new Date(this.nowFn())
+      );
 
       const ackMs = await this.ipc.setActivity(payload);
-      if (!this.activeGame || gen !== this.sessionGen) return;
+      if (this.isPausedOrStale(gen)) return;
 
-      this.lastPushAt = Date.now();
+      this.lastPushAt = this.nowFn();
       this.reconnectAttempt = 0;
 
       this.snapshot.status = 'active';
@@ -287,7 +520,7 @@ export class PresenceManager extends EventEmitter {
       this.log('info', `SET_ACTIVITY ACK (${ackMs}ms) on discord-ipc-${info.pipeIndex}`);
       this.emitChange();
     } catch (err) {
-      if (!this.activeGame || gen !== this.sessionGen) return;
+      if (this.isPausedOrStale(gen)) return;
 
       const ipcErr = err instanceof DiscordIpcError ? err : null;
       this.snapshot.errorCode = ipcErr?.code ?? 'UNKNOWN';
@@ -308,33 +541,90 @@ export class PresenceManager extends EventEmitter {
     }
   }
 
-  private syncAutoRotateTimer(): void {
+  private syncTimers(): void {
+    this.syncScenarioTimer();
+    this.syncDynamicTimeTimer();
+    this.syncConflictTimer();
+  }
+
+  private syncScenarioTimer(): void {
     if (this.rotateTimer) {
-      clearInterval(this.rotateTimer);
+      clearTimeout(this.rotateTimer);
       this.rotateTimer = null;
     }
 
-    if (!this.activeGame || !this.snapshot.autoRotate) return;
-    if (this.activeGame.presets.length < 2) return;
+    if (!this.activeGame || !this.snapshot.autoRotate || this.snapshot.status === 'paused') {
+      return;
+    }
 
-    const intervalMs = Math.max(60_000, this.snapshot.autoRotateMinutes * 60_000);
-    this.rotateTimer = setInterval(() => {
-      if (!this.activeGame || !this.snapshot.autoRotate) return;
+    const step = getNextScenarioStep(
+      this.activeGame,
+      this.snapshot.activePresetId,
+      this.snapshot.autoRotateMinutes
+    );
+    if (!step) return;
+
+    this.rotateTimer = setTimeout(() => {
+      this.rotateTimer = null;
+      if (!this.activeGame || !this.snapshot.autoRotate || this.snapshot.status === 'paused') return;
       const fresh = this.store.getById(this.activeGame.id);
       if (!fresh || fresh.presets.length < 2) return;
       this.activeGame = fresh;
 
-      const curIdx = fresh.presets.findIndex((p) => p.id === this.snapshot.activePresetId);
-      const next = fresh.presets[(curIdx + 1) % fresh.presets.length]!;
-      this.log('info', `Auto-rotating preset -> "${next.label}"`);
+      this.log('info', `Scenario step ${step.stepIndex}/${step.totalSteps} -> "${step.preset.label}"`);
       this.updateActivity({
-        presetId: next.id,
-        details: next.details,
-        state: next.state,
-        partySize: next.partySize,
+        presetId: step.preset.id,
+        activityType: step.preset.activityType ?? fresh.defaultActivityType,
+        statusDisplayType: step.preset.statusDisplayType ?? fresh.defaultStatusDisplayType,
+        details: step.preset.details,
+        detailsUrl: step.preset.detailsUrl,
+        state: step.preset.state,
+        stateUrl: step.preset.stateUrl,
+        largeUrl: step.preset.largeUrl ?? fresh.largeUrl,
+        smallImage: step.preset.smallImage ?? fresh.smallImage,
+        smallText: step.preset.smallText ?? fresh.smallText,
+        smallUrl: step.preset.smallUrl ?? fresh.smallUrl,
+        partySize: step.preset.partySize,
       }).catch(() => {});
-    }, intervalMs);
+    }, step.delayMs);
     this.rotateTimer.unref();
+  }
+
+  private syncDynamicTimeTimer(): void {
+    if (this.timeRefreshTimer) {
+      clearInterval(this.timeRefreshTimer);
+      this.timeRefreshTimer = null;
+    }
+
+    if (!this.activeGame || this.snapshot.status === 'paused') return;
+    if (
+      !usesDynamicTimeToken(this.snapshot.details) &&
+      !usesDynamicTimeToken(this.snapshot.state)
+    ) {
+      return;
+    }
+
+    this.timeRefreshTimer = setInterval(() => {
+      if (!this.activeGame || this.snapshot.status !== 'active') return;
+      this.scheduleCoalescedPush().catch(() => {});
+    }, DYNAMIC_TIME_REFRESH_MS);
+    this.timeRefreshTimer.unref();
+  }
+
+  private syncConflictTimer(): void {
+    if (this.conflictTimer) {
+      clearInterval(this.conflictTimer);
+      this.conflictTimer = null;
+    }
+    const settings = this.store.getSettings();
+    if (!this.activeGame || !settings.conflictPause.enabled || settings.conflictPause.watchedProcesses.length === 0) {
+      return;
+    }
+
+    this.conflictTimer = setInterval(() => {
+      this.checkConflictWatcher().catch(() => {});
+    }, 15_000);
+    this.conflictTimer.unref();
   }
 
   private scheduleReconnect(overrideMs?: number): void {
@@ -345,7 +635,7 @@ export class PresenceManager extends EventEmitter {
 
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
-      if (this.activeGame && gen === this.sessionGen) {
+      if (this.activeGame && gen === this.sessionGen && this.snapshot.status !== 'paused') {
         this.enqueue(() => this.pushNow(gen)).catch(() => {});
       }
     }, delay);
@@ -354,14 +644,18 @@ export class PresenceManager extends EventEmitter {
   private clearTimers(): void {
     if (this.flushTimer) clearTimeout(this.flushTimer);
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    if (this.rotateTimer) clearInterval(this.rotateTimer);
+    if (this.rotateTimer) clearTimeout(this.rotateTimer);
+    if (this.timeRefreshTimer) clearInterval(this.timeRefreshTimer);
+    if (this.conflictTimer) clearInterval(this.conflictTimer);
     this.flushTimer = null;
     this.reconnectTimer = null;
     this.rotateTimer = null;
+    this.timeRefreshTimer = null;
+    this.conflictTimer = null;
   }
 
   private log(level: DiagnosticEvent['level'], message: string): void {
-    this.logs.unshift({ at: Date.now(), level, message });
+    this.logs.unshift({ at: this.nowFn(), level, message });
     if (this.logs.length > MAX_DIAGNOSTIC_LOGS) {
       this.logs.length = MAX_DIAGNOSTIC_LOGS;
     }

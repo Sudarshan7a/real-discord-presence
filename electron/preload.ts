@@ -62,6 +62,8 @@ const api = {
   updateActivity: (opts: IpcInvokeMap['presence:update']['args'][0]) =>
     invokeIpc('presence:update', opts),
   turnOff: () => invokeIpc('presence:turnOff'),
+  toggleAfk: () => invokeIpc('presence:toggleAfk'),
+  resumePresence: () => invokeIpc('presence:resume'),
 
   // Settings, diagnostics & import/export
   getSettings: () => invokeIpc('settings:get'),

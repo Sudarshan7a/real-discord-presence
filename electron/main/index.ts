@@ -28,6 +28,7 @@ let assetInspector: AssetInspector;
 let presence: PresenceManager;
 let logger: StructuredLogger;
 let trayController: TrayController;
+let automationTimer: NodeJS.Timeout | null = null;
 
 const windowOptions: WindowLifecycleOptions = {
   shouldMinimizeToTray: () => store?.getSettings().minimizeToTray ?? true,
@@ -90,6 +91,12 @@ if (gotLock) {
     createMainWindow(windowOptions);
     trayController.setup();
 
+    automationTimer = setInterval(() => {
+      const idleSeconds = powerMonitor.getSystemIdleTime();
+      presence.evaluateAutomation(new Date(), idleSeconds).catch(() => {});
+    }, 30_000);
+    automationTimer.unref();
+
     // Load Discord's official 19,000+ game catalog in background and auto-resolve starter games
     catalog
       .init()
@@ -111,6 +118,10 @@ if (gotLock) {
 app.on('before-quit', async (e) => {
   if (!isQuitting) {
     isQuitting = true;
+    if (automationTimer) {
+      clearInterval(automationTimer);
+      automationTimer = null;
+    }
     logger?.info('main', 'Application shutting down');
     if (presence && presence.getSnapshot().activeGameId) {
       e.preventDefault();

@@ -54,6 +54,8 @@ export interface IpcInvokeMap {
   'presence:turnOn': { args: [opts: TurnOnOptions]; result: SessionSnapshot };
   'presence:update': { args: [opts: UpdateActivityOptions]; result: SessionSnapshot };
   'presence:turnOff': { args: []; result: SessionSnapshot };
+  'presence:toggleAfk': { args: []; result: SessionSnapshot };
+  'presence:resume': { args: []; result: SessionSnapshot };
 
   'settings:get': { args: []; result: AppSettings };
   'settings:update': { args: [patch: Partial<AppSettings>]; result: AppSettings };

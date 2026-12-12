@@ -1,6 +1,13 @@
 export type ActivityType = 0 | 2 | 3 | 5;
 export type StatusDisplayType = 0 | 1 | 2; // 0 = App Name, 1 = State, 2 = Details
-export type TimerMode = 'elapsed' | 'offset' | 'none';
+export type TimerMode = 'elapsed' | 'offset' | 'countdown' | 'progress' | 'none';
+export type PauseReason =
+  | 'none'
+  | 'manual_afk'
+  | 'system_idle'
+  | 'quiet_hours'
+  | 'real_game_conflict';
+export type AppTheme = 'obsidian' | 'oled' | 'slate';
 
 export interface PresenceButton {
   label: string;
@@ -151,29 +158,76 @@ export interface IpcTraceEntry {
 }
 
 export interface SessionSnapshot {
-  status: 'idle' | 'connecting' | 'active' | 'reconnecting' | 'error';
+  status: 'idle' | 'connecting' | 'active' | 'paused' | 'reconnecting' | 'error';
+  pauseReason: PauseReason;
   activeGameId: string | null;
   activeGameName: string | null;
   activePresetId: string | null;
   discordUser?: string;
   pipeIndex: number;
   lastAckMs: number | null;
+  activityType: ActivityType;
+  statusDisplayType: StatusDisplayType;
   details: string;
+  detailsUrl?: string;
   state: string;
+  stateUrl?: string;
+  largeUrl?: string;
+  smallImage?: string | null;
+  smallText?: string;
+  smallUrl?: string;
   partySize?: [number, number];
+  buttons?: PresenceButton[];
   timerMode: TimerMode;
   offsetMinutes: number;
+  countdownMinutes: number;
   startTimestamp: number | null;
+  endTimestamp: number | null;
   rateLimitUntil: number | null;
   autoRotate: boolean;
   autoRotateMinutes: number;
+  stepIndex?: number;
+  totalSteps?: number;
+  conflictProcessName?: string;
   errorCode?: string;
   errorMessage?: string;
+}
+
+export interface QuietHoursConfig {
+  enabled: boolean;
+  startHHMM: string;
+  endHHMM: string;
+}
+
+export interface IdleAfkConfig {
+  enabled: boolean;
+  thresholdMinutes: number;
+  behavior: 'hide' | 'afk_status';
+  afkDetails: string;
+  afkState: string;
+}
+
+export interface ConflictPauseConfig {
+  enabled: boolean;
+  watchedProcesses: string[];
 }
 
 export interface AppSettings {
   minimizeToTray: boolean;
   startWithWindows: boolean;
+  startupBehavior: 'idle' | 'resume_last';
+  theme: AppTheme;
+  preferredPipeIndex: number | null;
+  lastActiveGameId: string | null;
+  globalToggleHotkey: string;
+  globalAfkHotkey: string;
+  templateVars: {
+    region: string;
+    rank: string;
+  };
+  quietHours: QuietHoursConfig;
+  idleAfk: IdleAfkConfig;
+  conflictPause: ConflictPauseConfig;
 }
 
 export interface DiagnosticEvent {
@@ -185,22 +239,42 @@ export interface DiagnosticEvent {
 export interface TurnOnOptions {
   gameId: string;
   presetId?: string;
+  activityType?: ActivityType;
+  statusDisplayType?: StatusDisplayType;
   details?: string;
+  detailsUrl?: string;
   state?: string;
+  stateUrl?: string;
+  largeUrl?: string;
+  smallImage?: string | null;
+  smallText?: string;
+  smallUrl?: string;
   partySize?: [number, number];
+  buttons?: PresenceButton[];
   timerMode?: TimerMode;
   offsetMinutes?: number;
+  countdownMinutes?: number;
   autoRotate?: boolean;
   autoRotateMinutes?: number;
 }
 
 export interface UpdateActivityOptions {
   presetId?: string | null;
+  activityType?: ActivityType;
+  statusDisplayType?: StatusDisplayType;
   details: string;
+  detailsUrl?: string;
   state: string;
+  stateUrl?: string;
+  largeUrl?: string;
+  smallImage?: string | null;
+  smallText?: string;
+  smallUrl?: string;
   partySize?: [number, number];
+  buttons?: PresenceButton[];
   timerMode?: TimerMode;
   offsetMinutes?: number;
+  countdownMinutes?: number;
   autoRotate?: boolean;
   autoRotateMinutes?: number;
 }

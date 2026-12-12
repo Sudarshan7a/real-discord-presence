@@ -107,12 +107,18 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   handleIpc('presence:turnOn', (_e, opts) => presence.turnOn(opts));
   handleIpc('presence:update', (_e, opts) => presence.updateActivity(opts));
   handleIpc('presence:turnOff', () => presence.turnOff());
+  handleIpc('presence:toggleAfk', () => presence.toggleAfk());
+  handleIpc('presence:resume', () => presence.resume());
 
   handleIpc('settings:get', () => store.getSettings());
   handleIpc('settings:update', (_e, patch) => {
+    const prev = store.getSettings();
     const updated = store.updateSettings(patch);
     if (patch.startWithWindows !== undefined && app.isPackaged) {
       app.setLoginItemSettings({ openAtLogin: updated.startWithWindows });
+    }
+    if (patch.preferredPipeIndex !== undefined && patch.preferredPipeIndex !== prev.preferredPipeIndex) {
+      presence.reconnectPreferredPipe().catch(() => {});
     }
     return updated;
   });

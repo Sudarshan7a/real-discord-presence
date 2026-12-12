@@ -53,7 +53,43 @@ export const SavedGameSchema = z.object({
   buttons: z.array(PresenceButtonSchema).max(2).optional(),
 });
 
+const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export const QuietHoursSchema = z.object({
+  enabled: z.boolean().default(false),
+  startHHMM: z.string().regex(HHMM_RE).default('02:00'),
+  endHHMM: z.string().regex(HHMM_RE).default('08:00'),
+});
+
+export const IdleAfkSchema = z.object({
+  enabled: z.boolean().default(false),
+  thresholdMinutes: z.number().int().min(1).max(240).default(15),
+  behavior: z.enum(['hide', 'afk_status']).default('hide'),
+  afkDetails: z.string().max(128).default('Away from Keyboard'),
+  afkState: z.string().max(128).default('Be Right Back'),
+});
+
+export const ConflictPauseSchema = z.object({
+  enabled: z.boolean().default(false),
+  watchedProcesses: z.array(z.string().min(1).max(120)).max(50).default([]),
+});
+
 export const AppSettingsSchema = z.object({
   minimizeToTray: z.boolean().default(true),
   startWithWindows: z.boolean().default(false),
+  startupBehavior: z.enum(['idle', 'resume_last']).default('idle'),
+  theme: z.enum(['obsidian', 'oled', 'slate']).default('obsidian'),
+  preferredPipeIndex: z.number().int().min(0).max(9).nullable().default(null),
+  lastActiveGameId: z.string().nullable().default(null),
+  globalToggleHotkey: z.string().max(80).default(''),
+  globalAfkHotkey: z.string().max(80).default(''),
+  templateVars: z
+    .object({
+      region: z.string().max(40).default('Global'),
+      rank: z.string().max(40).default('Unranked'),
+    })
+    .default({ region: 'Global', rank: 'Unranked' }),
+  quietHours: QuietHoursSchema.default({}),
+  idleAfk: IdleAfkSchema.default({}),
+  conflictPause: ConflictPauseSchema.default({}),
 });
