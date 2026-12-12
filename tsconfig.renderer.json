@@ -12,12 +12,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "dist/electron/renderer",
-    "rootDir": "electron/renderer",
+    "rootDir": ".",
     "noEmit": true,
     "noUncheckedIndexedAccess": true
   },
   "include": [
-    "electron/renderer/app.ts"
+    "electron/renderer/**/*.ts"
   ],
   "exclude": [
     "node_modules",
