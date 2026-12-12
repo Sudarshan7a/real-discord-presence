@@ -7,6 +7,7 @@ import type {
   DiagnosticEvent,
   DiscoveredPipe,
   ImageValidationResult,
+  IpcTraceEntry,
   PortalAsset,
   SavedGame,
   SessionSnapshot,
@@ -70,8 +71,13 @@ export interface IpcInvokeMap {
   'settings:get': { args: []; result: AppSettings };
   'settings:update': { args: [patch: Partial<AppSettings>]; result: AppSettings };
   'diagnostics:logs': { args: []; result: DiagnosticEvent[] };
+  'diagnostics:getTrace': { args: []; result: IpcTraceEntry[] };
+  'diagnostics:copyDebugBundle': { args: []; result: { copied: boolean } };
+  'diagnostics:openLogsFolder': { args: []; result: { opened: boolean } };
   'library:export': { args: []; result: { saved: boolean; path?: string } };
+  'library:exportGame': { args: [gameId: string]; result: { saved: boolean; path?: string } };
   'library:import': { args: []; result: { imported: boolean; added: number; updated: number } };
+  'library:importCrp': { args: []; result: { imported: boolean; game?: SavedGame; error?: string } };
 }
 
 export interface IpcEventMap {

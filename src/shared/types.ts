@@ -79,6 +79,13 @@ export interface ImageValidationResult {
   warning?: string;
 }
 
+export interface GamePackFile {
+  format: 'gpe-game-pack';
+  schemaVersion: 2;
+  exportedAt: string;
+  games: SavedGame[];
+}
+
 export interface CatalogGame {
   id: string;
   name: string;

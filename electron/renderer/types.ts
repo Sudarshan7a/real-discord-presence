@@ -8,6 +8,7 @@ import type {
   DiagnosticEvent,
   DiscoveredPipe,
   ImageValidationResult,
+  IpcTraceEntry,
   PortalAsset,
   PresenceButton,
   SavedGame,
@@ -28,6 +29,7 @@ export type {
   DiagnosticEvent,
   DiscoveredPipe,
   ImageValidationResult,
+  IpcTraceEntry,
   PortalAsset,
   PresenceButton,
   SavedGame,
@@ -70,8 +72,13 @@ export interface PresenceApi {
   getSettings(): Promise<AppSettings>;
   updateSettings(patch: Partial<AppSettings>): Promise<AppSettings>;
   getLogs(): Promise<DiagnosticEvent[]>;
+  getIpcTrace(): Promise<IpcTraceEntry[]>;
+  copyDebugBundle(): Promise<{ copied: boolean }>;
+  openLogsFolder(): Promise<{ opened: boolean }>;
   exportLibrary(): Promise<{ saved: boolean; path?: string }>;
+  exportGamePack(gameId: string): Promise<{ saved: boolean; path?: string }>;
   importLibrary(): Promise<{ imported: boolean; added: number; updated: number }>;
+  importCrp(): Promise<{ imported: boolean; game?: SavedGame; error?: string }>;
   onSessionChange(cb: (snapshot: SessionSnapshot) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
 }

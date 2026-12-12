@@ -1,9 +1,12 @@
 import fs from 'node:fs';
-import { app, BrowserWindow, dialog, ipcMain, IpcMainInvokeEvent } from 'electron';
+import path from 'node:path';
+import { app, BrowserWindow, clipboard, dialog, ipcMain, IpcMainInvokeEvent, shell } from 'electron';
+import { buildDebugBundle } from '../../src/core/debug-bundle';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PresenceManager } from '../../src/core/presence-manager';
 import { discoverDiscordPipes } from '../../src/discord/pipe-discovery';
 import type { AssetInspector } from '../../src/games/asset-inspector';
+import { parseCrpXml } from '../../src/games/crp-importer';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { validateImageInput } from '../../src/games/image-validator';
 import type { LibraryStore } from '../../src/games/library-store';
@@ -136,18 +139,54 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   });
 
   handleIpc('diagnostics:logs', () => presence.getLogs());
+  handleIpc('diagnostics:getTrace', () => presence.getIpcTrace());
+
+  handleIpc('diagnostics:copyDebugBundle', () => {
+    const bundle = buildDebugBundle({
+      appVersion: app.getVersion(),
+      catalog: catalog.getStatus(),
+      session: presence.getSnapshot(),
+      settings: store.getSettings(),
+      recentIpcFrames: presence.getIpcTrace(),
+      recentLogs: logger.getEntries(),
+    });
+    clipboard.writeText(JSON.stringify(bundle, null, 2));
+    return { copied: true };
+  });
+
+  handleIpc('diagnostics:openLogsFolder', async () => {
+    const logsDir = path.dirname(logger.getLogPath());
+    fs.mkdirSync(logsDir, { recursive: true });
+    const err = await shell.openPath(logsDir);
+    return { opened: err === '' };
+  });
 
   handleIpc('library:export', async () => {
     const win = getMainWindow();
     if (!win) return { saved: false };
     const result = await dialog.showSaveDialog(win, {
-      title: 'Export Game Library',
-      defaultPath: 'game-presence-library.json',
+      title: 'Export Game Library Pack',
+      defaultPath: 'game-presence-pack.json',
       filters: [{ name: 'JSON Files', extensions: ['json'] }],
     });
     if (result.canceled || !result.filePath) return { saved: false };
-    fs.writeFileSync(result.filePath, store.exportJson(), 'utf8');
-    logger.info('library', 'Exported library JSON', { path: result.filePath });
+    fs.writeFileSync(result.filePath, store.exportGamePack(), 'utf8');
+    logger.info('library', 'Exported library pack JSON', { path: result.filePath });
+    return { saved: true, path: result.filePath };
+  });
+
+  handleIpc('library:exportGame', async (_e, gameId) => {
+    const win = getMainWindow();
+    const game = store.getById(gameId);
+    if (!win || !game) return { saved: false };
+    const result = await dialog.showSaveDialog(win, {
+      title: `Export ${game.name} Pack`,
+      defaultPath: `${game.id}-pack.json`,
+      filters: [{ name: 'JSON Files', extensions: ['json'] }],
+    });
+    if (result.canceled || !result.filePath) return { saved: false };
+    fs.writeFileSync(result.filePath, store.exportGamePack([gameId]), 'utf8');
+    logger.info('library', 'Exported single game pack', { gameId, path: result.filePath });
     return { saved: true, path: result.filePath };
   });
 
@@ -155,7 +194,7 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
     const win = getMainWindow();
     if (!win) return { imported: false, added: 0, updated: 0 };
     const result = await dialog.showOpenDialog(win, {
-      title: 'Import Game Library',
+      title: 'Import Game Library or Pack',
       filters: [{ name: 'JSON Files', extensions: ['json'] }],
       properties: ['openFile'],
     });
@@ -163,9 +202,35 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
       return { imported: false, added: 0, updated: 0 };
     }
     const raw = fs.readFileSync(result.filePaths[0], 'utf8');
-    const counts = store.importJson(raw);
-    logger.info('library', 'Imported library JSON', counts);
+    const counts = store.importGamePack(raw);
+    logger.info('library', 'Imported library pack JSON', counts);
     notifyGamesUpdated();
-    return { imported: true, ...counts };
+    return { imported: true, added: counts.added, updated: counts.updated };
+  });
+
+  handleIpc('library:importCrp', async () => {
+    const win = getMainWindow();
+    if (!win) return { imported: false };
+    const result = await dialog.showOpenDialog(win, {
+      title: 'Import CustomRP (.crp) Preset',
+      filters: [{ name: 'CustomRP Preset', extensions: ['crp', 'xml'] }],
+      properties: ['openFile'],
+    });
+    if (result.canceled || !result.filePaths[0]) {
+      return { imported: false };
+    }
+    try {
+      const raw = fs.readFileSync(result.filePaths[0], 'utf8');
+      const parsed = parseCrpXml(raw, result.filePaths[0]);
+      const saved = store.upsertGame(parsed);
+      logger.info('library', 'Imported CustomRP .crp preset', { id: saved.id, clientId: saved.clientId });
+      notifyGamesUpdated();
+      return { imported: true, game: saved };
+    } catch (err) {
+      return {
+        imported: false,
+        error: err instanceof Error ? err.message : 'Failed to import .crp file.',
+      };
+    }
   });
 }

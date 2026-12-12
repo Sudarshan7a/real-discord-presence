@@ -1,6 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ActivityType, AppSettings, ActivityPreset, CatalogGame, SavedGame, StatusDisplayType } from '../shared/types';
+import type {
+  ActivityPreset,
+  ActivityType,
+  AppSettings,
+  CatalogGame,
+  GamePackFile,
+  SavedGame,
+  StatusDisplayType,
+} from '../shared/types';
 import { ActivityPresetSchema, AppSettingsSchema, SavedGameSchema } from './schema';
 import { STARTER_GAMES } from './defaults';
 import { DiscordGameCatalog } from './discord-catalog';
@@ -248,16 +256,35 @@ export class LibraryStore {
     return JSON.stringify(this.games, null, 2);
   }
 
+  public exportGamePack(ids?: string[]): string {
+    const selected =
+      ids && ids.length > 0
+        ? this.games.filter((g) => ids.includes(g.id))
+        : [...this.games];
+    const pack: GamePackFile = {
+      format: 'gpe-game-pack',
+      schemaVersion: 2,
+      exportedAt: new Date().toISOString(),
+      games: selected,
+    };
+    return JSON.stringify(pack, null, 2);
+  }
+
   public importJson(rawText: string): { added: number; updated: number } {
+    return this.importGamePack(rawText);
+  }
+
+  public importGamePack(rawText: string): { added: number; updated: number; totalInPack: number } {
     const parsed: unknown = JSON.parse(rawText);
+    const obj = typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, unknown>) : null;
     const incoming = Array.isArray(parsed)
       ? parsed
-      : typeof parsed === 'object' &&
-          parsed !== null &&
-          'data' in parsed &&
-          Array.isArray((parsed as Record<string, unknown>).data)
-        ? ((parsed as Record<string, unknown>).data as unknown[])
-        : [parsed];
+      : obj && obj.format === 'gpe-game-pack' && Array.isArray(obj.games)
+        ? obj.games
+        : obj && Array.isArray(obj.data)
+          ? obj.data
+          : [parsed];
+
     let added = 0;
     let updated = 0;
 
@@ -274,6 +301,19 @@ export class LibraryStore {
     }
 
     this.saveGames();
-    return { added, updated };
+    return { added, updated, totalInPack: incoming.length };
+  }
+
+  public upsertGame(game: SavedGame): SavedGame {
+    const baseSlug = game.id;
+    let id = baseSlug;
+    let suffix = 2;
+    while (this.games.some((g) => g.id === id)) {
+      id = `${baseSlug}-${suffix++}`;
+    }
+    const valid = SavedGameSchema.parse({ ...game, id });
+    this.games.push(valid);
+    this.saveGames();
+    return valid;
   }
 }

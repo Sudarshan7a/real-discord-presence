@@ -1,5 +1,6 @@
 import { mountAddGameModal } from './components/add-game-modal';
 import { mountCommandPalette } from './components/command-palette';
+import { mountDiagnosticsDrawer } from './components/diagnostics-drawer';
 import { mountEditGameModal } from './components/edit-game-modal';
 import { mountEditor } from './components/editor';
 import { mountPreviewCard } from './components/preview-card';
@@ -21,6 +22,7 @@ async function bootstrap(): Promise<void> {
   mountEditor(store, { onOpenEditModal: editModal.open });
   mountPreviewCard(store);
   mountSettingsPanel(store);
+  mountDiagnosticsDrawer(store);
 
   window.presenceApi.onSessionChange((snap) => {
     store.setSession(snap);

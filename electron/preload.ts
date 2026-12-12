@@ -73,8 +73,13 @@ const api = {
   updateSettings: (patch: IpcInvokeMap['settings:update']['args'][0]) =>
     invokeIpc('settings:update', patch),
   getLogs: () => invokeIpc('diagnostics:logs'),
+  getIpcTrace: () => invokeIpc('diagnostics:getTrace'),
+  copyDebugBundle: () => invokeIpc('diagnostics:copyDebugBundle'),
+  openLogsFolder: () => invokeIpc('diagnostics:openLogsFolder'),
   exportLibrary: () => invokeIpc('library:export'),
+  exportGamePack: (gameId: string) => invokeIpc('library:exportGame', gameId),
   importLibrary: () => invokeIpc('library:import'),
+  importCrp: () => invokeIpc('library:importCrp'),
 
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>
