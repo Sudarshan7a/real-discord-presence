@@ -9,7 +9,7 @@
     "build:renderer": "node scripts/build-renderer.mjs",
     "copy:assets": "node scripts/copy-assets.js",
     "build": "pnpm run build:main && pnpm run build:renderer && pnpm run copy:assets",
-    "start": "pnpm run build && electron dist/electron/main.js",
+    "start": "pnpm run build && electron dist/electron/main/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "test": "vitest run",
     "dist:win": "pnpm run build && electron-builder --win"
