@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { sanitizeActivity } from '../src/discord/payload-sanitizer';
 
 describe('sanitizeActivity', () => {
@@ -13,10 +13,72 @@ describe('sanitizeActivity', () => {
     expect(out.details?.length).toBe(128);
   });
 
-  it('blocks http:// image URLs and keeps https:// URLs', () => {
+  it('supports all 4 modern activity types and status_display_type', () => {
+    for (const type of [0, 2, 3, 5] as const) {
+      const out = sanitizeActivity({ type, statusDisplayType: 2, name: 'Custom App' });
+      expect(out.type).toBe(type);
+      expect(out.status_display_type).toBe(2);
+      expect(out.name).toBe('Custom App');
+    }
+
+    const fallback = sanitizeActivity({ type: 99 as never, statusDisplayType: 9 as never });
+    expect(fallback.type).toBe(0);
+    expect(fallback.status_display_type).toBeUndefined();
+  });
+
+  it('emits clickable URLs only when their parent text/image is present', () => {
+    const orphan = sanitizeActivity({
+      detailsUrl: 'https://example.com/details',
+      stateUrl: 'https://example.com/state',
+      largeUrl: 'https://example.com/large',
+      smallUrl: 'https://example.com/small',
+    });
+    expect(orphan.details_url).toBeUndefined();
+    expect(orphan.state_url).toBeUndefined();
+    expect(orphan.assets).toBeUndefined();
+
+    const full = sanitizeActivity({
+      details: 'Exploring',
+      detailsUrl: 'https://example.com/details',
+      state: 'In Match',
+      stateUrl: 'https://example.com/state',
+      largeImage: 'https://cdn.example.com/banner.webp',
+      largeUrl: 'https://example.com/large',
+      smallImage: 'badge_ranked',
+      smallText: 'Ranked',
+      smallUrl: 'https://example.com/small',
+    });
+
+    expect(full.details_url).toBe('https://example.com/details');
+    expect(full.state_url).toBe('https://example.com/state');
+    expect(full.assets?.large_url).toBe('https://example.com/large');
+    expect(full.assets?.small_image).toBe('badge_ranked');
+    expect(full.assets?.small_url).toBe('https://example.com/small');
+  });
+
+  it('blocks http:// image URLs, rejects invalid keys, and keeps animated https:// GIF/WebP/AVIF URLs', () => {
     expect(sanitizeActivity({ largeImage: 'http://bad.test/a.png' }).assets).toBeUndefined();
-    const ok = sanitizeActivity({ largeImage: 'https://cdn.discordapp.com/app-icons/1/a.png' });
-    expect(ok.assets?.large_image).toBe('https://cdn.discordapp.com/app-icons/1/a.png');
+    expect(sanitizeActivity({ largeImage: 'invalid key with spaces' }).assets).toBeUndefined();
+
+    for (const ext of ['gif', 'webp', 'avif', 'png']) {
+      const url = `https://cdn.discordapp.com/app-icons/1/art.${ext}`;
+      const ok = sanitizeActivity({ largeImage: url });
+      expect(ok.assets?.large_image).toBe(url);
+    }
+  });
+
+  it('supports elapsed, countdown, and progress timestamps', () => {
+    const elapsed = sanitizeActivity({ startTimestamp: 1700000000.9 });
+    expect(elapsed.timestamps).toEqual({ start: 1700000000 });
+
+    const countdown = sanitizeActivity({ endTimestamp: 1700003600 });
+    expect(countdown.timestamps).toEqual({ end: 1700003600 });
+
+    const progress = sanitizeActivity({ startTimestamp: 1700000000, endTimestamp: 1700000600 });
+    expect(progress.timestamps).toEqual({ start: 1700000000, end: 1700000600 });
+
+    const invalidRange = sanitizeActivity({ startTimestamp: 1700000600, endTimestamp: 1700000000 });
+    expect(invalidRange.timestamps).toEqual({ start: 1700000600 });
   });
 
   it('validates party size and buttons', () => {

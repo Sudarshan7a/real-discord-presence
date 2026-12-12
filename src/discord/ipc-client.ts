@@ -1,16 +1,15 @@
-import net from 'node:net';
 import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
+import net from 'node:net';
 import { DiscordIpcError } from '../shared/errors';
-import { SanitizedActivityPayload } from '../shared/types';
-
-enum OpCode {
-  HANDSHAKE = 0,
-  FRAME = 1,
-  CLOSE = 2,
-  PING = 3,
-  PONG = 4,
-}
+import type { IpcTraceEntry, SanitizedActivityPayload } from '../shared/types';
+import {
+  decodeDiscordFrames,
+  DiscordIpcMessage,
+  DiscordOpCode,
+  encodeDiscordFrame,
+  getDefaultDiscordPipePath,
+} from './ipc-framing';
 
 interface PendingRequest {
   resolve: (data: unknown) => void;
@@ -18,17 +17,13 @@ interface PendingRequest {
   timer: NodeJS.Timeout;
 }
 
-interface DiscordIpcMessage {
-  cmd?: string;
-  evt?: string;
-  nonce?: string;
-  message?: string;
-  data?: {
-    user?: { username?: string };
-    message?: string;
-    code?: number;
-  };
+export interface DiscordIpcOptions {
+  pipePathResolver?: (index: number) => string;
+  handshakeTimeoutMs?: number;
+  requestTimeoutMs?: number;
 }
+
+const MAX_TRACE_ENTRIES = 25;
 
 export class HardenedDiscordIpc extends EventEmitter {
   private socket: net.Socket | null = null;
@@ -38,6 +33,17 @@ export class HardenedDiscordIpc extends EventEmitter {
   private pending = new Map<string, PendingRequest>();
   private pingTimer: NodeJS.Timeout | null = null;
   private connectionEpoch = 0;
+  private readonly traceBuffer: IpcTraceEntry[] = [];
+  private readonly handshakeTimeoutMs: number;
+  private readonly requestTimeoutMs: number;
+  private readonly pipePathResolver?: (index: number) => string;
+
+  constructor(options: DiscordIpcOptions = {}) {
+    super();
+    this.pipePathResolver = options.pipePathResolver;
+    this.handshakeTimeoutMs = options.handshakeTimeoutMs ?? 1500;
+    this.requestTimeoutMs = options.requestTimeoutMs ?? 4000;
+  }
 
   public get connected(): boolean {
     return this.isReady && this.socket !== null && !this.socket.destroyed;
@@ -51,12 +57,30 @@ export class HardenedDiscordIpc extends EventEmitter {
     return this.activePipeIndex;
   }
 
-  public async connect(clientId: string): Promise<{ username?: string; pipeIndex: number }> {
+  public getTrace(): IpcTraceEntry[] {
+    return [...this.traceBuffer];
+  }
+
+  public async connect(
+    clientId: string,
+    preferredPipeIndex?: number | null,
+    options: { strictPreferred?: boolean } = {}
+  ): Promise<{ username?: string; pipeIndex: number }> {
     if (!/^\d{17,20}$/.test(clientId)) {
       throw new DiscordIpcError('INVALID_CLIENT_ID', `Invalid Discord Application ID: "${clientId}"`);
     }
 
-    if (this.connected && this.connectedClientId === clientId) {
+    const hasPreferred =
+      typeof preferredPipeIndex === 'number' &&
+      Number.isInteger(preferredPipeIndex) &&
+      preferredPipeIndex >= 0 &&
+      preferredPipeIndex <= 9;
+
+    if (
+      this.connected &&
+      this.connectedClientId === clientId &&
+      (!hasPreferred || this.activePipeIndex === preferredPipeIndex)
+    ) {
       return { pipeIndex: this.activePipeIndex };
     }
 
@@ -67,14 +91,20 @@ export class HardenedDiscordIpc extends EventEmitter {
       throw new DiscordIpcError('SOCKET_CLOSED', 'IPC connection superseded.');
     }
 
+    const candidates: number[] = hasPreferred
+      ? options.strictPreferred
+        ? [preferredPipeIndex]
+        : [preferredPipeIndex, ...Array.from({ length: 10 }, (_, i) => i).filter((i) => i !== preferredPipeIndex)]
+      : Array.from({ length: 10 }, (_, i) => i);
+
     let sawAccessDenied = false;
 
-    for (let i = 0; i < 10; i++) {
+    for (const index of candidates) {
       if (epoch !== this.connectionEpoch) {
         throw new DiscordIpcError('SOCKET_CLOSED', 'IPC connection superseded.');
       }
 
-      const pipePath = this.getPipePath(i);
+      const pipePath = this.getPipePath(index);
       try {
         const user = await this.tryConnectPipe(pipePath, clientId, epoch);
         if (epoch !== this.connectionEpoch) {
@@ -82,9 +112,9 @@ export class HardenedDiscordIpc extends EventEmitter {
           throw new DiscordIpcError('SOCKET_CLOSED', 'IPC connection superseded.');
         }
         this.connectedClientId = clientId;
-        this.activePipeIndex = i;
+        this.activePipeIndex = index;
         this.startKeepalive();
-        return { username: user?.username, pipeIndex: i };
+        return { username: user?.username, pipeIndex: index };
       } catch (err: unknown) {
         if (epoch !== this.connectionEpoch) {
           throw new DiscordIpcError('SOCKET_CLOSED', 'IPC connection superseded.');
@@ -109,17 +139,8 @@ export class HardenedDiscordIpc extends EventEmitter {
     );
   }
 
-  private getPipePath(index: number): string {
-    if (process.platform === 'win32') {
-      return `\\\\.\\pipe\\discord-ipc-${index}`;
-    }
-    const base =
-      process.env.XDG_RUNTIME_DIR ??
-      process.env.TMPDIR ??
-      process.env.TMP ??
-      process.env.TEMP ??
-      '/tmp';
-    return `${base}/discord-ipc-${index}`;
+  protected getPipePath(index: number): string {
+    return this.pipePathResolver ? this.pipePathResolver(index) : getDefaultDiscordPipePath(index);
   }
 
   private tryConnectPipe(
@@ -144,7 +165,7 @@ export class HardenedDiscordIpc extends EventEmitter {
 
       const timeout = setTimeout(() => {
         finishReject(new DiscordIpcError('HANDSHAKE_TIMEOUT', `Timed out waiting for Discord on ${pipePath}`));
-      }, 1500);
+      }, this.handshakeTimeoutMs);
 
       const onPreConnectError = (err: Error) => finishReject(err);
       socket.once('error', onPreConnectError);
@@ -157,7 +178,6 @@ export class HardenedDiscordIpc extends EventEmitter {
         }
 
         this.socket = socket;
-
         this.attachListeners(
           socket,
           (readyData) => {
@@ -176,7 +196,7 @@ export class HardenedDiscordIpc extends EventEmitter {
         );
 
         try {
-          this.writeFrame(OpCode.HANDSHAKE, { v: 1, client_id: clientId });
+          this.writeFrame(DiscordOpCode.HANDSHAKE, { v: 1, client_id: clientId });
         } catch (err) {
           finishReject(err instanceof Error ? err : new Error(String(err)));
         }
@@ -190,37 +210,25 @@ export class HardenedDiscordIpc extends EventEmitter {
     onHandshakeErr: (err: Error) => void
   ): void {
     let handshaken = false;
-    let rxBuffer = Buffer.alloc(0);
+    let rxBuffer: Buffer = Buffer.alloc(0);
 
     socket.on('data', (chunk: Buffer) => {
       if (this.socket !== socket) return;
       rxBuffer = Buffer.concat([rxBuffer, chunk]);
 
-      while (rxBuffer.length >= 8) {
-        const opcode = rxBuffer.readUInt32LE(0);
-        const len = rxBuffer.readUInt32LE(4);
-        if (rxBuffer.length < 8 + len) break;
+      rxBuffer = decodeDiscordFrames(rxBuffer, (opcode, msg) => {
+        this.recordTrace('in', opcode, msg);
 
-        const bodyText = rxBuffer.subarray(8, 8 + len).toString('utf8');
-        rxBuffer = rxBuffer.subarray(8 + len);
-
-        let msg: DiscordIpcMessage;
-        try {
-          msg = JSON.parse(bodyText) as DiscordIpcMessage;
-        } catch {
-          continue;
-        }
-
-        if (opcode === OpCode.PING) {
+        if (opcode === DiscordOpCode.PING) {
           try {
-            this.writeFrame(OpCode.PONG, msg);
+            this.writeFrame(DiscordOpCode.PONG, msg);
           } catch {
             socket.destroy();
           }
-          continue;
+          return;
         }
 
-        if (opcode === OpCode.CLOSE) {
+        if (opcode === DiscordOpCode.CLOSE) {
           const reason = msg.message ?? 'Discord closed the IPC connection.';
           if (!handshaken) {
             onHandshakeErr(new DiscordIpcError('RPC_REJECTED', reason));
@@ -229,11 +237,11 @@ export class HardenedDiscordIpc extends EventEmitter {
           return;
         }
 
-        if (opcode === OpCode.FRAME) {
+        if (opcode === DiscordOpCode.FRAME) {
           if (!handshaken && msg.cmd === 'DISPATCH' && msg.evt === 'READY') {
             handshaken = true;
             onReady(msg.data);
-            continue;
+            return;
           }
 
           if (msg.nonce && this.pending.has(msg.nonce)) {
@@ -253,7 +261,7 @@ export class HardenedDiscordIpc extends EventEmitter {
             }
           }
         }
-      }
+      });
     });
 
     socket.on('close', () => {
@@ -287,12 +295,12 @@ export class HardenedDiscordIpc extends EventEmitter {
       const timer = setTimeout(() => {
         this.pending.delete(nonce);
         reject(new DiscordIpcError('HANDSHAKE_TIMEOUT', 'Discord did not acknowledge activity update.'));
-      }, 4000);
+      }, this.requestTimeoutMs);
 
       this.pending.set(nonce, { resolve, reject, timer });
 
       try {
-        this.writeFrame(OpCode.FRAME, {
+        this.writeFrame(DiscordOpCode.FRAME, {
           cmd: 'SET_ACTIVITY',
           args: { pid: process.pid, activity },
           nonce,
@@ -316,13 +324,12 @@ export class HardenedDiscordIpc extends EventEmitter {
     const sock = this.socket;
     if (sock && !sock.destroyed) {
       try {
-        this.writeFrame(OpCode.CLOSE, {});
+        this.writeFrame(DiscordOpCode.CLOSE, {});
       } catch {
         // Ignore write error on dead pipe
       }
     }
 
-    // Clear state before destroying so sock's async 'close' never mutates a newer connection
     this.cleanupSocketState();
 
     if (!sock || sock.destroyed) return;
@@ -348,7 +355,7 @@ export class HardenedDiscordIpc extends EventEmitter {
     this.pingTimer = setInterval(() => {
       if (this.connected) {
         try {
-          this.writeFrame(OpCode.PING, { t: Date.now() });
+          this.writeFrame(DiscordOpCode.PING, { t: Date.now() });
         } catch {
           this.socket?.destroy();
         }
@@ -378,14 +385,27 @@ export class HardenedDiscordIpc extends EventEmitter {
     this.pending.clear();
   }
 
-  private writeFrame(opcode: OpCode, payload: unknown): void {
+  private writeFrame(opcode: DiscordOpCode, payload: unknown): void {
     if (!this.socket || this.socket.destroyed) {
       throw new DiscordIpcError('SOCKET_CLOSED', 'IPC socket unavailable.');
     }
-    const json = Buffer.from(JSON.stringify(payload), 'utf8');
-    const header = Buffer.alloc(8);
-    header.writeUInt32LE(opcode, 0);
-    header.writeUInt32LE(json.length, 4);
-    this.socket.write(Buffer.concat([header, json]));
+    this.recordTrace('out', opcode, payload);
+    this.socket.write(encodeDiscordFrame(opcode, payload));
+  }
+
+  private recordTrace(direction: 'out' | 'in', opcode: number, payload: unknown): void {
+    const obj = typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>) : null;
+    this.traceBuffer.push({
+      at: Date.now(),
+      direction,
+      opcode,
+      cmd: typeof obj?.cmd === 'string' ? obj.cmd : undefined,
+      evt: typeof obj?.evt === 'string' ? obj.evt : undefined,
+      nonce: typeof obj?.nonce === 'string' ? obj.nonce : undefined,
+      payload,
+    });
+    if (this.traceBuffer.length > MAX_TRACE_ENTRIES) {
+      this.traceBuffer.splice(0, this.traceBuffer.length - MAX_TRACE_ENTRIES);
+    }
   }
 }

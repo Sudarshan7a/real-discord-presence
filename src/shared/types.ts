@@ -1,4 +1,5 @@
 export type ActivityType = 0 | 2 | 3 | 5;
+export type StatusDisplayType = 0 | 1 | 2; // 0 = App Name, 1 = State, 2 = Details
 export type TimerMode = 'elapsed' | 'offset' | 'none';
 
 export interface PresenceButton {
@@ -42,23 +43,33 @@ export interface CatalogStatus {
 }
 
 export interface RawActivityInput {
+  name?: string; // Optional experimental override
   type?: ActivityType;
+  statusDisplayType?: StatusDisplayType;
   details?: string;
+  detailsUrl?: string;
   state?: string;
+  stateUrl?: string;
   startTimestamp?: number;
   endTimestamp?: number;
   largeImage?: string;
   largeText?: string;
+  largeUrl?: string;
   smallImage?: string;
   smallText?: string;
+  smallUrl?: string;
   partySize?: [number, number];
   buttons?: PresenceButton[];
 }
 
 export interface SanitizedActivityPayload {
+  name?: string;
   type: ActivityType;
+  status_display_type?: StatusDisplayType;
   details?: string;
+  details_url?: string;
   state?: string;
+  state_url?: string;
   timestamps?: {
     start?: number;
     end?: number;
@@ -66,14 +77,33 @@ export interface SanitizedActivityPayload {
   assets?: {
     large_image?: string;
     large_text?: string;
+    large_url?: string;
     small_image?: string;
     small_text?: string;
+    small_url?: string;
   };
   party?: {
     id: string;
     size: [number, number];
   };
   buttons?: PresenceButton[];
+}
+
+export interface DiscoveredPipe {
+  pipeIndex: number;
+  status: 'available' | 'access_denied';
+  username?: string;
+  userId?: string;
+}
+
+export interface IpcTraceEntry {
+  at: number;
+  direction: 'out' | 'in';
+  opcode: number;
+  cmd?: string;
+  evt?: string;
+  nonce?: string;
+  payload: unknown;
 }
 
 export interface SessionSnapshot {
