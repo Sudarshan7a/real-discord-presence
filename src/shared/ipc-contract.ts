@@ -1,30 +1,54 @@
 import type {
   ActivityPreset,
+  ActivityType,
   AppSettings,
   CatalogGame,
   CatalogStatus,
   DiagnosticEvent,
+  ImageValidationResult,
+  PortalAsset,
   SavedGame,
   SessionSnapshot,
+  SmallBadgePreset,
+  StatusDisplayType,
   TurnOnOptions,
   UpdateActivityOptions,
 } from './types';
 
+export interface AddCustomGameInput {
+  name: string;
+  clientId: string;
+  iconUrl?: string | null;
+  details?: string;
+  state?: string;
+  defaultActivityType?: ActivityType;
+  defaultStatusDisplayType?: StatusDisplayType;
+  smallImage?: string | null;
+  smallText?: string;
+  regionTag?: string;
+  tags?: string[];
+}
+
 export interface IpcInvokeMap {
   'games:list': { args: [includeHidden?: boolean]; result: SavedGame[] };
   'games:addCatalog': { args: [game: CatalogGame]; result: SavedGame };
-  'games:addCustom': {
-    args: [input: { name: string; clientId: string; iconUrl?: string | null; details?: string; state?: string }];
-    result: SavedGame;
-  };
+  'games:addCustom': { args: [input: AddCustomGameInput]; result: SavedGame };
   'games:update': { args: [id: string, patch: Partial<Omit<SavedGame, 'id'>>]; result: SavedGame };
   'games:remove': { args: [id: string]; result: void };
+  'games:duplicate': { args: [id: string]; result: SavedGame };
   'games:addPreset': { args: [gameId: string, preset: Omit<ActivityPreset, 'id'>]; result: SavedGame };
   'games:removePreset': { args: [gameId: string, presetId: string]; result: SavedGame };
 
   'catalog:search': { args: [query: string]; result: CatalogGame[] };
   'catalog:status': { args: []; result: CatalogStatus };
   'catalog:refresh': { args: []; result: { status: CatalogStatus; resolvedCount: number } };
+
+  'assets:listForApp': {
+    args: [appId: string, forceRefresh?: boolean];
+    result: { assets: PortalAsset[]; error?: string; fromCache: boolean };
+  };
+  'assets:validateUrl': { args: [input: string]; result: ImageValidationResult };
+  'assets:smallBadges': { args: []; result: SmallBadgePreset[] };
 
   'presence:get': { args: []; result: SessionSnapshot };
   'presence:turnOn': { args: [opts: TurnOnOptions]; result: SessionSnapshot };

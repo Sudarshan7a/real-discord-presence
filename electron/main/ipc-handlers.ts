@@ -2,8 +2,11 @@ import fs from 'node:fs';
 import { app, BrowserWindow, dialog, ipcMain, IpcMainInvokeEvent } from 'electron';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PresenceManager } from '../../src/core/presence-manager';
+import type { AssetInspector } from '../../src/games/asset-inspector';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
+import { validateImageInput } from '../../src/games/image-validator';
 import type { LibraryStore } from '../../src/games/library-store';
+import { getSmallBadgePresets } from '../../src/games/small-badges';
 import type { IpcInvokeChannel, IpcInvokeMap } from '../../src/shared/ipc-contract';
 
 export function handleIpc<C extends IpcInvokeChannel>(
@@ -21,6 +24,7 @@ export function handleIpc<C extends IpcInvokeChannel>(
 export interface IpcHandlerDependencies {
   store: LibraryStore;
   catalog: DiscordGameCatalog;
+  assetInspector: AssetInspector;
   presence: PresenceManager;
   logger: StructuredLogger;
   getMainWindow: () => BrowserWindow | null;
@@ -28,7 +32,7 @@ export interface IpcHandlerDependencies {
 }
 
 export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
-  const { store, catalog, presence, logger, getMainWindow, notifyGamesUpdated } = deps;
+  const { store, catalog, assetInspector, presence, logger, getMainWindow, notifyGamesUpdated } = deps;
 
   handleIpc('games:list', (_e, includeHidden) => store.getGames(includeHidden ?? true));
 
@@ -61,6 +65,13 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
     notifyGamesUpdated();
   });
 
+  handleIpc('games:duplicate', (_e, id) => {
+    const duplicated = store.duplicateGame(id);
+    logger.info('games', 'Duplicated game', { sourceId: id, newId: duplicated.id });
+    notifyGamesUpdated();
+    return duplicated;
+  });
+
   handleIpc('games:addPreset', (_e, gameId, preset) => {
     const updated = store.addPreset(gameId, preset);
     notifyGamesUpdated();
@@ -85,6 +96,12 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
     });
     return { status, resolvedCount };
   });
+
+  handleIpc('assets:listForApp', (_e, appId, forceRefresh) =>
+    assetInspector.listForApp(appId, forceRefresh ?? false)
+  );
+  handleIpc('assets:validateUrl', (_e, input) => validateImageInput(input));
+  handleIpc('assets:smallBadges', () => getSmallBadgePresets());
 
   handleIpc('presence:get', () => presence.getSnapshot());
   handleIpc('presence:turnOn', (_e, opts) => presence.turnOn(opts));

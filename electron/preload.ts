@@ -36,6 +36,7 @@ const api = {
     patch: IpcInvokeMap['games:update']['args'][1]
   ) => invokeIpc('games:update', id, patch),
   removeGame: (id: string) => invokeIpc('games:remove', id),
+  duplicateGame: (id: string) => invokeIpc('games:duplicate', id),
   addPreset: (
     gameId: string,
     preset: IpcInvokeMap['games:addPreset']['args'][1]
@@ -47,6 +48,12 @@ const api = {
   searchCatalog: (query: string) => invokeIpc('catalog:search', query),
   getCatalogStatus: () => invokeIpc('catalog:status'),
   refreshCatalog: () => invokeIpc('catalog:refresh'),
+
+  // Assets & badges
+  listAssetsForApp: (appId: string, forceRefresh?: boolean) =>
+    invokeIpc('assets:listForApp', appId, forceRefresh),
+  validateAssetUrl: (input: string) => invokeIpc('assets:validateUrl', input),
+  getSmallBadges: () => invokeIpc('assets:smallBadges'),
 
   // Presence controller
   getSession: () => invokeIpc('presence:get'),

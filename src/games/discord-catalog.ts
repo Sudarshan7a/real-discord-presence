@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { CatalogGame, CatalogStatus } from '../shared/types';
+import type { CatalogGame, CatalogStatus } from '../shared/types';
+import { expandCatalogQuery } from './regional-aliases';
 
 interface RawDetectableApp {
   id?: string;
@@ -9,12 +10,27 @@ interface RawDetectableApp {
   icon?: string | null;
 }
 
+interface IndexedCatalogGame {
+  game: CatalogGame;
+  nameLower: string;
+  aliasesLower: string[];
+}
+
 const DETECTABLE_URL = 'https://discord.com/api/v10/applications/detectable';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+const OFFLINE_SEED_GAMES: CatalogGame[] = [
+  { id: '1247227126416146462', name: 'Wuthering Waves', aliases: ['WuWa', 'Mingchao'], iconUrl: null },
+  { id: '1124350226706767922', name: 'Zenless Zone Zero', aliases: ['ZZZ'], iconUrl: null },
+  { id: '762434991303950386', name: 'Genshin Impact', aliases: ['Genshin'], iconUrl: null },
+  { id: '432980957394370572', name: 'Fortnite', aliases: [], iconUrl: null },
+];
 
 export class DiscordGameCatalog {
   private readonly cachePath: string;
   private games: CatalogGame[] = [];
+  private indexed: IndexedCatalogGame[] = [];
+  private exactMap = new Map<string, CatalogGame[]>();
   private updatedAt: number | null = null;
   private loading = false;
   private lastError?: string;
@@ -22,6 +38,28 @@ export class DiscordGameCatalog {
   constructor(userDataDir: string) {
     fs.mkdirSync(userDataDir, { recursive: true });
     this.cachePath = path.join(userDataDir, 'catalog-cache.json');
+  }
+
+  private setGames(games: CatalogGame[]): void {
+    this.games = games;
+    this.exactMap.clear();
+    this.indexed = games.map((game) => {
+      const nameLower = game.name.toLowerCase();
+      const aliasesLower = game.aliases.map((a) => a.toLowerCase());
+      const addExact = (key: string) => {
+        const list = this.exactMap.get(key);
+        if (list) list.push(game);
+        else this.exactMap.set(key, [game]);
+      };
+      addExact(nameLower);
+      for (const a of aliasesLower) addExact(a);
+      return { game, nameLower, aliasesLower };
+    });
+  }
+
+  public setGamesForTesting(games: CatalogGame[]): void {
+    this.setGames([...games]);
+    this.updatedAt = Date.now();
   }
 
   public getStatus(): CatalogStatus {
@@ -36,7 +74,7 @@ export class DiscordGameCatalog {
   public async init(): Promise<void> {
     const cached = this.readCache();
     if (cached && cached.games.length > 0) {
-      this.games = cached.games;
+      this.setGames(cached.games);
       this.updatedAt = cached.updatedAt;
       if (Date.now() - cached.updatedAt > CACHE_TTL_MS) {
         this.refresh().catch(() => {});
@@ -47,7 +85,9 @@ export class DiscordGameCatalog {
     try {
       await this.refresh();
     } catch {
-      // Offline on first run: app still boots cleanly and supports Custom App IDs
+      if (this.games.length === 0) {
+        this.setGames([...OFFLINE_SEED_GAMES]);
+      }
     }
   }
 
@@ -62,7 +102,7 @@ export class DiscordGameCatalog {
     try {
       const res = await fetch(DETECTABLE_URL, {
         signal: controller.signal,
-        headers: { 'User-Agent': 'GamePresenceLauncher/1.0' },
+        headers: { 'User-Agent': 'GamePresenceLauncher/2.0' },
       });
 
       if (!res.ok) {
@@ -84,7 +124,7 @@ export class DiscordGameCatalog {
         });
       }
 
-      this.games = compact;
+      this.setGames(compact);
       this.updatedAt = Date.now();
       this.writeCacheAtomic({ updatedAt: this.updatedAt, games: compact });
       return this.getStatus();
@@ -98,26 +138,88 @@ export class DiscordGameCatalog {
   }
 
   public search(query: string, limit = 30): CatalogGame[] {
-    const q = query.trim().toLowerCase();
-    if (!q) return this.games.slice(0, limit);
+    const trimmed = query.trim();
+    if (!trimmed) return this.games.slice(0, limit);
 
-    const exact: CatalogGame[] = [];
+    const { rawLower, aliasTargetsLower } = expandCatalogQuery(trimmed);
+    const results: CatalogGame[] = [];
+    const seen = new Set<string>();
+
+    const pushUnique = (game: CatalogGame) => {
+      if (!seen.has(game.id)) {
+        seen.add(game.id);
+        results.push(game);
+      }
+    };
+
+    const exactMatches = this.exactMap.get(rawLower);
+    if (exactMatches) {
+      for (const g of exactMatches) {
+        pushUnique(g);
+        if (results.length >= limit) return results;
+      }
+    }
+
+    for (let j = 0; j < aliasTargetsLower.length; j++) {
+      const aliasMatches = this.exactMap.get(aliasTargetsLower[j]!);
+      if (aliasMatches) {
+        for (const g of aliasMatches) {
+          pushUnique(g);
+          if (results.length >= limit) return results;
+        }
+      }
+    }
+
     const prefix: CatalogGame[] = [];
     const includes: CatalogGame[] = [];
 
-    for (const g of this.games) {
-      const nameLower = g.name.toLowerCase();
-      const aliasExact = g.aliases.some((a) => a.toLowerCase() === q);
-      const aliasMatch = aliasExact || g.aliases.some((a) => a.toLowerCase().includes(q));
+    for (let i = 0; i < this.indexed.length; i++) {
+      const entry = this.indexed[i]!;
+      const { game, nameLower, aliasesLower } = entry;
+      if (seen.has(game.id)) continue;
 
-      if (nameLower === q || aliasExact) exact.push(g);
-      else if (nameLower.startsWith(q)) prefix.push(g);
-      else if (nameLower.includes(q) || aliasMatch) includes.push(g);
+      let matchedPrefix = nameLower.startsWith(rawLower);
+      if (!matchedPrefix) {
+        for (let j = 0; j < aliasTargetsLower.length; j++) {
+          if (nameLower.startsWith(aliasTargetsLower[j]!)) {
+            matchedPrefix = true;
+            break;
+          }
+        }
+      }
 
-      if (exact.length + prefix.length + includes.length >= limit * 4) break;
+      if (matchedPrefix) {
+        seen.add(game.id);
+        prefix.push(game);
+        if (results.length + prefix.length >= limit) break;
+        continue;
+      }
+
+      let matchedIncludes = nameLower.includes(rawLower);
+      if (!matchedIncludes && aliasesLower.length > 0) {
+        for (let k = 0; k < aliasesLower.length; k++) {
+          if (aliasesLower[k]!.includes(rawLower)) {
+            matchedIncludes = true;
+            break;
+          }
+        }
+      }
+      if (!matchedIncludes) {
+        for (let j = 0; j < aliasTargetsLower.length; j++) {
+          if (nameLower.includes(aliasTargetsLower[j]!)) {
+            matchedIncludes = true;
+            break;
+          }
+        }
+      }
+
+      if (matchedIncludes) {
+        seen.add(game.id);
+        includes.push(game);
+      }
     }
 
-    return [...exact, ...prefix, ...includes].slice(0, limit);
+    return [...results, ...prefix, ...includes].slice(0, limit);
   }
 
   public findBestMatch(names: string[]): CatalogGame | undefined {
@@ -125,17 +227,17 @@ export class DiscordGameCatalog {
       const q = target.trim().toLowerCase();
       if (!q) continue;
 
-      const exact = this.games.find(
-        (g) => g.name.toLowerCase() === q || g.aliases.some((a) => a.toLowerCase() === q)
+      const exact = this.indexed.find(
+        (e) => e.nameLower === q || e.aliasesLower.includes(q)
       );
-      if (exact) return exact;
+      if (exact) return exact.game;
     }
 
     for (const target of names) {
       const q = target.trim().toLowerCase();
       if (!q) continue;
-      const starts = this.games.find((g) => g.name.toLowerCase().startsWith(q));
-      if (starts) return starts;
+      const starts = this.indexed.find((e) => e.nameLower.startsWith(q));
+      if (starts) return starts.game;
     }
 
     return undefined;

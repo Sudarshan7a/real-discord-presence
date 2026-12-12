@@ -10,22 +10,66 @@ export interface PresenceButton {
 export interface ActivityPreset {
   id: string;
   label: string;
+  activityType?: ActivityType;
+  statusDisplayType?: StatusDisplayType;
   details: string;
+  detailsUrl?: string;
   state: string;
+  stateUrl?: string;
+  largeImageOverride?: string;
+  largeText?: string;
+  largeUrl?: string;
+  smallImage?: string;
+  smallText?: string;
+  smallUrl?: string;
   partySize?: [number, number];
+  durationMinutes?: number;
 }
 
 export interface SavedGame {
   id: string;
   clientId: string; // Empty string if unresolved starter waiting for catalog/custom ID
   name: string;
+  customNameOverride?: string;
+  defaultActivityType: ActivityType;
+  defaultStatusDisplayType: StatusDisplayType;
   iconUrl?: string | null;
+  largeText?: string;
+  largeUrl?: string;
+  smallImage?: string | null;
+  smallText?: string;
+  smallUrl?: string;
   source: 'catalog' | 'custom';
+  regionTag?: string;
+  tags: string[];
   enabled: boolean;
   pinned: boolean;
   catalogHints?: string[];
   presets: ActivityPreset[];
   buttons?: PresenceButton[];
+}
+
+export interface PortalAsset {
+  id: string;
+  name: string;
+  type: number;
+  previewUrl: string;
+}
+
+export interface SmallBadgePreset {
+  id: string;
+  label: string;
+  category: 'platform' | 'status';
+  imageUrl: string;
+  smallText: string;
+}
+
+export interface ImageValidationResult {
+  valid: boolean;
+  isAssetKey: boolean;
+  animated: boolean;
+  contentType?: string;
+  warning?: string;
 }
 
 export interface CatalogGame {

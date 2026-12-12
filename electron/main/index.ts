@@ -1,6 +1,7 @@
 import { app, powerMonitor } from 'electron';
 import { StructuredLogger } from '../../src/core/logger';
 import { PresenceManager } from '../../src/core/presence-manager';
+import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
 import type { SessionSnapshot } from '../../src/shared/types';
@@ -23,6 +24,7 @@ if (!gotLock) {
 let isQuitting = false;
 let store: LibraryStore;
 let catalog: DiscordGameCatalog;
+let assetInspector: AssetInspector;
 let presence: PresenceManager;
 let logger: StructuredLogger;
 let trayController: TrayController;
@@ -52,6 +54,7 @@ if (gotLock) {
 
     store = new LibraryStore(userDataDir, logger);
     catalog = new DiscordGameCatalog(userDataDir);
+    assetInspector = new AssetInspector();
     presence = new PresenceManager(store);
 
     trayController = new TrayController({
@@ -77,6 +80,7 @@ if (gotLock) {
     registerIpcHandlers({
       store,
       catalog,
+      assetInspector,
       presence,
       logger,
       getMainWindow,

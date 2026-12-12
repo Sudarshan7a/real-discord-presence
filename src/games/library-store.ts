@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { AppSettings, ActivityPreset, CatalogGame, SavedGame } from '../shared/types';
+import type { ActivityType, AppSettings, ActivityPreset, CatalogGame, SavedGame, StatusDisplayType } from '../shared/types';
 import { ActivityPresetSchema, AppSettingsSchema, SavedGameSchema } from './schema';
 import { STARTER_GAMES } from './defaults';
 import { DiscordGameCatalog } from './discord-catalog';
@@ -121,6 +121,12 @@ export class LibraryStore {
     source?: 'catalog' | 'custom';
     details?: string;
     state?: string;
+    defaultActivityType?: ActivityType;
+    defaultStatusDisplayType?: StatusDisplayType;
+    smallImage?: string | null;
+    smallText?: string;
+    regionTag?: string;
+    tags?: string[];
   }): SavedGame {
     const baseSlug =
       input.name
@@ -139,7 +145,13 @@ export class LibraryStore {
       name: input.name.trim(),
       clientId: input.clientId.trim(),
       iconUrl: input.iconUrl?.trim() || null,
+      defaultActivityType: input.defaultActivityType ?? 0,
+      defaultStatusDisplayType: input.defaultStatusDisplayType ?? 0,
+      smallImage: input.smallImage?.trim() || null,
+      smallText: input.smallText?.trim() || undefined,
       source: input.source ?? 'custom',
+      regionTag: input.regionTag?.trim() || undefined,
+      tags: input.tags ?? [],
       enabled: true,
       pinned: false,
       presets: [
@@ -155,6 +167,29 @@ export class LibraryStore {
     this.games.push(validated);
     this.saveGames();
     return validated;
+  }
+
+  public duplicateGame(id: string): SavedGame {
+    const original = this.getById(id);
+    if (!original) throw new Error(`Game "${id}" not found.`);
+
+    const baseSlug = `${original.id}-copy`;
+    let newId = baseSlug;
+    let suffix = 2;
+    while (this.games.some((g) => g.id === newId)) {
+      newId = `${baseSlug}-${suffix++}`;
+    }
+
+    const duplicated = SavedGameSchema.parse({
+      ...structuredClone(original),
+      id: newId,
+      name: `${original.name} (Copy)`.slice(0, 80),
+      pinned: false,
+    });
+
+    this.games.push(duplicated);
+    this.saveGames();
+    return duplicated;
   }
 
   public updateGame(id: string, patch: Partial<Omit<SavedGame, 'id'>>): SavedGame {
