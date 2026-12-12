@@ -4,10 +4,12 @@ directories:
   output: release
 files:
   - dist/**/*
+  - "!dist/**/*.map"
   - assets/**/*
   - package.json
 win:
   icon: assets/icon.png
+  signAndEditExecutable: false
   target:
     - target: nsis
       arch:
@@ -20,3 +22,4 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false

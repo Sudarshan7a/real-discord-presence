@@ -172,50 +172,63 @@ export class DiscordGameCatalog {
 
     const prefix: CatalogGame[] = [];
     const includes: CatalogGame[] = [];
+    const scanAliasTargets = results.length === 0 ? aliasTargetsLower : [];
 
     for (let i = 0; i < this.indexed.length; i++) {
       const entry = this.indexed[i]!;
       const { game, nameLower, aliasesLower } = entry;
-      if (seen.has(game.id)) continue;
 
-      let matchedPrefix = nameLower.startsWith(rawLower);
-      if (!matchedPrefix) {
-        for (let j = 0; j < aliasTargetsLower.length; j++) {
-          if (nameLower.startsWith(aliasTargetsLower[j]!)) {
-            matchedPrefix = true;
-            break;
-          }
+      const pos = nameLower.indexOf(rawLower);
+      if (pos === 0) {
+        if (!seen.has(game.id)) {
+          seen.add(game.id);
+          prefix.push(game);
+          if (results.length + prefix.length >= limit) break;
         }
-      }
-
-      if (matchedPrefix) {
-        seen.add(game.id);
-        prefix.push(game);
-        if (results.length + prefix.length >= limit) break;
         continue;
       }
 
-      let matchedIncludes = nameLower.includes(rawLower);
-      if (!matchedIncludes && aliasesLower.length > 0) {
+      if (pos > 0) {
+        if (includes.length < limit && !seen.has(game.id)) {
+          seen.add(game.id);
+          includes.push(game);
+        }
+        continue;
+      }
+
+      if (aliasesLower.length > 0) {
+        let aliasMatched = false;
         for (let k = 0; k < aliasesLower.length; k++) {
           if (aliasesLower[k]!.includes(rawLower)) {
-            matchedIncludes = true;
+            aliasMatched = true;
             break;
           }
         }
-      }
-      if (!matchedIncludes) {
-        for (let j = 0; j < aliasTargetsLower.length; j++) {
-          if (nameLower.includes(aliasTargetsLower[j]!)) {
-            matchedIncludes = true;
-            break;
+        if (aliasMatched) {
+          if (includes.length < limit && !seen.has(game.id)) {
+            seen.add(game.id);
+            includes.push(game);
           }
+          continue;
         }
       }
 
-      if (matchedIncludes) {
-        seen.add(game.id);
-        includes.push(game);
+      for (let j = 0; j < scanAliasTargets.length; j++) {
+        const tPos = nameLower.indexOf(scanAliasTargets[j]!);
+        if (tPos === 0) {
+          if (!seen.has(game.id)) {
+            seen.add(game.id);
+            prefix.push(game);
+          }
+          break;
+        }
+        if (tPos > 0) {
+          if (includes.length < limit && !seen.has(game.id)) {
+            seen.add(game.id);
+            includes.push(game);
+          }
+          break;
+        }
       }
     }
 

@@ -1,6 +1,6 @@
 {
   "name": "game-presence-emulator",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Lightweight Windows Discord Rich Presence desktop launcher",
   "main": "dist/electron/main/index.js",
