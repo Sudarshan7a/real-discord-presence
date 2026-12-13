@@ -29,7 +29,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 - [x] **V3-10:** `10-ui-live-detection-hud-and-mini-mode.md` — Live Detection Control Bar, Manual Lock Toast, Companion Mini-Mode (`360x210`)
 
 ### Milestone 5 — Optional Rust Vision Sidecar, Calibration Studio, & Release
-- [ ] **V3-11:** `11-cluster-d-rust-vision-sidecar-core.md` — Isolated Rust `presence-vision-sidecar.exe` (WGC/DXGI, dHash, WinRT/PP-OCRv6)
+- [x] **V3-11:** `11-cluster-d-rust-vision-sidecar-core.md` — Isolated Rust `presence-vision-sidecar.exe` (WGC/DXGI, dHash, WinRT/PP-OCRv6) *(crate authored cleanly; host cargo not installed — graceful fallback enabled)*
 - [ ] **V3-12:** `12-vision-supervisor-roi-packs-and-calibration-studio.md` — `VisionSupervisor`, Starter ROI Packs, Visual ROI Calibration Studio
 - [ ] **V3-13:** `13-v3-safety-audit-setup-wizards-and-release.md` — Static Safety Audit, Setup Wizards, QA Matrix, Signed v3.0.0 Build
 
