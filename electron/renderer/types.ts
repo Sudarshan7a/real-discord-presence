@@ -1,4 +1,12 @@
+import type { ArbitratorSnapshot } from '../../src/core/priority-arbitrator';
 import type { IpcInvokeMap } from '../../src/shared/ipc-contract';
+import type {
+  ComposableActivityTemplate,
+  DetectionCluster,
+  GameActivityPack,
+  ModifierSlot,
+  SocialValuePillar,
+} from '../../src/shared/pack-schema';
 import type {
   ActivityPreset,
   ActivityType,
@@ -11,6 +19,7 @@ import type {
   IpcTraceEntry,
   PortalAsset,
   PresenceButton,
+  SanitizedActivityPayload,
   SavedGame,
   SessionSnapshot,
   SmallBadgePreset,
@@ -24,17 +33,24 @@ export type {
   ActivityPreset,
   ActivityType,
   AppSettings,
+  ArbitratorSnapshot,
   CatalogGame,
   CatalogStatus,
+  ComposableActivityTemplate,
+  DetectionCluster,
   DiagnosticEvent,
   DiscoveredPipe,
+  GameActivityPack,
   ImageValidationResult,
   IpcTraceEntry,
+  ModifierSlot,
   PortalAsset,
   PresenceButton,
+  SanitizedActivityPayload,
   SavedGame,
   SessionSnapshot,
   SmallBadgePreset,
+  SocialValuePillar,
   StatusDisplayType,
   TimerMode,
   TurnOnOptions,
@@ -79,8 +95,21 @@ export interface PresenceApi {
   exportGamePack(gameId: string): Promise<{ saved: boolean; path?: string }>;
   importLibrary(): Promise<{ imported: boolean; added: number; updated: number }>;
   importCrp(): Promise<{ imported: boolean; game?: SavedGame; error?: string }>;
+  listPacks(): Promise<GameActivityPack[]>;
+  listArchetypes(): Promise<GameActivityPack[]>;
+  composePackActivity(opts: IpcInvokeMap['packs:compose']['args'][0]): Promise<{
+    payload: SanitizedActivityPayload;
+    resolvedSlots: Record<string, string>;
+    soloLocked: boolean;
+  } | null>;
+  selectPackIntoLibrary(gameId: string): Promise<SavedGame>;
+  getArbitratorState(): Promise<ArbitratorSnapshot>;
+  setManualLock(locked: boolean): Promise<ArbitratorSnapshot>;
+  setYieldToNative(yieldNative: boolean): Promise<ArbitratorSnapshot>;
+  applyArbitratorSuggestion(): Promise<ArbitratorSnapshot>;
   onSessionChange(cb: (snapshot: SessionSnapshot) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
+  onArbitratorChange(cb: (snapshot: ArbitratorSnapshot) => void): () => void;
 }
 
 declare global {

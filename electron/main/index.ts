@@ -1,6 +1,9 @@
+import path from 'node:path';
 import { app, powerMonitor } from 'electron';
 import { StructuredLogger } from '../../src/core/logger';
+import { PackRegistry } from '../../src/core/pack-registry';
 import { PresenceManager } from '../../src/core/presence-manager';
+import { PriorityArbitrator } from '../../src/core/priority-arbitrator';
 import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
@@ -8,6 +11,7 @@ import type { SessionSnapshot } from '../../src/shared/types';
 import { HotkeyManager } from './hotkeys';
 import { registerIpcHandlers } from './ipc-handlers';
 import { TrayController } from './tray';
+import { registerV3IpcHandlers, resolvePacksRoot } from './v3-ipc-handlers';
 import {
   createMainWindow,
   getMainWindow,
@@ -61,6 +65,29 @@ if (gotLock) {
     presence = new PresenceManager(store);
     hotkeys = new HotkeyManager(store, presence, logger);
 
+    const packsRoot = resolvePacksRoot(app.getAppPath(), app.isPackaged, process.resourcesPath);
+    const packRegistry = new PackRegistry({
+      curatedPacksDir: path.join(packsRoot, 'core'),
+      expansionPacksDir: path.join(packsRoot, 'expansion'),
+      archetypesDir: path.join(packsRoot, 'archetypes'),
+      userPacksDir: path.join(userDataDir, 'packs'),
+      logger,
+    });
+    for (const bundle of [
+      'fps-shooters',
+      'extraction-coop',
+      'sandbox-social',
+      'moba-strategy',
+      'rpg-mmo-gacha',
+      'crime-racing-sports',
+    ]) {
+      packRegistry.loadCategoryBundle(bundle);
+    }
+
+    const arbitrator = new PriorityArbitrator({
+      onChange: (snap) => sendToRenderer('arbitrator:changed', snap),
+    });
+
     trayController = new TrayController({
       store,
       presence,
@@ -89,6 +116,14 @@ if (gotLock) {
       hotkeys,
       logger,
       getMainWindow,
+      notifyGamesUpdated,
+    });
+    registerV3IpcHandlers({
+      store,
+      catalog,
+      packRegistry,
+      arbitrator,
+      logger,
       notifyGamesUpdated,
     });
 

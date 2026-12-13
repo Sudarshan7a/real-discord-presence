@@ -81,11 +81,24 @@ const api = {
   importLibrary: () => invokeIpc('library:import'),
   importCrp: () => invokeIpc('library:importCrp'),
 
+  // V3 Activity Packs & Arbitrator
+  listPacks: () => invokeIpc('packs:list'),
+  listArchetypes: () => invokeIpc('packs:archetypes'),
+  composePackActivity: (opts: IpcInvokeMap['packs:compose']['args'][0]) =>
+    invokeIpc('packs:compose', opts),
+  selectPackIntoLibrary: (gameId: string) => invokeIpc('packs:selectIntoLibrary', gameId),
+  getArbitratorState: () => invokeIpc('arbitrator:getState'),
+  setManualLock: (locked: boolean) => invokeIpc('arbitrator:setManualLock', locked),
+  setYieldToNative: (yieldNative: boolean) => invokeIpc('arbitrator:setYieldToNative', yieldNative),
+  applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
+
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>
     onIpcEvent('presence:changed', cb),
   onGamesUpdated: (cb: () => void): (() => void) =>
     onIpcEvent('games:updated', () => cb()),
+  onArbitratorChange: (cb: (snapshot: IpcEventMap['arbitrator:changed']) => void): (() => void) =>
+    onIpcEvent('arbitrator:changed', cb),
 };
 
 contextBridge.exposeInMainWorld('presenceApi', api);

@@ -1,16 +1,28 @@
 import type {
   ActivityType,
   AppSettings,
+  ArbitratorSnapshot,
   CatalogStatus,
+  GameActivityPack,
   PresenceButton,
   SavedGame,
   SessionSnapshot,
   SmallBadgePreset,
+  SocialValuePillar,
   StatusDisplayType,
   TimerMode,
 } from '../types';
 
-export type StoreTopic = 'games' | 'selection' | 'session' | 'settings' | 'draft' | 'catalog';
+export type StoreTopic =
+  | 'games'
+  | 'selection'
+  | 'session'
+  | 'settings'
+  | 'draft'
+  | 'catalog'
+  | 'packs'
+  | 'composer'
+  | 'arbitrator';
 
 export interface EditorDraft {
   presetId: string | null;
@@ -74,8 +86,38 @@ export class RendererStore {
   public settings: AppSettings | null = null;
   public catalogStatus: CatalogStatus | null = null;
   public smallBadges: SmallBadgePreset[] = [];
+  public packs: GameActivityPack[] = [];
+  public arbitrator: ArbitratorSnapshot | null = null;
+  public libraryViewMode: 'sidebar' | 'grid' = 'sidebar';
+  public packCategoryTab = 'all';
+  public selectedPackActivityId: string | null = null;
+  public packSlotOverrides: Record<string, string> = {};
+  public soloLockReason: string | null = null;
+  public activePillars: SocialValuePillar[] = [];
   public filters: SidebarFilters = { query: '', showHidden: false, tag: null, region: null };
   public draft: EditorDraft = { ...DEFAULT_DRAFT };
+
+  public getSelectedPack(): GameActivityPack | undefined {
+    const game = this.getSelectedGame();
+    if (!game) return undefined;
+    return this.packs.find((p) => p.gameId === game.id || (p.discordAppId && p.discordAppId === game.clientId));
+  }
+
+  public setPacks(packs: GameActivityPack[]): void {
+    this.packs = packs;
+    this.emit('packs', 'composer');
+  }
+
+  public setLibraryViewMode(mode: 'sidebar' | 'grid'): void {
+    if (this.libraryViewMode === mode) return;
+    this.libraryViewMode = mode;
+    this.emit('packs');
+  }
+
+  public setArbitrator(snapshot: ArbitratorSnapshot): void {
+    this.arbitrator = snapshot;
+    this.emit('arbitrator');
+  }
 
   private readonly listeners = new Set<StoreListener>();
 
@@ -109,13 +151,17 @@ export class RendererStore {
   public selectGame(gameId: string): void {
     if (this.selectedGameId === gameId) return;
     this.selectedGameId = gameId;
+    this.packCategoryTab = 'all';
+    this.selectedPackActivityId = null;
+    this.packSlotOverrides = {};
+    this.soloLockReason = null;
     const game = this.getSelectedGame();
     if (this.session && this.session.activeGameId === gameId && this.session.status !== 'idle') {
       this.syncDraftFromSession(this.session, game);
     } else {
       this.loadDraftFromGame(game);
     }
-    this.emit('selection', 'draft');
+    this.emit('selection', 'draft', 'composer');
   }
 
   public loadDraftFromGame(game: SavedGame | undefined): void {

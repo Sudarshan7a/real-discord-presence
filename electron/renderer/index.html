@@ -21,7 +21,10 @@
               <span id="sidebar-status-text" class="sub-status">Idle</span>
             </div>
           </div>
-          <button id="btn-open-add-modal" class="btn btn-primary btn-sm" title="Add Game">Add</button>
+          <div class="brand-actions">
+            <button id="btn-toggle-library-view" class="btn btn-ghost btn-sm" type="button" title="Toggle Cover-Art Grid / Rail">Grid</button>
+            <button id="btn-open-add-modal" class="btn btn-primary btn-sm" title="Add Game">Add</button>
+          </div>
         </div>
 
         <div class="search-wrap">
@@ -48,6 +51,10 @@
 
     <!-- CENTER WORKSPACE: FLUID 1fr (max 760px inner) -->
     <main class="workspace">
+      <div id="v3-hud-bar-slot" class="v3-hud-slot hidden"></div>
+
+      <section id="dual-library-grid-panel" class="dual-library-grid-panel hidden"></section>
+
       <div id="empty-selection" class="empty-state hidden">
         <h2>Select a game to begin</h2>
         <p>Pick a game from your library or click <strong>Add</strong> to search 19,000+ Discord-recognized games.</p>
@@ -91,6 +98,12 @@
           <span id="alert-text"></span>
           <button id="btn-resume-now" class="btn btn-secondary btn-sm hidden" type="button">Resume Now</button>
         </div>
+
+        <!-- V3 ACTIVITY STAGE COMPOSER -->
+        <div id="v3-stage-composer-slot"></div>
+
+        <!-- V3 SESSION FLOW TIMELINE -->
+        <div id="v3-flow-timeline-slot"></div>
 
         <!-- QUICK PRESETS -->
         <section class="panel-card">

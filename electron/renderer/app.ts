@@ -1,9 +1,11 @@
+import { mountActivityStageComposer } from './components/activity-stage-composer';
 import { mountAddGameModal } from './components/add-game-modal';
 import { mountCommandPalette } from './components/command-palette';
 import { mountDiagnosticsDrawer } from './components/diagnostics-drawer';
+import { mountDualLibraryView } from './components/dual-library-view';
+import { mountDualLivePreview } from './components/dual-live-preview';
 import { mountEditGameModal } from './components/edit-game-modal';
 import { mountEditor } from './components/editor';
-import { mountPreviewCard } from './components/preview-card';
 import { mountSettingsPanel } from './components/settings-panel';
 import { mountSidebar } from './components/sidebar';
 import { RendererStore } from './state/store';
@@ -19,8 +21,10 @@ async function bootstrap(): Promise<void> {
     onOpenAddModal: addModal.open,
     onOpenCommandPalette: palette.open,
   });
+  mountDualLibraryView(store);
+  mountActivityStageComposer(store);
   mountEditor(store, { onOpenEditModal: editModal.open });
-  mountPreviewCard(store);
+  mountDualLivePreview(store);
   mountSettingsPanel(store);
   mountDiagnosticsDrawer(store);
 
@@ -28,23 +32,31 @@ async function bootstrap(): Promise<void> {
     store.setSession(snap);
   });
 
+  window.presenceApi.onArbitratorChange((snap) => {
+    store.setArbitrator(snap);
+  });
+
   window.presenceApi.onGamesUpdated(async () => {
     const games = await window.presenceApi.getGames(true);
     store.setGames(games);
   });
 
-  const [settings, games, session, catalogStatus, smallBadges] = await Promise.all([
+  const [settings, games, session, catalogStatus, smallBadges, packs, arbitrator] = await Promise.all([
     window.presenceApi.getSettings(),
     window.presenceApi.getGames(true),
     window.presenceApi.getSession(),
     window.presenceApi.getCatalogStatus(),
     window.presenceApi.getSmallBadges(),
+    window.presenceApi.listPacks().catch(() => []),
+    window.presenceApi.getArbitratorState().catch(() => null),
   ]);
 
   store.settings = settings;
   store.catalogStatus = catalogStatus;
   store.smallBadges = smallBadges;
-  store.emit('settings', 'catalog');
+  if (arbitrator) store.arbitrator = arbitrator;
+  store.emit('settings', 'catalog', 'arbitrator');
+  store.setPacks(packs);
   store.setGames(games);
   store.setSession(session);
 }

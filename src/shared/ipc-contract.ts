@@ -1,4 +1,5 @@
 import type { ArbitratorSnapshot } from '../core/priority-arbitrator';
+import type { GameActivityPack } from './pack-schema';
 import type {
   ActivityPreset,
   ActivityType,
@@ -10,10 +11,12 @@ import type {
   ImageValidationResult,
   IpcTraceEntry,
   PortalAsset,
+  SanitizedActivityPayload,
   SavedGame,
   SessionSnapshot,
   SmallBadgePreset,
   StatusDisplayType,
+  TimerMode,
   TurnOnOptions,
   UpdateActivityOptions,
 } from './types';
@@ -84,6 +87,28 @@ export interface IpcInvokeMap {
   'arbitrator:setManualLock': { args: [locked: boolean]; result: ArbitratorSnapshot };
   'arbitrator:setYieldToNative': { args: [yieldNative: boolean]; result: ArbitratorSnapshot };
   'arbitrator:applySuggestion': { args: []; result: ArbitratorSnapshot };
+
+  'packs:list': { args: []; result: GameActivityPack[] };
+  'packs:archetypes': { args: []; result: GameActivityPack[] };
+  'packs:compose': {
+    args: [
+      opts: {
+        gameId: string;
+        activityId: string;
+        slotOverrides?: Record<string, string>;
+        partyCurrent?: number;
+        startTimestamp?: number;
+        endTimestamp?: number;
+        countdownSeconds?: number;
+      },
+    ];
+    result: {
+      payload: SanitizedActivityPayload;
+      resolvedSlots: Record<string, string>;
+      soloLocked: boolean;
+    } | null;
+  };
+  'packs:selectIntoLibrary': { args: [gameId: string]; result: SavedGame };
 }
 
 export interface IpcEventMap {

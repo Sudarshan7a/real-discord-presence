@@ -24,7 +24,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 - [x] **V3-07:** `07-cluster-c-window-titles-and-mod-bridges.md` — Cluster C: Window Titles & Authorized Mod Bridges (10 games)
 
 ### Milestone 4 — High-Craft Animated UI, Flows, & Companion Mini-Mode
-- [ ] **V3-08:** `08-ui-activity-stage-composer-and-grid.md` — Activity Stage Composer, Dual Library View, Dual Live Preview
+- [x] **V3-08:** `08-ui-activity-stage-composer-and-grid.md` — Activity Stage Composer, Dual Library View, Dual Live Preview
 - [ ] **V3-09:** `09-ui-session-flow-timeline-and-command-palette.md` — Visual Session Flow Timeline (jitter & auto-step) + Command Palette v2
 - [ ] **V3-10:** `10-ui-live-detection-hud-and-mini-mode.md` — Live Detection Control Bar, Manual Lock Toast, Companion Mini-Mode (`360x210`)
 
