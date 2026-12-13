@@ -1,0 +1,1045 @@
+[
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-gacha-arpg",
+    "title": "Gacha / Open-World ARPG",
+    "genre": "gacha-arpg",
+    "aliases": { "short": ["ARPG", "Gacha"] },
+    "discordAppId": "762434991303950386",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Kernel Guard", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "endgame-reset",
+        "category": "endgame",
+        "label": "Endgame Reset",
+        "detailsTemplate": "Endgame Trial · {{difficulty}}",
+        "stateTemplate": "{{server}} · Floor {{stage}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": {
+          "difficulty": { "id": "difficulty", "label": "Tier", "options": ["Standard", "Challenge", "Apex"], "defaultValue": "Apex" },
+          "stage": { "id": "stage", "label": "Stage", "options": ["1", "2", "3", "4", "12"], "defaultValue": "12" },
+          "server": { "id": "server", "label": "Server", "options": ["Asia", "America", "Europe", "TW/HK/MO"], "defaultValue": "Asia" }
+        },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover", "largeText": "Endgame Reset" }
+      },
+      {
+        "id": "story-quest",
+        "category": "story",
+        "label": "Story Quest",
+        "detailsTemplate": "Main Story · {{chapter}}",
+        "stateTemplate": "No Spoilers · Exploring",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Vibe"],
+        "slots": {
+          "chapter": { "id": "chapter", "label": "Chapter", "options": ["Prologue", "Act I", "Act II", "Finale"], "defaultValue": "Act I" }
+        },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover", "largeText": "Story Quest" }
+      },
+      {
+        "id": "daily-stamina",
+        "category": "farming",
+        "label": "Daily Stamina",
+        "detailsTemplate": "Farming · {{domain}}",
+        "stateTemplate": "Daily Spend",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {
+          "domain": { "id": "domain", "label": "Focus", "options": ["Artifact Run", "Talent Mats", "Boss Drops"], "defaultValue": "Artifact Run" }
+        },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "boss-coop",
+        "category": "multiplayer",
+        "label": "Boss Co-op",
+        "detailsTemplate": "Weekly Boss Co-op · {{tier}}",
+        "stateTemplate": "Open Squad",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Flex"],
+        "slots": {
+          "tier": { "id": "tier", "label": "Difficulty", "options": ["Normal", "Max Level"], "defaultValue": "Max Level" }
+        },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "exploration",
+        "category": "social",
+        "label": "Exploration",
+        "detailsTemplate": "World Exploration · {{region}}",
+        "stateTemplate": "100% Hunt",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "Vibe"],
+        "slots": {
+          "region": { "id": "region", "label": "Zone", "options": ["Frontier", "Capital", "Wilds"], "defaultValue": "Frontier" }
+        },
+        "party": { "defaultCurrent": 1, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "daily-routine",
+        "name": "Daily Stamina -> Exploration",
+        "steps": [
+          { "activityId": "daily-stamina", "slotOverrides": { "domain": "Artifact Run" }, "durationMinutesRange": [10, 15] },
+          { "activityId": "exploration", "slotOverrides": { "region": "Frontier" }, "durationMinutesRange": [20, 40] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-tactical-fps",
+    "title": "Tactical FPS",
+    "genre": "tactical-fps",
+    "aliases": { "short": ["TacFPS"] },
+    "discordAppId": "700136079562375258",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "ranked",
+        "category": "endgame",
+        "label": "Ranked",
+        "detailsTemplate": "Ranked · {{map}}",
+        "stateTemplate": "{{rank}} · {{score}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "map": { "id": "map", "label": "Map", "options": ["Main Map", "Arena A", "Arena B"], "defaultValue": "Main Map" },
+          "rank": { "id": "rank", "label": "Rank", "options": ["Gold", "Platinum", "Diamond", "Master"], "defaultValue": "Diamond" },
+          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "6 - 6", "11 - 11"], "defaultValue": "0 - 0" }
+        },
+        "party": { "defaultCurrent": 2, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "unrated",
+        "category": "multiplayer",
+        "label": "Unrated",
+        "detailsTemplate": "Unrated · {{map}}",
+        "stateTemplate": "Casual 5v5",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "map": { "id": "map", "label": "Map", "options": ["Random", "Rotation"], "defaultValue": "Rotation" } },
+        "party": { "defaultCurrent": 3, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "warmup-dm",
+        "category": "farming",
+        "label": "Warmup / DM",
+        "detailsTemplate": "Warmup · Deathmatch",
+        "stateTemplate": "Aim Routine",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "custom-scrim",
+        "category": "multiplayer",
+        "label": "Custom Scrim",
+        "detailsTemplate": "Custom Scrim · {{map}}",
+        "stateTemplate": "5v5 Practice",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "LFG"],
+        "slots": { "map": { "id": "map", "label": "Map", "options": ["Scrim Map"], "defaultValue": "Scrim Map" } },
+        "party": { "defaultCurrent": 5, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "lobby",
+        "category": "social",
+        "label": "Lobby",
+        "detailsTemplate": "In Lobby · {{queue}}",
+        "stateTemplate": "Looking for Stack",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "queue": { "id": "queue", "label": "Queue", "options": ["Ranked", "Unrated"], "defaultValue": "Ranked" } },
+        "party": { "defaultCurrent": 2, "max": 5 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "ranked-climb",
+        "name": "Warmup -> Ranked",
+        "steps": [
+          { "activityId": "warmup-dm", "slotOverrides": {}, "durationMinutesRange": [8, 12] },
+          { "activityId": "ranked", "slotOverrides": { "map": "Main Map" }, "durationMinutesRange": [30, 45] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-extraction-shooter",
+    "title": "Extraction Shooter",
+    "genre": "extraction-shooter",
+    "aliases": { "short": ["Extraction"] },
+    "discordAppId": "1451409609632911453",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "high-stakes-raid",
+        "category": "endgame",
+        "label": "High-Stakes Raid",
+        "detailsTemplate": "High-Stakes Raid · {{zone}}",
+        "stateTemplate": "Full Kit · {{stake}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Flex"],
+        "slots": {
+          "zone": { "id": "zone", "label": "Zone", "options": ["Red Zone", "Labs", "Perimeter"], "defaultValue": "Red Zone" },
+          "stake": { "id": "stake", "label": "Risk", "options": ["High Risk", "Ranked+"], "defaultValue": "High Risk" }
+        },
+        "party": { "defaultCurrent": 3, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "standard-run",
+        "category": "multiplayer",
+        "label": "Standard Run",
+        "detailsTemplate": "Extraction Run · {{zone}}",
+        "stateTemplate": "Loot & Contracts",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Discovery"],
+        "slots": { "zone": { "id": "zone", "label": "Zone", "options": ["Outskirts", "Marsh"], "defaultValue": "Outskirts" } },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "pve-scav",
+        "category": "farming",
+        "label": "PvE / Scav",
+        "detailsTemplate": "Scav / PvE Run · {{zone}}",
+        "stateTemplate": "Zero-Risk Farming",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": { "zone": { "id": "zone", "label": "Zone", "options": ["Perimeter", "Bunker"], "defaultValue": "Perimeter" } },
+        "party": { "defaultCurrent": 1, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "stash-hideout",
+        "category": "social",
+        "label": "Stash / Hideout",
+        "detailsTemplate": "In Hideout · Loadout Prep",
+        "stateTemplate": "Sorting Stash & Crafting",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "raid-loop",
+        "name": "Hideout -> Raid",
+        "steps": [
+          { "activityId": "stash-hideout", "slotOverrides": {}, "durationMinutesRange": [3, 6] },
+          { "activityId": "standard-run", "slotOverrides": { "zone": "Outskirts" }, "durationMinutesRange": [18, 28] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-battle-royale",
+    "title": "Battle Royale",
+    "genre": "battle-royale",
+    "aliases": { "short": ["BR"] },
+    "discordAppId": "1402418703554842694",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "ranked-br",
+        "category": "endgame",
+        "label": "Ranked",
+        "detailsTemplate": "Ranked BR · {{squadSize}}",
+        "stateTemplate": "{{rank}} · {{alive}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "squadSize": { "id": "squadSize", "label": "Queue", "options": ["Solos", "Duos", "Trios", "Squads"], "defaultValue": "Squads" },
+          "rank": { "id": "rank", "label": "Rank", "options": ["Diamond", "Elite", "Champion", "Unreal"], "defaultValue": "Elite" },
+          "alive": { "id": "alive", "label": "Status", "options": ["Hot Drop", "Mid Game", "Endgame Zone"], "defaultValue": "Endgame Zone" }
+        },
+        "party": { "defaultCurrent": 4, "max": 4, "soloRequiredOptions": ["Solos"] },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "casual-br",
+        "category": "multiplayer",
+        "label": "Casual",
+        "detailsTemplate": "Battle Royale · {{squadSize}}",
+        "stateTemplate": "Casual Drop",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "squadSize": { "id": "squadSize", "label": "Queue", "options": ["Duos", "Squads"], "defaultValue": "Squads" } },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "respawn-blitz",
+        "category": "farming",
+        "label": "Respawn / Blitz",
+        "detailsTemplate": "Respawn Blitz · Fast Drop",
+        "stateTemplate": "Warmup & Kills",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "creative-custom",
+        "category": "social",
+        "label": "Creative / Custom",
+        "detailsTemplate": "Custom Island · {{mode}}",
+        "stateTemplate": "Community Lobby",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "LFG"],
+        "slots": { "mode": { "id": "mode", "label": "Mode", "options": ["Zone Wars", "Box Fights", "Parkour"], "defaultValue": "Zone Wars" } },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "br-grind",
+        "name": "Blitz -> Ranked BR",
+        "steps": [
+          { "activityId": "respawn-blitz", "slotOverrides": {}, "durationMinutesRange": [10, 15] },
+          { "activityId": "ranked-br", "slotOverrides": { "squadSize": "Squads" }, "durationMinutesRange": [20, 30] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-mmorpg",
+    "title": "MMORPG",
+    "genre": "mmorpg",
+    "aliases": { "short": ["MMO"] },
+    "discordAppId": "1124351909235539978",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "raid",
+        "category": "endgame",
+        "label": "Raid",
+        "detailsTemplate": "Raid Progression · {{difficulty}}",
+        "stateTemplate": "{{role}} · Boss Pulls",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "difficulty": { "id": "difficulty", "label": "Difficulty", "options": ["Normal", "Heroic", "Mythic / Savage"], "defaultValue": "Mythic / Savage" },
+          "role": { "id": "role", "label": "Role", "options": ["Tank", "Healer", "DPS"], "defaultValue": "DPS" }
+        },
+        "party": { "defaultCurrent": 8, "max": 20 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "dungeon",
+        "category": "multiplayer",
+        "label": "Mythic / Dungeon",
+        "detailsTemplate": "Dungeon Key · {{tier}}",
+        "stateTemplate": "{{role}} · Clearing",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Flex"],
+        "slots": {
+          "tier": { "id": "tier", "label": "Key", "options": ["+5", "+10", "+15"], "defaultValue": "+10" },
+          "role": { "id": "role", "label": "Role", "options": ["Tank", "Healer", "DPS"], "defaultValue": "Tank" }
+        },
+        "party": { "defaultCurrent": 5, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "pvp-gvg",
+        "category": "multiplayer",
+        "label": "PvP / GvG",
+        "detailsTemplate": "Guild War · {{bracket}}",
+        "stateTemplate": "Battleground Active",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": { "bracket": { "id": "bracket", "label": "Bracket", "options": ["Arena", "Battleground", "Siege"], "defaultValue": "Siege" } },
+        "party": { "defaultCurrent": 10, "max": 20 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "questing",
+        "category": "story",
+        "label": "Questing",
+        "detailsTemplate": "Story Campaign · {{zone}}",
+        "stateTemplate": "Leveling & Lore",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery"],
+        "slots": { "zone": { "id": "zone", "label": "Zone", "options": ["Highlands", "Capital", "Frontier"], "defaultValue": "Highlands" } },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "crafting-hub",
+        "category": "social",
+        "label": "Crafting / Hub",
+        "detailsTemplate": "City Hub · Crafting & Market",
+        "stateTemplate": "Social / AFK",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "raid-night",
+        "name": "Hub Prep -> Raid",
+        "steps": [
+          { "activityId": "crafting-hub", "slotOverrides": {}, "durationMinutesRange": [8, 12] },
+          { "activityId": "raid", "slotOverrides": { "difficulty": "Mythic / Savage" }, "durationMinutesRange": [60, 120] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-soulslike",
+    "title": "Souls-like / Action Boss",
+    "genre": "soulslike",
+    "aliases": { "short": ["Souls"] },
+    "discordAppId": "1437509662303059998",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "EAC", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "boss-prog",
+        "category": "endgame",
+        "label": "Boss Progression",
+        "detailsTemplate": "Boss Prog · {{boss}}",
+        "stateTemplate": "{{cycle}} · {{build}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Flex"],
+        "slots": {
+          "boss": { "id": "boss", "label": "Boss", "options": ["Chapter Boss", "Secret Boss", "Final Boss"], "defaultValue": "Final Boss" },
+          "cycle": { "id": "cycle", "label": "Cycle", "options": ["NG", "NG+1", "NG+7"], "defaultValue": "NG" },
+          "build": { "id": "build", "label": "Build", "options": ["Strength", "Dexterity", "Arcane"], "defaultValue": "Dexterity" }
+        },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "exploration",
+        "category": "story",
+        "label": "Exploration",
+        "detailsTemplate": "Exploring · {{zone}}",
+        "stateTemplate": "Shrine to Shrine",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery"],
+        "slots": { "zone": { "id": "zone", "label": "Area", "options": ["Catacombs", "Citadel", "Abyss"], "defaultValue": "Citadel" } },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "coop-summon",
+        "category": "multiplayer",
+        "label": "Co-op Summon",
+        "detailsTemplate": "Co-op Summon · Helping Host",
+        "stateTemplate": "Boss Assist",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "pvp-invasion",
+        "category": "multiplayer",
+        "label": "PvP / Invasion",
+        "detailsTemplate": "Colosseum / Invasions",
+        "stateTemplate": "1v1 Duels",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 1, "max": 2 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "challenge-run",
+        "category": "endgame",
+        "label": "Challenge Run",
+        "detailsTemplate": "Challenge · {{rule}}",
+        "stateTemplate": "No Summons",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": { "rule": { "id": "rule", "label": "Rule", "options": ["RL1 / SL1", "No-Hit", "Parry Only"], "defaultValue": "No-Hit" } },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "prog-session",
+        "name": "Explore -> Boss Prog",
+        "steps": [
+          { "activityId": "exploration", "slotOverrides": { "zone": "Citadel" }, "durationMinutesRange": [15, 25] },
+          { "activityId": "boss-prog", "slotOverrides": { "boss": "Chapter Boss" }, "durationMinutesRange": [25, 45] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-survival-sandbox",
+    "title": "Survival / Sandbox / Voxel",
+    "genre": "survival-sandbox",
+    "aliases": { "short": ["Sandbox"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None / Server", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "survival-world",
+        "category": "story",
+        "label": "Survival World",
+        "detailsTemplate": "Survival · {{biome}}",
+        "stateTemplate": "Day {{day}} · Gathering",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "Vibe"],
+        "slots": {
+          "biome": { "id": "biome", "label": "Biome", "options": ["Forest", "Caves", "Tundra", "Deep Sea"], "defaultValue": "Forest" },
+          "day": { "id": "day", "label": "Day", "options": ["1", "25", "100+"], "defaultValue": "25", "allowCustomInput": true }
+        },
+        "party": { "defaultCurrent": 2, "max": 16 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "hardcore",
+        "category": "endgame",
+        "label": "Hardcore",
+        "detailsTemplate": "Hardcore Permadeath",
+        "stateTemplate": "1-Life Survival",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Flex"],
+        "slots": {},
+        "party": { "defaultCurrent": 1, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "modded-smp",
+        "category": "multiplayer",
+        "label": "Modded SMP",
+        "detailsTemplate": "Modded SMP · {{pack}}",
+        "stateTemplate": "Co-op Server",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Discovery"],
+        "slots": { "pack": { "id": "pack", "label": "Modpack", "options": ["Tech & Magic", "Vanilla+"], "defaultValue": "Vanilla+" } },
+        "party": { "defaultCurrent": 4, "max": 16 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "creative-build",
+        "category": "social",
+        "label": "Creative Build",
+        "detailsTemplate": "Creative Build · Mega Base",
+        "stateTemplate": "Designing & Redstone",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 1, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "pvp-wipe",
+        "category": "multiplayer",
+        "label": "PvP Wipe",
+        "detailsTemplate": "Fresh Wipe · Raiding",
+        "stateTemplate": "Base Defense",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 16 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "smp-night",
+        "name": "Survival -> Creative",
+        "steps": [
+          { "activityId": "survival-world", "slotOverrides": { "biome": "Caves" }, "durationMinutesRange": [30, 60] },
+          { "activityId": "creative-build", "slotOverrides": {}, "durationMinutesRange": [20, 40] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-moba",
+    "title": "MOBA",
+    "genre": "moba",
+    "aliases": { "short": ["MOBA"] },
+    "discordAppId": "700136079562375258",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "ranked-moba",
+        "category": "endgame",
+        "label": "Ranked",
+        "detailsTemplate": "Ranked · {{role}}",
+        "stateTemplate": "{{hero}} · {{phase}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "role": { "id": "role", "label": "Role", "options": ["Top", "Jungle", "Mid", "Carry", "Support"], "defaultValue": "Mid" },
+          "hero": { "id": "hero", "label": "Hero", "options": ["Main Pick", "Flex Pick"], "defaultValue": "Main Pick", "allowCustomInput": true },
+          "phase": { "id": "phase", "label": "Phase", "options": ["Laning", "Mid Game", "Base Race"], "defaultValue": "Laning" }
+        },
+        "party": { "defaultCurrent": 2, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "unranked-moba",
+        "category": "multiplayer",
+        "label": "Unranked",
+        "detailsTemplate": "Normals · {{role}}",
+        "stateTemplate": "Casual 5v5",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "role": { "id": "role", "label": "Role", "options": ["Fill", "Carry", "Support"], "defaultValue": "Fill" } },
+        "party": { "defaultCurrent": 3, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "aram-brawl",
+        "category": "farming",
+        "label": "ARAM / Brawl",
+        "detailsTemplate": "ARAM · All Random",
+        "stateTemplate": "Non-Stop Teamfights",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe", "LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "tournament-clash",
+        "category": "endgame",
+        "label": "Tournament / Clash",
+        "detailsTemplate": "Tournament Bracket",
+        "stateTemplate": "5-Stack Finals",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 5, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "draft",
+        "category": "social",
+        "label": "Draft",
+        "detailsTemplate": "Champion Select · Draft",
+        "stateTemplate": "Banning & Counter-Picking",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "moba-loop",
+        "name": "Draft -> Ranked",
+        "steps": [
+          { "activityId": "draft", "slotOverrides": {}, "durationMinutesRange": [3, 5] },
+          { "activityId": "ranked-moba", "slotOverrides": { "role": "Mid" }, "durationMinutesRange": [25, 40] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-cozy-sim",
+    "title": "Cozy / Life Sim",
+    "genre": "cozy-sim",
+    "aliases": { "short": ["Cozy"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "decorating",
+        "category": "social",
+        "label": "Decorating / Building",
+        "detailsTemplate": "Decorating · {{area}}",
+        "stateTemplate": "Cozy Layout Session",
+        "statusDisplayType": 1,
+        "socialPillars": ["Vibe"],
+        "slots": { "area": { "id": "area", "label": "Space", "options": ["Cottage", "Garden", "Town Square"], "defaultValue": "Cottage" } },
+        "party": { "defaultCurrent": 1, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "farming",
+        "category": "farming",
+        "label": "Farming",
+        "detailsTemplate": "Tending Crops · {{season}}",
+        "stateTemplate": "Harvest & Watering",
+        "statusDisplayType": 1,
+        "socialPillars": ["Vibe"],
+        "slots": { "season": { "id": "season", "label": "Season", "options": ["Spring", "Summer", "Autumn", "Winter"], "defaultValue": "Spring" } },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "fishing-critters",
+        "category": "farming",
+        "label": "Fishing / Critters",
+        "detailsTemplate": "Critter & Fish Hunt",
+        "stateTemplate": "Filling the Codex",
+        "statusDisplayType": 1,
+        "socialPillars": ["Discovery", "Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "social-hub",
+        "category": "social",
+        "label": "Social Hub",
+        "detailsTemplate": "Visiting Neighbors",
+        "stateTemplate": "Hanging Out",
+        "statusDisplayType": 1,
+        "socialPillars": ["LFG", "Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "hosting",
+        "category": "multiplayer",
+        "label": "Hosting",
+        "detailsTemplate": "Open Island · Guests Welcome",
+        "stateTemplate": "Hosting Friends",
+        "statusDisplayType": 1,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "cozy-day",
+        "name": "Farming -> Decorating -> Hosting",
+        "steps": [
+          { "activityId": "farming", "slotOverrides": { "season": "Spring" }, "durationMinutesRange": [10, 20] },
+          { "activityId": "decorating", "slotOverrides": { "area": "Cottage" }, "durationMinutesRange": [20, 35] },
+          { "activityId": "hosting", "slotOverrides": {}, "durationMinutesRange": [20, 40] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-racing-sim",
+    "title": "Racing / Vehicle Sim",
+    "genre": "racing-sim",
+    "aliases": { "short": ["Racing"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "online-ranked",
+        "category": "endgame",
+        "label": "Online Ranked",
+        "detailsTemplate": "Ranked Race · {{track}}",
+        "stateTemplate": "{{car}} · Grid P{{pos}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "track": { "id": "track", "label": "Track", "options": ["Spa", "Monza", "Suzuka", "Nurburgring"], "defaultValue": "Spa", "allowCustomInput": true },
+          "car": { "id": "car", "label": "Class", "options": ["GT3", "Formula", "Hypercar"], "defaultValue": "GT3" },
+          "pos": { "id": "pos", "label": "Position", "options": ["1", "3", "8"], "defaultValue": "3", "allowCustomInput": true }
+        },
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "freeroam-meet",
+        "category": "social",
+        "label": "Freeroam / Meet",
+        "detailsTemplate": "Open Cruise · {{region}}",
+        "stateTemplate": "Car Meet & Convoy",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Vibe"],
+        "slots": { "region": { "id": "region", "label": "Region", "options": ["Highway", "Mountain Pass", "City"], "defaultValue": "Mountain Pass" } },
+        "party": { "defaultCurrent": 6, "max": 12 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "time-trial",
+        "category": "farming",
+        "label": "Time Trial / Drift",
+        "detailsTemplate": "Hotlap Session · {{track}}",
+        "stateTemplate": "Chasing PB",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": { "track": { "id": "track", "label": "Track", "options": ["Suzuka", "Touge"], "defaultValue": "Suzuka" } },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "tuning-livery",
+        "category": "social",
+        "label": "Tuning / Livery",
+        "detailsTemplate": "Garage · Setup & Livery",
+        "stateTemplate": "Dialing Telemetry",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "track-day",
+        "name": "Tuning -> Hotlap -> Ranked",
+        "steps": [
+          { "activityId": "tuning-livery", "slotOverrides": {}, "durationMinutesRange": [5, 10] },
+          { "activityId": "time-trial", "slotOverrides": { "track": "Suzuka" }, "durationMinutesRange": [10, 15] },
+          { "activityId": "online-ranked", "slotOverrides": { "track": "Spa" }, "durationMinutesRange": [20, 30] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-sports",
+    "title": "Sports",
+    "genre": "sports",
+    "aliases": { "short": ["Sports"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Anti-Cheat", "kernelLevel": true, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "ultimate-team",
+        "category": "endgame",
+        "label": "Ultimate Team / Ranked",
+        "detailsTemplate": "Ranked Division · {{div}}",
+        "stateTemplate": "Competitive Match",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": { "div": { "id": "div", "label": "Division", "options": ["Div 5", "Div 3", "Div 1", "Elite"], "defaultValue": "Div 1" } },
+        "party": { "defaultCurrent": 1, "max": 2 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "pro-clubs",
+        "category": "multiplayer",
+        "label": "Pro Clubs / Co-op",
+        "detailsTemplate": "Clubs League · {{pos}}",
+        "stateTemplate": "Full Squad Session",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "pos": { "id": "pos", "label": "Position", "options": ["ST", "CAM", "CDM", "CB", "GK"], "defaultValue": "CAM" } },
+        "party": { "defaultCurrent": 6, "max": 11 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "career-franchise",
+        "category": "story",
+        "label": "Career / Franchise",
+        "detailsTemplate": "Career Mode · Season {{yr}}",
+        "stateTemplate": "Title Push",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "Vibe"],
+        "slots": { "yr": { "id": "yr", "label": "Year", "options": ["1", "2", "5"], "defaultValue": "2" } },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "quick-match",
+        "category": "multiplayer",
+        "label": "Quick Match",
+        "detailsTemplate": "Exhibition Match",
+        "stateTemplate": "Local / Online",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "clubs-night",
+        "name": "Quick Match -> Pro Clubs",
+        "steps": [
+          { "activityId": "quick-match", "slotOverrides": {}, "durationMinutesRange": [10, 15] },
+          { "activityId": "pro-clubs", "slotOverrides": { "pos": "CAM" }, "durationMinutesRange": [30, 60] }
+        ]
+      }
+    ]
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "archetype-fighting-story",
+    "title": "Fighting & Single-Player Story",
+    "genre": "fighting-story",
+    "aliases": { "short": ["Fighter", "SinglePlayer"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "ranked-sets",
+        "category": "endgame",
+        "label": "Ranked Sets",
+        "detailsTemplate": "Ranked Sets · {{char}}",
+        "stateTemplate": "FT2 · Climbing",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": { "char": { "id": "char", "label": "Main", "options": ["Main Fighter", "Secondary"], "defaultValue": "Main Fighter", "allowCustomInput": true } },
+        "party": { "defaultCurrent": 2, "max": 2 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "training-lab",
+        "category": "farming",
+        "label": "Training Lab",
+        "detailsTemplate": "Training Mode · Frame Data",
+        "stateTemplate": "Labbing Combos",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "main-chapter",
+        "category": "story",
+        "label": "Main Chapter",
+        "detailsTemplate": "Story · {{chapter}}",
+        "stateTemplate": "Spoiler-Free Run",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Discovery"],
+        "slots": { "chapter": { "id": "chapter", "label": "Chapter", "options": ["Prologue", "Chapter 3", "Finale"], "defaultValue": "Chapter 3" } },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "completion-hunt",
+        "category": "endgame",
+        "label": "100% Hunt",
+        "detailsTemplate": "100% Completion Hunt",
+        "stateTemplate": "Side Quests & Collectibles",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Discovery"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      },
+      {
+        "id": "photo-mode",
+        "category": "social",
+        "label": "Photo Mode",
+        "detailsTemplate": "Photo Mode · Framing Shots",
+        "stateTemplate": "Scenic Session",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "default_cover" }
+      }
+    ],
+    "sessionFlows": [
+      {
+        "id": "fgc-session",
+        "name": "Lab -> Ranked Sets",
+        "steps": [
+          { "activityId": "training-lab", "slotOverrides": {}, "durationMinutesRange": [10, 15] },
+          { "activityId": "ranked-sets", "slotOverrides": {}, "durationMinutesRange": [25, 45] }
+        ]
+      }
+    ]
+  }
+]

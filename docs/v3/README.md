@@ -14,7 +14,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 - [x] **V3-01:** `01-process-watcher-and-priority-arbitrator.md` — Read-only OS watcher, 7-level arbitrator, 90s grace TTL, 15s IPC coalescer
 
 ### Milestone 2 — The 61-Game Late-2026 Content Universe
-- [ ] **V3-02:** `02-universal-archetypes-and-core-9-packs.md` — 12 Universal Genre Archetypes + 9 Core Flagship Dossiers
+- [x] **V3-02:** `02-universal-archetypes-and-core-9-packs.md` — 12 Universal Genre Archetypes + 9 Core Flagship Dossiers
 - [ ] **V3-03:** `03-expansion-packs-fps-and-coop.md` — 22 Expansion Packs (Competitive FPS + Extraction/Co-op/Party)
 - [ ] **V3-04:** `04-expansion-packs-sandbox-rpg-racing-and-index.md` — 30 Expansion Packs + Sub-15ms Alias Index + Hot-Reload + `validate:packs`
 

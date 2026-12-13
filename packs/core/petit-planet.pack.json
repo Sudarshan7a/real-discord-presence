@@ -1,0 +1,115 @@
+{
+  "packVersion": "3.0.0",
+  "gameId": "petit-planet",
+  "title": "Petit Planet",
+  "aliases": {
+    "cn": ["星布谷地"],
+    "short": ["PP"]
+  },
+  "discordAppId": "1555078804370890823",
+  "executables": ["PetitPlanet.exe"],
+  "genre": "cozy-sim",
+  "nativeRpcPolicy": {
+    "hasNativeRpc": false,
+    "defaultYieldToNative": true,
+    "missingFields": []
+  },
+  "antiCheat": {
+    "name": "None",
+    "kernelLevel": false,
+    "warnings": []
+  },
+  "primaryCluster": "E_MANUAL_FLOW",
+  "activities": [
+    {
+      "id": "galactic-bazaar",
+      "category": "multiplayer",
+      "label": "Galactic Bazaar",
+      "detailsTemplate": "Galactic Bazaar · {{activity}}",
+      "stateTemplate": "Season of Snowfall",
+      "statusDisplayType": 1,
+      "socialPillars": ["LFG", "Vibe"],
+      "slots": {
+        "activity": {
+          "id": "activity",
+          "label": "Spot",
+          "options": ["Cafe Untamed", "Beat Boogie", "Cooking Challenge", "Pitch & Profit"],
+          "defaultValue": "Cafe Untamed"
+        }
+      },
+      "party": { "defaultCurrent": 3, "max": 8 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "petit_planet_cover", "largeText": "Petit Planet v1.0 Snowfall" }
+    },
+    {
+      "id": "home-planet",
+      "category": "social",
+      "label": "Home Planet",
+      "detailsTemplate": "Home Planet · {{planet}} Terraforming",
+      "stateTemplate": "Cozy Building · Visits Open",
+      "statusDisplayType": 1,
+      "socialPillars": ["Vibe", "LFG"],
+      "slots": {
+        "planet": {
+          "id": "planet",
+          "label": "Biome",
+          "options": ["Hexia", "Taffeh"],
+          "defaultValue": "Hexia"
+        }
+      },
+      "party": { "defaultCurrent": 2, "max": 8 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "petit_planet_cover" }
+    },
+    {
+      "id": "starsea-voyage",
+      "category": "story",
+      "label": "Starsea Voyage",
+      "detailsTemplate": "Starsea Voyage · {{islet}}",
+      "stateTemplate": "Island Expedition",
+      "statusDisplayType": 1,
+      "socialPillars": ["Discovery", "Vibe"],
+      "slots": {
+        "islet": {
+          "id": "islet",
+          "label": "Islet",
+          "options": ["Snowberry Islet", "Starlight Cove", "Coral Atoll"],
+          "defaultValue": "Snowberry Islet"
+        }
+      },
+      "party": { "defaultCurrent": 1, "max": 4 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "petit_planet_cover" }
+    },
+    {
+      "id": "daily-planet-life",
+      "category": "farming",
+      "label": "Daily Planet Life",
+      "detailsTemplate": "Daily Planet Life · {{codex}}",
+      "stateTemplate": "Season of Snowfall",
+      "statusDisplayType": 1,
+      "socialPillars": ["Discovery", "Vibe"],
+      "slots": {
+        "codex": {
+          "id": "codex",
+          "label": "Codex",
+          "options": ["Fishing (139 Codex)", "Bug Catching (131 Codex)", "Cooking (166 Recipes)"],
+          "defaultValue": "Fishing (139 Codex)"
+        }
+      },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "petit_planet_cover" }
+    }
+  ],
+  "sessionFlows": [
+    {
+      "id": "snowfall-routine",
+      "name": "Daily Planet Life -> Starsea Voyage -> Galactic Bazaar",
+      "steps": [
+        { "activityId": "daily-planet-life", "slotOverrides": { "codex": "Fishing (139 Codex)" }, "durationMinutesRange": [15, 25] },
+        { "activityId": "starsea-voyage", "slotOverrides": { "islet": "Snowberry Islet" }, "durationMinutesRange": [15, 25] },
+        { "activityId": "galactic-bazaar", "slotOverrides": { "activity": "Beat Boogie" }, "durationMinutesRange": [20, 35] }
+      ]
+    }
+  ]
+}

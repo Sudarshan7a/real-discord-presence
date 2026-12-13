@@ -1,0 +1,209 @@
+{
+  "packVersion": "3.0.0",
+  "gameId": "genshin-impact",
+  "title": "Genshin Impact",
+  "aliases": {
+    "cn": ["原神"],
+    "jp": ["原神"],
+    "kr": ["원신"],
+    "short": ["Genshin", "Yuanshen", "GI"]
+  },
+  "discordAppId": "762434991303950386",
+  "executables": ["GenshinImpact.exe", "YuanShen.exe"],
+  "genre": "gacha-arpg",
+  "nativeRpcPolicy": {
+    "hasNativeRpc": false,
+    "defaultYieldToNative": true,
+    "missingFields": []
+  },
+  "antiCheat": {
+    "name": "HoYoKProtect",
+    "kernelLevel": true,
+    "warnings": ["Kernel anti-cheat: passive OCR/manual only; never read memory."]
+  },
+  "primaryCluster": "D_PASSIVE_OCR",
+  "activities": [
+    {
+      "id": "stygian-onslaught",
+      "category": "endgame",
+      "label": "Stygian Onslaught",
+      "detailsTemplate": "Stygian Onslaught · {{difficulty}}",
+      "stateTemplate": "{{boss}} · {{server}}",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex", "LFG"],
+      "slots": {
+        "difficulty": {
+          "id": "difficulty",
+          "label": "Difficulty",
+          "options": ["Normal I", "Advancing II", "Hard III", "Menacing IV", "Fearless V", "Dire VI"],
+          "defaultValue": "Menacing IV"
+        },
+        "boss": {
+          "id": "boss",
+          "label": "Boss",
+          "options": ["Wavebinder", "Emperor of Fire and Iron", "Radiant Moongecko"],
+          "defaultValue": "Wavebinder"
+        },
+        "server": {
+          "id": "server",
+          "label": "Server",
+          "options": ["Asia", "America", "Europe", "TW/HK/MO"],
+          "defaultValue": "Asia"
+        }
+      },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 4,
+        "soloRequiredOptions": ["Fearless V", "Dire VI"]
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "genshin_cover", "largeText": "Genshin Impact v7.2" }
+    },
+    {
+      "id": "imaginarium-theater",
+      "category": "endgame",
+      "label": "Imaginarium Theater",
+      "detailsTemplate": "Imaginarium Theater · {{mode}}",
+      "stateTemplate": "{{act}} · Stella Challenge",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "mode": {
+          "id": "mode",
+          "label": "Mode",
+          "options": ["Visionary 10-Act", "Lunar Mode 12-Act", "Envisaged Echoes"],
+          "defaultValue": "Lunar Mode 12-Act"
+        },
+        "act": {
+          "id": "act",
+          "label": "Act",
+          "options": ["Act 1", "Act 6", "Act 10", "Act 12"],
+          "defaultValue": "Act 12"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "genshin_cover", "largeText": "Imaginarium Theater" }
+    },
+    {
+      "id": "spiral-abyss",
+      "category": "endgame",
+      "label": "Spiral Abyss",
+      "detailsTemplate": "Spiral Abyss · {{floor}}",
+      "stateTemplate": "36-Star Clear Attempt",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "floor": {
+          "id": "floor",
+          "label": "Floor",
+          "options": ["Floor 9", "Floor 10", "Floor 11", "Floor 12"],
+          "defaultValue": "Floor 12"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "genshin_cover" }
+    },
+    {
+      "id": "valiant-chronicles",
+      "category": "endgame",
+      "label": "Valiant Chronicles",
+      "detailsTemplate": "Valiant Chronicles · {{tier}}",
+      "stateTemplate": "Medal Hunt",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "tier": {
+          "id": "tier",
+          "label": "Tier",
+          "options": ["Local Legend", "Master Duel"],
+          "defaultValue": "Local Legend"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "genshin_cover" }
+    },
+    {
+      "id": "miliastra-wonderland",
+      "category": "multiplayer",
+      "label": "Miliastra Wonderland",
+      "detailsTemplate": "Miliastra Wonderland · {{stage}}",
+      "stateTemplate": "UGC Lobby",
+      "statusDisplayType": 2,
+      "socialPillars": ["LFG", "Discovery"],
+      "slots": {
+        "stage": {
+          "id": "stage",
+          "label": "Stage",
+          "options": ["Co-op Gauntlet", "Creator Showcase", "Party Minigames"],
+          "defaultValue": "Party Minigames"
+        }
+      },
+      "party": { "defaultCurrent": 4, "max": 20 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "genshin_cover" }
+    },
+    {
+      "id": "teyvat-exploration",
+      "category": "story",
+      "label": "Teyvat Exploration",
+      "detailsTemplate": "Hour of Ruin · {{nation}}",
+      "stateTemplate": "{{zone}} · Exploring",
+      "statusDisplayType": 2,
+      "socialPillars": ["Discovery", "Vibe"],
+      "slots": {
+        "nation": {
+          "id": "nation",
+          "label": "Nation",
+          "options": ["Snezhnaya", "Nod-Krai", "Natlan", "Fontaine", "Sumeru", "Inazuma", "Liyue", "Mondstadt"],
+          "defaultValue": "Snezhnaya"
+        },
+        "zone": {
+          "id": "zone",
+          "label": "Subregion",
+          "options": ["Novokitezhgrad", "Wingspan Peak", "Wilds"],
+          "defaultValue": "Novokitezhgrad"
+        }
+      },
+      "party": { "defaultCurrent": 1, "max": 4 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "genshin_cover" }
+    },
+    {
+      "id": "genius-invokation-tcg",
+      "category": "multiplayer",
+      "label": "Genius Invokation TCG",
+      "detailsTemplate": "Genius Invokation TCG",
+      "stateTemplate": "Arena of Champions",
+      "statusDisplayType": 2,
+      "socialPillars": ["Drama"],
+      "slots": {},
+      "party": { "defaultCurrent": 1, "max": 2 },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "genshin_cover" }
+    },
+    {
+      "id": "serenitea-pot",
+      "category": "social",
+      "label": "Serenitea Pot",
+      "detailsTemplate": "Serenitea Pot · Realm Build",
+      "stateTemplate": "Teapot Visiting Open",
+      "statusDisplayType": 1,
+      "socialPillars": ["Vibe", "LFG"],
+      "slots": {},
+      "party": { "defaultCurrent": 1, "max": 4 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "genshin_cover" }
+    }
+  ],
+  "sessionFlows": [
+    {
+      "id": "endgame-reset-flow",
+      "name": "Spiral Abyss -> Stygian Onslaught -> Teyvat",
+      "steps": [
+        { "activityId": "spiral-abyss", "slotOverrides": { "floor": "Floor 12" }, "durationMinutesRange": [15, 25] },
+        { "activityId": "stygian-onslaught", "slotOverrides": { "difficulty": "Dire VI", "boss": "Wavebinder" }, "durationMinutesRange": [15, 25] },
+        { "activityId": "teyvat-exploration", "slotOverrides": { "nation": "Snezhnaya", "zone": "Novokitezhgrad" }, "durationMinutesRange": [25, 45] }
+      ]
+    }
+  ]
+}

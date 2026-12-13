@@ -1,0 +1,158 @@
+{
+  "packVersion": "3.0.0",
+  "gameId": "wuthering-waves",
+  "title": "Wuthering Waves",
+  "aliases": {
+    "cn": ["鸣潮"],
+    "jp": ["鳴潮"],
+    "kr": ["명조"],
+    "short": ["WuWa", "Mingchao"]
+  },
+  "discordAppId": "1247227126416146462",
+  "executables": ["Client-Win64-Shipping.exe"],
+  "genre": "gacha-arpg",
+  "nativeRpcPolicy": {
+    "hasNativeRpc": false,
+    "defaultYieldToNative": true,
+    "missingFields": []
+  },
+  "antiCheat": {
+    "name": "ACE (Anti-Cheat Expert)",
+    "kernelLevel": true,
+    "warnings": ["ACE kernel anti-cheat active: passive WGC/OCR and manual presets only."]
+  },
+  "primaryCluster": "D_PASSIVE_OCR",
+  "activities": [
+    {
+      "id": "endstate-matrix",
+      "category": "endgame",
+      "label": "Endstate Matrix",
+      "detailsTemplate": "Endstate Matrix · {{mode}}",
+      "stateTemplate": "{{server}} · High Score Push",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "mode": {
+          "id": "mode",
+          "label": "Submode",
+          "options": ["Stability Accords", "Singularity Expansion"],
+          "defaultValue": "Singularity Expansion"
+        },
+        "server": {
+          "id": "server",
+          "label": "Server",
+          "options": ["SEA", "Asia", "America", "Europe"],
+          "defaultValue": "SEA"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "wuwa_cover", "largeText": "Wuthering Waves v4.0" }
+    },
+    {
+      "id": "tower-of-adversity",
+      "category": "endgame",
+      "label": "Tower of Adversity",
+      "detailsTemplate": "Tower of Adversity · {{zone}}",
+      "stateTemplate": "36 Crests Push",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "zone": {
+          "id": "zone",
+          "label": "Tower",
+          "options": ["Hazard Tower", "Echoing Tower", "Resonant Tower"],
+          "defaultValue": "Hazard Tower"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "wuwa_cover" }
+    },
+    {
+      "id": "whimpering-wastes",
+      "category": "endgame",
+      "label": "Whimpering Wastes",
+      "detailsTemplate": "Whimpering Wastes · {{stage}}",
+      "stateTemplate": "Wave Clear",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex"],
+      "slots": {
+        "stage": {
+          "id": "stage",
+          "label": "Stage",
+          "options": ["Respawning Waters: Torrents", "Chasm Floors"],
+          "defaultValue": "Respawning Waters: Torrents"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "wuwa_cover" }
+    },
+    {
+      "id": "tactical-hologram",
+      "category": "endgame",
+      "label": "Tactical Hologram",
+      "detailsTemplate": "Tactical Hologram · {{system}}",
+      "stateTemplate": "Difficulty VI · No-Hit",
+      "statusDisplayType": 2,
+      "socialPillars": ["Flex", "Drama"],
+      "slots": {
+        "system": {
+          "id": "system",
+          "label": "System",
+          "options": ["Phantom Pain", "Synchronization", "Overclock", "Resonance"],
+          "defaultValue": "Synchronization"
+        }
+      },
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "wuwa_cover" }
+    },
+    {
+      "id": "thousand-gateways",
+      "category": "farming",
+      "label": "Thousand Gateways",
+      "detailsTemplate": "Fantasies of the Thousand Gateways",
+      "stateTemplate": "Weekly Metaphor Run",
+      "statusDisplayType": 2,
+      "socialPillars": ["Discovery", "Vibe"],
+      "slots": {},
+      "timestampPolicy": "activity",
+      "assets": { "largeImage": "wuwa_cover" }
+    },
+    {
+      "id": "solaris-exploration",
+      "category": "story",
+      "label": "Solaris-3 Exploration",
+      "detailsTemplate": "{{region}} · {{rig}}",
+      "stateTemplate": "Echo Farming & Exploration",
+      "statusDisplayType": 2,
+      "socialPillars": ["Discovery", "LFG"],
+      "slots": {
+        "region": {
+          "id": "region",
+          "label": "Region",
+          "options": ["New Federation", "Rinascita", "Huanglong"],
+          "defaultValue": "New Federation"
+        },
+        "rig": {
+          "id": "rig",
+          "label": "Mode",
+          "options": ["Strider Mechsuit", "On Foot"],
+          "defaultValue": "Strider Mechsuit"
+        }
+      },
+      "party": { "defaultCurrent": 1, "max": 3 },
+      "timestampPolicy": "session",
+      "assets": { "largeImage": "wuwa_cover" }
+    }
+  ],
+  "sessionFlows": [
+    {
+      "id": "wuwa-endgame",
+      "name": "Tower -> Endstate Matrix -> New Federation",
+      "steps": [
+        { "activityId": "tower-of-adversity", "slotOverrides": { "zone": "Hazard Tower" }, "durationMinutesRange": [15, 20] },
+        { "activityId": "endstate-matrix", "slotOverrides": { "mode": "Singularity Expansion" }, "durationMinutesRange": [15, 25] },
+        { "activityId": "solaris-exploration", "slotOverrides": { "region": "New Federation", "rig": "Strider Mechsuit" }, "durationMinutesRange": [25, 45] }
+      ]
+    }
+  ]
+}
