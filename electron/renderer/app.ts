@@ -8,6 +8,7 @@ import { mountEditGameModal } from './components/edit-game-modal';
 import { mountEditor } from './components/editor';
 import { mountLiveDetectionBar } from './components/live-detection-bar';
 import { mountMiniModeView } from './components/mini-mode-view';
+import { mountRoiCalibrationStudio } from './components/roi-calibration-studio';
 import { mountSessionFlowTimeline } from './components/session-flow-timeline';
 import { mountSettingsPanel } from './components/settings-panel';
 import { mountSidebar } from './components/sidebar';
@@ -29,6 +30,7 @@ async function bootstrap(): Promise<void> {
   mountDualLibraryView(store);
   mountActivityStageComposer(store);
   mountSessionFlowTimeline(store);
+  mountRoiCalibrationStudio(store);
   mountEditor(store, { onOpenEditModal: editModal.open });
   mountDualLivePreview(store);
   mountSettingsPanel(store);

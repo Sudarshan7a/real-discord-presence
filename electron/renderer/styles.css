@@ -1922,3 +1922,55 @@ details[open] > .collapsible-summary::after {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* V3: ROI CALIBRATION STUDIO */
+.roi-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roi-studio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roi-dx11-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(240, 178, 50, 0.35);
+  background: var(--status-warn-soft);
+  color: var(--status-warn);
+  font-size: 11.5px;
+}
+
+.roi-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.roi-canvas {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  cursor: crosshair;
+  background: var(--bg-input);
+}
+
+.roi-installed {
+  color: var(--status-live);
+  border-color: rgba(35, 165, 90, 0.3);
+}
+
+.roi-missing {
+  color: var(--text-secondary);
+}

@@ -1,8 +1,11 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { composeActivity } from '../../src/core/activity-composer';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PackRegistry } from '../../src/core/pack-registry';
 import type { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import type { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import type { LibraryStore } from '../../src/games/library-store';
 import type { ActivityPreset, SavedGame } from '../../src/shared/types';
@@ -14,6 +17,7 @@ export interface V3IpcDependencies {
   catalog: DiscordGameCatalog;
   packRegistry: PackRegistry;
   arbitrator: PriorityArbitrator;
+  visionSupervisor: VisionSupervisor;
   logger: StructuredLogger;
   notifyGamesUpdated: () => void;
 }
@@ -60,7 +64,7 @@ function packToSavedGame(
 }
 
 export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
-  const { store, catalog, packRegistry, arbitrator, logger, notifyGamesUpdated } = deps;
+  const { store, catalog, packRegistry, arbitrator, visionSupervisor, logger, notifyGamesUpdated } = deps;
 
   handleIpc('packs:list', () => packRegistry.listAllPacks().map((r) => r.pack));
   handleIpc('packs:archetypes', () => packRegistry.listArchetypes());
@@ -117,6 +121,27 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
   handleIpc('arbitrator:applySuggestion', () => arbitrator.applyPendingSuggestion());
   handleIpc('window:setMiniMode', (_e, enabled) => setMiniMode(enabled));
   handleIpc('window:setAlwaysOnTop', (_e, alwaysOnTop) => setWindowAlwaysOnTop(alwaysOnTop));
+
+  handleIpc('vision:getStatus', () => visionSupervisor.getStatus());
+  handleIpc('vision:grabFrame', async (_e, hwndTitleHint) => {
+    const tmpFile = path.join(os.tmpdir(), `presence-roi-${Date.now()}.png`);
+    const res = await visionSupervisor.grabFrame(hwndTitleHint, tmpFile);
+    if (!res.ok) return { ok: false, error: res.error };
+    try {
+      const b64 = fs.readFileSync(tmpFile).toString('base64');
+      fs.unlinkSync(tmpFile);
+      return { ok: true, dataUrl: `data:image/png;base64,${b64}`, width: res.width, height: res.height };
+    } catch {
+      return { ok: false, error: 'Failed to read captured calibration frame' };
+    }
+  });
+  handleIpc('vision:saveRoiRule', (_e, gameId, rule) => {
+    const resolved = packRegistry.resolveByGameId(gameId);
+    if (!resolved) throw new Error(`Unknown pack for ROI rule: ${gameId}`);
+    const out = visionSupervisor.saveRoiRuleOverride(resolved.pack, rule);
+    packRegistry.reloadFromDisk();
+    return out;
+  });
 }
 
 export function resolvePacksRoot(appPath: string, isPackaged: boolean, resourcesPath: string): string {

@@ -93,6 +93,10 @@ const api = {
   applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
   setMiniMode: (enabled: boolean) => invokeIpc('window:setMiniMode', enabled),
   setAlwaysOnTop: (alwaysOnTop: boolean) => invokeIpc('window:setAlwaysOnTop', alwaysOnTop),
+  getVisionStatus: () => invokeIpc('vision:getStatus'),
+  grabVisionFrame: (hwndTitleHint?: string) => invokeIpc('vision:grabFrame', hwndTitleHint),
+  saveRoiRule: (gameId: string, rule: IpcInvokeMap['vision:saveRoiRule']['args'][1]) =>
+    invokeIpc('vision:saveRoiRule', gameId, rule),
 
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>

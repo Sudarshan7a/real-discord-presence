@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "3.0.0",
+  "games": {
+    "genshin-impact": [
+      {
+        "id": "genshin-stygian-banner",
+        "targetActivityId": "stygian-onslaught",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.32, "y": 0.04, "w": 0.36, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Stygian Onslaught", "Dire VI", "Menacing V"],
+          "zh": ["幽境危战", "绝境"]
+        },
+        "slotExtractors": { "difficulty": "Dire VI" }
+      },
+      {
+        "id": "genshin-abyss-floor",
+        "targetActivityId": "spiral-abyss",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.34, "y": 0.05, "w": 0.32, "h": 0.08 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Spiral Abyss", "Floor 12", "Chamber"],
+          "zh": ["深境螺旋"]
+        },
+        "slotExtractors": { "floor": "Floor 12-3" }
+      }
+    ],
+    "wuthering-waves": [
+      {
+        "id": "wuwa-toa-banner",
+        "targetActivityId": "tower-of-adversity",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.30, "y": 0.05, "w": 0.40, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Tower of Adversity", "Hazard Zone", "Overdrive"],
+          "zh": ["逆境深塔"]
+        }
+      }
+    ],
+    "where-winds-meet": [
+      {
+        "id": "wwm-realm-header",
+        "targetActivityId": "heros-realm",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.33, "y": 0.04, "w": 0.34, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Hero's Realm", "Sword Trial", "Abyss"],
+          "zh": ["侠境", "试剑"]
+        }
+      }
+    ],
+    "zenless-zone-zero": [
+      {
+        "id": "zzz-shiyu-header",
+        "targetActivityId": "shiyu-defense",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.30, "y": 0.05, "w": 0.40, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Shiyu Defense", "Deadly Assault", "Lost Void"],
+          "zh": ["式舆防卫战", "危局强袭战"]
+        }
+      }
+    ],
+    "fortnite": [
+      {
+        "id": "fn-top-right-alive",
+        "targetActivityId": "infinite-br",
+        "layoutAnchor": "screen-edge",
+        "rectNormalized": { "x": 0.80, "y": 0.14, "w": 0.18, "h": 0.07 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Alive", "Reload", "Victory Royale", "Zero Build"]
+        }
+      }
+    ],
+    "marathon": [
+      {
+        "id": "marathon-zone-banner",
+        "targetActivityId": "ranked-extraction",
+        "layoutAnchor": "screen-edge",
+        "rectNormalized": { "x": 0.03, "y": 0.04, "w": 0.28, "h": 0.08 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Tau Ceti", "Cryo Archive", "Perimeter", "Dire Marsh"]
+        }
+      }
+    ],
+    "stalzone": [
+      {
+        "id": "stalzone-zone-hud",
+        "targetActivityId": "north-extraction",
+        "layoutAnchor": "screen-edge",
+        "rectNormalized": { "x": 0.02, "y": 0.03, "w": 0.26, "h": 0.08 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Subdivision", "Lyubech", "Red Forest", "Hideout"]
+        }
+      }
+    ],
+    "valorant": [
+      {
+        "id": "val-scoreboard-queue",
+        "targetActivityId": "competitive",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.03, "y": 0.03, "w": 0.24, "h": 0.07 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["COMPETITIVE", "PREMIER", "SKIRMISH", "SWIFTPLAY"]
+        }
+      }
+    ],
+    "overwatch": [
+      {
+        "id": "ow-queue-banner",
+        "targetActivityId": "competitive-5v5",
+        "layoutAnchor": "screen-edge",
+        "rectNormalized": { "x": 0.35, "y": 0.02, "w": 0.30, "h": 0.08 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["COMPETITIVE", "STADIUM", "QUICK PLAY"]
+        }
+      }
+    ],
+    "helldivers-2": [
+      {
+        "id": "hd2-mission-planet",
+        "targetActivityId": "super-helldive",
+        "layoutAnchor": "screen-edge",
+        "rectNormalized": { "x": 0.65, "y": 0.03, "w": 0.32, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["SUPER HELLDIVE", "IMPOSSIBLE", "MAJOR ORDER"]
+        }
+      }
+    ],
+    "deadlock": [
+      {
+        "id": "deadlock-tab-header",
+        "targetActivityId": "ranked-s2",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.36, "y": 0.03, "w": 0.28, "h": 0.07 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["RANKED", "STANDARD", "STREET BRAWL"]
+        }
+      }
+    ],
+    "honkai-star-rail": [
+      {
+        "id": "hsr-endgame-banner",
+        "targetActivityId": "endgame-cycle",
+        "layoutAnchor": "virtual-16x9",
+        "rectNormalized": { "x": 0.30, "y": 0.05, "w": 0.40, "h": 0.09 },
+        "maxHammingDistance": 2,
+        "ocrLocalePatterns": {
+          "en": ["Memory of Chaos", "Pure Fiction", "Apocalyptic Shadow"],
+          "zh": ["混沌回忆", "虚构叙事", "末日幻影"]
+        }
+      }
+    ]
+  }
+}

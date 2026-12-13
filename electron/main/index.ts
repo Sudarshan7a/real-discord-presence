@@ -4,6 +4,7 @@ import { StructuredLogger } from '../../src/core/logger';
 import { PackRegistry } from '../../src/core/pack-registry';
 import { PresenceManager } from '../../src/core/presence-manager';
 import { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
@@ -88,6 +89,15 @@ if (gotLock) {
       onChange: (snap) => sendToRenderer('arbitrator:changed', snap),
     });
 
+    const sidecarExePath = app.isPackaged
+      ? path.join(process.resourcesPath, 'sidecar', 'presence-vision-sidecar.exe')
+      : path.join(app.getAppPath(), 'sidecar', 'presence-vision-sidecar', 'target', 'release', 'presence-vision-sidecar.exe');
+    const visionSupervisor = new VisionSupervisor({
+      sidecarPath: sidecarExePath,
+      userPacksDir: path.join(userDataDir, 'packs'),
+      arbitrator,
+    });
+
     trayController = new TrayController({
       store,
       presence,
@@ -123,6 +133,7 @@ if (gotLock) {
       catalog,
       packRegistry,
       arbitrator,
+      visionSupervisor,
       logger,
       notifyGamesUpdated,
     });

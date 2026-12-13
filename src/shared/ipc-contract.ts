@@ -1,5 +1,6 @@
 import type { ArbitratorSnapshot } from '../core/priority-arbitrator';
-import type { GameActivityPack } from './pack-schema';
+import type { VisionSidecarStatus } from '../detectors/cluster-d/vision-supervisor';
+import type { GameActivityPack, VisualRoiRule } from './pack-schema';
 import type {
   ActivityPreset,
   ActivityType,
@@ -112,6 +113,16 @@ export interface IpcInvokeMap {
     } | null;
   };
   'packs:selectIntoLibrary': { args: [gameId: string]; result: SavedGame };
+
+  'vision:getStatus': { args: []; result: VisionSidecarStatus };
+  'vision:grabFrame': {
+    args: [hwndTitleHint?: string];
+    result: { ok: boolean; dataUrl?: string; width?: number; height?: number; error?: string };
+  };
+  'vision:saveRoiRule': {
+    args: [gameId: string, rule: VisualRoiRule];
+    result: { savedPath: string; rule: VisualRoiRule };
+  };
 }
 
 export interface IpcEventMap {

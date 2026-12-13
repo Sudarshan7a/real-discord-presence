@@ -1,4 +1,5 @@
 import type { ArbitratorSnapshot } from '../../src/core/priority-arbitrator';
+import type { VisionSidecarStatus } from '../../src/detectors/cluster-d/vision-supervisor';
 import type { IpcInvokeMap } from '../../src/shared/ipc-contract';
 import type {
   ComposableActivityTemplate,
@@ -6,6 +7,7 @@ import type {
   GameActivityPack,
   ModifierSlot,
   SocialValuePillar,
+  VisualRoiRule,
 } from '../../src/shared/pack-schema';
 import type {
   ActivityPreset,
@@ -55,6 +57,8 @@ export type {
   TimerMode,
   TurnOnOptions,
   UpdateActivityOptions,
+  VisionSidecarStatus,
+  VisualRoiRule,
 };
 
 export interface PresenceApi {
@@ -109,6 +113,15 @@ export interface PresenceApi {
   applyArbitratorSuggestion(): Promise<ArbitratorSnapshot>;
   setMiniMode(enabled: boolean): Promise<{ miniMode: boolean }>;
   setAlwaysOnTop(alwaysOnTop: boolean): Promise<{ alwaysOnTop: boolean }>;
+  getVisionStatus(): Promise<VisionSidecarStatus>;
+  grabVisionFrame(hwndTitleHint?: string): Promise<{
+    ok: boolean;
+    dataUrl?: string;
+    width?: number;
+    height?: number;
+    error?: string;
+  }>;
+  saveRoiRule(gameId: string, rule: VisualRoiRule): Promise<{ savedPath: string; rule: VisualRoiRule }>;
   onSessionChange(cb: (snapshot: SessionSnapshot) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
   onArbitratorChange(cb: (snapshot: ArbitratorSnapshot) => void): () => void;
