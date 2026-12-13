@@ -122,6 +122,14 @@ export interface PresenceApi {
     error?: string;
   }>;
   saveRoiRule(gameId: string, rule: VisualRoiRule): Promise<{ savedPath: string; rule: VisualRoiRule }>;
+  installValveGsi(game: 'cs2' | 'dota2'): Promise<{ installed: boolean; path?: string; error?: string }>;
+  checkForzaLoopback(): Promise<{ exempt: boolean; command: string; details: string }>;
+  checkElevationParity(): Promise<{
+    mismatch: boolean;
+    appElevated: boolean;
+    discordElevated: boolean;
+    summary: string;
+  }>;
   onSessionChange(cb: (snapshot: SessionSnapshot) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
   onArbitratorChange(cb: (snapshot: ArbitratorSnapshot) => void): () => void;

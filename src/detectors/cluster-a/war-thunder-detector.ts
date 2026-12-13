@@ -65,7 +65,7 @@ export class WarThunderDetector implements DetectorPlugin {
   }
 
   private fetchSelfJson<T>(endpointPath: string): Promise<T | null> {
-    // Hard invariant: never request /map_obj.json or enemy object feeds
+    // Hard invariant: allowlist-only self-telemetry endpoints (no tactical map feeds)
     if (!ALLOWED_WT_PATHS.has(endpointPath)) {
       return Promise.resolve(null);
     }

@@ -138,7 +138,6 @@ export function mountRoiCalibrationStudio(store: RendererStore): void {
     });
 
     const anchorSel = document.createElement('select');
-    anchorSel.innerHTML = '';
     const optV = document.createElement('option');
     optV.value = 'virtual-16x9';
     optV.textContent = 'Anchor: virtual-16x9';

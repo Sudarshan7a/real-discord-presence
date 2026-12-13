@@ -1974,3 +1974,39 @@ details[open] > .collapsible-summary::after {
 .roi-missing {
   color: var(--text-secondary);
 }
+
+/* V3: SETUP WIZARDS PANEL */
+.wizard-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+}
+
+.wizard-card.wizard-warn {
+  border-color: rgba(240, 178, 50, 0.45);
+  background: var(--status-warn-soft);
+}
+
+.wizard-head,
+.wizard-cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wizard-code {
+  font-size: 10.5px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}

@@ -123,6 +123,19 @@ export interface IpcInvokeMap {
     args: [gameId: string, rule: VisualRoiRule];
     result: { savedPath: string; rule: VisualRoiRule };
   };
+
+  'wizards:installValveGsi': {
+    args: [game: 'cs2' | 'dota2'];
+    result: { installed: boolean; path?: string; error?: string };
+  };
+  'wizards:checkForzaLoopback': {
+    args: [];
+    result: { exempt: boolean; command: string; details: string };
+  };
+  'wizards:checkElevationParity': {
+    args: [];
+    result: { mismatch: boolean; appElevated: boolean; discordElevated: boolean; summary: string };
+  };
 }
 
 export interface IpcEventMap {

@@ -11,6 +11,7 @@ import { mountMiniModeView } from './components/mini-mode-view';
 import { mountRoiCalibrationStudio } from './components/roi-calibration-studio';
 import { mountSessionFlowTimeline } from './components/session-flow-timeline';
 import { mountSettingsPanel } from './components/settings-panel';
+import { mountSetupWizardsPanel } from './components/setup-wizards-panel';
 import { mountSidebar } from './components/sidebar';
 import { RendererStore } from './state/store';
 
@@ -34,6 +35,7 @@ async function bootstrap(): Promise<void> {
   mountEditor(store, { onOpenEditModal: editModal.open });
   mountDualLivePreview(store);
   mountSettingsPanel(store);
+  mountSetupWizardsPanel(store);
   mountDiagnosticsDrawer(store);
 
   window.presenceApi.onSessionChange((snap) => {

@@ -6,7 +6,7 @@ interface IndexedPackEntry {
   titleLower: string;
   gameIdLower: string;
   aliasesLower: string[];
-  executablesLower: string[];
+  haystack: string;
 }
 
 export class PackSearchIndex {
@@ -43,7 +43,8 @@ export class PackSearchIndex {
       for (const a of aliasesLower) addExact(a);
       for (const exe of executablesLower) addExact(exe);
 
-      return { resolved, titleLower, gameIdLower, aliasesLower, executablesLower };
+      const haystack = [titleLower, gameIdLower, ...aliasesLower, ...executablesLower].join('\0');
+      return { resolved, titleLower, gameIdLower, aliasesLower, haystack };
     });
   }
 
@@ -72,7 +73,8 @@ export class PackSearchIndex {
 
     for (let i = 0; i < this.entries.length; i++) {
       const entry = this.entries[i]!;
-      const { resolved, titleLower, gameIdLower, aliasesLower, executablesLower } = entry;
+      const { resolved, titleLower, gameIdLower, aliasesLower, haystack } = entry;
+      if (!haystack.includes(q)) continue;
 
       if (titleLower.startsWith(q) || gameIdLower.startsWith(q)) {
         pushUnique(prefix, resolved);
@@ -88,30 +90,9 @@ export class PackSearchIndex {
       }
       if (matchedPrefixAlias) {
         pushUnique(prefix, resolved);
-        continue;
-      }
-
-      if (titleLower.includes(q) || gameIdLower.includes(q)) {
+      } else {
         pushUnique(includes, resolved);
-        continue;
       }
-
-      let matchedInc = false;
-      for (let j = 0; j < aliasesLower.length; j++) {
-        if (aliasesLower[j]!.includes(q)) {
-          matchedInc = true;
-          break;
-        }
-      }
-      if (!matchedInc) {
-        for (let k = 0; k < executablesLower.length; k++) {
-          if (executablesLower[k]!.includes(q)) {
-            matchedInc = true;
-            break;
-          }
-        }
-      }
-      if (matchedInc) pushUnique(includes, resolved);
     }
 
     return [...exact, ...prefix, ...includes].slice(0, limit);

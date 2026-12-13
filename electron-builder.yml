@@ -7,6 +7,16 @@ files:
   - "!dist/**/*.map"
   - assets/**/*
   - package.json
+extraResources:
+  - from: packs
+    to: packs
+    filter:
+      - "**/*"
+  - from: sidecar/bin
+    to: sidecar
+    filter:
+      - "*.exe"
+afterPack: scripts/sign-release.mjs
 win:
   icon: assets/icon.png
   signAndEditExecutable: false

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { BrowserWindow } from 'electron';
 import { composeActivity } from '../../src/core/activity-composer';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PackRegistry } from '../../src/core/pack-registry';
@@ -11,6 +12,11 @@ import type { LibraryStore } from '../../src/games/library-store';
 import type { ActivityPreset, SavedGame } from '../../src/shared/types';
 import { handleIpc } from './ipc-handlers';
 import { setMiniMode, setWindowAlwaysOnTop } from './window';
+import {
+  checkAdminElevationParity,
+  checkForzaUwpLoopback,
+  installValveGsiConfig,
+} from './wizards-service';
 
 export interface V3IpcDependencies {
   store: LibraryStore;
@@ -19,6 +25,7 @@ export interface V3IpcDependencies {
   arbitrator: PriorityArbitrator;
   visionSupervisor: VisionSupervisor;
   logger: StructuredLogger;
+  getMainWindow: () => BrowserWindow | null;
   notifyGamesUpdated: () => void;
 }
 
@@ -64,7 +71,7 @@ function packToSavedGame(
 }
 
 export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
-  const { store, catalog, packRegistry, arbitrator, visionSupervisor, logger, notifyGamesUpdated } = deps;
+  const { store, catalog, packRegistry, arbitrator, visionSupervisor, logger, getMainWindow, notifyGamesUpdated } = deps;
 
   handleIpc('packs:list', () => packRegistry.listAllPacks().map((r) => r.pack));
   handleIpc('packs:archetypes', () => packRegistry.listArchetypes());
@@ -141,6 +148,14 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     const out = visionSupervisor.saveRoiRuleOverride(resolved.pack, rule);
     packRegistry.reloadFromDisk();
     return out;
+  });
+
+  handleIpc('wizards:installValveGsi', (_e, game) => installValveGsiConfig(getMainWindow(), game));
+  handleIpc('wizards:checkForzaLoopback', () => checkForzaUwpLoopback());
+  handleIpc('wizards:checkElevationParity', async () => {
+    const res = await checkAdminElevationParity();
+    arbitrator.setElevationMismatch(res.mismatch);
+    return res;
   });
 }
 

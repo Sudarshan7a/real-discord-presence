@@ -97,6 +97,9 @@ const api = {
   grabVisionFrame: (hwndTitleHint?: string) => invokeIpc('vision:grabFrame', hwndTitleHint),
   saveRoiRule: (gameId: string, rule: IpcInvokeMap['vision:saveRoiRule']['args'][1]) =>
     invokeIpc('vision:saveRoiRule', gameId, rule),
+  installValveGsi: (game: 'cs2' | 'dota2') => invokeIpc('wizards:installValveGsi', game),
+  checkForzaLoopback: () => invokeIpc('wizards:checkForzaLoopback'),
+  checkElevationParity: () => invokeIpc('wizards:checkElevationParity'),
 
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>

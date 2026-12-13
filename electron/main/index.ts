@@ -135,6 +135,7 @@ if (gotLock) {
       arbitrator,
       visionSupervisor,
       logger,
+      getMainWindow,
       notifyGamesUpdated,
     });
 
