@@ -1670,3 +1670,105 @@ details[open] > .collapsible-summary::after {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* V3: VISUAL SESSION FLOW TIMELINE */
+.flow-timeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow-header-actions,
+.flow-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flow-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flow-step-chain {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.flow-step-card {
+  min-width: 168px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: grab;
+}
+
+.flow-step-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.flow-step-card.dragging {
+  opacity: 0.5;
+}
+
+.flow-step-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flow-step-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flow-step-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.flow-range-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flow-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flow-progress-track {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 250ms ease;
+}

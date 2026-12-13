@@ -1,11 +1,12 @@
 import { mountActivityStageComposer } from './components/activity-stage-composer';
 import { mountAddGameModal } from './components/add-game-modal';
-import { mountCommandPalette } from './components/command-palette';
+import { mountCommandPaletteV2 } from './components/command-palette-v2';
 import { mountDiagnosticsDrawer } from './components/diagnostics-drawer';
 import { mountDualLibraryView } from './components/dual-library-view';
 import { mountDualLivePreview } from './components/dual-live-preview';
 import { mountEditGameModal } from './components/edit-game-modal';
 import { mountEditor } from './components/editor';
+import { mountSessionFlowTimeline } from './components/session-flow-timeline';
 import { mountSettingsPanel } from './components/settings-panel';
 import { mountSidebar } from './components/sidebar';
 import { RendererStore } from './state/store';
@@ -15,7 +16,7 @@ async function bootstrap(): Promise<void> {
 
   const addModal = mountAddGameModal(store);
   const editModal = mountEditGameModal(store);
-  const palette = mountCommandPalette(store, { onOpenAddModal: addModal.open });
+  const palette = mountCommandPaletteV2(store, { onOpenAddModal: addModal.open });
 
   mountSidebar(store, {
     onOpenAddModal: addModal.open,
@@ -23,6 +24,7 @@ async function bootstrap(): Promise<void> {
   });
   mountDualLibraryView(store);
   mountActivityStageComposer(store);
+  mountSessionFlowTimeline(store);
   mountEditor(store, { onOpenEditModal: editModal.open });
   mountDualLivePreview(store);
   mountSettingsPanel(store);

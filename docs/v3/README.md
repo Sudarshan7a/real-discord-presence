@@ -25,7 +25,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 
 ### Milestone 4 — High-Craft Animated UI, Flows, & Companion Mini-Mode
 - [x] **V3-08:** `08-ui-activity-stage-composer-and-grid.md` — Activity Stage Composer, Dual Library View, Dual Live Preview
-- [ ] **V3-09:** `09-ui-session-flow-timeline-and-command-palette.md` — Visual Session Flow Timeline (jitter & auto-step) + Command Palette v2
+- [x] **V3-09:** `09-ui-session-flow-timeline-and-command-palette.md` — Visual Session Flow Timeline (jitter & auto-step) + Command Palette v2
 - [ ] **V3-10:** `10-ui-live-detection-hud-and-mini-mode.md` — Live Detection Control Bar, Manual Lock Toast, Companion Mini-Mode (`360x210`)
 
 ### Milestone 5 — Optional Rust Vision Sidecar, Calibration Studio, & Release
