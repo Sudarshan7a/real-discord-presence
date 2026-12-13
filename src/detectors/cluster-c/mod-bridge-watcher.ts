@@ -36,7 +36,7 @@ export interface ModBridgeWatcherOptions {
 
 export function resolveDefaultBridgesDir(): string {
   const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
-  return path.join(appData, 'real-discord-presence', 'bridges');
+  return path.join(appData, 'game-presence-emulator', 'bridges');
 }
 
 function delay(ms: number): Promise<void> {

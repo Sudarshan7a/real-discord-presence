@@ -66,6 +66,14 @@ export function mountActivityStageComposer(store: RendererStore): void {
       partyMax: party ? party[1] : store.draft.partyMax,
       timerMode: act.timestampPolicy === 'countdown' ? 'countdown' : store.draft.timerMode === 'none' ? 'elapsed' : store.draft.timerMode,
     });
+    if (store.session?.status === 'active') {
+      const snap = await window.presenceApi.setManualActivity(
+        act.id,
+        res.resolvedSlots,
+        store.arbitrator?.manualLocked ?? false
+      );
+      store.setArbitrator(snap);
+    }
     store.emit('composer');
   }
 

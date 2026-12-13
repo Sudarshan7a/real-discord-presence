@@ -1,6 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { HardenedDiscordIpc, type DiscordIpcOptions } from '../discord/ipc-client';
 import type { LibraryStore } from '../games/library-store';
+import type { StructuredLogger } from './logger';
 import { DiscordIpcError } from '../shared/errors';
 import type {
   DiagnosticEvent,
@@ -26,12 +27,14 @@ export interface PresenceManagerOptions {
   ipc?: HardenedDiscordIpc;
   ipcOptions?: DiscordIpcOptions;
   conflictWatcher?: ConflictWatcher;
+  logger?: StructuredLogger;
   now?: () => number;
 }
 
 export class PresenceManager extends EventEmitter {
   private readonly ipc: HardenedDiscordIpc;
   private readonly conflictWatcher: ConflictWatcher;
+  private readonly logger?: StructuredLogger;
   private readonly nowFn: () => number;
   private activeGame: SavedGame | null = null;
   private lastPushAt = 0;
@@ -71,6 +74,7 @@ export class PresenceManager extends EventEmitter {
     super();
     this.ipc = options.ipc ?? new HardenedDiscordIpc(options.ipcOptions);
     this.conflictWatcher = options.conflictWatcher ?? new ConflictWatcher();
+    this.logger = options.logger;
     this.nowFn = options.now ?? (() => Date.now());
 
     this.ipc.on('disconnected', () => {
@@ -517,7 +521,16 @@ export class PresenceManager extends EventEmitter {
       this.snapshot.errorCode = undefined;
       this.snapshot.errorMessage = undefined;
 
-      this.log('info', `SET_ACTIVITY ACK (${ackMs}ms) on discord-ipc-${info.pipeIndex}`);
+      this.log('info', `SET_ACTIVITY ACK (${ackMs}ms) on discord-ipc-${info.pipeIndex}`, {
+        gameId: game.id,
+        clientId: game.clientId,
+        pipeIndex: info.pipeIndex,
+        ackMs,
+        discordUser: info.username,
+        details: payload.details,
+        state: payload.state,
+        statusDisplayType: payload.status_display_type,
+      });
       this.emitChange();
     } catch (err) {
       if (this.isPausedOrStale(gen)) return;
@@ -525,12 +538,16 @@ export class PresenceManager extends EventEmitter {
       const ipcErr = err instanceof DiscordIpcError ? err : null;
       this.snapshot.errorCode = ipcErr?.code ?? 'UNKNOWN';
       this.snapshot.errorMessage = err instanceof Error ? err.message : 'Failed to update Discord.';
-      this.log('error', `[${this.snapshot.errorCode}] ${this.snapshot.errorMessage}`);
+      this.log('error', `[${this.snapshot.errorCode}] ${this.snapshot.errorMessage}`, {
+        gameId: game.id,
+        clientId: game.clientId,
+      });
 
       if (
         ipcErr?.code === 'ADMIN_PERMISSION_MISMATCH' ||
         ipcErr?.code === 'INVALID_CLIENT_ID' ||
-        ipcErr?.code === 'MISSING_CLIENT_ID'
+        ipcErr?.code === 'MISSING_CLIENT_ID' ||
+        ipcErr?.code === 'RPC_REJECTED'
       ) {
         this.snapshot.status = 'error';
       } else {
@@ -654,11 +671,12 @@ export class PresenceManager extends EventEmitter {
     this.conflictTimer = null;
   }
 
-  private log(level: DiagnosticEvent['level'], message: string): void {
+  private log(level: DiagnosticEvent['level'], message: string, meta?: Record<string, unknown>): void {
     this.logs.unshift({ at: this.nowFn(), level, message });
     if (this.logs.length > MAX_DIAGNOSTIC_LOGS) {
       this.logs.length = MAX_DIAGNOSTIC_LOGS;
     }
+    this.logger?.log(level, 'presence', message, meta);
   }
 
   private emitChange(): void {

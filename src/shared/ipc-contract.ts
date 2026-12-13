@@ -1,10 +1,9 @@
-import type { ArbitratorSnapshot } from '../core/priority-arbitrator';
-import type { VisionSidecarStatus } from '../detectors/cluster-d/vision-supervisor';
 import type { GameActivityPack, VisualRoiRule } from './pack-schema';
 import type {
   ActivityPreset,
   ActivityType,
   AppSettings,
+  ArbitratorSnapshot,
   CatalogGame,
   CatalogStatus,
   DiagnosticEvent,
@@ -20,6 +19,7 @@ import type {
   TimerMode,
   TurnOnOptions,
   UpdateActivityOptions,
+  VisionSidecarStatus,
 } from './types';
 
 export interface AddCustomGameInput {
@@ -86,6 +86,10 @@ export interface IpcInvokeMap {
 
   'arbitrator:getState': { args: []; result: ArbitratorSnapshot };
   'arbitrator:setManualLock': { args: [locked: boolean]; result: ArbitratorSnapshot };
+  'arbitrator:setManualActivity': {
+    args: [activityId: string, slots: Record<string, string>, lock?: boolean];
+    result: ArbitratorSnapshot;
+  };
   'arbitrator:setYieldToNative': { args: [yieldNative: boolean]; result: ArbitratorSnapshot };
   'arbitrator:applySuggestion': { args: []; result: ArbitratorSnapshot };
 
@@ -142,6 +146,7 @@ export interface IpcEventMap {
   'presence:changed': SessionSnapshot;
   'games:updated': void;
   'arbitrator:changed': ArbitratorSnapshot;
+  'window:focus-changed': boolean;
 }
 
 export type IpcInvokeChannel = keyof IpcInvokeMap;

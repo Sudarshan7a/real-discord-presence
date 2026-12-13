@@ -3,12 +3,39 @@
     "packVersion": "3.0.0",
     "gameId": "honkai-star-rail",
     "title": "Honkai: Star Rail",
-    "aliases": { "cn": ["崩坏：星穹铁道", "崩坏星穹铁道"], "jp": ["崩壊：スターレイル"], "kr": ["붕괴: 스타레일"], "short": ["HSR", "Xingqiong"] },
-    "discordAppId": "1098483948169318450",
-    "executables": ["StarRail.exe"],
+    "aliases": {
+      "cn": [
+        "崩坏：星穹铁道",
+        "崩坏星穹铁道"
+      ],
+      "jp": [
+        "崩壊：スターレイル"
+      ],
+      "kr": [
+        "붕괴: 스타레일"
+      ],
+      "short": [
+        "HSR",
+        "Xingqiong"
+      ]
+    },
+    "discordAppId": "1121201675240210523",
+    "executables": [
+      "StarRail.exe"
+    ],
     "genre": "gacha-arpg",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "HoYoKProtect", "kernelLevel": true, "warnings": ["Passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "HoYoKProtect",
+      "kernelLevel": true,
+      "warnings": [
+        "Passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -18,13 +45,36 @@
         "detailsTemplate": "{{mode}} · {{stage}}",
         "stateTemplate": "Full Stars Clear Push",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex"],
+        "socialPillars": [
+          "Flex"
+        ],
         "slots": {
-          "mode": { "id": "mode", "label": "Mode", "options": ["Memory of Chaos", "Pure Fiction", "Apocalyptic Shadow", "Divergent Universe"], "defaultValue": "Memory of Chaos" },
-          "stage": { "id": "stage", "label": "Stage", "options": ["Stage 12", "Stage 4", "Protocol 6"], "defaultValue": "Stage 12" }
+          "mode": {
+            "id": "mode",
+            "label": "Mode",
+            "options": [
+              "Memory of Chaos",
+              "Pure Fiction",
+              "Apocalyptic Shadow",
+              "Divergent Universe"
+            ],
+            "defaultValue": "Memory of Chaos"
+          },
+          "stage": {
+            "id": "stage",
+            "label": "Stage",
+            "options": [
+              "Stage 12",
+              "Stage 4",
+              "Protocol 6"
+            ],
+            "defaultValue": "Stage 12"
+          }
         },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "hsr_cover" }
+        "assets": {
+          "largeImage": "hsr_cover"
+        }
       },
       {
         "id": "trailblaze-story",
@@ -33,10 +83,26 @@
         "detailsTemplate": "Trailblaze Mission · {{world}}",
         "stateTemplate": "Story Progression",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama", "Discovery"],
-        "slots": { "world": { "id": "world", "label": "World", "options": ["Amphoreus", "Penacony", "Xianzhou Luofu"], "defaultValue": "Amphoreus" } },
+        "socialPillars": [
+          "Drama",
+          "Discovery"
+        ],
+        "slots": {
+          "world": {
+            "id": "world",
+            "label": "World",
+            "options": [
+              "Amphoreus",
+              "Penacony",
+              "Xianzhou Luofu"
+            ],
+            "defaultValue": "Amphoreus"
+          }
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "hsr_cover" }
+        "assets": {
+          "largeImage": "hsr_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -45,12 +111,35 @@
     "packVersion": "3.0.0",
     "gameId": "arknights-endfield",
     "title": "Arknights: Endfield",
-    "aliases": { "cn": ["明日方舟：终末地"], "jp": ["アークナイツ：エンドフィールド"], "short": ["Endfield", "AKE"] },
-    "discordAppId": "1247227126416146462",
-    "executables": ["Endfield.exe"],
+    "aliases": {
+      "cn": [
+        "明日方舟：终末地"
+      ],
+      "jp": [
+        "アークナイツ：エンドフィールド"
+      ],
+      "short": [
+        "Endfield",
+        "AKE"
+      ]
+    },
+    "discordAppId": "1461154307171811401",
+    "executables": [
+      "Endfield.exe"
+    ],
     "genre": "gacha-arpg",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Hypergryph Anti-Cheat", "kernelLevel": true, "warnings": ["Passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Hypergryph Anti-Cheat",
+      "kernelLevel": true,
+      "warnings": [
+        "Passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -60,13 +149,36 @@
         "detailsTemplate": "Talos-II · {{sector}}",
         "stateTemplate": "{{focus}} · Endministrator",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "Vibe"],
+        "socialPillars": [
+          "Discovery",
+          "Vibe"
+        ],
         "slots": {
-          "sector": { "id": "sector", "label": "Sector", "options": ["Valley IV", "Wuling", "Blighted Zone"], "defaultValue": "Valley IV" },
-          "focus": { "id": "focus", "label": "Focus", "options": ["AIC Factory Grid", "Boss Clear", "Protocol Breach"], "defaultValue": "AIC Factory Grid" }
+          "sector": {
+            "id": "sector",
+            "label": "Sector",
+            "options": [
+              "Valley IV",
+              "Wuling",
+              "Blighted Zone"
+            ],
+            "defaultValue": "Valley IV"
+          },
+          "focus": {
+            "id": "focus",
+            "label": "Focus",
+            "options": [
+              "AIC Factory Grid",
+              "Boss Clear",
+              "Protocol Breach"
+            ],
+            "defaultValue": "AIC Factory Grid"
+          }
         },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "endfield_cover" }
+        "assets": {
+          "largeImage": "endfield_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -75,12 +187,31 @@
     "packVersion": "3.0.0",
     "gameId": "world-of-warcraft",
     "title": "World of Warcraft",
-    "aliases": { "cn": ["魔兽世界"], "short": ["WoW", "Midnight"] },
-    "discordAppId": "356876176465297410",
-    "executables": ["Wow.exe", "WowClassic.exe"],
+    "aliases": {
+      "cn": [
+        "魔兽世界"
+      ],
+      "short": [
+        "WoW",
+        "Midnight"
+      ]
+    },
+    "discordAppId": "356875762940379136",
+    "executables": [
+      "Wow.exe",
+      "WowClassic.exe"
+    ],
     "genre": "mmorpg",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Warden", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Warden",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -90,16 +221,62 @@
         "detailsTemplate": "{{edition}} · {{activity}}",
         "stateTemplate": "{{diff}} · {{role}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "LFG"],
+        "socialPillars": [
+          "Flex",
+          "LFG"
+        ],
         "slots": {
-          "edition": { "id": "edition", "label": "Edition", "options": ["Retail Midnight 12.2", "Classic", "Forever"], "defaultValue": "Retail Midnight 12.2" },
-          "activity": { "id": "activity", "label": "Activity", "options": ["Mythic Raid", "Mythic+ Key", "Delves", "Rated Arena"], "defaultValue": "Mythic+ Key" },
-          "diff": { "id": "diff", "label": "Level", "options": ["+10", "+12", "Mythic", "Heroic"], "defaultValue": "+12" },
-          "role": { "id": "role", "label": "Role", "options": ["Tank", "Healer", "DPS"], "defaultValue": "DPS" }
+          "edition": {
+            "id": "edition",
+            "label": "Edition",
+            "options": [
+              "Retail Midnight 12.2",
+              "Classic",
+              "Forever"
+            ],
+            "defaultValue": "Retail Midnight 12.2"
+          },
+          "activity": {
+            "id": "activity",
+            "label": "Activity",
+            "options": [
+              "Mythic Raid",
+              "Mythic+ Key",
+              "Delves",
+              "Rated Arena"
+            ],
+            "defaultValue": "Mythic+ Key"
+          },
+          "diff": {
+            "id": "diff",
+            "label": "Level",
+            "options": [
+              "+10",
+              "+12",
+              "Mythic",
+              "Heroic"
+            ],
+            "defaultValue": "+12"
+          },
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "Tank",
+              "Healer",
+              "DPS"
+            ],
+            "defaultValue": "DPS"
+          }
         },
-        "party": { "defaultCurrent": 5, "max": 20 },
+        "party": {
+          "defaultCurrent": 5,
+          "max": 20
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "wow_cover" }
+        "assets": {
+          "largeImage": "wow_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -108,12 +285,33 @@
     "packVersion": "3.0.0",
     "gameId": "path-of-exile-2",
     "title": "Path of Exile 2",
-    "aliases": { "cn": ["流放之路2"], "short": ["PoE2"] },
-    "discordAppId": "1177373282909446254",
-    "executables": ["PathOfExileSteam.exe", "PathOfExile.exe", "PathOfExile_x64.exe"],
+    "aliases": {
+      "cn": [
+        "流放之路2"
+      ],
+      "short": [
+        "PoE2"
+      ]
+    },
+    "discordAppId": "1328876348361412619",
+    "executables": [
+      "PathOfExileSteam.exe",
+      "PathOfExile.exe",
+      "PathOfExile_x64.exe"
+    ],
     "genre": "mmorpg",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": ["Read-only Client.txt log tailing."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": [
+        "Read-only Client.txt log tailing."
+      ]
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -123,23 +321,67 @@
         "detailsTemplate": "Atlas · {{zone}}",
         "stateTemplate": "Lv.{{level}} · Mapping",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Discovery"],
+        "socialPillars": [
+          "Flex",
+          "Discovery"
+        ],
         "slots": {
-          "zone": { "id": "zone", "label": "Zone", "options": ["Ziggurat Refuge", "Pinnacle Boss", "Tier 16 Waystone", "Trial of Sekhemas"], "defaultValue": "Tier 16 Waystone", "allowCustomInput": true },
-          "level": { "id": "level", "label": "Level", "options": ["75", "88", "95", "100"], "defaultValue": "95", "allowCustomInput": true }
+          "zone": {
+            "id": "zone",
+            "label": "Zone",
+            "options": [
+              "Ziggurat Refuge",
+              "Pinnacle Boss",
+              "Tier 16 Waystone",
+              "Trial of Sekhemas"
+            ],
+            "defaultValue": "Tier 16 Waystone",
+            "allowCustomInput": true
+          },
+          "level": {
+            "id": "level",
+            "label": "Level",
+            "options": [
+              "75",
+              "88",
+              "95",
+              "100"
+            ],
+            "defaultValue": "95",
+            "allowCustomInput": true
+          }
         },
-        "party": { "defaultCurrent": 1, "max": 6 },
+        "party": {
+          "defaultCurrent": 1,
+          "max": 6
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "poe2_cover" }
+        "assets": {
+          "largeImage": "poe2_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
       "logTail": {
-        "pathPatterns": ["*Path of Exile 2*\\logs\\Client.txt"],
+        "pathPatterns": [
+          "*Path of Exile 2*\\logs\\Client.txt"
+        ],
         "lineRules": [
-          { "regex": "You have entered ([A-Za-z0-9' -]+)\\.", "activityId": "atlas-mapping", "slots": { "zone": 1 } },
-          { "regex": "is now level (\\d+)", "activityId": "atlas-mapping", "slots": { "level": 1 } }
+          {
+            "regex": "You have entered ([A-Za-z0-9' -]+)\\.",
+            "activityId": "atlas-mapping",
+            "slots": {
+              "zone": 1
+            }
+          },
+          {
+            "regex": "is now level (\\d+)",
+            "activityId": "atlas-mapping",
+            "slots": {
+              "level": 1
+            }
+          }
         ]
       }
     }
@@ -148,12 +390,31 @@
     "packVersion": "3.0.0",
     "gameId": "warframe",
     "title": "Warframe",
-    "aliases": { "cn": ["星际战甲"], "short": ["WF"] },
-    "discordAppId": "356876176465297410",
-    "executables": ["Warframe.x64.exe"],
+    "aliases": {
+      "cn": [
+        "星际战甲"
+      ],
+      "short": [
+        "WF"
+      ]
+    },
+    "discordAppId": "1402418586244612216",
+    "executables": [
+      "Warframe.x64.exe"
+    ],
     "genre": "mmorpg",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": ["Read-only EE.log tailing only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": [
+        "Read-only EE.log tailing only."
+      ]
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -163,22 +424,60 @@
         "detailsTemplate": "{{mission}} · {{node}}",
         "stateTemplate": "Origin System Squad",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Flex"],
+        "socialPillars": [
+          "LFG",
+          "Flex"
+        ],
         "slots": {
-          "mission": { "id": "mission", "label": "Mission", "options": ["Steel Path", "Void Cascade", "Netracells", "Deep Archimedea", "Orbiter"], "defaultValue": "Void Cascade" },
-          "node": { "id": "node", "label": "Node", "options": ["Zariman", "Sanctum Anatomica", "Hollvania", "Sedna"], "defaultValue": "Hollvania", "allowCustomInput": true }
+          "mission": {
+            "id": "mission",
+            "label": "Mission",
+            "options": [
+              "Steel Path",
+              "Void Cascade",
+              "Netracells",
+              "Deep Archimedea",
+              "Orbiter"
+            ],
+            "defaultValue": "Void Cascade"
+          },
+          "node": {
+            "id": "node",
+            "label": "Node",
+            "options": [
+              "Zariman",
+              "Sanctum Anatomica",
+              "Hollvania",
+              "Sedna"
+            ],
+            "defaultValue": "Hollvania",
+            "allowCustomInput": true
+          }
         },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "warframe_cover" }
+        "assets": {
+          "largeImage": "warframe_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
       "logTail": {
-        "pathPatterns": ["%LocalAppData%\\Warframe\\EE.log"],
+        "pathPatterns": [
+          "%LocalAppData%\\Warframe\\EE.log"
+        ],
         "lineRules": [
-          { "regex": "Host\\.SetLevel\\(([^)]+)\\)", "activityId": "steel-path-mission", "slots": { "node": 1 } }
+          {
+            "regex": "Host\\.SetLevel\\(([^)]+)\\)",
+            "activityId": "steel-path-mission",
+            "slots": {
+              "node": 1
+            }
+          }
         ]
       }
     }
@@ -187,12 +486,36 @@
     "packVersion": "3.0.0",
     "gameId": "elden-ring",
     "title": "ELDEN RING (+ Nightreign)",
-    "aliases": { "cn": ["艾尔登法环"], "jp": ["エルデンリング"], "short": ["ER", "Nightreign"] },
-    "discordAppId": "947875267291406336",
-    "executables": ["eldenring.exe", "nightreign.exe"],
+    "aliases": {
+      "cn": [
+        "艾尔登法环"
+      ],
+      "jp": [
+        "エルデンリング"
+      ],
+      "short": [
+        "ER",
+        "Nightreign"
+      ]
+    },
+    "discordAppId": "1402418436809953330",
+    "executables": [
+      "eldenring.exe",
+      "nightreign.exe"
+    ],
     "genre": "soulslike",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Easy Anti-Cheat (EAC)", "kernelLevel": true, "warnings": ["EAC active: strictly manual presets only (zero DLL hooks)."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Easy Anti-Cheat (EAC)",
+      "kernelLevel": true,
+      "warnings": [
+        "EAC active: strictly manual presets only (zero DLL hooks)."
+      ]
+    },
     "primaryCluster": "E_MANUAL_FLOW",
     "activities": [
       {
@@ -202,14 +525,41 @@
         "detailsTemplate": "{{edition}} · {{target}}",
         "stateTemplate": "Boss Progression",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama", "Flex"],
+        "socialPillars": [
+          "Drama",
+          "Flex"
+        ],
         "slots": {
-          "edition": { "id": "edition", "label": "Title", "options": ["ELDEN RING", "Shadow of the Erdtree", "Nightreign"], "defaultValue": "Nightreign" },
-          "target": { "id": "target", "label": "Target", "options": ["Nightlord Expedition", "Messmer the Impaler", "Promised Consort", "Malenia"], "defaultValue": "Nightlord Expedition" }
+          "edition": {
+            "id": "edition",
+            "label": "Title",
+            "options": [
+              "ELDEN RING",
+              "Shadow of the Erdtree",
+              "Nightreign"
+            ],
+            "defaultValue": "Nightreign"
+          },
+          "target": {
+            "id": "target",
+            "label": "Target",
+            "options": [
+              "Nightlord Expedition",
+              "Messmer the Impaler",
+              "Promised Consort",
+              "Malenia"
+            ],
+            "defaultValue": "Nightlord Expedition"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 3 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "elden_ring_cover" }
+        "assets": {
+          "largeImage": "elden_ring_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -218,12 +568,30 @@
     "packVersion": "3.0.0",
     "gameId": "baldurs-gate-3",
     "title": "Baldur's Gate III",
-    "aliases": { "cn": ["博德之门3"], "short": ["BG3"] },
-    "discordAppId": "1136776113981534258",
-    "executables": ["bg3.exe", "bg3_dx11.exe"],
+    "aliases": {
+      "cn": [
+        "博德之门3"
+      ],
+      "short": [
+        "BG3"
+      ]
+    },
+    "discordAppId": "1137125502985961543",
+    "executables": [
+      "bg3.exe",
+      "bg3_dx11.exe"
+    ],
     "genre": "fighting-story",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -233,14 +601,41 @@
         "detailsTemplate": "{{mode}} · {{act}}",
         "stateTemplate": "Sword Coast Campaign",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama", "LFG"],
+        "socialPillars": [
+          "Drama",
+          "LFG"
+        ],
         "slots": {
-          "mode": { "id": "mode", "label": "Difficulty", "options": ["Honour Mode", "Tactician", "Balanced", "Modded Co-op"], "defaultValue": "Honour Mode" },
-          "act": { "id": "act", "label": "Chapter", "options": ["Act I", "Act II · Shadow-Cursed", "Act III · Baldur's Gate"], "defaultValue": "Act III · Baldur's Gate" }
+          "mode": {
+            "id": "mode",
+            "label": "Difficulty",
+            "options": [
+              "Honour Mode",
+              "Tactician",
+              "Balanced",
+              "Modded Co-op"
+            ],
+            "defaultValue": "Honour Mode"
+          },
+          "act": {
+            "id": "act",
+            "label": "Chapter",
+            "options": [
+              "Act I",
+              "Act II · Shadow-Cursed",
+              "Act III · Baldur's Gate"
+            ],
+            "defaultValue": "Act III · Baldur's Gate"
+          }
         },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "bg3_cover" }
+        "assets": {
+          "largeImage": "bg3_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -249,12 +644,30 @@
     "packVersion": "3.0.0",
     "gameId": "cyberpunk-2077",
     "title": "Cyberpunk 2077",
-    "aliases": { "cn": ["赛博朋克2077"], "short": ["CP2077", "Cyberpunk"] },
-    "discordAppId": "786371866144243722",
-    "executables": ["Cyberpunk2077.exe"],
+    "aliases": {
+      "cn": [
+        "赛博朋克2077"
+      ],
+      "short": [
+        "CP2077",
+        "Cyberpunk"
+      ]
+    },
+    "discordAppId": "787443973538971748",
+    "executables": [
+      "Cyberpunk2077.exe"
+    ],
     "genre": "fighting-story",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -264,13 +677,37 @@
         "detailsTemplate": "Night City · {{district}}",
         "stateTemplate": "{{build}} · Very Hard",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe", "Discovery"],
+        "socialPillars": [
+          "Vibe",
+          "Discovery"
+        ],
         "slots": {
-          "district": { "id": "district", "label": "District", "options": ["Dogtown", "Watson", "City Center", "Badlands"], "defaultValue": "Dogtown" },
-          "build": { "id": "build", "label": "Build", "options": ["Netrunner", "Sandevistan Katana", "Solo Heavy"], "defaultValue": "Sandevistan Katana" }
+          "district": {
+            "id": "district",
+            "label": "District",
+            "options": [
+              "Dogtown",
+              "Watson",
+              "City Center",
+              "Badlands"
+            ],
+            "defaultValue": "Dogtown"
+          },
+          "build": {
+            "id": "build",
+            "label": "Build",
+            "options": [
+              "Netrunner",
+              "Sandevistan Katana",
+              "Solo Heavy"
+            ],
+            "defaultValue": "Sandevistan Katana"
+          }
         },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "cp2077_cover" }
+        "assets": {
+          "largeImage": "cp2077_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -279,12 +716,35 @@
     "packVersion": "3.0.0",
     "gameId": "monster-hunter-wilds",
     "title": "Monster Hunter Wilds",
-    "aliases": { "cn": ["怪物猎人：荒野"], "jp": ["モンスターハンターワイルズ"], "short": ["MHWs", "MH Wilds"] },
-    "discordAppId": "1344854325067923476",
-    "executables": ["MonsterHunterWilds.exe"],
+    "aliases": {
+      "cn": [
+        "怪物猎人：荒野"
+      ],
+      "jp": [
+        "モンスターハンターワイルズ"
+      ],
+      "short": [
+        "MHWs",
+        "MH Wilds"
+      ]
+    },
+    "discordAppId": "1344912009807794256",
+    "executables": [
+      "MonsterHunterWilds.exe"
+    ],
     "genre": "soulslike",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Capcom Enigma / Anti-Tamper", "kernelLevel": false, "warnings": ["Passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Capcom Enigma / Anti-Tamper",
+      "kernelLevel": false,
+      "warnings": [
+        "Passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -294,15 +754,55 @@
         "detailsTemplate": "Hunting {{monster}} · {{weapon}}",
         "stateTemplate": "{{locale}} · SOS Flare",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Flex"],
+        "socialPillars": [
+          "LFG",
+          "Flex"
+        ],
         "slots": {
-          "monster": { "id": "monster", "label": "Monster", "options": ["Arkveld", "Gore Magala", "Rey Dau", "Uth Duna"], "defaultValue": "Arkveld", "allowCustomInput": true },
-          "weapon": { "id": "weapon", "label": "Weapon", "options": ["Long Sword", "Great Sword", "Charge Blade", "Bow", "Insect Glaive"], "defaultValue": "Charge Blade" },
-          "locale": { "id": "locale", "label": "Locale", "options": ["Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs"], "defaultValue": "Iceshard Cliffs" }
+          "monster": {
+            "id": "monster",
+            "label": "Monster",
+            "options": [
+              "Arkveld",
+              "Gore Magala",
+              "Rey Dau",
+              "Uth Duna"
+            ],
+            "defaultValue": "Arkveld",
+            "allowCustomInput": true
+          },
+          "weapon": {
+            "id": "weapon",
+            "label": "Weapon",
+            "options": [
+              "Long Sword",
+              "Great Sword",
+              "Charge Blade",
+              "Bow",
+              "Insect Glaive"
+            ],
+            "defaultValue": "Charge Blade"
+          },
+          "locale": {
+            "id": "locale",
+            "label": "Locale",
+            "options": [
+              "Windward Plains",
+              "Scarlet Forest",
+              "Oilwell Basin",
+              "Iceshard Cliffs"
+            ],
+            "defaultValue": "Iceshard Cliffs"
+          }
         },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "mhwilds_cover" }
+        "assets": {
+          "largeImage": "mhwilds_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -311,12 +811,29 @@
     "packVersion": "3.0.0",
     "gameId": "hollow-knight-silksong",
     "title": "Hollow Knight: Silksong",
-    "aliases": { "cn": ["空洞骑士：丝之歌"], "short": ["Silksong"] },
-    "discordAppId": "1555078804370890823",
-    "executables": ["Hollow Knight Silksong.exe"],
+    "aliases": {
+      "cn": [
+        "空洞骑士：丝之歌"
+      ],
+      "short": [
+        "Silksong"
+      ]
+    },
+    "discordAppId": "1413176957381771337",
+    "executables": [
+      "Hollow Knight Silksong.exe"
+    ],
     "genre": "fighting-story",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -326,20 +843,45 @@
         "detailsTemplate": "Silksong · {{zone}}",
         "stateTemplate": "Sea of Sorrow · Steel Soul",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "Flex"],
+        "socialPillars": [
+          "Discovery",
+          "Flex"
+        ],
         "slots": {
-          "zone": { "id": "zone", "label": "Area", "options": ["Moss Grotto", "Deep Docks", "Greymoor", "The Citadel", "Sea of Sorrow"], "defaultValue": "Sea of Sorrow", "allowCustomInput": true }
+          "zone": {
+            "id": "zone",
+            "label": "Area",
+            "options": [
+              "Moss Grotto",
+              "Deep Docks",
+              "Greymoor",
+              "The Citadel",
+              "Sea of Sorrow"
+            ],
+            "defaultValue": "Sea of Sorrow",
+            "allowCustomInput": true
+          }
         },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "silksong_cover" }
+        "assets": {
+          "largeImage": "silksong_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
       "logTail": {
-        "pathPatterns": ["*Team Cherry*\\Hollow Knight Silksong\\Player.log"],
+        "pathPatterns": [
+          "*Team Cherry*\\Hollow Knight Silksong\\Player.log"
+        ],
         "lineRules": [
-          { "regex": "Entering Scene:\\s*([A-Za-z0-9_ -]+)", "activityId": "pharloom-run", "slots": { "zone": 1 } }
+          {
+            "regex": "Entering Scene:\\s*([A-Za-z0-9_ -]+)",
+            "activityId": "pharloom-run",
+            "slots": {
+              "zone": 1
+            }
+          }
         ]
       }
     }

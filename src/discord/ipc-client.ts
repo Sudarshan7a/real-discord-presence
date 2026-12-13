@@ -41,7 +41,7 @@ export class HardenedDiscordIpc extends EventEmitter {
   constructor(options: DiscordIpcOptions = {}) {
     super();
     this.pipePathResolver = options.pipePathResolver;
-    this.handshakeTimeoutMs = options.handshakeTimeoutMs ?? 1500;
+    this.handshakeTimeoutMs = options.handshakeTimeoutMs ?? 2500;
     this.requestTimeoutMs = options.requestTimeoutMs ?? 4000;
   }
 
@@ -98,6 +98,7 @@ export class HardenedDiscordIpc extends EventEmitter {
       : Array.from({ length: 10 }, (_, i) => i);
 
     let sawAccessDenied = false;
+    let rejectedErr: DiscordIpcError | null = null;
 
     for (const index of candidates) {
       if (epoch !== this.connectionEpoch) {
@@ -119,11 +120,19 @@ export class HardenedDiscordIpc extends EventEmitter {
         if (epoch !== this.connectionEpoch) {
           throw new DiscordIpcError('SOCKET_CLOSED', 'IPC connection superseded.');
         }
+        if (err instanceof DiscordIpcError && err.code === 'RPC_REJECTED') {
+          rejectedErr = err;
+          break;
+        }
         const code = (err as NodeJS.ErrnoException)?.code;
         if (code === 'EACCES' || code === 'EPERM') {
           sawAccessDenied = true;
         }
       }
+    }
+
+    if (rejectedErr) {
+      throw rejectedErr;
     }
 
     if (sawAccessDenied) {

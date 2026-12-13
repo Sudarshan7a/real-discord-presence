@@ -89,6 +89,8 @@ const api = {
   selectPackIntoLibrary: (gameId: string) => invokeIpc('packs:selectIntoLibrary', gameId),
   getArbitratorState: () => invokeIpc('arbitrator:getState'),
   setManualLock: (locked: boolean) => invokeIpc('arbitrator:setManualLock', locked),
+  setManualActivity: (activityId: string, slots: Record<string, string>, lock?: boolean) =>
+    invokeIpc('arbitrator:setManualActivity', activityId, slots, lock),
   setYieldToNative: (yieldNative: boolean) => invokeIpc('arbitrator:setYieldToNative', yieldNative),
   applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
   setMiniMode: (enabled: boolean) => invokeIpc('window:setMiniMode', enabled),
@@ -108,6 +110,8 @@ const api = {
     onIpcEvent('games:updated', () => cb()),
   onArbitratorChange: (cb: (snapshot: IpcEventMap['arbitrator:changed']) => void): (() => void) =>
     onIpcEvent('arbitrator:changed', cb),
+  onWindowFocusChange: (cb: (focused: boolean) => void): (() => void) =>
+    onIpcEvent('window:focus-changed', cb),
 };
 
 contextBridge.exposeInMainWorld('presenceApi', api);

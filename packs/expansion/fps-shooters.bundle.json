@@ -3,12 +3,32 @@
     "packVersion": "3.0.0",
     "gameId": "counter-strike-2",
     "title": "Counter-Strike 2",
-    "aliases": { "cn": ["反恐精英2"], "short": ["CS2", "CS"] },
+    "aliases": {
+      "cn": [
+        "反恐精英2"
+      ],
+      "short": [
+        "CS2",
+        "CS"
+      ]
+    },
     "discordAppId": "356869127241072640",
-    "executables": ["cs2.exe"],
+    "executables": [
+      "cs2.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "VAC / FACEIT AC", "kernelLevel": false, "warnings": ["Official GSI localhost HTTP only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "VAC / FACEIT AC",
+      "kernelLevel": false,
+      "warnings": [
+        "Official GSI localhost HTTP only."
+      ]
+    },
     "primaryCluster": "A_LOCAL_API",
     "activities": [
       {
@@ -18,16 +38,67 @@
         "detailsTemplate": "Premier · {{map}} ({{rating}})",
         "stateTemplate": "{{score}} · {{side}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Mirage", "Inferno", "Ancient", "Anubis", "Nuke", "Dust2", "Train"], "defaultValue": "Mirage" },
-          "rating": { "id": "rating", "label": "CS Rating", "options": ["10,000", "15,000", "20,000+", "25,000+"], "defaultValue": "20,000+" },
-          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "6 - 6", "12 - 11"], "defaultValue": "0 - 0", "allowCustomInput": true },
-          "side": { "id": "side", "label": "Side", "options": ["CT", "T", "Warmup"], "defaultValue": "CT" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Mirage",
+              "Inferno",
+              "Ancient",
+              "Anubis",
+              "Nuke",
+              "Dust2",
+              "Train"
+            ],
+            "defaultValue": "Mirage"
+          },
+          "rating": {
+            "id": "rating",
+            "label": "CS Rating",
+            "options": [
+              "10,000",
+              "15,000",
+              "20,000+",
+              "25,000+"
+            ],
+            "defaultValue": "20,000+"
+          },
+          "score": {
+            "id": "score",
+            "label": "Score",
+            "options": [
+              "0 - 0",
+              "6 - 6",
+              "12 - 11"
+            ],
+            "defaultValue": "0 - 0",
+            "allowCustomInput": true
+          },
+          "side": {
+            "id": "side",
+            "label": "Side",
+            "options": [
+              "CT",
+              "T",
+              "Warmup"
+            ],
+            "defaultValue": "CT"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cs2_cover", "largeText": "Counter-Strike 2" }
+        "assets": {
+          "largeImage": "cs2_cover",
+          "largeText": "Counter-Strike 2"
+        }
       },
       {
         "id": "competitive",
@@ -36,14 +107,39 @@
         "detailsTemplate": "Competitive · {{map}}",
         "stateTemplate": "{{score}} · Matchmaking",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
+        "socialPillars": [
+          "LFG"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Dust2", "Mirage", "Inferno", "Overpass"], "defaultValue": "Dust2" },
-          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "8 - 7"], "defaultValue": "0 - 0" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Dust2",
+              "Mirage",
+              "Inferno",
+              "Overpass"
+            ],
+            "defaultValue": "Dust2"
+          },
+          "score": {
+            "id": "score",
+            "label": "Score",
+            "options": [
+              "0 - 0",
+              "8 - 7"
+            ],
+            "defaultValue": "0 - 0"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 5 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cs2_cover" }
+        "assets": {
+          "largeImage": "cs2_cover"
+        }
       },
       {
         "id": "wingman",
@@ -52,14 +148,40 @@
         "detailsTemplate": "Wingman 2v2 · {{map}}",
         "stateTemplate": "{{score}}",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Flex"],
+        "socialPillars": [
+          "LFG",
+          "Flex"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Vertigo", "Inferno", "Nuke", "Overpass"], "defaultValue": "Inferno" },
-          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "5 - 4"], "defaultValue": "0 - 0" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Vertigo",
+              "Inferno",
+              "Nuke",
+              "Overpass"
+            ],
+            "defaultValue": "Inferno"
+          },
+          "score": {
+            "id": "score",
+            "label": "Score",
+            "options": [
+              "0 - 0",
+              "5 - 4"
+            ],
+            "defaultValue": "0 - 0"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 2 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 2
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cs2_cover" }
+        "assets": {
+          "largeImage": "cs2_cover"
+        }
       },
       {
         "id": "faceit",
@@ -68,15 +190,51 @@
         "detailsTemplate": "FACEIT · {{map}}",
         "stateTemplate": "Level {{level}} · {{score}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Mirage", "Ancient", "Anubis", "Nuke"], "defaultValue": "Ancient" },
-          "level": { "id": "level", "label": "Level", "options": ["8", "9", "10", "Challenger"], "defaultValue": "10" },
-          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "11 - 11"], "defaultValue": "0 - 0" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Mirage",
+              "Ancient",
+              "Anubis",
+              "Nuke"
+            ],
+            "defaultValue": "Ancient"
+          },
+          "level": {
+            "id": "level",
+            "label": "Level",
+            "options": [
+              "8",
+              "9",
+              "10",
+              "Challenger"
+            ],
+            "defaultValue": "10"
+          },
+          "score": {
+            "id": "score",
+            "label": "Score",
+            "options": [
+              "0 - 0",
+              "11 - 11"
+            ],
+            "defaultValue": "0 - 0"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cs2_cover" }
+        "assets": {
+          "largeImage": "cs2_cover"
+        }
       },
       {
         "id": "deathmatch",
@@ -85,10 +243,24 @@
         "detailsTemplate": "Deathmatch · {{map}}",
         "stateTemplate": "Aim Warmup",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Dust2", "Mirage"], "defaultValue": "Dust2" } },
+        "socialPillars": [
+          "Vibe"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Dust2",
+              "Mirage"
+            ],
+            "defaultValue": "Dust2"
+          }
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cs2_cover" }
+        "assets": {
+          "largeImage": "cs2_cover"
+        }
       }
     ],
     "sessionFlows": [
@@ -96,25 +268,72 @@
         "id": "cs2-grind",
         "name": "Deathmatch -> Premier",
         "steps": [
-          { "activityId": "deathmatch", "slotOverrides": { "map": "Dust2" }, "durationMinutesRange": [8, 12] },
-          { "activityId": "premier", "slotOverrides": { "map": "Mirage" }, "durationMinutesRange": [35, 50] }
+          {
+            "activityId": "deathmatch",
+            "slotOverrides": {
+              "map": "Dust2"
+            },
+            "durationMinutesRange": [
+              8,
+              12
+            ]
+          },
+          {
+            "activityId": "premier",
+            "slotOverrides": {
+              "map": "Mirage"
+            },
+            "durationMinutesRange": [
+              35,
+              50
+            ]
+          }
         ]
       }
     ],
     "detectorConfig": {
-      "localApi": { "protocol": "http", "host": "127.0.0.1", "port": 47392, "path": "/gsi" }
+      "localApi": {
+        "protocol": "http",
+        "host": "127.0.0.1",
+        "port": 47392,
+        "path": "/gsi"
+      }
     }
   },
   {
     "packVersion": "3.0.0",
     "gameId": "overwatch",
     "title": "Overwatch",
-    "aliases": { "cn": ["守望先锋"], "jp": ["オーバーウォッチ"], "kr": ["오버워치"], "short": ["OW", "OW2"] },
+    "aliases": {
+      "cn": [
+        "守望先锋"
+      ],
+      "jp": [
+        "オーバーウォッチ"
+      ],
+      "kr": [
+        "오버워치"
+      ],
+      "short": [
+        "OW",
+        "OW2"
+      ]
+    },
     "discordAppId": "356875570916753438",
-    "executables": ["Overwatch.exe"],
+    "executables": [
+      "Overwatch.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Defense Matrix", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Defense Matrix",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -124,15 +343,52 @@
         "detailsTemplate": "Competitive 5v5 · {{role}}",
         "stateTemplate": "{{rank}} · {{map}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "role": { "id": "role", "label": "Role", "options": ["Tank", "Damage", "Support"], "defaultValue": "Support" },
-          "rank": { "id": "rank", "label": "Rank", "options": ["Diamond", "Master", "Grandmaster", "Champion"], "defaultValue": "Master" },
-          "map": { "id": "map", "label": "Map", "options": ["King's Row", "Lijiang Tower", "Runasapi"], "defaultValue": "King's Row" }
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "Tank",
+              "Damage",
+              "Support"
+            ],
+            "defaultValue": "Support"
+          },
+          "rank": {
+            "id": "rank",
+            "label": "Rank",
+            "options": [
+              "Diamond",
+              "Master",
+              "Grandmaster",
+              "Champion"
+            ],
+            "defaultValue": "Master"
+          },
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "King's Row",
+              "Lijiang Tower",
+              "Runasapi"
+            ],
+            "defaultValue": "King's Row"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "ow_cover", "largeText": "Overwatch (2026)" }
+        "assets": {
+          "largeImage": "ow_cover",
+          "largeText": "Overwatch (2026)"
+        }
       },
       {
         "id": "comp-6v6",
@@ -141,11 +397,29 @@
         "detailsTemplate": "6v6 {{queue}} · Classic Format",
         "stateTemplate": "Team Fight",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Vibe"],
-        "slots": { "queue": { "id": "queue", "label": "Queue", "options": ["Role Queue", "Open Queue"], "defaultValue": "Role Queue" } },
-        "party": { "defaultCurrent": 3, "max": 6 },
+        "socialPillars": [
+          "LFG",
+          "Vibe"
+        ],
+        "slots": {
+          "queue": {
+            "id": "queue",
+            "label": "Queue",
+            "options": [
+              "Role Queue",
+              "Open Queue"
+            ],
+            "defaultValue": "Role Queue"
+          }
+        },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "ow_cover" }
+        "assets": {
+          "largeImage": "ow_cover"
+        }
       },
       {
         "id": "stadium",
@@ -154,14 +428,44 @@
         "detailsTemplate": "Stadium · Round {{round}}",
         "stateTemplate": "Power Build · {{role}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Discovery"],
+        "socialPillars": [
+          "Flex",
+          "Discovery"
+        ],
         "slots": {
-          "round": { "id": "round", "label": "Round", "options": ["1", "2", "3", "4", "5", "6", "7"], "defaultValue": "5" },
-          "role": { "id": "role", "label": "Role", "options": ["Tank", "Damage", "Support"], "defaultValue": "Damage" }
+          "round": {
+            "id": "round",
+            "label": "Round",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "defaultValue": "5"
+          },
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "Tank",
+              "Damage",
+              "Support"
+            ],
+            "defaultValue": "Damage"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "ow_cover" }
+        "assets": {
+          "largeImage": "ow_cover"
+        }
       },
       {
         "id": "quick-play",
@@ -170,11 +474,30 @@
         "detailsTemplate": "Quick Play · {{role}}",
         "stateTemplate": "Casual Queue",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
-        "slots": { "role": { "id": "role", "label": "Role", "options": ["All Roles", "Tank", "Damage", "Support"], "defaultValue": "All Roles" } },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "socialPillars": [
+          "LFG"
+        ],
+        "slots": {
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "All Roles",
+              "Tank",
+              "Damage",
+              "Support"
+            ],
+            "defaultValue": "All Roles"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "ow_cover" }
+        "assets": {
+          "largeImage": "ow_cover"
+        }
       },
       {
         "id": "custom",
@@ -183,11 +506,18 @@
         "detailsTemplate": "Custom Game · Workshop",
         "stateTemplate": "Lobby Active",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 12 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 12
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "ow_cover" }
+        "assets": {
+          "largeImage": "ow_cover"
+        }
       }
     ],
     "sessionFlows": [
@@ -195,8 +525,26 @@
         "id": "ow-stadium",
         "name": "Quick Play -> Stadium",
         "steps": [
-          { "activityId": "quick-play", "slotOverrides": { "role": "All Roles" }, "durationMinutesRange": [10, 15] },
-          { "activityId": "stadium", "slotOverrides": { "round": "5" }, "durationMinutesRange": [25, 35] }
+          {
+            "activityId": "quick-play",
+            "slotOverrides": {
+              "role": "All Roles"
+            },
+            "durationMinutesRange": [
+              10,
+              15
+            ]
+          },
+          {
+            "activityId": "stadium",
+            "slotOverrides": {
+              "round": "5"
+            },
+            "durationMinutesRange": [
+              25,
+              35
+            ]
+          }
         ]
       }
     ]
@@ -205,12 +553,35 @@
     "packVersion": "3.0.0",
     "gameId": "marvel-rivals",
     "title": "Marvel Rivals",
-    "aliases": { "cn": ["漫威争锋"], "short": ["Rivals", "MR"] },
+    "aliases": {
+      "cn": [
+        "漫威争锋"
+      ],
+      "short": [
+        "Rivals",
+        "MR"
+      ]
+    },
     "discordAppId": "1247227126416146462",
-    "executables": ["Marvel-Win64-Shipping.exe"],
+    "executables": [
+      "Marvel-Win64-Shipping.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": true, "missingFields": ["Hero Role Detail", "PvE Zombie Wave"] },
-    "antiCheat": { "name": "NetEase Game Security", "kernelLevel": true, "warnings": ["Kernel AC: passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": true,
+      "defaultYieldToNative": true,
+      "missingFields": [
+        "Hero Role Detail",
+        "PvE Zombie Wave"
+      ]
+    },
+    "antiCheat": {
+      "name": "NetEase Game Security",
+      "kernelLevel": true,
+      "warnings": [
+        "Kernel AC: passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -220,15 +591,52 @@
         "detailsTemplate": "Competitive · {{rank}}",
         "stateTemplate": "{{role}} · {{map}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "rank": { "id": "rank", "label": "Rank", "options": ["Gold", "Platinum", "Diamond", "Grandmaster", "One Above All"], "defaultValue": "Grandmaster" },
-          "role": { "id": "role", "label": "Role", "options": ["Vanguard", "Duelist", "Strategist"], "defaultValue": "Strategist" },
-          "map": { "id": "map", "label": "Map", "options": ["Tokyo 2099", "Yggsgard", "Wakanda"], "defaultValue": "Tokyo 2099" }
+          "rank": {
+            "id": "rank",
+            "label": "Rank",
+            "options": [
+              "Gold",
+              "Platinum",
+              "Diamond",
+              "Grandmaster",
+              "One Above All"
+            ],
+            "defaultValue": "Grandmaster"
+          },
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "Vanguard",
+              "Duelist",
+              "Strategist"
+            ],
+            "defaultValue": "Strategist"
+          },
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Tokyo 2099",
+              "Yggsgard",
+              "Wakanda"
+            ],
+            "defaultValue": "Tokyo 2099"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 6 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "marvel_rivals_cover" }
+        "assets": {
+          "largeImage": "marvel_rivals_cover"
+        }
       },
       {
         "id": "quick-match",
@@ -237,11 +645,29 @@
         "detailsTemplate": "Quick Match · {{role}}",
         "stateTemplate": "6v6 Action",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
-        "slots": { "role": { "id": "role", "label": "Role", "options": ["Vanguard", "Duelist", "Strategist"], "defaultValue": "Duelist" } },
-        "party": { "defaultCurrent": 3, "max": 6 },
+        "socialPillars": [
+          "LFG"
+        ],
+        "slots": {
+          "role": {
+            "id": "role",
+            "label": "Role",
+            "options": [
+              "Vanguard",
+              "Duelist",
+              "Strategist"
+            ],
+            "defaultValue": "Duelist"
+          }
+        },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "marvel_rivals_cover" }
+        "assets": {
+          "largeImage": "marvel_rivals_cover"
+        }
       },
       {
         "id": "pve-zombie-mode",
@@ -250,11 +676,30 @@
         "detailsTemplate": "PvE Zombie Mode · Wave {{wave}}",
         "stateTemplate": "Co-op Survival",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Discovery"],
-        "slots": { "wave": { "id": "wave", "label": "Wave", "options": ["Wave 5", "Wave 15", "Boss Wave"], "defaultValue": "Wave 15" } },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "socialPillars": [
+          "LFG",
+          "Discovery"
+        ],
+        "slots": {
+          "wave": {
+            "id": "wave",
+            "label": "Wave",
+            "options": [
+              "Wave 5",
+              "Wave 15",
+              "Boss Wave"
+            ],
+            "defaultValue": "Wave 15"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "marvel_rivals_cover" }
+        "assets": {
+          "largeImage": "marvel_rivals_cover"
+        }
       },
       {
         "id": "tournament",
@@ -263,11 +708,18 @@
         "detailsTemplate": "Faction Tournament",
         "stateTemplate": "6-Stack Bracket",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex"],
+        "socialPillars": [
+          "Flex"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 6, "max": 6 },
+        "party": {
+          "defaultCurrent": 6,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "marvel_rivals_cover" }
+        "assets": {
+          "largeImage": "marvel_rivals_cover"
+        }
       },
       {
         "id": "practice-range",
@@ -276,10 +728,14 @@
         "detailsTemplate": "Practice Range",
         "stateTemplate": "Testing Combos & Team-Ups",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "marvel_rivals_cover" }
+        "assets": {
+          "largeImage": "marvel_rivals_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -288,12 +744,31 @@
     "packVersion": "3.0.0",
     "gameId": "rainbow-six-siege",
     "title": "Rainbow Six Siege",
-    "aliases": { "short": ["R6", "Siege", "Siege X"] },
+    "aliases": {
+      "short": [
+        "R6",
+        "Siege",
+        "Siege X"
+      ]
+    },
     "discordAppId": "463151177836658699",
-    "executables": ["RainbowSix.exe", "RainbowSix_BE.exe"],
+    "executables": [
+      "RainbowSix.exe",
+      "RainbowSix_BE.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "BattlEye", "kernelLevel": true, "warnings": ["BattlEye active: passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "BattlEye",
+      "kernelLevel": true,
+      "warnings": [
+        "BattlEye active: passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -303,15 +778,53 @@
         "detailsTemplate": "Ranked 5v5 · {{map}}",
         "stateTemplate": "{{rank}} · {{score}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Clubhouse", "Oregon", "Bank", "Kafe", "Chalet"], "defaultValue": "Clubhouse" },
-          "rank": { "id": "rank", "label": "Rank", "options": ["Emerald", "Diamond", "Champion"], "defaultValue": "Diamond" },
-          "score": { "id": "score", "label": "Score", "options": ["0 - 0", "3 - 3", "4 - 4 OT"], "defaultValue": "0 - 0" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Clubhouse",
+              "Oregon",
+              "Bank",
+              "Kafe",
+              "Chalet"
+            ],
+            "defaultValue": "Clubhouse"
+          },
+          "rank": {
+            "id": "rank",
+            "label": "Rank",
+            "options": [
+              "Emerald",
+              "Diamond",
+              "Champion"
+            ],
+            "defaultValue": "Diamond"
+          },
+          "score": {
+            "id": "score",
+            "label": "Score",
+            "options": [
+              "0 - 0",
+              "3 - 3",
+              "4 - 4 OT"
+            ],
+            "defaultValue": "0 - 0"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 5 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "r6_cover", "largeText": "Rainbow Six Siege X" }
+        "assets": {
+          "largeImage": "r6_cover",
+          "largeText": "Rainbow Six Siege X"
+        }
       },
       {
         "id": "dual-front-6v6",
@@ -320,11 +833,19 @@
         "detailsTemplate": "Siege X · Dual Front 6v6",
         "stateTemplate": "Sector Attack & Defense",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Discovery"],
+        "socialPillars": [
+          "LFG",
+          "Discovery"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 6 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "r6_cover" }
+        "assets": {
+          "largeImage": "r6_cover"
+        }
       },
       {
         "id": "standard",
@@ -333,11 +854,29 @@
         "detailsTemplate": "Standard · {{map}}",
         "stateTemplate": "Casual 5v5",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Coastline", "Border", "Villa"], "defaultValue": "Border" } },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "socialPillars": [
+          "LFG"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Coastline",
+              "Border",
+              "Villa"
+            ],
+            "defaultValue": "Border"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "r6_cover" }
+        "assets": {
+          "largeImage": "r6_cover"
+        }
       },
       {
         "id": "arcade",
@@ -346,10 +885,14 @@
         "detailsTemplate": "Arcade · Free For All",
         "stateTemplate": "Aim Warmup",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "r6_cover" }
+        "assets": {
+          "largeImage": "r6_cover"
+        }
       },
       {
         "id": "custom-scrim",
@@ -358,11 +901,28 @@
         "detailsTemplate": "Custom Scrim · {{map}}",
         "stateTemplate": "5v5 Strat Practice",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Oregon", "Clubhouse"], "defaultValue": "Oregon" } },
-        "party": { "defaultCurrent": 5, "max": 5 },
+        "socialPillars": [
+          "Flex"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Oregon",
+              "Clubhouse"
+            ],
+            "defaultValue": "Oregon"
+          }
+        },
+        "party": {
+          "defaultCurrent": 5,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "r6_cover" }
+        "assets": {
+          "largeImage": "r6_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -371,12 +931,35 @@
     "packVersion": "3.0.0",
     "gameId": "apex-legends",
     "title": "Apex Legends",
-    "aliases": { "cn": ["Apex英雄"], "jp": ["エーペックス"], "short": ["Apex"] },
-    "discordAppId": "544524066941026305",
-    "executables": ["r5apex.exe", "r5apex_dx12.exe"],
+    "aliases": {
+      "cn": [
+        "Apex英雄"
+      ],
+      "jp": [
+        "エーペックス"
+      ],
+      "short": [
+        "Apex"
+      ]
+    },
+    "discordAppId": "542075586886107149",
+    "executables": [
+      "r5apex.exe",
+      "r5apex_dx12.exe"
+    ],
     "genre": "battle-royale",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Kernel Anti-Cheat", "kernelLevel": true, "warnings": ["Passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Kernel Anti-Cheat",
+      "kernelLevel": true,
+      "warnings": [
+        "Passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -386,14 +969,42 @@
         "detailsTemplate": "Ranked Leagues · {{map}}",
         "stateTemplate": "{{rank}} · RP Grind",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["E-District", "World's Edge", "Storm Point", "Broken Moon"], "defaultValue": "World's Edge" },
-          "rank": { "id": "rank", "label": "Rank", "options": ["Platinum", "Diamond", "Master", "Apex Predator"], "defaultValue": "Diamond" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "E-District",
+              "World's Edge",
+              "Storm Point",
+              "Broken Moon"
+            ],
+            "defaultValue": "World's Edge"
+          },
+          "rank": {
+            "id": "rank",
+            "label": "Rank",
+            "options": [
+              "Platinum",
+              "Diamond",
+              "Master",
+              "Apex Predator"
+            ],
+            "defaultValue": "Diamond"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 3 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "apex_cover" }
+        "assets": {
+          "largeImage": "apex_cover"
+        }
       },
       {
         "id": "battle-royale",
@@ -402,11 +1013,29 @@
         "detailsTemplate": "Trios / Duos · {{map}}",
         "stateTemplate": "Pubs Lobby",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Kings Canyon", "Olympus", "E-District"], "defaultValue": "Olympus" } },
-        "party": { "defaultCurrent": 2, "max": 3 },
+        "socialPillars": [
+          "LFG"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Kings Canyon",
+              "Olympus",
+              "E-District"
+            ],
+            "defaultValue": "Olympus"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "apex_cover" }
+        "assets": {
+          "largeImage": "apex_cover"
+        }
       },
       {
         "id": "mixtape",
@@ -415,11 +1044,29 @@
         "detailsTemplate": "Mixtape · {{mode}}",
         "stateTemplate": "Warmup Playlist",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
-        "slots": { "mode": { "id": "mode", "label": "Mode", "options": ["TDM", "Control", "Gun Run"], "defaultValue": "Control" } },
-        "party": { "defaultCurrent": 2, "max": 3 },
+        "socialPillars": [
+          "Vibe"
+        ],
+        "slots": {
+          "mode": {
+            "id": "mode",
+            "label": "Mode",
+            "options": [
+              "TDM",
+              "Control",
+              "Gun Run"
+            ],
+            "defaultValue": "Control"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "apex_cover" }
+        "assets": {
+          "largeImage": "apex_cover"
+        }
       },
       {
         "id": "wildcard",
@@ -428,11 +1075,18 @@
         "detailsTemplate": "Wildcard LTM",
         "stateTemplate": "Event Playlist",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery"],
+        "socialPillars": [
+          "Discovery"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 3, "max": 3 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "apex_cover" }
+        "assets": {
+          "largeImage": "apex_cover"
+        }
       },
       {
         "id": "firing-range",
@@ -441,11 +1095,18 @@
         "detailsTemplate": "Firing Range · 1v1s & Recoil",
         "stateTemplate": "Movement Warmup",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 1, "max": 3 },
+        "party": {
+          "defaultCurrent": 1,
+          "max": 3
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "apex_cover" }
+        "assets": {
+          "largeImage": "apex_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -454,12 +1115,31 @@
     "packVersion": "3.0.0",
     "gameId": "call-of-duty",
     "title": "Call of Duty",
-    "aliases": { "short": ["CoD", "MW4", "Warzone", "BO7"] },
+    "aliases": {
+      "short": [
+        "CoD",
+        "MW4",
+        "Warzone",
+        "BO7"
+      ]
+    },
     "discordAppId": "463151177836658699",
-    "executables": ["cod.exe"],
+    "executables": [
+      "cod.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "RICOCHET Kernel AC", "kernelLevel": true, "warnings": ["RICOCHET kernel AC: passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "RICOCHET Kernel AC",
+      "kernelLevel": true,
+      "warnings": [
+        "RICOCHET kernel AC: passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -469,11 +1149,19 @@
         "detailsTemplate": "MW4 DMZ · Extraction",
         "stateTemplate": "Contracts & Exfil",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Drama"],
+        "socialPillars": [
+          "LFG",
+          "Drama"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 3, "max": 3 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 3
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cod_cover" }
+        "assets": {
+          "largeImage": "cod_cover"
+        }
       },
       {
         "id": "warzone-resurgence",
@@ -482,11 +1170,34 @@
         "detailsTemplate": "Warzone Resurgence · {{squad}}",
         "stateTemplate": "Rebirth / Area 99",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Flex"],
-        "slots": { "squad": { "id": "squad", "label": "Squad", "options": ["Solos", "Duos", "Trios", "Quads"], "defaultValue": "Quads" } },
-        "party": { "defaultCurrent": 4, "max": 4, "soloRequiredOptions": ["Solos"] },
+        "socialPillars": [
+          "LFG",
+          "Flex"
+        ],
+        "slots": {
+          "squad": {
+            "id": "squad",
+            "label": "Squad",
+            "options": [
+              "Solos",
+              "Duos",
+              "Trios",
+              "Quads"
+            ],
+            "defaultValue": "Quads"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4,
+          "soloRequiredOptions": [
+            "Solos"
+          ]
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cod_cover" }
+        "assets": {
+          "largeImage": "cod_cover"
+        }
       },
       {
         "id": "mw4-mp",
@@ -495,11 +1206,30 @@
         "detailsTemplate": "MW4 Multiplayer · {{playlist}}",
         "stateTemplate": "Camo & Prestige Grind",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe", "LFG"],
-        "slots": { "playlist": { "id": "playlist", "label": "Playlist", "options": ["Hardpoint", "Search & Destroy", "Domination"], "defaultValue": "Search & Destroy" } },
-        "party": { "defaultCurrent": 3, "max": 6 },
+        "socialPillars": [
+          "Vibe",
+          "LFG"
+        ],
+        "slots": {
+          "playlist": {
+            "id": "playlist",
+            "label": "Playlist",
+            "options": [
+              "Hardpoint",
+              "Search & Destroy",
+              "Domination"
+            ],
+            "defaultValue": "Search & Destroy"
+          }
+        },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cod_cover" }
+        "assets": {
+          "largeImage": "cod_cover"
+        }
       },
       {
         "id": "mw4-campaign",
@@ -508,10 +1238,14 @@
         "detailsTemplate": "MW4 Campaign",
         "stateTemplate": "Veteran Run",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama"],
+        "socialPillars": [
+          "Drama"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "cod_cover" }
+        "assets": {
+          "largeImage": "cod_cover"
+        }
       },
       {
         "id": "bo7-zombies",
@@ -520,11 +1254,30 @@
         "detailsTemplate": "BO7 Zombies · Round {{round}}",
         "stateTemplate": "Easter Egg Quest",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Discovery"],
-        "slots": { "round": { "id": "round", "label": "Round", "options": ["15", "30", "50+"], "defaultValue": "30" } },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "socialPillars": [
+          "LFG",
+          "Discovery"
+        ],
+        "slots": {
+          "round": {
+            "id": "round",
+            "label": "Round",
+            "options": [
+              "15",
+              "30",
+              "50+"
+            ],
+            "defaultValue": "30"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "cod_cover" }
+        "assets": {
+          "largeImage": "cod_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -533,12 +1286,31 @@
     "packVersion": "3.0.0",
     "gameId": "battlefield-6",
     "title": "Battlefield 6",
-    "aliases": { "short": ["BF6", "Battlefield"] },
-    "discordAppId": "1402418703554842694",
-    "executables": ["bf6.exe"],
+    "aliases": {
+      "short": [
+        "BF6",
+        "Battlefield"
+      ]
+    },
+    "discordAppId": "1425690433018925056",
+    "executables": [
+      "bf6.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": true, "missingFields": ["REDSEC Rapid Royale Zone"] },
-    "antiCheat": { "name": "EA Javelin AC", "kernelLevel": true, "warnings": ["EA Javelin AC: yields to native RPC by default."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": true,
+      "defaultYieldToNative": true,
+      "missingFields": [
+        "REDSEC Rapid Royale Zone"
+      ]
+    },
+    "antiCheat": {
+      "name": "EA Javelin AC",
+      "kernelLevel": true,
+      "warnings": [
+        "EA Javelin AC: yields to native RPC by default."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -548,11 +1320,29 @@
         "detailsTemplate": "All-Out Warfare · {{mode}}",
         "stateTemplate": "64v64 Combined Arms",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Drama"],
-        "slots": { "mode": { "id": "mode", "label": "Mode", "options": ["Conquest", "Breakthrough"], "defaultValue": "Conquest" } },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "socialPillars": [
+          "LFG",
+          "Drama"
+        ],
+        "slots": {
+          "mode": {
+            "id": "mode",
+            "label": "Mode",
+            "options": [
+              "Conquest",
+              "Breakthrough"
+            ],
+            "defaultValue": "Conquest"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "bf6_cover" }
+        "assets": {
+          "largeImage": "bf6_cover"
+        }
       },
       {
         "id": "redsec-rapid-royale",
@@ -561,11 +1351,19 @@
         "detailsTemplate": "REDSEC Rapid Royale",
         "stateTemplate": "Squad Extraction & Circle",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "LFG"],
+        "socialPillars": [
+          "Flex",
+          "LFG"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "bf6_cover" }
+        "assets": {
+          "largeImage": "bf6_cover"
+        }
       },
       {
         "id": "portal",
@@ -574,11 +1372,19 @@
         "detailsTemplate": "Portal · Custom Ruleset",
         "stateTemplate": "Community Server",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "Vibe"],
+        "socialPillars": [
+          "Discovery",
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "bf6_cover" }
+        "assets": {
+          "largeImage": "bf6_cover"
+        }
       },
       {
         "id": "squad-deathmatch",
@@ -587,11 +1393,18 @@
         "detailsTemplate": "Squad Deathmatch",
         "stateTemplate": "4-Squad Skirmish",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "bf6_cover" }
+        "assets": {
+          "largeImage": "bf6_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -600,12 +1413,34 @@
     "packVersion": "3.0.0",
     "gameId": "pubg-battlegrounds",
     "title": "PUBG: BATTLEGROUNDS",
-    "aliases": { "cn": ["绝地求生"], "kr": ["배틀그라운드"], "short": ["PUBG"] },
-    "discordAppId": "447232319242797067",
-    "executables": ["TslGame.exe"],
+    "aliases": {
+      "cn": [
+        "绝地求生"
+      ],
+      "kr": [
+        "배틀그라운드"
+      ],
+      "short": [
+        "PUBG"
+      ]
+    },
+    "discordAppId": "1402418717781921935",
+    "executables": [
+      "TslGame.exe"
+    ],
     "genre": "battle-royale",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "BattlEye", "kernelLevel": true, "warnings": ["BattlEye active: passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "BattlEye",
+      "kernelLevel": true,
+      "warnings": [
+        "BattlEye active: passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -615,11 +1450,31 @@
         "detailsTemplate": "Ranked Squads · {{map}}",
         "stateTemplate": "Chasing Chicken Dinner",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Erangel", "Miramar", "Taego", "Rondo"], "defaultValue": "Erangel" } },
-        "party": { "defaultCurrent": 4, "max": 4 },
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Erangel",
+              "Miramar",
+              "Taego",
+              "Rondo"
+            ],
+            "defaultValue": "Erangel"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "pubg_cover" }
+        "assets": {
+          "largeImage": "pubg_cover"
+        }
       },
       {
         "id": "normal-br",
@@ -628,14 +1483,38 @@
         "detailsTemplate": "Normal Match · {{map}}",
         "stateTemplate": "{{perspective}} · Squads",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
+        "socialPillars": [
+          "LFG"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Erangel", "Miramar", "Rondo"], "defaultValue": "Rondo" },
-          "perspective": { "id": "perspective", "label": "View", "options": ["FPP", "TPP"], "defaultValue": "FPP" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Erangel",
+              "Miramar",
+              "Rondo"
+            ],
+            "defaultValue": "Rondo"
+          },
+          "perspective": {
+            "id": "perspective",
+            "label": "View",
+            "options": [
+              "FPP",
+              "TPP"
+            ],
+            "defaultValue": "FPP"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 4 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "pubg_cover" }
+        "assets": {
+          "largeImage": "pubg_cover"
+        }
       },
       {
         "id": "arcade",
@@ -644,10 +1523,14 @@
         "detailsTemplate": "Arcade · TDM / Intense BR",
         "stateTemplate": "Gunplay Warmup",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "pubg_cover" }
+        "assets": {
+          "largeImage": "pubg_cover"
+        }
       },
       {
         "id": "training",
@@ -656,10 +1539,14 @@
         "detailsTemplate": "Training Grounds",
         "stateTemplate": "Spray Control",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "pubg_cover" }
+        "assets": {
+          "largeImage": "pubg_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -668,12 +1555,26 @@
     "packVersion": "3.0.0",
     "gameId": "deadlock",
     "title": "Deadlock",
-    "aliases": { "short": ["DL"] },
-    "discordAppId": "1257819671114289184",
-    "executables": ["deadlock.exe"],
+    "aliases": {
+      "short": [
+        "DL"
+      ]
+    },
+    "discordAppId": "1276737795012165766",
+    "executables": [
+      "deadlock.exe"
+    ],
     "genre": "moba",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "VAC", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "VAC",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -683,18 +1584,39 @@
         "detailsTemplate": "Ranked S2 · {{rank}}",
         "stateTemplate": "6v6 Lane Push",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
           "rank": {
             "id": "rank",
             "label": "Rank",
-            "options": ["Obscurus", "Initiate", "Seeker", "Alchemist", "Arcanist", "Ritualist", "Emissary", "Archon", "Oracle", "Phantom", "Ascendant", "Eternus VI"],
+            "options": [
+              "Obscurus",
+              "Initiate",
+              "Seeker",
+              "Alchemist",
+              "Arcanist",
+              "Ritualist",
+              "Emissary",
+              "Archon",
+              "Oracle",
+              "Phantom",
+              "Ascendant",
+              "Eternus VI"
+            ],
             "defaultValue": "Ascendant"
           }
         },
-        "party": { "defaultCurrent": 2, "max": 6 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "deadlock_cover" }
+        "assets": {
+          "largeImage": "deadlock_cover"
+        }
       },
       {
         "id": "standard",
@@ -703,11 +1625,18 @@
         "detailsTemplate": "Standard 6v6",
         "stateTemplate": "Cursed Apple Match",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
+        "socialPillars": [
+          "LFG"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 3, "max": 6 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "deadlock_cover" }
+        "assets": {
+          "largeImage": "deadlock_cover"
+        }
       },
       {
         "id": "street-brawl",
@@ -716,11 +1645,18 @@
         "detailsTemplate": "Street Brawl",
         "stateTemplate": "Fast Teamfight Mode",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 2, "max": 6 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 6
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "deadlock_cover" }
+        "assets": {
+          "largeImage": "deadlock_cover"
+        }
       },
       {
         "id": "hideout-sandbox",
@@ -729,10 +1665,14 @@
         "detailsTemplate": "Hero Sandbox",
         "stateTemplate": "Testing Builds & Movement",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "deadlock_cover" }
+        "assets": {
+          "largeImage": "deadlock_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -741,12 +1681,29 @@
     "packVersion": "3.0.0",
     "gameId": "escape-from-tarkov",
     "title": "Escape from Tarkov",
-    "aliases": { "short": ["EFT", "Tarkov"] },
-    "discordAppId": "447232319242797067",
-    "executables": ["EscapeFromTarkov.exe"],
+    "aliases": {
+      "short": [
+        "EFT",
+        "Tarkov"
+      ]
+    },
+    "discordAppId": "406637848297472017",
+    "executables": [
+      "EscapeFromTarkov.exe"
+    ],
     "genre": "extraction-shooter",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "BattlEye", "kernelLevel": true, "warnings": ["BattlEye active: strictly read-only Logs folder tailing only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "BattlEye",
+      "kernelLevel": true,
+      "warnings": [
+        "BattlEye active: strictly read-only Logs folder tailing only."
+      ]
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -756,14 +1713,44 @@
         "detailsTemplate": "PvP Raid · {{map}}",
         "stateTemplate": "{{faction}} · Survival & Tasks",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama", "LFG"],
+        "socialPillars": [
+          "Drama",
+          "LFG"
+        ],
         "slots": {
-          "map": { "id": "map", "label": "Map", "options": ["Customs", "Streets of Tarkov", "Labs", "Reserve", "Shoreline", "Ground Zero", "Terminal"], "defaultValue": "Streets of Tarkov" },
-          "faction": { "id": "faction", "label": "Side", "options": ["PMC", "Scav"], "defaultValue": "PMC" }
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Customs",
+              "Streets of Tarkov",
+              "Labs",
+              "Reserve",
+              "Shoreline",
+              "Ground Zero",
+              "Terminal"
+            ],
+            "defaultValue": "Streets of Tarkov"
+          },
+          "faction": {
+            "id": "faction",
+            "label": "Side",
+            "options": [
+              "PMC",
+              "Scav"
+            ],
+            "defaultValue": "PMC"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "eft_cover", "largeText": "Escape from Tarkov 1.0" }
+        "assets": {
+          "largeImage": "eft_cover",
+          "largeText": "Escape from Tarkov 1.0"
+        }
       },
       {
         "id": "pve-zone",
@@ -772,11 +1759,31 @@
         "detailsTemplate": "PvE Zone · {{map}}",
         "stateTemplate": "Co-op Progression",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Discovery"],
-        "slots": { "map": { "id": "map", "label": "Map", "options": ["Lighthouse", "Woods", "Interchange", "Customs"], "defaultValue": "Customs" } },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "socialPillars": [
+          "LFG",
+          "Discovery"
+        ],
+        "slots": {
+          "map": {
+            "id": "map",
+            "label": "Map",
+            "options": [
+              "Lighthouse",
+              "Woods",
+              "Interchange",
+              "Customs"
+            ],
+            "defaultValue": "Customs"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "eft_cover" }
+        "assets": {
+          "largeImage": "eft_cover"
+        }
       },
       {
         "id": "eft-arena",
@@ -785,11 +1792,18 @@
         "detailsTemplate": "EFT: Arena · Ranked",
         "stateTemplate": "5v5 BlastGang / TeamFight",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex"],
+        "socialPillars": [
+          "Flex"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 3, "max": 5 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "eft_cover" }
+        "assets": {
+          "largeImage": "eft_cover"
+        }
       },
       {
         "id": "hideout-flea",
@@ -798,10 +1812,14 @@
         "detailsTemplate": "In Hideout · Crafting",
         "stateTemplate": "Flea Market & Traders",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "eft_cover" }
+        "assets": {
+          "largeImage": "eft_cover"
+        }
       },
       {
         "id": "stash-tetris",
@@ -810,20 +1828,38 @@
         "detailsTemplate": "Stash Management",
         "stateTemplate": "Rebuilding Preset Kits",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "eft_cover" }
+        "assets": {
+          "largeImage": "eft_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
       "logTail": {
-        "pathPatterns": ["*Escape from Tarkov*\\Logs\\*application*.log"],
+        "pathPatterns": [
+          "*Escape from Tarkov*\\Logs\\*application*.log"
+        ],
         "lineRules": [
-          { "regex": "TRACE-NetworkGameCreate.*location:\\s*([A-Za-z0-9_ -]+)", "activityId": "pvp-raid", "slots": { "map": 1 } },
-          { "regex": "Matching completed", "activityId": "pvp-raid" },
-          { "regex": "HideoutController", "activityId": "hideout-flea" }
+          {
+            "regex": "TRACE-NetworkGameCreate.*location:\\s*([A-Za-z0-9_ -]+)",
+            "activityId": "pvp-raid",
+            "slots": {
+              "map": 1
+            }
+          },
+          {
+            "regex": "Matching completed",
+            "activityId": "pvp-raid"
+          },
+          {
+            "regex": "HideoutController",
+            "activityId": "hideout-flea"
+          }
         ]
       }
     }
@@ -832,12 +1868,28 @@
     "packVersion": "3.0.0",
     "gameId": "wardogs",
     "title": "WARDOGS",
-    "aliases": { "short": ["WD"] },
+    "aliases": {
+      "short": [
+        "WD"
+      ]
+    },
     "discordAppId": "1451409609632911453",
-    "executables": ["WARDOGS-Win64-Shipping.exe"],
+    "executables": [
+      "WARDOGS-Win64-Shipping.exe"
+    ],
     "genre": "tactical-fps",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Elytra Kernel AC", "kernelLevel": true, "warnings": ["Elytra kernel AC active: passive OCR/manual only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Elytra Kernel AC",
+      "kernelLevel": true,
+      "warnings": [
+        "Elytra kernel AC active: passive OCR/manual only."
+      ]
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -847,11 +1899,30 @@
         "detailsTemplate": "All-Out Warfare (100p) · {{role}}",
         "stateTemplate": "Frontline Push",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Drama"],
-        "slots": { "role": { "id": "role", "label": "Squad", "options": ["Infantry", "Recon", "Command"], "defaultValue": "Infantry" } },
-        "party": { "defaultCurrent": 4, "max": 8 },
+        "socialPillars": [
+          "LFG",
+          "Drama"
+        ],
+        "slots": {
+          "role": {
+            "id": "role",
+            "label": "Squad",
+            "options": [
+              "Infantry",
+              "Recon",
+              "Command"
+            ],
+            "defaultValue": "Infantry"
+          }
+        },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 8
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "wardogs_cover" }
+        "assets": {
+          "largeImage": "wardogs_cover"
+        }
       },
       {
         "id": "armor-artillery",
@@ -860,11 +1931,19 @@
         "detailsTemplate": "Armor & Artillery Crew",
         "stateTemplate": "Heavy Fire Support",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Flex"],
+        "socialPillars": [
+          "LFG",
+          "Flex"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 3, "max": 4 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 4
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "wardogs_cover" }
+        "assets": {
+          "largeImage": "wardogs_cover"
+        }
       },
       {
         "id": "fob-fortification",
@@ -873,11 +1952,18 @@
         "detailsTemplate": "FOB Engineering",
         "stateTemplate": "Building Defenses",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "wardogs_cover" }
+        "assets": {
+          "largeImage": "wardogs_cover"
+        }
       },
       {
         "id": "squad-logistics",
@@ -886,11 +1972,18 @@
         "detailsTemplate": "Supply Convoy & Logistics",
         "stateTemplate": "Running Ammo & Fuel",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
+        "socialPillars": [
+          "LFG"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 2, "max": 4 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 4
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "wardogs_cover" }
+        "assets": {
+          "largeImage": "wardogs_cover"
+        }
       }
     ],
     "sessionFlows": []

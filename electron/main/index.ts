@@ -4,6 +4,7 @@ import { StructuredLogger } from '../../src/core/logger';
 import { PackRegistry } from '../../src/core/pack-registry';
 import { PresenceManager } from '../../src/core/presence-manager';
 import { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import { V3RuntimeCoordinator } from '../../src/core/v3-runtime-coordinator';
 import { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
@@ -35,6 +36,7 @@ let presence: PresenceManager;
 let hotkeys: HotkeyManager;
 let logger: StructuredLogger;
 let trayController: TrayController;
+let v3Coordinator: V3RuntimeCoordinator | null = null;
 let automationTimer: NodeJS.Timeout | null = null;
 
 const windowOptions: WindowLifecycleOptions = {
@@ -52,9 +54,18 @@ app.on('second-instance', () => {
 });
 
 if (gotLock) {
+  process.on('uncaughtException', (err) => {
+    logger?.error('main', 'Uncaught exception', { message: err.message, stack: err.stack });
+  });
+  process.on('unhandledRejection', (reason) => {
+    logger?.error('main', 'Unhandled promise rejection', {
+      reason: reason instanceof Error ? reason.message : String(reason),
+    });
+  });
+
   app.whenReady().then(async () => {
     const userDataDir = app.getPath('userData');
-    logger = new StructuredLogger(userDataDir);
+    logger = new StructuredLogger(userDataDir, { maxBuffer: 500, maxFileBytes: 5 * 1024 * 1024 });
     logger.info('main', 'Application starting', {
       version: app.getVersion(),
       userDataDir,
@@ -63,7 +74,7 @@ if (gotLock) {
     store = new LibraryStore(userDataDir, logger);
     catalog = new DiscordGameCatalog(userDataDir);
     assetInspector = new AssetInspector();
-    presence = new PresenceManager(store);
+    presence = new PresenceManager(store, { logger });
     hotkeys = new HotkeyManager(store, presence, logger);
 
     const packsRoot = resolvePacksRoot(app.getAppPath(), app.isPackaged, process.resourcesPath);
@@ -86,6 +97,8 @@ if (gotLock) {
     }
 
     const arbitrator = new PriorityArbitrator({
+      onPublishIpc: (payload, arbState) => v3Coordinator?.handleArbitratorPublish(payload, arbState),
+      onClearIpc: () => v3Coordinator?.handleArbitratorClear(),
       onChange: (snap) => sendToRenderer('arbitrator:changed', snap),
     });
 
@@ -96,6 +109,23 @@ if (gotLock) {
       sidecarPath: sidecarExePath,
       userPacksDir: path.join(userDataDir, 'packs'),
       arbitrator,
+      onStatusChange: (status) => {
+        logger.info('vision', 'Vision sidecar status update', { ...status });
+      },
+    });
+
+    v3Coordinator = new V3RuntimeCoordinator({
+      store,
+      catalog,
+      packRegistry,
+      arbitrator,
+      presence,
+      visionSupervisor,
+      logger,
+      userPacksDir: path.join(userDataDir, 'packs'),
+      roiPacksPath: path.join(packsRoot, 'roi', 'core-cluster-d-rois.json'),
+      onPacksReloaded: () => notifyGamesUpdated(),
+      onGamesUpdated: () => notifyGamesUpdated(),
     });
 
     trayController = new TrayController({
@@ -142,6 +172,7 @@ if (gotLock) {
     createMainWindow(windowOptions);
     trayController.setup();
     hotkeys.applyFromSettings();
+    await v3Coordinator.start();
 
     const startupSettings = store.getSettings();
     if (startupSettings.startupBehavior === 'resume_last' && startupSettings.lastActiveGameId) {
@@ -186,6 +217,7 @@ app.on('before-quit', async (e) => {
       clearInterval(automationTimer);
       automationTimer = null;
     }
+    await v3Coordinator?.dispose().catch(() => {});
     logger?.info('main', 'Application shutting down');
     if (presence && presence.getSnapshot().activeGameId) {
       e.preventDefault();

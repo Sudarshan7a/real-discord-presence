@@ -3,12 +3,31 @@
     "packVersion": "3.0.0",
     "gameId": "roblox",
     "title": "Roblox",
-    "aliases": { "cn": ["罗布乐思"], "short": ["RBLX"] },
-    "discordAppId": "388005471892897793",
-    "executables": ["RobloxPlayerBeta.exe"],
+    "aliases": {
+      "cn": [
+        "罗布乐思"
+      ],
+      "short": [
+        "RBLX"
+      ]
+    },
+    "discordAppId": "363445589247131668",
+    "executables": [
+      "RobloxPlayerBeta.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Hyperion (Byfron)", "kernelLevel": false, "warnings": ["Never inject or read memory: read-only log & BloxstrapRPC JSON only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Hyperion (Byfron)",
+      "kernelLevel": false,
+      "warnings": [
+        "Never inject or read memory: read-only log & BloxstrapRPC JSON only."
+      ]
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -18,14 +37,43 @@
         "detailsTemplate": "{{experience}}",
         "stateTemplate": "{{substatus}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "LFG"],
+        "socialPillars": [
+          "Discovery",
+          "LFG"
+        ],
         "slots": {
-          "experience": { "id": "experience", "label": "Experience", "options": ["Blox Fruits", "Dress To Impress", "Brookhaven RP", "Doors"], "defaultValue": "Dress To Impress", "allowCustomInput": true },
-          "substatus": { "id": "substatus", "label": "Status", "options": ["In Match", "Exploring Server", "Playing with Friends"], "defaultValue": "Playing with Friends", "allowCustomInput": true }
+          "experience": {
+            "id": "experience",
+            "label": "Experience",
+            "options": [
+              "Blox Fruits",
+              "Dress To Impress",
+              "Brookhaven RP",
+              "Doors"
+            ],
+            "defaultValue": "Dress To Impress",
+            "allowCustomInput": true
+          },
+          "substatus": {
+            "id": "substatus",
+            "label": "Status",
+            "options": [
+              "In Match",
+              "Exploring Server",
+              "Playing with Friends"
+            ],
+            "defaultValue": "Playing with Friends",
+            "allowCustomInput": true
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 12 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 12
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "roblox_cover" }
+        "assets": {
+          "largeImage": "roblox_cover"
+        }
       },
       {
         "id": "home-hub",
@@ -34,10 +82,14 @@
         "detailsTemplate": "Browsing Roblox Experiences",
         "stateTemplate": "Looking for Squad",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "roblox_cover" }
+        "assets": {
+          "largeImage": "roblox_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -46,12 +98,36 @@
     "packVersion": "3.0.0",
     "gameId": "minecraft",
     "title": "Minecraft",
-    "aliases": { "cn": ["我的世界"], "jp": ["マインクラフト"], "kr": ["마인크래프트"], "short": ["MC"] },
+    "aliases": {
+      "cn": [
+        "我的世界"
+      ],
+      "jp": [
+        "マインクラフト"
+      ],
+      "kr": [
+        "마인크래프트"
+      ],
+      "short": [
+        "MC"
+      ]
+    },
     "discordAppId": "356875570916753438",
-    "executables": ["javaw.exe", "Minecraft.Windows.exe"],
+    "executables": [
+      "javaw.exe",
+      "Minecraft.Windows.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -61,14 +137,40 @@
         "detailsTemplate": "Minecraft · {{edition}}",
         "stateTemplate": "{{dimension}} · Survival",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG", "Discovery"],
+        "socialPillars": [
+          "LFG",
+          "Discovery"
+        ],
         "slots": {
-          "edition": { "id": "edition", "label": "Edition", "options": ["Java 1.21+", "Modded Fabric", "Bedrock"], "defaultValue": "Java 1.21+" },
-          "dimension": { "id": "dimension", "label": "Dimension", "options": ["Overworld", "The Nether", "The End"], "defaultValue": "Overworld" }
+          "edition": {
+            "id": "edition",
+            "label": "Edition",
+            "options": [
+              "Java 1.21+",
+              "Modded Fabric",
+              "Bedrock"
+            ],
+            "defaultValue": "Java 1.21+"
+          },
+          "dimension": {
+            "id": "dimension",
+            "label": "Dimension",
+            "options": [
+              "Overworld",
+              "The Nether",
+              "The End"
+            ],
+            "defaultValue": "Overworld"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 16 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 16
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "mc_cover" }
+        "assets": {
+          "largeImage": "mc_cover"
+        }
       },
       {
         "id": "creative-build",
@@ -77,10 +179,14 @@
         "detailsTemplate": "Creative Mode · Redstone & Builds",
         "stateTemplate": "Building World",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "mc_cover" }
+        "assets": {
+          "largeImage": "mc_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -89,12 +195,26 @@
     "packVersion": "3.0.0",
     "gameId": "hytale",
     "title": "Hytale",
-    "aliases": { "short": ["Hytale"] },
-    "discordAppId": "1555078804370890823",
-    "executables": ["HytaleClient.exe"],
+    "aliases": {
+      "short": [
+        "Hytale"
+      ]
+    },
+    "discordAppId": "1458530944955973852",
+    "executables": [
+      "HytaleClient.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Hypixel Anti-Cheat", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Hypixel Anti-Cheat",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "D_PASSIVE_OCR",
     "activities": [
       {
@@ -104,11 +224,31 @@
         "detailsTemplate": "Exploring Orbis · {{zone}}",
         "stateTemplate": "Adventure Mode",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "LFG"],
-        "slots": { "zone": { "id": "zone", "label": "Zone", "options": ["Emerald Grove", "Howling Sands", "Borea", "Devastated Lands"], "defaultValue": "Emerald Grove" } },
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "socialPillars": [
+          "Discovery",
+          "LFG"
+        ],
+        "slots": {
+          "zone": {
+            "id": "zone",
+            "label": "Zone",
+            "options": [
+              "Emerald Grove",
+              "Howling Sands",
+              "Borea",
+              "Devastated Lands"
+            ],
+            "defaultValue": "Emerald Grove"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "hytale_cover" }
+        "assets": {
+          "largeImage": "hytale_cover"
+        }
       },
       {
         "id": "minigames",
@@ -117,11 +257,18 @@
         "detailsTemplate": "Community Server · Minigames",
         "stateTemplate": "Multiplayer Lobby",
         "statusDisplayType": 2,
-        "socialPillars": ["LFG"],
+        "socialPillars": [
+          "LFG"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 4, "max": 12 },
+        "party": {
+          "defaultCurrent": 4,
+          "max": 12
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "hytale_cover" }
+        "assets": {
+          "largeImage": "hytale_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -130,12 +277,31 @@
     "packVersion": "3.0.0",
     "gameId": "terraria",
     "title": "Terraria",
-    "aliases": { "cn": ["泰拉瑞亚"], "short": ["TR"] },
-    "discordAppId": "447232319242797067",
-    "executables": ["Terraria.exe"],
+    "aliases": {
+      "cn": [
+        "泰拉瑞亚"
+      ],
+      "short": [
+        "TR"
+      ]
+    },
+    "discordAppId": "1402418344912752671",
+    "executables": [
+      "Terraria.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": ["Manual presets only (zero ClrMD memory readers)."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": [
+        "Manual presets only (zero ClrMD memory readers)."
+      ]
+    },
     "primaryCluster": "E_MANUAL_FLOW",
     "activities": [
       {
@@ -145,14 +311,42 @@
         "detailsTemplate": "{{diff}} · {{boss}}",
         "stateTemplate": "Progression Run",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "LFG"],
+        "socialPillars": [
+          "Flex",
+          "LFG"
+        ],
         "slots": {
-          "diff": { "id": "diff", "label": "Mode", "options": ["Classic", "Expert", "Master", "Calamity Death"], "defaultValue": "Master" },
-          "boss": { "id": "boss", "label": "Target", "options": ["Wall of Flesh", "Plantera", "Empress of Light", "Moon Lord"], "defaultValue": "Moon Lord" }
+          "diff": {
+            "id": "diff",
+            "label": "Mode",
+            "options": [
+              "Classic",
+              "Expert",
+              "Master",
+              "Calamity Death"
+            ],
+            "defaultValue": "Master"
+          },
+          "boss": {
+            "id": "boss",
+            "label": "Target",
+            "options": [
+              "Wall of Flesh",
+              "Plantera",
+              "Empress of Light",
+              "Moon Lord"
+            ],
+            "defaultValue": "Moon Lord"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "terraria_cover" }
+        "assets": {
+          "largeImage": "terraria_cover"
+        }
       },
       {
         "id": "building-base",
@@ -161,11 +355,18 @@
         "detailsTemplate": "Building Pylon Network",
         "stateTemplate": "Co-op World",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "terraria_cover" }
+        "assets": {
+          "largeImage": "terraria_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -174,12 +375,31 @@
     "packVersion": "3.0.0",
     "gameId": "rust",
     "title": "Rust",
-    "aliases": { "cn": ["腐蚀"], "short": ["Rust"] },
-    "discordAppId": "463151177836658699",
-    "executables": ["RustClient.exe"],
+    "aliases": {
+      "cn": [
+        "腐蚀"
+      ],
+      "short": [
+        "Rust"
+      ]
+    },
+    "discordAppId": "1402418594532298837",
+    "executables": [
+      "RustClient.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "Easy Anti-Cheat (EAC)", "kernelLevel": true, "warnings": ["EAC active & stream-snipe privacy guard: server IP/port excluded."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "Easy Anti-Cheat (EAC)",
+      "kernelLevel": true,
+      "warnings": [
+        "EAC active & stream-snipe privacy guard: server IP/port excluded."
+      ]
+    },
     "primaryCluster": "E_MANUAL_FLOW",
     "activities": [
       {
@@ -189,14 +409,41 @@
         "detailsTemplate": "Rust · {{tier}}",
         "stateTemplate": "{{focus}} · Private Server",
         "statusDisplayType": 2,
-        "socialPillars": ["Drama", "LFG"],
+        "socialPillars": [
+          "Drama",
+          "LFG"
+        ],
         "slots": {
-          "tier": { "id": "tier", "label": "Ruleset", "options": ["Vanilla", "2x Trio", "Modded"], "defaultValue": "Vanilla" },
-          "focus": { "id": "focus", "label": "Activity", "options": ["Fresh Wipe", "Oil Rig", "Cargo Ship", "Raid Defense"], "defaultValue": "Oil Rig" }
+          "tier": {
+            "id": "tier",
+            "label": "Ruleset",
+            "options": [
+              "Vanilla",
+              "2x Trio",
+              "Modded"
+            ],
+            "defaultValue": "Vanilla"
+          },
+          "focus": {
+            "id": "focus",
+            "label": "Activity",
+            "options": [
+              "Fresh Wipe",
+              "Oil Rig",
+              "Cargo Ship",
+              "Raid Defense"
+            ],
+            "defaultValue": "Oil Rig"
+          }
         },
-        "party": { "defaultCurrent": 3, "max": 8 },
+        "party": {
+          "defaultCurrent": 3,
+          "max": 8
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "rust_cover" }
+        "assets": {
+          "largeImage": "rust_cover"
+        }
       },
       {
         "id": "base-upkeep",
@@ -205,11 +452,18 @@
         "detailsTemplate": "Base Upkeep & Electrical",
         "stateTemplate": "Crafting & Sorting",
         "statusDisplayType": 2,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "rust_cover" }
+        "assets": {
+          "largeImage": "rust_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -218,12 +472,31 @@
     "packVersion": "3.0.0",
     "gameId": "the-sims-4",
     "title": "The Sims 4",
-    "aliases": { "cn": ["模拟人生4"], "short": ["Sims4", "TS4"] },
-    "discordAppId": "477175586805252107",
-    "executables": ["TS4_x64.exe", "TS4_DX9_x64.exe"],
+    "aliases": {
+      "cn": [
+        "模拟人生4"
+      ],
+      "short": [
+        "Sims4",
+        "TS4"
+      ]
+    },
+    "discordAppId": "359509007423242240",
+    "executables": [
+      "TS4_x64.exe",
+      "TS4_DX9_x64.exe"
+    ],
     "genre": "cozy-sim",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -233,10 +506,27 @@
         "detailsTemplate": "Live Mode · {{world}}",
         "stateTemplate": "Household Stories",
         "statusDisplayType": 1,
-        "socialPillars": ["Vibe", "Discovery"],
-        "slots": { "world": { "id": "world", "label": "World", "options": ["Willow Creek", "San Myshuno", "Ravenwood", "Chestnut Ridge"], "defaultValue": "San Myshuno" } },
+        "socialPillars": [
+          "Vibe",
+          "Discovery"
+        ],
+        "slots": {
+          "world": {
+            "id": "world",
+            "label": "World",
+            "options": [
+              "Willow Creek",
+              "San Myshuno",
+              "Ravenwood",
+              "Chestnut Ridge"
+            ],
+            "defaultValue": "San Myshuno"
+          }
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "sims4_cover" }
+        "assets": {
+          "largeImage": "sims4_cover"
+        }
       },
       {
         "id": "build-buy",
@@ -245,10 +535,14 @@
         "detailsTemplate": "Build Mode · Designing Lot",
         "stateTemplate": "Architecture & Interiors",
         "statusDisplayType": 1,
-        "socialPillars": ["Vibe"],
+        "socialPillars": [
+          "Vibe"
+        ],
         "slots": {},
         "timestampPolicy": "session",
-        "assets": { "largeImage": "sims4_cover" }
+        "assets": {
+          "largeImage": "sims4_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -257,12 +551,30 @@
     "packVersion": "3.0.0",
     "gameId": "stardew-valley",
     "title": "Stardew Valley",
-    "aliases": { "cn": ["星露谷物语"], "short": ["SDV"] },
-    "discordAppId": "447232319242797067",
-    "executables": ["Stardew Valley.exe", "StardewModdingAPI.exe"],
+    "aliases": {
+      "cn": [
+        "星露谷物语"
+      ],
+      "short": [
+        "SDV"
+      ]
+    },
+    "discordAppId": "359509387670192128",
+    "executables": [
+      "Stardew Valley.exe",
+      "StardewModdingAPI.exe"
+    ],
     "genre": "cozy-sim",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -272,14 +584,42 @@
         "detailsTemplate": "{{season}} · {{location}}",
         "stateTemplate": "Cozy Valley Session",
         "statusDisplayType": 1,
-        "socialPillars": ["Vibe", "LFG"],
+        "socialPillars": [
+          "Vibe",
+          "LFG"
+        ],
         "slots": {
-          "season": { "id": "season", "label": "Season", "options": ["Spring", "Summer", "Fall", "Winter"], "defaultValue": "Spring" },
-          "location": { "id": "location", "label": "Area", "options": ["The Farm", "Skull Cavern", "Ginger Island", "Pelican Town"], "defaultValue": "The Farm" }
+          "season": {
+            "id": "season",
+            "label": "Season",
+            "options": [
+              "Spring",
+              "Summer",
+              "Fall",
+              "Winter"
+            ],
+            "defaultValue": "Spring"
+          },
+          "location": {
+            "id": "location",
+            "label": "Area",
+            "options": [
+              "The Farm",
+              "Skull Cavern",
+              "Ginger Island",
+              "Pelican Town"
+            ],
+            "defaultValue": "The Farm"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 8 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 8
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "sdv_cover" }
+        "assets": {
+          "largeImage": "sdv_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -288,12 +628,26 @@
     "packVersion": "3.0.0",
     "gameId": "subnautica-2",
     "title": "Subnautica 2",
-    "aliases": { "short": ["SN2"] },
-    "discordAppId": "1555078804370890823",
-    "executables": ["Subnautica2-Win64-Shipping.exe"],
+    "aliases": {
+      "short": [
+        "SN2"
+      ]
+    },
+    "discordAppId": "1505320535268261888",
+    "executables": [
+      "Subnautica2-Win64-Shipping.exe"
+    ],
     "genre": "survival-sandbox",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "B_LOG_TAIL",
     "activities": [
       {
@@ -303,19 +657,46 @@
         "detailsTemplate": "Diving · {{biome}}",
         "stateTemplate": "Co-op Exploration",
         "statusDisplayType": 2,
-        "socialPillars": ["Discovery", "LFG"],
-        "slots": { "biome": { "id": "biome", "label": "Biome", "options": ["Kelp Shelf", "Thermal Trench", "Abyssal Caves"], "defaultValue": "Thermal Trench" } },
-        "party": { "defaultCurrent": 2, "max": 4 },
+        "socialPillars": [
+          "Discovery",
+          "LFG"
+        ],
+        "slots": {
+          "biome": {
+            "id": "biome",
+            "label": "Biome",
+            "options": [
+              "Kelp Shelf",
+              "Thermal Trench",
+              "Abyssal Caves"
+            ],
+            "defaultValue": "Thermal Trench"
+          }
+        },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 4
+        },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "subnautica2_cover" }
+        "assets": {
+          "largeImage": "subnautica2_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
       "logTail": {
-        "pathPatterns": ["*Subnautica2*\\Saved\\Logs\\Subnautica2.log"],
+        "pathPatterns": [
+          "*Subnautica2*\\Saved\\Logs\\Subnautica2.log"
+        ],
         "lineRules": [
-          { "regex": "Entered Biome:\\s*([A-Za-z0-9 ]+)", "activityId": "deep-dive", "slots": { "biome": 1 } }
+          {
+            "regex": "Entered Biome:\\s*([A-Za-z0-9 ]+)",
+            "activityId": "deep-dive",
+            "slots": {
+              "biome": 1
+            }
+          }
         ]
       }
     }

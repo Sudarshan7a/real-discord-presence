@@ -138,7 +138,17 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
     return updated;
   });
 
-  handleIpc('diagnostics:logs', () => presence.getLogs());
+  handleIpc('diagnostics:logs', () => {
+    const fileEntries = logger.getEntries().map((e) => ({
+      at: e.at,
+      level: (e.level === 'error' ? 'error' : e.level === 'warn' ? 'warn' : 'info') as 'info' | 'warn' | 'error',
+      message: `[${e.scope}] ${e.message}`,
+    }));
+    const merged = [...presence.getLogs(), ...fileEntries]
+      .sort((a, b) => b.at - a.at)
+      .slice(0, 120);
+    return merged;
+  });
   handleIpc('diagnostics:getTrace', () => presence.getIpcTrace());
 
   handleIpc('diagnostics:copyDebugBundle', () => {

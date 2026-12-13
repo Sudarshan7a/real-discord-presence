@@ -109,6 +109,7 @@ export interface PresenceApi {
   selectPackIntoLibrary(gameId: string): Promise<SavedGame>;
   getArbitratorState(): Promise<ArbitratorSnapshot>;
   setManualLock(locked: boolean): Promise<ArbitratorSnapshot>;
+  setManualActivity(activityId: string, slots: Record<string, string>, lock?: boolean): Promise<ArbitratorSnapshot>;
   setYieldToNative(yieldNative: boolean): Promise<ArbitratorSnapshot>;
   applyArbitratorSuggestion(): Promise<ArbitratorSnapshot>;
   setMiniMode(enabled: boolean): Promise<{ miniMode: boolean }>;
@@ -137,6 +138,6 @@ export interface PresenceApi {
 
 declare global {
   interface Window {
-    presenceApi: PresenceApi;
+    presenceApi?: PresenceApi;
   }
 }

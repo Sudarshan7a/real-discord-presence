@@ -1,36 +1,11 @@
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
-import path from 'node:path';
 import { promisify } from 'node:util';
 import { BrowserWindow, dialog } from 'electron';
+import { checkForzaUwpLoopbackHelper } from '../../src/detectors/cluster-a/udp-telemetry-detector';
+import { installValveGsiConfig as writeValveGsiCfg } from '../../src/detectors/cluster-a/valve-gsi-detector';
 
 const execFileAsync = promisify(execFile);
-
-export const FORZA_LOOPBACK_COMMAND =
-  'CheckNetIsolation LoopbackExempt -a -n="Microsoft.SunriseBaseGame_8wekyb3d8bbwe"';
-
-export function buildValveGsiCfg(game: 'cs2' | 'dota2', port = 3713): string {
-  const endpoint = game === 'cs2' ? 'cs2' : 'dota2';
-  const lines = [
-    '"Real Discord Presence Integration v3"',
-    '{',
-    `  "uri" "http://127.0.0.1:${port}/gsi/${endpoint}"`,
-    '  "timeout" "5.0"',
-    '  "buffer" "0.1"',
-    '  "throttle" "0.5"',
-    '  "heartbeat" "30.0"',
-    '  "data"',
-    '  {',
-    '    "provider" "1"',
-    '    "map" "1"',
-    '    "player_id" "1"',
-    '    "player_state" "1"',
-    '    "hero" "1"',
-    '  }',
-    '}',
-  ];
-  return `${lines.join('\n')}\n`;
-}
 
 export async function installValveGsiConfig(
   win: BrowserWindow | null,
@@ -53,8 +28,7 @@ export async function installValveGsiConfig(
     return { installed: false, error: 'Cancelled by user.' };
   }
 
-  const dest = path.join(result.filePaths[0], 'gamestate_integration_realpresence.cfg');
-  fs.writeFileSync(dest, buildValveGsiCfg(game), 'utf8');
+  const dest = writeValveGsiCfg(result.filePaths[0], 3713);
   return { installed: true, path: dest };
 }
 
@@ -63,28 +37,14 @@ export async function checkForzaUwpLoopback(): Promise<{
   command: string;
   details: string;
 }> {
-  if (process.platform !== 'win32') {
-    return { exempt: false, command: FORZA_LOOPBACK_COMMAND, details: 'Windows-only UWP loopback check.' };
-  }
-  try {
-    const { stdout } = await execFileAsync('CheckNetIsolation.exe', ['LoopbackExempt', '-s'], {
-      timeout: 3000,
-    });
-    const hasForza = /Forza|SunriseBaseGame|ForzaHorizon/i.test(stdout);
-    return {
-      exempt: hasForza,
-      command: FORZA_LOOPBACK_COMMAND,
-      details: hasForza
-        ? 'Forza Microsoft Store UWP loopback exemption detected.'
-        : 'Not yet exempted — run the CheckNetIsolation command in an elevated PowerShell prompt.',
-    };
-  } catch {
-    return {
-      exempt: false,
-      command: FORZA_LOOPBACK_COMMAND,
-      details: 'Could not query CheckNetIsolation; use the command above if using Microsoft Store version.',
-    };
-  }
+  const helper = await checkForzaUwpLoopbackHelper();
+  return {
+    exempt: helper.available,
+    command: helper.commandHint,
+    details: helper.available
+      ? 'Forza Microsoft Store UWP loopback exemption detected.'
+      : 'Not yet exempted — run the CheckNetIsolation command in an elevated PowerShell prompt.',
+  };
 }
 
 export async function checkAdminElevationParity(): Promise<{

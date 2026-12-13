@@ -169,6 +169,9 @@ export class DiscordGameCatalog {
         }
       }
     }
+    if (aliasTargetsLower.length > 0 && results.length > 0) {
+      return results;
+    }
 
     const prefix: CatalogGame[] = [];
     const includes: CatalogGame[] = [];

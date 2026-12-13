@@ -6,10 +6,10 @@ import { composeActivity } from '../../src/core/activity-composer';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PackRegistry } from '../../src/core/pack-registry';
 import type { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import { buildSavedGameFromPack } from '../../src/core/v3-runtime-coordinator';
 import type { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import type { LibraryStore } from '../../src/games/library-store';
-import type { ActivityPreset, SavedGame } from '../../src/shared/types';
 import { handleIpc } from './ipc-handlers';
 import { setMiniMode, setWindowAlwaysOnTop } from './window';
 import {
@@ -27,47 +27,6 @@ export interface V3IpcDependencies {
   logger: StructuredLogger;
   getMainWindow: () => BrowserWindow | null;
   notifyGamesUpdated: () => void;
-}
-
-function packToSavedGame(
-  pack: NonNullable<ReturnType<PackRegistry['resolveByGameId']>>['pack'],
-  iconUrl: string | null
-): SavedGame {
-  const presets: ActivityPreset[] = pack.activities.slice(0, 12).map((act) => {
-    const composed = composeActivity({ pack, activityId: act.id });
-    return {
-      id: act.id,
-      label: act.label,
-      details: composed.payload.details || act.label,
-      state: composed.payload.state || 'Playing',
-      activityType: composed.payload.type,
-      statusDisplayType: act.statusDisplayType ?? 0,
-      smallImage: act.assets.smallImage ?? undefined,
-      smallText: composed.payload.assets?.small_text ?? act.assets.smallText,
-      partySize: composed.payload.party?.size ?? (act.party ? [act.party.defaultCurrent, act.party.max] : undefined),
-      durationMinutes: act.timestampPolicy === 'countdown' ? 25 : undefined,
-    };
-  });
-
-  const first = presets[0];
-  return {
-    id: pack.gameId,
-    name: pack.title,
-    clientId: pack.discordAppId,
-    iconUrl,
-    defaultActivityType: first?.activityType ?? 0,
-    defaultStatusDisplayType: first?.statusDisplayType ?? 0,
-    smallImage: first?.smallImage ?? null,
-    smallText: first?.smallText,
-    source: 'catalog',
-    tags: [pack.genre ?? 'general', pack.primaryCluster],
-    enabled: true,
-    pinned: false,
-    presets:
-      presets.length > 0
-        ? presets
-        : [{ id: 'default', label: 'In Game', details: pack.title, state: 'Playing' }],
-  };
 }
 
 export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
@@ -97,11 +56,10 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
 
   handleIpc('packs:selectIntoLibrary', (_e, gameId) => {
     const resolved = packRegistry.resolveByGameId(gameId);
-    if (!resolved) {
-      throw new Error(`Unknown V3 pack: ${gameId}`);
-    }
+    if (!resolved) throw new Error(`Unknown V3 pack: ${gameId}`);
     const pack = resolved.pack;
     arbitrator.attachGame(pack);
+    logger.info('packs', 'Selected V3 pack in UI', { gameId: pack.gameId, cluster: pack.primaryCluster });
 
     const existing = store
       .getGames(true)
@@ -116,18 +74,37 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     }
 
     const iconMatch = catalog.search(pack.title, 3).find((c) => c.id === pack.discordAppId) ?? null;
-    const saved = store.upsertGame(packToSavedGame(pack, iconMatch?.iconUrl ?? null));
-    logger.info('packs', 'Added V3 pack to library', { gameId: pack.gameId, clientId: pack.discordAppId });
+    const saved = store.upsertGame(buildSavedGameFromPack(pack, iconMatch?.iconUrl ?? null));
     notifyGamesUpdated();
     return saved;
   });
 
   handleIpc('arbitrator:getState', () => arbitrator.getSnapshot());
-  handleIpc('arbitrator:setManualLock', (_e, locked) => arbitrator.setManualLock(locked));
-  handleIpc('arbitrator:setYieldToNative', (_e, yieldNative) => arbitrator.setYieldToNative(yieldNative));
-  handleIpc('arbitrator:applySuggestion', () => arbitrator.applyPendingSuggestion());
-  handleIpc('window:setMiniMode', (_e, enabled) => setMiniMode(enabled));
-  handleIpc('window:setAlwaysOnTop', (_e, alwaysOnTop) => setWindowAlwaysOnTop(alwaysOnTop));
+  handleIpc('arbitrator:setManualLock', (_e, locked) => {
+    logger.info('arbitrator', `Manual Lock ${locked ? 'enabled' : 'disabled'}`);
+    return arbitrator.setManualLock(locked);
+  });
+  handleIpc('arbitrator:setManualActivity', (_e, activityId, slots, lock) => {
+    logger.info('arbitrator', 'Manual stage activity selected', { activityId, slots, lock: lock ?? false });
+    return arbitrator.setManualActivity(activityId, slots, lock ?? false);
+  });
+  handleIpc('arbitrator:setYieldToNative', (_e, yieldNative) => {
+    logger.info('arbitrator', `Yield to Native RPC ${yieldNative ? 'enabled' : 'disabled'}`);
+    return arbitrator.setYieldToNative(yieldNative);
+  });
+  handleIpc('arbitrator:applySuggestion', () => {
+    logger.info('arbitrator', 'User applied pending detection suggestion');
+    return arbitrator.applyPendingSuggestion();
+  });
+
+  handleIpc('window:setMiniMode', (_e, enabled) => {
+    logger.info('window', `Companion Mini-Mode ${enabled ? 'entered' : 'exited'}`);
+    return setMiniMode(enabled);
+  });
+  handleIpc('window:setAlwaysOnTop', (_e, alwaysOnTop) => {
+    logger.info('window', `Mini-Mode Always-on-Top ${alwaysOnTop ? 'pinned' : 'unpinned'}`);
+    return setWindowAlwaysOnTop(alwaysOnTop);
+  });
 
   handleIpc('vision:getStatus', () => visionSupervisor.getStatus());
   handleIpc('vision:grabFrame', async (_e, hwndTitleHint) => {
@@ -147,14 +124,24 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     if (!resolved) throw new Error(`Unknown pack for ROI rule: ${gameId}`);
     const out = visionSupervisor.saveRoiRuleOverride(resolved.pack, rule);
     packRegistry.reloadFromDisk();
+    logger.info('vision', 'Saved custom ROI rule override', { gameId, roiId: rule.id, path: out.savedPath });
     return out;
   });
 
-  handleIpc('wizards:installValveGsi', (_e, game) => installValveGsiConfig(getMainWindow(), game));
-  handleIpc('wizards:checkForzaLoopback', () => checkForzaUwpLoopback());
+  handleIpc('wizards:installValveGsi', async (_e, game) => {
+    const res = await installValveGsiConfig(getMainWindow(), game);
+    logger.info('wizard', `Valve GSI install (${game})`, res);
+    return res;
+  });
+  handleIpc('wizards:checkForzaLoopback', async () => {
+    const res = await checkForzaUwpLoopback();
+    logger.info('wizard', 'Checked Forza UWP loopback exemption', { exempt: res.exempt });
+    return res;
+  });
   handleIpc('wizards:checkElevationParity', async () => {
     const res = await checkAdminElevationParity();
     arbitrator.setElevationMismatch(res.mismatch);
+    logger.info('wizard', 'Checked admin elevation parity', res);
     return res;
   });
 }

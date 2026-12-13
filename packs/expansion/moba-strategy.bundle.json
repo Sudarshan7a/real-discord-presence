@@ -3,12 +3,42 @@
     "packVersion": "3.0.0",
     "gameId": "league-of-legends",
     "title": "League of Legends",
-    "aliases": { "cn": ["英雄联盟"], "jp": ["リーグ・オブ・レジェンド"], "kr": ["리그 오브 레전드"], "short": ["LoL", "League"] },
+    "aliases": {
+      "cn": [
+        "英雄联盟"
+      ],
+      "jp": [
+        "リーグ・オブ・レジェンド"
+      ],
+      "kr": [
+        "리그 오브 레전드"
+      ],
+      "short": [
+        "LoL",
+        "League"
+      ]
+    },
     "discordAppId": "401518684763586560",
-    "executables": ["League of Legends.exe"],
+    "executables": [
+      "League of Legends.exe"
+    ],
     "genre": "moba",
-    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": false, "missingFields": ["Live K/D/A", "Champion", "CS & Game Time"] },
-    "antiCheat": { "name": "Riot Vanguard", "kernelLevel": true, "warnings": ["Uses official Riot Live Client API 127.0.0.1:2999 only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": true,
+      "defaultYieldToNative": false,
+      "missingFields": [
+        "Live K/D/A",
+        "Champion",
+        "CS & Game Time"
+      ]
+    },
+    "antiCheat": {
+      "name": "Riot Vanguard",
+      "kernelLevel": true,
+      "warnings": [
+        "Uses official Riot Live Client API 127.0.0.1:2999 only."
+      ]
+    },
     "primaryCluster": "A_LOCAL_API",
     "activities": [
       {
@@ -18,33 +48,107 @@
         "detailsTemplate": "{{queue}} · {{champion}}",
         "stateTemplate": "{{kda}} · {{gameTime}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "queue": { "id": "queue", "label": "Queue", "options": ["Ranked Solo/Duo", "Ranked Flex", "Normal Draft", "ARAM"], "defaultValue": "Ranked Solo/Duo" },
-          "champion": { "id": "champion", "label": "Champion", "options": ["Ahri", "Jinx", "Lee Sin", "Thresh", "Ambessa"], "defaultValue": "Ahri", "allowCustomInput": true },
-          "kda": { "id": "kda", "label": "K/D/A", "options": ["0/0/0", "4/1/6", "10/2/8"], "defaultValue": "0/0/0", "allowCustomInput": true },
-          "gameTime": { "id": "gameTime", "label": "Clock", "options": ["00:00", "15:00", "28:00"], "defaultValue": "00:00", "allowCustomInput": true }
+          "queue": {
+            "id": "queue",
+            "label": "Queue",
+            "options": [
+              "Ranked Solo/Duo",
+              "Ranked Flex",
+              "Normal Draft",
+              "ARAM"
+            ],
+            "defaultValue": "Ranked Solo/Duo"
+          },
+          "champion": {
+            "id": "champion",
+            "label": "Champion",
+            "options": [
+              "Ahri",
+              "Jinx",
+              "Lee Sin",
+              "Thresh",
+              "Ambessa"
+            ],
+            "defaultValue": "Ahri",
+            "allowCustomInput": true
+          },
+          "kda": {
+            "id": "kda",
+            "label": "K/D/A",
+            "options": [
+              "0/0/0",
+              "4/1/6",
+              "10/2/8"
+            ],
+            "defaultValue": "0/0/0",
+            "allowCustomInput": true
+          },
+          "gameTime": {
+            "id": "gameTime",
+            "label": "Clock",
+            "options": [
+              "00:00",
+              "15:00",
+              "28:00"
+            ],
+            "defaultValue": "00:00",
+            "allowCustomInput": true
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "lol_cover" }
+        "assets": {
+          "largeImage": "lol_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
-      "localApi": { "protocol": "https", "host": "127.0.0.1", "port": 2999, "path": "/liveclientdata/allgamedata" }
+      "localApi": {
+        "protocol": "https",
+        "host": "127.0.0.1",
+        "port": 2999,
+        "path": "/liveclientdata/allgamedata"
+      }
     }
   },
   {
     "packVersion": "3.0.0",
     "gameId": "dota-2",
     "title": "Dota 2",
-    "aliases": { "cn": ["刀塔2"], "short": ["Dota"] },
-    "discordAppId": "356876176465297410",
-    "executables": ["dota2.exe"],
+    "aliases": {
+      "cn": [
+        "刀塔2"
+      ],
+      "short": [
+        "Dota"
+      ]
+    },
+    "discordAppId": "356875988589740042",
+    "executables": [
+      "dota2.exe"
+    ],
     "genre": "moba",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "VAC", "kernelLevel": false, "warnings": ["Official Valve GSI localhost HTTP only."] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "VAC",
+      "kernelLevel": false,
+      "warnings": [
+        "Official Valve GSI localhost HTTP only."
+      ]
+    },
     "primaryCluster": "A_LOCAL_API",
     "activities": [
       {
@@ -54,33 +158,100 @@
         "detailsTemplate": "{{mode}} · {{hero}}",
         "stateTemplate": "{{kda}} · {{phase}}",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "mode": { "id": "mode", "label": "Mode", "options": ["Ranked All Pick", "Turbo", "Ability Draft"], "defaultValue": "Ranked All Pick" },
-          "hero": { "id": "hero", "label": "Hero", "options": ["Invoker", "Juggernaut", "Crystal Maiden", "Ringmaster"], "defaultValue": "Invoker", "allowCustomInput": true },
-          "kda": { "id": "kda", "label": "K/D/A", "options": ["0/0/0", "5/2/10"], "defaultValue": "0/0/0", "allowCustomInput": true },
-          "phase": { "id": "phase", "label": "Phase", "options": ["Hero Pick", "Laning", "Mid Game", "High Ground"], "defaultValue": "Laning" }
+          "mode": {
+            "id": "mode",
+            "label": "Mode",
+            "options": [
+              "Ranked All Pick",
+              "Turbo",
+              "Ability Draft"
+            ],
+            "defaultValue": "Ranked All Pick"
+          },
+          "hero": {
+            "id": "hero",
+            "label": "Hero",
+            "options": [
+              "Invoker",
+              "Juggernaut",
+              "Crystal Maiden",
+              "Ringmaster"
+            ],
+            "defaultValue": "Invoker",
+            "allowCustomInput": true
+          },
+          "kda": {
+            "id": "kda",
+            "label": "K/D/A",
+            "options": [
+              "0/0/0",
+              "5/2/10"
+            ],
+            "defaultValue": "0/0/0",
+            "allowCustomInput": true
+          },
+          "phase": {
+            "id": "phase",
+            "label": "Phase",
+            "options": [
+              "Hero Pick",
+              "Laning",
+              "Mid Game",
+              "High Ground"
+            ],
+            "defaultValue": "Laning"
+          }
         },
-        "party": { "defaultCurrent": 2, "max": 5 },
+        "party": {
+          "defaultCurrent": 2,
+          "max": 5
+        },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "dota2_cover" }
+        "assets": {
+          "largeImage": "dota2_cover"
+        }
       }
     ],
     "sessionFlows": [],
     "detectorConfig": {
-      "localApi": { "protocol": "http", "host": "127.0.0.1", "port": 3713, "path": "/gsi" }
+      "localApi": {
+        "protocol": "http",
+        "host": "127.0.0.1",
+        "port": 3713,
+        "path": "/gsi"
+      }
     }
   },
   {
     "packVersion": "3.0.0",
     "gameId": "slay-the-spire-2",
     "title": "Slay the Spire II",
-    "aliases": { "short": ["StS2", "Spire 2"] },
-    "discordAppId": "1555078804370890823",
-    "executables": ["SlayTheSpire2.exe"],
+    "aliases": {
+      "short": [
+        "StS2",
+        "Spire 2"
+      ]
+    },
+    "discordAppId": "1479192099734945802",
+    "executables": [
+      "SlayTheSpire2.exe"
+    ],
     "genre": "fighting-story",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -90,14 +261,48 @@
         "detailsTemplate": "{{character}} · Ascension {{asc}}",
         "stateTemplate": "{{act}} · Deckbuilding",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Discovery"],
+        "socialPillars": [
+          "Flex",
+          "Discovery"
+        ],
         "slots": {
-          "character": { "id": "character", "label": "Hero", "options": ["Ironclad", "Silent", "Necrobinder", "Regent"], "defaultValue": "Necrobinder" },
-          "asc": { "id": "asc", "label": "Ascension", "options": ["0", "10", "20"], "defaultValue": "20" },
-          "act": { "id": "act", "label": "Act", "options": ["Act 1", "Act 2", "Act 3", "Heart"], "defaultValue": "Act 3" }
+          "character": {
+            "id": "character",
+            "label": "Hero",
+            "options": [
+              "Ironclad",
+              "Silent",
+              "Necrobinder",
+              "Regent"
+            ],
+            "defaultValue": "Necrobinder"
+          },
+          "asc": {
+            "id": "asc",
+            "label": "Ascension",
+            "options": [
+              "0",
+              "10",
+              "20"
+            ],
+            "defaultValue": "20"
+          },
+          "act": {
+            "id": "act",
+            "label": "Act",
+            "options": [
+              "Act 1",
+              "Act 2",
+              "Act 3",
+              "Heart"
+            ],
+            "defaultValue": "Act 3"
+          }
         },
         "timestampPolicy": "activity",
-        "assets": { "largeImage": "sts2_cover" }
+        "assets": {
+          "largeImage": "sts2_cover"
+        }
       }
     ],
     "sessionFlows": []
@@ -106,12 +311,26 @@
     "packVersion": "3.0.0",
     "gameId": "geometry-dash",
     "title": "Geometry Dash",
-    "aliases": { "short": ["GD"] },
-    "discordAppId": "447232319242797067",
-    "executables": ["GeometryDash.exe"],
+    "aliases": {
+      "short": [
+        "GD"
+      ]
+    },
+    "discordAppId": "356942674672091136",
+    "executables": [
+      "GeometryDash.exe"
+    ],
     "genre": "fighting-story",
-    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
-    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "nativeRpcPolicy": {
+      "hasNativeRpc": false,
+      "defaultYieldToNative": true,
+      "missingFields": []
+    },
+    "antiCheat": {
+      "name": "None",
+      "kernelLevel": false,
+      "warnings": []
+    },
     "primaryCluster": "C_WINDOW_MOD",
     "activities": [
       {
@@ -121,14 +340,49 @@
         "detailsTemplate": "{{difficulty}} · {{level}}",
         "stateTemplate": "Best {{pct}}% · Grinding",
         "statusDisplayType": 2,
-        "socialPillars": ["Flex", "Drama"],
+        "socialPillars": [
+          "Flex",
+          "Drama"
+        ],
         "slots": {
-          "difficulty": { "id": "difficulty", "label": "Tier", "options": ["Hard Demon", "Insane Demon", "Extreme Demon"], "defaultValue": "Extreme Demon" },
-          "level": { "id": "level", "label": "Level", "options": ["Bloodbath", "Tidal Wave", "Avernus", "Custom Level"], "defaultValue": "Bloodbath", "allowCustomInput": true },
-          "pct": { "id": "pct", "label": "PB %", "options": ["42", "78", "94"], "defaultValue": "78", "allowCustomInput": true }
+          "difficulty": {
+            "id": "difficulty",
+            "label": "Tier",
+            "options": [
+              "Hard Demon",
+              "Insane Demon",
+              "Extreme Demon"
+            ],
+            "defaultValue": "Extreme Demon"
+          },
+          "level": {
+            "id": "level",
+            "label": "Level",
+            "options": [
+              "Bloodbath",
+              "Tidal Wave",
+              "Avernus",
+              "Custom Level"
+            ],
+            "defaultValue": "Bloodbath",
+            "allowCustomInput": true
+          },
+          "pct": {
+            "id": "pct",
+            "label": "PB %",
+            "options": [
+              "42",
+              "78",
+              "94"
+            ],
+            "defaultValue": "78",
+            "allowCustomInput": true
+          }
         },
         "timestampPolicy": "session",
-        "assets": { "largeImage": "gd_cover" }
+        "assets": {
+          "largeImage": "gd_cover"
+        }
       }
     ],
     "sessionFlows": []
