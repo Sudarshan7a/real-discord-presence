@@ -11,7 +11,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 
 ### Milestone 1 — Core Pack Engine & Priority Arbitrator
 - [x] **V3-00:** `00-pack-schema-registry-and-composer.md` — Zod schemas, `PackRegistry`, `ActivityComposer`
-- [ ] **V3-01:** `01-process-watcher-and-priority-arbitrator.md` — Read-only OS watcher, 7-level arbitrator, 90s grace TTL, 15s IPC coalescer
+- [x] **V3-01:** `01-process-watcher-and-priority-arbitrator.md` — Read-only OS watcher, 7-level arbitrator, 90s grace TTL, 15s IPC coalescer
 
 ### Milestone 2 — The 61-Game Late-2026 Content Universe
 - [ ] **V3-02:** `02-universal-archetypes-and-core-9-packs.md` — 12 Universal Genre Archetypes + 9 Core Flagship Dossiers

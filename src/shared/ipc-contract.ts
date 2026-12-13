@@ -1,3 +1,4 @@
+import type { ArbitratorSnapshot } from '../core/priority-arbitrator';
 import type {
   ActivityPreset,
   ActivityType,
@@ -78,11 +79,17 @@ export interface IpcInvokeMap {
   'library:exportGame': { args: [gameId: string]; result: { saved: boolean; path?: string } };
   'library:import': { args: []; result: { imported: boolean; added: number; updated: number } };
   'library:importCrp': { args: []; result: { imported: boolean; game?: SavedGame; error?: string } };
+
+  'arbitrator:getState': { args: []; result: ArbitratorSnapshot };
+  'arbitrator:setManualLock': { args: [locked: boolean]; result: ArbitratorSnapshot };
+  'arbitrator:setYieldToNative': { args: [yieldNative: boolean]; result: ArbitratorSnapshot };
+  'arbitrator:applySuggestion': { args: []; result: ArbitratorSnapshot };
 }
 
 export interface IpcEventMap {
   'presence:changed': SessionSnapshot;
   'games:updated': void;
+  'arbitrator:changed': ArbitratorSnapshot;
 }
 
 export type IpcInvokeChannel = keyof IpcInvokeMap;
