@@ -21,7 +21,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 ### Milestone 3 — Pure-TypeScript Real-Time Detectors (28 Live Games)
 - [x] **V3-05:** `05-cluster-a-official-local-apis.md` — Cluster A: Official Local HTTP/HTTPS/UDP APIs (6 games)
 - [x] **V3-06:** `06-cluster-b-log-tail-engine.md` — Cluster B: Shared Non-Locking Log Tailer (12 games)
-- [ ] **V3-07:** `07-cluster-c-window-titles-and-mod-bridges.md` — Cluster C: Window Titles & Authorized Mod Bridges (10 games)
+- [x] **V3-07:** `07-cluster-c-window-titles-and-mod-bridges.md` — Cluster C: Window Titles & Authorized Mod Bridges (10 games)
 
 ### Milestone 4 — High-Craft Animated UI, Flows, & Companion Mini-Mode
 - [ ] **V3-08:** `08-ui-activity-stage-composer-and-grid.md` — Activity Stage Composer, Dual Library View, Dual Live Preview
