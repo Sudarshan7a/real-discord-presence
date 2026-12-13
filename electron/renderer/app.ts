@@ -6,6 +6,8 @@ import { mountDualLibraryView } from './components/dual-library-view';
 import { mountDualLivePreview } from './components/dual-live-preview';
 import { mountEditGameModal } from './components/edit-game-modal';
 import { mountEditor } from './components/editor';
+import { mountLiveDetectionBar } from './components/live-detection-bar';
+import { mountMiniModeView } from './components/mini-mode-view';
 import { mountSessionFlowTimeline } from './components/session-flow-timeline';
 import { mountSettingsPanel } from './components/settings-panel';
 import { mountSidebar } from './components/sidebar';
@@ -22,6 +24,8 @@ async function bootstrap(): Promise<void> {
     onOpenAddModal: addModal.open,
     onOpenCommandPalette: palette.open,
   });
+  const miniMode = mountMiniModeView(store);
+  mountLiveDetectionBar(store, { onEnterMiniMode: miniMode.enterMiniMode });
   mountDualLibraryView(store);
   mountActivityStageComposer(store);
   mountSessionFlowTimeline(store);

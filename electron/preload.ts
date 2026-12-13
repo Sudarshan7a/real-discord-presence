@@ -91,6 +91,8 @@ const api = {
   setManualLock: (locked: boolean) => invokeIpc('arbitrator:setManualLock', locked),
   setYieldToNative: (yieldNative: boolean) => invokeIpc('arbitrator:setYieldToNative', yieldNative),
   applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
+  setMiniMode: (enabled: boolean) => invokeIpc('window:setMiniMode', enabled),
+  setAlwaysOnTop: (alwaysOnTop: boolean) => invokeIpc('window:setAlwaysOnTop', alwaysOnTop),
 
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>

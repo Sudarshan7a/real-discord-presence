@@ -7,6 +7,7 @@ import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import type { LibraryStore } from '../../src/games/library-store';
 import type { ActivityPreset, SavedGame } from '../../src/shared/types';
 import { handleIpc } from './ipc-handlers';
+import { setMiniMode, setWindowAlwaysOnTop } from './window';
 
 export interface V3IpcDependencies {
   store: LibraryStore;
@@ -114,6 +115,8 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
   handleIpc('arbitrator:setManualLock', (_e, locked) => arbitrator.setManualLock(locked));
   handleIpc('arbitrator:setYieldToNative', (_e, yieldNative) => arbitrator.setYieldToNative(yieldNative));
   handleIpc('arbitrator:applySuggestion', () => arbitrator.applyPendingSuggestion());
+  handleIpc('window:setMiniMode', (_e, enabled) => setMiniMode(enabled));
+  handleIpc('window:setAlwaysOnTop', (_e, alwaysOnTop) => setWindowAlwaysOnTop(alwaysOnTop));
 }
 
 export function resolvePacksRoot(appPath: string, isPackaged: boolean, resourcesPath: string): string {

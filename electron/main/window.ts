@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BrowserWindow } from 'electron';
+import { app, BrowserWindow, screen, type Rectangle } from 'electron';
 import type { IpcEventChannel, IpcEventMap } from '../../src/shared/ipc-contract';
 
 export interface WindowLifecycleOptions {
@@ -8,7 +8,103 @@ export interface WindowLifecycleOptions {
   isQuitting: () => boolean;
 }
 
+interface MiniModeState {
+  x?: number;
+  y?: number;
+  alwaysOnTop?: boolean;
+}
+
 let mainWindow: BrowserWindow | null = null;
+let isMiniMode = false;
+let savedFullBounds: Rectangle | null = null;
+let savedWasMaximized = false;
+
+function getMiniStatePath(): string {
+  return path.join(app.getPath('userData'), 'mini-mode.json');
+}
+
+function loadMiniState(): MiniModeState {
+  try {
+    const raw = fs.readFileSync(getMiniStatePath(), 'utf8');
+    return JSON.parse(raw) as MiniModeState;
+  } catch {
+    return {};
+  }
+}
+
+function saveMiniState(patch: Partial<MiniModeState>): void {
+  try {
+    const next = { ...loadMiniState(), ...patch };
+    fs.writeFileSync(getMiniStatePath(), JSON.stringify(next, null, 2), 'utf8');
+  } catch {
+    // Best-effort bounds persistence
+  }
+}
+
+export function clampRectToScreen(rect: Rectangle): Rectangle {
+  const display = screen.getDisplayMatching(rect);
+  const wa = display.workArea;
+  const width = Math.min(rect.width, wa.width);
+  const height = Math.min(rect.height, wa.height);
+  const x = Math.max(wa.x, Math.min(rect.x, wa.x + wa.width - width));
+  const y = Math.max(wa.y, Math.min(rect.y, wa.y + wa.height - height));
+  return { x, y, width, height };
+}
+
+export function setMiniMode(enabled: boolean): { miniMode: boolean } {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    return { miniMode: false };
+  }
+  if (enabled === isMiniMode) {
+    return { miniMode: isMiniMode };
+  }
+
+  if (enabled) {
+    savedWasMaximized = mainWindow.isMaximized();
+    if (savedWasMaximized) mainWindow.unmaximize();
+    savedFullBounds = mainWindow.getBounds();
+
+    const mini = loadMiniState();
+    const targetRect = clampRectToScreen({
+      x: mini.x ?? savedFullBounds.x + Math.max(0, savedFullBounds.width - 360),
+      y: mini.y ?? savedFullBounds.y + 40,
+      width: 360,
+      height: 210,
+    });
+
+    mainWindow.setMinimumSize(360, 210);
+    mainWindow.setResizable(false);
+    mainWindow.setBounds(targetRect);
+    if (mini.alwaysOnTop) {
+      mainWindow.setAlwaysOnTop(true, 'floating');
+    }
+    isMiniMode = true;
+  } else {
+    const currentBounds = mainWindow.getBounds();
+    saveMiniState({ x: currentBounds.x, y: currentBounds.y });
+    mainWindow.setAlwaysOnTop(false);
+    mainWindow.setResizable(true);
+    mainWindow.setMinimumSize(980, 640);
+    if (savedFullBounds) {
+      mainWindow.setBounds(clampRectToScreen(savedFullBounds));
+    } else {
+      mainWindow.setSize(1180, 760);
+    }
+    if (savedWasMaximized) {
+      mainWindow.maximize();
+    }
+    isMiniMode = false;
+  }
+  return { miniMode: isMiniMode };
+}
+
+export function setWindowAlwaysOnTop(alwaysOnTop: boolean): { alwaysOnTop: boolean } {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.setAlwaysOnTop(alwaysOnTop, alwaysOnTop ? 'floating' : 'normal');
+  }
+  saveMiniState({ alwaysOnTop });
+  return { alwaysOnTop };
+}
 
 export function getAssetPath(filename: string): string {
   const distPath = path.join(__dirname, '..', '..', 'assets', filename);

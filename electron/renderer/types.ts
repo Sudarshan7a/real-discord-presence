@@ -107,6 +107,8 @@ export interface PresenceApi {
   setManualLock(locked: boolean): Promise<ArbitratorSnapshot>;
   setYieldToNative(yieldNative: boolean): Promise<ArbitratorSnapshot>;
   applyArbitratorSuggestion(): Promise<ArbitratorSnapshot>;
+  setMiniMode(enabled: boolean): Promise<{ miniMode: boolean }>;
+  setAlwaysOnTop(alwaysOnTop: boolean): Promise<{ alwaysOnTop: boolean }>;
   onSessionChange(cb: (snapshot: SessionSnapshot) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
   onArbitratorChange(cb: (snapshot: ArbitratorSnapshot) => void): () => void;

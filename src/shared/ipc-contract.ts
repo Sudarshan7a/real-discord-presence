@@ -88,6 +88,9 @@ export interface IpcInvokeMap {
   'arbitrator:setYieldToNative': { args: [yieldNative: boolean]; result: ArbitratorSnapshot };
   'arbitrator:applySuggestion': { args: []; result: ArbitratorSnapshot };
 
+  'window:setMiniMode': { args: [enabled: boolean]; result: { miniMode: boolean } };
+  'window:setAlwaysOnTop': { args: [alwaysOnTop: boolean]; result: { alwaysOnTop: boolean } };
+
   'packs:list': { args: []; result: GameActivityPack[] };
   'packs:archetypes': { args: []; result: GameActivityPack[] };
   'packs:compose': {
