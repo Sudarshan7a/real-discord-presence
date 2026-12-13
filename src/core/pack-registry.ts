@@ -13,6 +13,7 @@ export interface ResolvedPack {
 export interface PackRegistryOptions {
   userPacksDir?: string;
   curatedPacksDir?: string;
+  expansionPacksDir?: string;
   archetypesDir?: string;
   curatedPacks?: GameActivityPack[];
   archetypePacks?: GameActivityPack[];
@@ -27,6 +28,7 @@ function normalizeExe(exe: string): string {
 export class PackRegistry {
   private readonly userPacksDir?: string;
   private readonly curatedPacksDir?: string;
+  private readonly expansionPacksDir?: string;
   private readonly archetypesDir?: string;
   private readonly logger?: StructuredLogger;
   private readonly onWarning?: (message: string, meta?: Record<string, unknown>) => void;
@@ -35,10 +37,12 @@ export class PackRegistry {
   private readonly curatedById = new Map<string, GameActivityPack>();
   private readonly archetypeByKey = new Map<string, GameActivityPack>();
   private readonly exeIndex = new Map<string, ResolvedPack>();
+  private readonly loadedBundles = new Set<string>();
 
   constructor(options: PackRegistryOptions = {}) {
     this.userPacksDir = options.userPacksDir;
     this.curatedPacksDir = options.curatedPacksDir;
+    this.expansionPacksDir = options.expansionPacksDir;
     this.archetypesDir = options.archetypesDir;
     this.logger = options.logger;
     this.onWarning = options.onWarning;
@@ -70,6 +74,35 @@ export class PackRegistry {
       }
     }
     this.rebuildExecutableIndex();
+  }
+
+  public loadCategoryBundle(categoryId: string): GameActivityPack[] {
+    if (this.loadedBundles.has(categoryId) || !this.expansionPacksDir) {
+      return [];
+    }
+    const cleanId = categoryId.replace(/[^a-z0-9-]/gi, '');
+    const bundlePath = path.join(this.expansionPacksDir, `${cleanId}.bundle.json`);
+    if (!fs.existsSync(bundlePath)) return [];
+
+    try {
+      const raw: unknown = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
+      const items = Array.isArray(raw) ? raw : [raw];
+      const loaded: GameActivityPack[] = [];
+      for (const item of items) {
+        const pack = GameActivityPackSchema.parse(item);
+        this.curatedById.set(pack.gameId, pack);
+        loaded.push(pack);
+      }
+      this.loadedBundles.add(categoryId);
+      this.rebuildExecutableIndex();
+      return loaded;
+    } catch (err) {
+      const msg = `Failed to load category bundle "${cleanId}"`;
+      const meta = { bundlePath, error: err instanceof Error ? err.message : String(err) };
+      this.logger?.warn('pack-registry', msg, meta);
+      this.onWarning?.(msg, meta);
+      return [];
+    }
   }
 
   public registerCurated(pack: GameActivityPack): void {

@@ -1,0 +1,870 @@
+[
+  {
+    "packVersion": "3.0.0",
+    "gameId": "arc-raiders",
+    "title": "ARC Raiders",
+    "aliases": { "short": ["ARC"] },
+    "discordAppId": "1451409609632911453",
+    "executables": ["PioneerGame.exe", "ARCRaiders-Win64-Shipping.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": true, "missingFields": ["Pendola Pass Gondola", "Raider Hatch Overtime"] },
+    "antiCheat": { "name": "6-Layer EAC", "kernelLevel": true, "warnings": ["6-layer EAC active: yields to native RPC by default."] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "surface-raid",
+        "category": "multiplayer",
+        "label": "Surface Raid",
+        "detailsTemplate": "Surface Raid · {{zone}}",
+        "stateTemplate": "ARC Threat & Loot Run",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Drama"],
+        "slots": { "zone": { "id": "zone", "label": "Zone", "options": ["Rust Belt", "Spaceport", "Buried City"], "defaultValue": "Rust Belt" } },
+        "party": { "defaultCurrent": 3, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "arc_raiders_cover" }
+      },
+      {
+        "id": "pendola-pass",
+        "category": "endgame",
+        "label": "Pendola Pass (Ballistic Gondola)",
+        "detailsTemplate": "Pendola Pass · Ballistic Gondola",
+        "stateTemplate": "High-Value Alpine Extraction",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "arc_raiders_cover" }
+      },
+      {
+        "id": "raider-hatch-overtime",
+        "category": "endgame",
+        "label": "Raider Hatch Overtime",
+        "detailsTemplate": "Raider Hatch Overtime",
+        "stateTemplate": "Final Exfil Sprint",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "arc_raiders_cover" }
+      },
+      {
+        "id": "pve-coop",
+        "category": "multiplayer",
+        "label": "PvE Co-op",
+        "detailsTemplate": "PvE Co-op Squad",
+        "stateTemplate": "Hunting Heavy ARC Machines",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 3 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "arc_raiders_cover" }
+      },
+      {
+        "id": "speranza-base",
+        "category": "social",
+        "label": "Speranza Base",
+        "detailsTemplate": "Speranza Underground Base",
+        "stateTemplate": "Workshop & Loadout",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "arc_raiders_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "helldivers-2",
+    "title": "HELLDIVERS 2",
+    "aliases": { "short": ["HD2", "Helldivers"] },
+    "discordAppId": "1210772009169911818",
+    "executables": ["helldivers2.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "EAC / GameGuard", "kernelLevel": true, "warnings": ["Passive OCR/manual only."] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "galactic-war",
+        "category": "multiplayer",
+        "label": "Galactic War",
+        "detailsTemplate": "{{front}} · Diff {{diff}}",
+        "stateTemplate": "Spreading Managed Democracy",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Drama"],
+        "slots": {
+          "front": { "id": "front", "label": "Front", "options": ["Terminids", "Automatons", "Illuminate"], "defaultValue": "Illuminate" },
+          "diff": { "id": "diff", "label": "Difficulty", "options": ["1", "4", "7", "9", "10"], "defaultValue": "10" }
+        },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "hd2_cover", "largeText": "HELLDIVERS 2 Update 8.0" }
+      },
+      {
+        "id": "major-order",
+        "category": "endgame",
+        "label": "Major Order",
+        "detailsTemplate": "Major Order · {{front}}",
+        "stateTemplate": "Liberating Priority Planet",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Flex"],
+        "slots": { "front": { "id": "front", "label": "Front", "options": ["Terminids", "Automatons", "Illuminate"], "defaultValue": "Automatons" } },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "hd2_cover" }
+      },
+      {
+        "id": "super-helldive",
+        "category": "endgame",
+        "label": "Super Helldive D10",
+        "detailsTemplate": "Super Helldive (D10) · {{front}}",
+        "stateTemplate": "Full Squad Operation",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": { "front": { "id": "front", "label": "Front", "options": ["Terminids", "Automatons", "Illuminate"], "defaultValue": "Illuminate" } },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "hd2_cover" }
+      },
+      {
+        "id": "super-destroyer",
+        "category": "social",
+        "label": "Super Destroyer",
+        "detailsTemplate": "Aboard Super Destroyer",
+        "stateTemplate": "Picking Stratagems",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "hd2_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "r-e-p-o",
+    "title": "R.E.P.O.",
+    "aliases": { "short": ["REPO"] },
+    "discordAppId": "1402418703554842694",
+    "executables": ["REPO.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "extraction-level",
+        "category": "multiplayer",
+        "label": "Extraction Level",
+        "detailsTemplate": "Extraction Level {{level}} · {{map}}",
+        "stateTemplate": "Hauling Valuables",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": {
+          "level": { "id": "level", "label": "Level", "options": ["1", "3", "5", "8", "10+"], "defaultValue": "3", "allowCustomInput": true },
+          "map": { "id": "map", "label": "Site", "options": ["Headman Manor", "McJannek Station", "Swiftbroom Academy"], "defaultValue": "Headman Manor" }
+        },
+        "party": { "defaultCurrent": 4, "max": 6 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "repo_cover" }
+      },
+      {
+        "id": "service-station-shop",
+        "category": "social",
+        "label": "Service Station Shop",
+        "detailsTemplate": "Service Station Shop",
+        "stateTemplate": "Buying Upgrades & Drones",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 6 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "repo_cover" }
+      },
+      {
+        "id": "arena-race",
+        "category": "multiplayer",
+        "label": "Arena Race",
+        "detailsTemplate": "Disposal Arena",
+        "stateTemplate": "Last Semibot Standing",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 6 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "repo_cover" }
+      },
+      {
+        "id": "solo-hardcore",
+        "category": "endgame",
+        "label": "Solo Hardcore",
+        "detailsTemplate": "Solo Quota Run · Level {{level}}",
+        "stateTemplate": "No-Death Challenge",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": { "level": { "id": "level", "label": "Level", "options": ["1", "5", "10"], "defaultValue": "5" } },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "repo_cover" }
+      },
+      {
+        "id": "lobby",
+        "category": "social",
+        "label": "Lobby (6p)",
+        "detailsTemplate": "In Truck Lobby",
+        "stateTemplate": "Waiting for Crew",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 6 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "repo_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*semiwork*\\REPO\\Player.log"],
+        "lineRules": [
+          { "regex": "Loaded Level\\s+(\\d+)", "activityId": "extraction-level", "slots": { "level": 1 } },
+          { "regex": "ShopState|Service Station", "activityId": "service-station-shop" },
+          { "regex": "ArenaMode", "activityId": "arena-race" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "peak",
+    "title": "PEAK",
+    "aliases": { "short": ["PEAK"] },
+    "discordAppId": "1402418703554842694",
+    "executables": ["PEAK.exe"],
+    "genre": "survival-sandbox",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "climbing",
+        "category": "story",
+        "label": "Climbing",
+        "detailsTemplate": "Climbing · {{biome}}",
+        "stateTemplate": "Co-op Ascent",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "Drama"],
+        "slots": {
+          "biome": { "id": "biome", "label": "Biome", "options": ["Tropics", "Alpine", "Caldera", "Gloom", "The Citadel"], "defaultValue": "Alpine" }
+        },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "peak_cover" }
+      },
+      {
+        "id": "secret-ending-nadir",
+        "category": "endgame",
+        "label": "Secret Ending (Nadir · 4 Gems)",
+        "detailsTemplate": "Nadir Route · 4 Gems",
+        "stateTemplate": "Secret Ending Push",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Discovery"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "peak_cover" }
+      },
+      {
+        "id": "ascent-challenge",
+        "category": "endgame",
+        "label": "Ascent Challenge",
+        "detailsTemplate": "Ascent Challenge · {{tier}}",
+        "stateTemplate": "Zero-Fall Climb",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": { "tier": { "id": "tier", "label": "Ascent", "options": ["Ascent 4", "Ascent 7"], "defaultValue": "Ascent 7" } },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "peak_cover" }
+      },
+      {
+        "id": "base-camp",
+        "category": "social",
+        "label": "Base Camp",
+        "detailsTemplate": "Base Camp · Packing Gear",
+        "stateTemplate": "Lobby",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "peak_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*Landcrab*\\PEAK\\Player.log"],
+        "lineRules": [
+          { "regex": "Entering Biome:\\s*(Tropics|Alpine|Caldera|Gloom|The Citadel)", "activityId": "climbing", "slots": { "biome": 1 } },
+          { "regex": "Nadir.*4 Gems", "activityId": "secret-ending-nadir" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "phasmophobia",
+    "title": "Phasmophobia",
+    "aliases": { "short": ["Phasmo"] },
+    "discordAppId": "762434991303950386",
+    "executables": ["Phasmophobia.exe"],
+    "genre": "survival-sandbox",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "investigation",
+        "category": "multiplayer",
+        "label": "Investigation",
+        "detailsTemplate": "{{map}} · {{diff}}",
+        "stateTemplate": "Ghost Hunting",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": {
+          "map": { "id": "map", "label": "Map", "options": ["6 Tanglewood Drive", "Edgefield Road", "Ridgeview Court", "Sunny Meadows", "Point Hope"], "defaultValue": "6 Tanglewood Drive" },
+          "diff": { "id": "diff", "label": "Difficulty", "options": ["Amateur", "Intermediate", "Professional", "Nightmare", "Insanity", "Custom"], "defaultValue": "Insanity" }
+        },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "phasmo_cover" }
+      },
+      {
+        "id": "weekly-challenge",
+        "category": "farming",
+        "label": "Weekly Challenge",
+        "detailsTemplate": "Weekly Challenge · {{map}}",
+        "stateTemplate": "0/3 Contracts",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": { "map": { "id": "map", "label": "Map", "options": ["Bleasdale Farmhouse", "Grafton Farmhouse"], "defaultValue": "Bleasdale Farmhouse" } },
+        "party": { "defaultCurrent": 3, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "phasmo_cover" }
+      },
+      {
+        "id": "apocalypse-iii",
+        "category": "endgame",
+        "label": "Apocalypse III Gold",
+        "detailsTemplate": "Apocalypse III (15x) · Sunny Meadows",
+        "stateTemplate": "Solo Gold Trophy Run",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "phasmo_cover" }
+      },
+      {
+        "id": "lobby",
+        "category": "social",
+        "label": "Lobby",
+        "detailsTemplate": "In Warehouse Lobby",
+        "stateTemplate": "Adding Equipment",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "phasmo_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*Kinetic Games*\\Phasmophobia\\Player.log"],
+        "lineRules": [
+          { "regex": "Level loaded:\\s*([A-Za-z0-9' -]+)", "activityId": "investigation", "slots": { "map": 1 } },
+          { "regex": "Returned to lobby", "activityId": "lobby" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "dead-by-daylight",
+    "title": "Dead by Daylight",
+    "aliases": { "short": ["DBD"] },
+    "discordAppId": "447232319242797067",
+    "executables": ["DeadByDaylight-Win64-Shipping.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Easy Anti-Cheat (EAC)", "kernelLevel": true, "warnings": ["EAC active: passive OCR/manual only."] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "survivor-trial",
+        "category": "multiplayer",
+        "label": "Survivor Trial",
+        "detailsTemplate": "Survivor · {{realm}}",
+        "stateTemplate": "SWF / Solo Queue",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Drama"],
+        "slots": { "realm": { "id": "realm", "label": "Realm", "options": ["MacMillan Estate", "Autohaven Wreckers", "Coldwind Farm"], "defaultValue": "MacMillan Estate" } },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "dbd_cover" }
+      },
+      {
+        "id": "killer-trial",
+        "category": "endgame",
+        "label": "Killer Trial",
+        "detailsTemplate": "Killer Trial · Hunting",
+        "stateTemplate": "4K Pressure",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "dbd_cover" }
+      },
+      {
+        "id": "mode-2v8",
+        "category": "multiplayer",
+        "label": "2v8 / Event Mode",
+        "detailsTemplate": "2v8 Event Mode",
+        "stateTemplate": "10-Player Trial",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Discovery"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 8 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "dbd_cover" }
+      },
+      {
+        "id": "custom-match",
+        "category": "social",
+        "label": "Custom Match",
+        "detailsTemplate": "Custom Trial",
+        "stateTemplate": "1v1s & Scrims",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 3, "max": 5 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "dbd_cover" }
+      },
+      {
+        "id": "bloodweb",
+        "category": "farming",
+        "label": "Bloodweb",
+        "detailsTemplate": "Spending Bloodpoints",
+        "stateTemplate": "Prestige & Perks",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "dbd_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "among-us",
+    "title": "Among Us",
+    "aliases": { "short": ["Amogus"] },
+    "discordAppId": "477175586805252107",
+    "executables": ["Among Us.exe"],
+    "genre": "cozy-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "classic",
+        "category": "multiplayer",
+        "label": "Classic",
+        "detailsTemplate": "Classic · {{map}}",
+        "stateTemplate": "Meetings & Tasks",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": { "map": { "id": "map", "label": "Map", "options": ["The Skeld", "Polus", "The Airship", "The Fungle"], "defaultValue": "Polus" } },
+        "party": { "defaultCurrent": 10, "max": 15 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "among_us_cover" }
+      },
+      {
+        "id": "hide-n-seek",
+        "category": "multiplayer",
+        "label": "Hide n Seek",
+        "detailsTemplate": "Hide n Seek · {{map}}",
+        "stateTemplate": "Final Hide Timer",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": { "map": { "id": "map", "label": "Map", "options": ["The Skeld", "Polus", "The Fungle"], "defaultValue": "The Skeld" } },
+        "party": { "defaultCurrent": 8, "max": 15 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "among_us_cover" }
+      },
+      {
+        "id": "modded-lobby",
+        "category": "multiplayer",
+        "label": "Modded Lobby",
+        "detailsTemplate": "Modded Lobby · Proximity VC",
+        "stateTemplate": "Town of Us / Custom Roles",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Discovery"],
+        "slots": {},
+        "party": { "defaultCurrent": 12, "max": 15 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "among_us_cover" }
+      },
+      {
+        "id": "waiting-lobby",
+        "category": "social",
+        "label": "Waiting for Lobby",
+        "detailsTemplate": "Dropship Lobby",
+        "stateTemplate": "Waiting for Players",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 5, "max": 15 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "among_us_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*Innersloth*\\Among Us\\Player.log"],
+        "lineRules": [
+          { "regex": "Joined game on map:\\s*(The Skeld|Polus|The Airship|The Fungle)", "activityId": "classic", "slots": { "map": 1 } },
+          { "regex": "HideAndSeek", "activityId": "hide-n-seek" },
+          { "regex": "LobbyScene", "activityId": "waiting-lobby" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "lethal-company",
+    "title": "Lethal Company",
+    "aliases": { "short": ["LC"] },
+    "discordAppId": "1177373282909446254",
+    "executables": ["Lethal Company.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "moon-quota-run",
+        "category": "multiplayer",
+        "label": "Moon Quota Run",
+        "detailsTemplate": "Quota Run · {{moon}}",
+        "stateTemplate": "Quota ${{quota}} · Scrap Haul",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": {
+          "moon": { "id": "moon", "label": "Moon", "options": ["Experimentation", "Rend", "Dine", "Titan", "Artifice"], "defaultValue": "Artifice" },
+          "quota": { "id": "quota", "label": "Quota", "options": ["130", "500", "1500+"], "defaultValue": "500", "allowCustomInput": true }
+        },
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "lc_cover" }
+      },
+      {
+        "id": "company-building",
+        "category": "social",
+        "label": "Orbiting Company Building",
+        "detailsTemplate": "Orbiting 71-Gordion",
+        "stateTemplate": "Selling Scrap at Deadline",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "lc_cover" }
+      },
+      {
+        "id": "modded-pack",
+        "category": "multiplayer",
+        "label": "Modded Pack",
+        "detailsTemplate": "Modded Lethal Company",
+        "stateTemplate": "Bigger Lobby Co-op",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Discovery"],
+        "slots": {},
+        "party": { "defaultCurrent": 6, "max": 16 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "lc_cover" }
+      },
+      {
+        "id": "high-quota-push",
+        "category": "endgame",
+        "label": "High-Quota Push",
+        "detailsTemplate": "High-Quota Push · Artifice",
+        "stateTemplate": "Jetpack & Cruiser Clear",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "lc_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*ZeekerssRBLX*\\Lethal Company\\Player.log"],
+        "lineRules": [
+          { "regex": "Routing to moon:\\s*([A-Za-z0-9-]+)", "activityId": "moon-quota-run", "slots": { "moon": 1 } },
+          { "regex": "71-Gordion|CompanyBuilding", "activityId": "company-building" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "ready-or-not",
+    "title": "Ready or Not",
+    "aliases": { "short": ["RoN"] },
+    "discordAppId": "1177373282909446254",
+    "executables": ["ReadyOrNot-Win64-Shipping.exe"],
+    "genre": "tactical-fps",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "B_LOG_TAIL",
+    "activities": [
+      {
+        "id": "coop-mission",
+        "category": "multiplayer",
+        "label": "Commander / Co-op Mission",
+        "detailsTemplate": "SWAT Operation · {{mission}}",
+        "stateTemplate": "Tactical Breach",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG", "Drama"],
+        "slots": {
+          "mission": { "id": "mission", "label": "Mission", "options": ["Thank You, Come Again", "23 Megabytes a Second", "Valley of the Dolls", "Neon Tomb", "Port Hokan"], "defaultValue": "Neon Tomb" }
+        },
+        "party": { "defaultCurrent": 4, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "ron_cover" }
+      },
+      {
+        "id": "ironman-mode",
+        "category": "endgame",
+        "label": "Ironman Mode",
+        "detailsTemplate": "Commander Ironman Mode",
+        "stateTemplate": "Permadeath Campaign",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "ron_cover" }
+      },
+      {
+        "id": "non-lethal-s",
+        "category": "endgame",
+        "label": "Non-Lethal Clear",
+        "detailsTemplate": "S-Rank Non-Lethal · {{mission}}",
+        "stateTemplate": "Beanbag & Pepperball",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex"],
+        "slots": { "mission": { "id": "mission", "label": "Mission", "options": ["Valley of the Dolls", "Greased Palms"], "defaultValue": "Greased Palms" } },
+        "party": { "defaultCurrent": 3, "max": 5 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "ron_cover" }
+      },
+      {
+        "id": "hq-briefing",
+        "category": "social",
+        "label": "HQ Briefing",
+        "detailsTemplate": "LSPD Headquarters",
+        "stateTemplate": "Loadout & Briefing",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 5 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "ron_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "logTail": {
+        "pathPatterns": ["*ReadyOrNot*\\Saved\\Logs\\ReadyOrNot.log"],
+        "lineRules": [
+          { "regex": "LoadMap.*\\/Maps\\/([A-Za-z0-9_]+)", "activityId": "coop-mission", "slots": { "mission": 1 } },
+          { "regex": "Lobby_HQ|HQ_Briefing", "activityId": "hq-briefing" }
+        ]
+      }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "meccha-chameleon",
+    "title": "MECCHA CHAMELEON",
+    "aliases": { "short": ["Chameleon"] },
+    "discordAppId": "1555078804370890823",
+    "executables": ["MecchaChameleon.exe"],
+    "genre": "cozy-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "infection",
+        "category": "multiplayer",
+        "label": "Infection",
+        "detailsTemplate": "MECCHA CHAMELEON · Infection",
+        "stateTemplate": "Camouflage Chase",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 6, "max": 12 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "chameleon_cover" }
+      },
+      {
+        "id": "double",
+        "category": "multiplayer",
+        "label": "Double",
+        "detailsTemplate": "Double Mode · Blend In",
+        "stateTemplate": "Decoy Chaos",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "chameleon_cover" }
+      },
+      {
+        "id": "reverse-chicken",
+        "category": "multiplayer",
+        "label": "Reverse Chicken Race",
+        "detailsTemplate": "Reverse Chicken Race",
+        "stateTemplate": "Party Showdown",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "chameleon_cover" }
+      },
+      {
+        "id": "team-battle",
+        "category": "multiplayer",
+        "label": "Team Battle",
+        "detailsTemplate": "Team Battle",
+        "stateTemplate": "Squad Tongue Tag",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "chameleon_cover" }
+      },
+      {
+        "id": "workshop-custom",
+        "category": "social",
+        "label": "Workshop Custom Map",
+        "detailsTemplate": "Workshop Custom Map",
+        "stateTemplate": "Community Lobby",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "chameleon_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "rob-run",
+    "title": "ROB RUN",
+    "aliases": { "short": ["RobRun"] },
+    "discordAppId": "1451409609632911453",
+    "executables": ["RobRun-Win64-Shipping.exe"],
+    "genre": "extraction-shooter",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "EAC + TPM 2.0/Secure Boot", "kernelLevel": true, "warnings": ["EAC active: passive OCR/manual only."] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "city-heist",
+        "category": "multiplayer",
+        "label": "City Heist",
+        "detailsTemplate": "City Heist · {{queue}}",
+        "stateTemplate": "Loot & Escape",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": { "queue": { "id": "queue", "label": "Queue", "options": ["Mixed", "Solo"], "defaultValue": "Mixed" } },
+        "party": { "defaultCurrent": 3, "max": 4, "soloRequiredOptions": ["Solo"] },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "rob_run_cover" }
+      },
+      {
+        "id": "bank-clan-raid",
+        "category": "endgame",
+        "label": "Bank Robbery / Clan Raid",
+        "detailsTemplate": "Bank Vault · Clan Raid",
+        "stateTemplate": "High-Risk Extraction",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 4, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "rob_run_cover" }
+      },
+      {
+        "id": "cop-patrol",
+        "category": "multiplayer",
+        "label": "Cop Patrol",
+        "detailsTemplate": "Cop Patrol · Intercept",
+        "stateTemplate": "Chasing Heist Crews",
+        "statusDisplayType": 2,
+        "socialPillars": ["LFG"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "rob_run_cover" }
+      },
+      {
+        "id": "hideout-defense",
+        "category": "farming",
+        "label": "Hideout Base Defense",
+        "detailsTemplate": "Hideout Base Defense",
+        "stateTemplate": "Guarding Stash Vault",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "rob_run_cover" }
+      },
+      {
+        "id": "seasoned-server",
+        "category": "social",
+        "label": "Seasoned Server",
+        "detailsTemplate": "Seasoned Server Hub",
+        "stateTemplate": "Trading & Crew Prep",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe"],
+        "slots": {},
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "rob_run_cover" }
+      }
+    ],
+    "sessionFlows": []
+  }
+]
