@@ -16,7 +16,7 @@ This directory contains the 14-phase engineering specification suite for V3: a W
 ### Milestone 2 — The 61-Game Late-2026 Content Universe
 - [x] **V3-02:** `02-universal-archetypes-and-core-9-packs.md` — 12 Universal Genre Archetypes + 9 Core Flagship Dossiers
 - [x] **V3-03:** `03-expansion-packs-fps-and-coop.md` — 22 Expansion Packs (Competitive FPS + Extraction/Co-op/Party)
-- [ ] **V3-04:** `04-expansion-packs-sandbox-rpg-racing-and-index.md` — 30 Expansion Packs + Sub-15ms Alias Index + Hot-Reload + `validate:packs`
+- [x] **V3-04:** `04-expansion-packs-sandbox-rpg-racing-and-index.md` — 30 Expansion Packs + Sub-15ms Alias Index + Hot-Reload + `validate:packs`
 
 ### Milestone 3 — Pure-TypeScript Real-Time Detectors (28 Live Games)
 - [ ] **V3-05:** `05-cluster-a-official-local-apis.md` — Cluster A: Official Local HTTP/HTTPS/UDP APIs (6 games)

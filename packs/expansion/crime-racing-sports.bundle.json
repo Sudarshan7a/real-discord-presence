@@ -1,0 +1,263 @@
+[
+  {
+    "packVersion": "3.0.0",
+    "gameId": "grand-theft-auto-vi",
+    "title": "Grand Theft Auto VI",
+    "aliases": { "short": ["GTA 6", "GTA VI", "GTA6"] },
+    "discordAppId": "1555078804370890823",
+    "executables": [],
+    "genre": "fighting-story",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Console-Only (PS5 / Xbox Series X|S)", "kernelLevel": false, "warnings": ["Console-only in Dec 2026: manual presence selection only."] },
+    "primaryCluster": "E_MANUAL_FLOW",
+    "activities": [
+      {
+        "id": "leonida-story",
+        "category": "story",
+        "label": "Leonida / Vice City (Console)",
+        "detailsTemplate": "GTA VI · {{region}}",
+        "stateTemplate": "{{platform}} · {{mode}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "Discovery"],
+        "slots": {
+          "region": { "id": "region", "label": "Region", "options": ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn"], "defaultValue": "Vice City" },
+          "platform": { "id": "platform", "label": "Console", "options": ["PS5 Pro", "PS5", "Xbox Series X"], "defaultValue": "PS5 Pro" },
+          "mode": { "id": "mode", "label": "Mode", "options": ["Story", "Heist Prep", "Freeroam"], "defaultValue": "Story" }
+        },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "gtavi_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "gta-v-fivem",
+    "title": "GTA V / FiveM",
+    "aliases": { "cn": ["侠盗猎车手5"], "short": ["GTA5", "GTAV", "FiveM"] },
+    "discordAppId": "356875221078704128",
+    "executables": ["GTA5.exe", "GTA5_Enhanced.exe", "FiveM.exe"],
+    "genre": "racing-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "BattlEye (GTAO) / Cfx", "kernelLevel": true, "warnings": ["Yields to FiveM native server RPC by default."] },
+    "primaryCluster": "C_WINDOW_MOD",
+    "activities": [
+      {
+        "id": "los-santos",
+        "category": "multiplayer",
+        "label": "FiveM RP / GTA Online",
+        "detailsTemplate": "{{mode}} · Los Santos",
+        "stateTemplate": "{{activity}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Drama", "LFG"],
+        "slots": {
+          "mode": { "id": "mode", "label": "Platform", "options": ["FiveM RP", "GTA Online", "Story Mode"], "defaultValue": "FiveM RP" },
+          "activity": { "id": "activity", "label": "Activity", "options": ["Heist Finale", "Street Racing", "Patrol Shift", "Freeroam"], "defaultValue": "Heist Finale" }
+        },
+        "party": { "defaultCurrent": 4, "max": 8 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "gtav_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "rdr2-redm",
+    "title": "Red Dead Redemption 2 / RedM",
+    "aliases": { "cn": ["荒野大镖客2"], "short": ["RDR2", "RedM"] },
+    "discordAppId": "635129248866304001",
+    "executables": ["RDR2.exe", "RedM.exe"],
+    "genre": "fighting-story",
+    "nativeRpcPolicy": { "hasNativeRpc": true, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "Cfx / R* Guard", "kernelLevel": false, "warnings": ["Yields to RedM native RPC by default."] },
+    "primaryCluster": "C_WINDOW_MOD",
+    "activities": [
+      {
+        "id": "frontier-rp",
+        "category": "story",
+        "label": "Frontier / RedM RP",
+        "detailsTemplate": "{{mode}} · {{region}}",
+        "stateTemplate": "Riding the Frontier",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe", "Drama"],
+        "slots": {
+          "mode": { "id": "mode", "label": "Mode", "options": ["RedM RP", "Story Mode", "Red Dead Online"], "defaultValue": "RedM RP" },
+          "region": { "id": "region", "label": "State", "options": ["New Hanover", "Lemoyne", "West Elizabeth", "Ambarino"], "defaultValue": "West Elizabeth" }
+        },
+        "party": { "defaultCurrent": 2, "max": 7 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "rdr2_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "rocket-league",
+    "title": "Rocket League",
+    "aliases": { "cn": ["火箭联盟"], "short": ["RL"] },
+    "discordAppId": "379286085710381999",
+    "executables": ["RocketLeague.exe"],
+    "genre": "sports",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": [] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "ranked-soccar",
+        "category": "endgame",
+        "label": "Competitive Playlists",
+        "detailsTemplate": "Ranked {{queue}} · {{rank}}",
+        "stateTemplate": "DFH Stadium · Grinding MMR",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "LFG"],
+        "slots": {
+          "queue": { "id": "queue", "label": "Playlist", "options": ["2v2 Doubles", "3v3 Standard", "1v1 Duel", "Hoops"], "defaultValue": "2v2 Doubles" },
+          "rank": { "id": "rank", "label": "Rank", "options": ["Diamond", "Champion", "Grand Champion", "Supersonic Legend"], "defaultValue": "Grand Champion" }
+        },
+        "party": { "defaultCurrent": 2, "max": 3, "soloRequiredOptions": ["1v1 Duel"] },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "rl_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "forza-horizon-6",
+    "title": "Forza Horizon 6",
+    "aliases": { "short": ["FH6", "Forza"] },
+    "discordAppId": "1555078804370890823",
+    "executables": ["ForzaHorizon6.exe"],
+    "genre": "racing-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": ["Official Forza Data Out UDP 127.0.0.1:8001 telemetry only."] },
+    "primaryCluster": "A_LOCAL_API",
+    "activities": [
+      {
+        "id": "japan-horizon",
+        "category": "multiplayer",
+        "label": "Horizon Japan Telemetry",
+        "detailsTemplate": "{{mode}} · {{region}}",
+        "stateTemplate": "{{speed}} · {{carClass}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Discovery", "Flex"],
+        "slots": {
+          "mode": { "id": "mode", "label": "Mode", "options": ["Touge Drift", "Horizon Open", "Street Scene", "Freeroam Cruise"], "defaultValue": "Touge Drift" },
+          "region": { "id": "region", "label": "Region", "options": ["Mt. Fuji Pass", "Tokyo Expressway", "Hakone"], "defaultValue": "Tokyo Expressway" },
+          "speed": { "id": "speed", "label": "Speed", "options": ["0 km/h", "180 km/h", "310 km/h"], "defaultValue": "180 km/h", "allowCustomInput": true },
+          "carClass": { "id": "carClass", "label": "Class", "options": ["A800", "S1 900", "S2 998"], "defaultValue": "S1 900" }
+        },
+        "party": { "defaultCurrent": 4, "max": 12 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "fh6_cover", "largeText": "Forza Horizon 6 (Japan)" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "localApi": { "protocol": "udp", "host": "127.0.0.1", "port": 8001 }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "ea-sports-fc-27",
+    "title": "EA Sports FC 27",
+    "aliases": { "short": ["FC27", "EAFC"] },
+    "discordAppId": "1555078804370890823",
+    "executables": ["FC27.exe"],
+    "genre": "sports",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "EA Javelin AC", "kernelLevel": true, "warnings": ["Passive OCR/manual only."] },
+    "primaryCluster": "D_PASSIVE_OCR",
+    "activities": [
+      {
+        "id": "ultimate-team",
+        "category": "endgame",
+        "label": "Ultimate Team / Clubs",
+        "detailsTemplate": "{{mode}} · {{div}}",
+        "stateTemplate": "Matchday Kickoff",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "LFG"],
+        "slots": {
+          "mode": { "id": "mode", "label": "Mode", "options": ["UT Champions", "Division Rivals", "Clubs League", "Career Mode"], "defaultValue": "UT Champions" },
+          "div": { "id": "div", "label": "Tier", "options": ["Elite Division", "Div 1", "Div 3", "Rank I"], "defaultValue": "Elite Division" }
+        },
+        "party": { "defaultCurrent": 1, "max": 11 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "fc27_cover" }
+      }
+    ],
+    "sessionFlows": []
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "war-thunder",
+    "title": "War Thunder",
+    "aliases": { "cn": ["战争雷霆"], "short": ["WT"] },
+    "discordAppId": "447232319242797067",
+    "executables": ["aces.exe"],
+    "genre": "racing-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "BattlEye / EAC", "kernelLevel": true, "warnings": ["Strictly self telemetry (/indicators, /state, /mission.json); NEVER /map_obj.json."] },
+    "primaryCluster": "A_LOCAL_API",
+    "activities": [
+      {
+        "id": "sortie",
+        "category": "multiplayer",
+        "label": "Live Sortie Telemetry",
+        "detailsTemplate": "{{vehicle}} · {{mode}}",
+        "stateTemplate": "{{telemetry}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Flex", "Drama"],
+        "slots": {
+          "vehicle": { "id": "vehicle", "label": "Vehicle", "options": ["F-16C", "Su-27SM", "Leopard 2A7V", "M1A2 SEP"], "defaultValue": "F-16C", "allowCustomInput": true },
+          "mode": { "id": "mode", "label": "Mode", "options": ["Air RB", "Ground RB", "Sim Battles"], "defaultValue": "Air RB" },
+          "telemetry": { "id": "telemetry", "label": "Flight", "options": ["ALT 4200m · 980 km/h", "Ground Sortie"], "defaultValue": "ALT 4200m · 980 km/h", "allowCustomInput": true }
+        },
+        "party": { "defaultCurrent": 2, "max": 4 },
+        "timestampPolicy": "activity",
+        "assets": { "largeImage": "wt_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "localApi": { "protocol": "http", "host": "127.0.0.1", "port": 8111, "path": "/indicators" }
+    }
+  },
+  {
+    "packVersion": "3.0.0",
+    "gameId": "beamng-drive",
+    "title": "BeamNG.drive",
+    "aliases": { "short": ["BeamNG"] },
+    "discordAppId": "447232319242797067",
+    "executables": ["BeamNG.drive.x64.exe", "BeamNG.drive.exe"],
+    "genre": "racing-sim",
+    "nativeRpcPolicy": { "hasNativeRpc": false, "defaultYieldToNative": true, "missingFields": [] },
+    "antiCheat": { "name": "None", "kernelLevel": false, "warnings": ["Official OutGauge UDP 4444/63392 telemetry."] },
+    "primaryCluster": "A_LOCAL_API",
+    "activities": [
+      {
+        "id": "freeroam-telemetry",
+        "category": "social",
+        "label": "OutGauge Drive / BeamMP",
+        "detailsTemplate": "{{car}} · {{map}}",
+        "stateTemplate": "{{telemetry}}",
+        "statusDisplayType": 2,
+        "socialPillars": ["Vibe", "Discovery"],
+        "slots": {
+          "car": { "id": "car", "label": "Vehicle", "options": ["Scintilla", "ETK 800", "200BX", "T-Series"], "defaultValue": "Scintilla", "allowCustomInput": true },
+          "map": { "id": "map", "label": "Map", "options": ["West Coast, USA", "Italy", "Utah", "Jungle Rock Island"], "defaultValue": "West Coast, USA" },
+          "telemetry": { "id": "telemetry", "label": "Telemetry", "options": ["140 km/h · 6200 RPM", "Crawling / Stunt"], "defaultValue": "140 km/h · 6200 RPM", "allowCustomInput": true }
+        },
+        "party": { "defaultCurrent": 1, "max": 12 },
+        "timestampPolicy": "session",
+        "assets": { "largeImage": "beamng_cover" }
+      }
+    ],
+    "sessionFlows": [],
+    "detectorConfig": {
+      "localApi": { "protocol": "udp", "host": "127.0.0.1", "port": 4444 }
+    }
+  }
+]

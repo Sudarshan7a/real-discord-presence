@@ -12,6 +12,7 @@
     "start": "pnpm run build && electron dist/electron/main/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "test": "vitest run",
+    "validate:packs": "node scripts/validate-packs.mjs",
     "dist:win": "pnpm run build && electron-builder --win"
   },
   "dependencies": {
