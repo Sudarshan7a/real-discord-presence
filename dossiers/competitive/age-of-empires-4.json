@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 4,
+  "packId": "age-of-empires-4",
+  "appId": "1129504181414273136",
+  "title": "Age of Empires IV",
+  "category": "competitive",
+  "processNames": [
+    "RelicCardinal.exe"
+  ],
+  "channels": [
+    "C3",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "aoe4-conqueror",
+      "minRankTier": "Conqueror",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Conqueror I-III"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if civ}} · {{civ}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if map}} · {{map}}{{/if}}",
+    "largeImage": "aoe4_cover",
+    "largeImageText": "Age of Empires IV"
+  },
+  "reaNotes": "Offline replay watcher + aoe4world.com public player rating lookup.",
+  "c3": {
+    "watchDir": "%USERPROFILE%\\Documents\\My Games\\Age of Empires IV\\playback",
+    "extensions": [
+      ".rec"
+    ],
+    "headerKind": "filename"
+  },
+  "c6": {
+    "kind": "aoe4world",
+    "endpoint": "https://aoe4world.com/api/v0/players/"
+  },
+  "replays": [
+    {
+      "id": "aoe4-conq-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Byzantines",
+      "expectedStateContains": "Conqueror",
+      "signals": [
+        {
+          "channel": "C3",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "1v1 Ranked",
+            "civ": "Byzantines",
+            "map": "Dry Arabia"
+          }
+        },
+        {
+          "channel": "C6",
+          "tsOffsetMs": 20,
+          "fields": {
+            "rankTier": "Conqueror III"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aoe4-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "English",
+      "signals": [
+        {
+          "channel": "C3",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "1v1 Ranked",
+            "civ": "English",
+            "map": "Lipany"
+          }
+        },
+        {
+          "channel": "C6",
+          "tsOffsetMs": 20,
+          "fields": {
+            "rankTier": "Gold II"
+          }
+        }
+      ]
+    }
+  ]
+}

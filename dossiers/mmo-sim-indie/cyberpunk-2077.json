@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 4,
+  "packId": "cyberpunk-2077",
+  "appId": "787443973538971748",
+  "title": "Cyberpunk 2077",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Cyberpunk2077.exe"
+  ],
+  "channels": [
+    "C3",
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "cp-very-hard",
+      "requiredFlags": [
+        "very_hard"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Very Hard / Dogtown"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if district}} · {{district}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "cp2077_cover",
+    "largeImageText": "Cyberpunk 2077"
+  },
+  "reaNotes": "Offline save metadata.9.json + district HUD OCR.",
+  "c3": {
+    "watchDir": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+    "extensions": [
+      ".json"
+    ],
+    "headerKind": "json",
+    "jsonFields": {
+      "difficulty": "difficulty"
+    }
+  },
+  "replays": [
+    {
+      "id": "cp-reaper-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Arasaka Tower",
+      "expectedStateContains": "Very Hard",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Don't Fear The Reaper",
+            "district": "Arasaka Tower",
+            "very_hard": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cp-cruise-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Watson",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Free Roam",
+            "district": "Watson"
+          }
+        }
+      ]
+    }
+  ]
+}

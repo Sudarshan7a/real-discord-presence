@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "deadlock",
+  "appId": "1276737795012165766",
+  "title": "Deadlock",
+  "category": "competitive",
+  "processNames": [
+    "deadlock.exe"
+  ],
+  "channels": [
+    "C4",
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "deadlock-phantom",
+      "minRankTier": "Phantom",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Phantom+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if hero}} · {{hero}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if souls}} · {{souls}} Souls{{/if}}",
+    "largeImage": "deadlock_cover",
+    "largeImageText": "Deadlock"
+  },
+  "reaNotes": "Offline Deadlock match HUD souls counter & badge ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "dl_timer",
+        "roi": [
+          0.46,
+          0.01,
+          0.08,
+          0.04
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "deadlock-eternus-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Haze",
+      "expectedStateContains": "Eternus",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked",
+            "hero": "Haze",
+            "rankTier": "Eternus 4",
+            "souls": "54k"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deadlock-seeker-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Abrams",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Standard",
+            "hero": "Abrams",
+            "rankTier": "Seeker 2",
+            "souls": "21k"
+          }
+        }
+      ]
+    }
+  ]
+}

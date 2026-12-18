@@ -99,6 +99,7 @@ export async function queryWindowsProcessesReadOnly(): Promise<{
 
 export class ProcessWatcher extends EventEmitter {
   private timer: NodeJS.Timeout | null = null;
+  private ignoredPids = new Set<number>();
   private lastSnapshot: ProcessWatcherSnapshot = {
     processes: [],
     foreground: null,
@@ -119,6 +120,17 @@ export class ProcessWatcher extends EventEmitter {
     return this.lastSnapshot;
   }
 
+  public setIgnoredPid(pid: number | null): void {
+    this.ignoredPids.clear();
+    if (pid && Number.isInteger(pid) && pid > 0) {
+      this.ignoredPids.add(pid);
+    }
+  }
+
+  public setIgnoredPids(pids: Iterable<number>): void {
+    this.ignoredPids = new Set(Array.from(pids).filter((p) => Number.isInteger(p) && p > 0));
+  }
+
   public start(intervalMs = 3000): void {
     this.stop();
     this.timer = setInterval(() => {
@@ -136,7 +148,8 @@ export class ProcessWatcher extends EventEmitter {
 
   public async pollOnce(): Promise<ProcessWatcherSnapshot> {
     const raw = await this.provider();
-    const foreground = raw.processes.find((p) => p.isFocused) ?? null;
+    const visibleProcesses = raw.processes.filter((p) => !this.ignoredPids.has(p.pid));
+    const foreground = visibleProcesses.find((p) => p.isFocused) ?? null;
 
     let matchedPack: ResolvedPack | null = null;
     let matchedProcess: ObservedProcess | null = null;
@@ -150,7 +163,7 @@ export class ProcessWatcher extends EventEmitter {
     }
 
     if (!matchedPack) {
-      for (const proc of raw.processes) {
+      for (const proc of visibleProcesses) {
         const hit = this.registry.resolveByExecutable(proc.exeName);
         if (hit) {
           matchedPack = hit;
@@ -161,7 +174,7 @@ export class ProcessWatcher extends EventEmitter {
     }
 
     const snapshot: ProcessWatcherSnapshot = {
-      processes: raw.processes,
+      processes: visibleProcesses,
       foreground,
       matchedPack,
       matchedProcess,

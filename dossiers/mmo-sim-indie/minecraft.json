@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "packId": "minecraft",
+  "appId": "1402418491272986635",
+  "title": "Minecraft",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "javaw.exe",
+    "Minecraft.Windows.exe",
+    "minecraft.exe"
+  ],
+  "channels": [
+    "C2",
+    "C5"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "mc-hardcore-100",
+      "minNumericMetric": 100,
+      "requiredFlags": [
+        "hardcore"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Hardcore Day 100+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if dimension}} · {{dimension}}{{/if}}",
+    "state": "{{#if prestige}}Hardcore Day {{day}}{{/if}}",
+    "largeImage": "mc_cover",
+    "largeImageText": "Minecraft"
+  },
+  "reaNotes": "Offline latest.log dimension/advancement regex + Fabric/Forge C5 mod bridge.",
+  "c2": {
+    "logPath": "%APPDATA%\\.minecraft\\logs\\latest.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "mc-adv",
+        "regex": "has made the advancement \\[(?<adv>[^\\]]+)\\]",
+        "toState": "Playing",
+        "extractFields": {
+          "adv": "advancement"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "mc-hc-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "The End",
+      "expectedStateContains": "Hardcore Day 240",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hardcore Survival",
+            "dimension": "The End",
+            "hardcore": true,
+            "day": 240
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc-creative-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Overworld",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Creative Building",
+            "dimension": "Overworld",
+            "day": 5
+          }
+        }
+      ]
+    }
+  ]
+}

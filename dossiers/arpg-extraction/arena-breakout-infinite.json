@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "arena-breakout-infinite",
+  "appId": "1238113262969557002",
+  "title": "Arena Breakout: Infinite",
+  "category": "arpg_extraction",
+  "processNames": [
+    "UAGame.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "abi-forbidden",
+      "requiredFlags": [
+        "forbidden_zone"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Forbidden Zone / Legend"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "abi_cover",
+    "largeImageText": "Arena Breakout: Infinite"
+  },
+  "reaNotes": "Offline Forbidden Zone banner + Legend rank badge ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "abi_hud",
+        "roi": [
+          0.8,
+          0.04,
+          0.16,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "abi-forbidden-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Armory",
+      "expectedStateContains": "Forbidden Zone",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Forbidden Zone",
+            "map": "Armory",
+            "forbidden_zone": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "abi-normal-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Farm",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Normal Raid",
+            "map": "Farm"
+          }
+        }
+      ]
+    }
+  ]
+}

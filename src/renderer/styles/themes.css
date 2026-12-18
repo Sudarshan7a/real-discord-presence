@@ -1,0 +1,218 @@
+/* Authoritative 3-Theme OKLCH Token System, Density Profiles, Pillars, Clusters & Discord Preview Scopes */
+
+:root,
+[data-theme="obsidian"] {
+  --radius: 0.625rem;
+  --background: oklch(0.132 0.004 260);
+  --foreground: oklch(0.955 0.004 260);
+  --sidebar: oklch(0.155 0.005 260);
+  --sidebar-foreground: oklch(0.84 0.006 260);
+  --sidebar-primary: oklch(0.577 0.209 273.9);
+  --sidebar-primary-foreground: oklch(0.985 0.004 273.9);
+  --sidebar-accent: oklch(1 0 0 / 0.05);
+  --sidebar-accent-foreground: oklch(0.955 0.004 260);
+  --sidebar-border: oklch(1 0 0 / 0.07);
+  --sidebar-ring: oklch(0.577 0.209 273.9 / 0.75);
+  --card: oklch(0.188 0.006 260);
+  --card-foreground: oklch(0.955 0.004 260);
+  --popover: oklch(0.218 0.007 260);
+  --popover-foreground: oklch(0.955 0.004 260);
+  --primary: oklch(0.577 0.209 273.9);
+  --primary-foreground: oklch(0.985 0.004 273.9);
+  --secondary: oklch(1 0 0 / 0.06);
+  --secondary-foreground: oklch(0.93 0.004 260);
+  --muted: oklch(1 0 0 / 0.045);
+  --muted-foreground: oklch(0.715 0.008 260);
+  --accent: oklch(1 0 0 / 0.065);
+  --accent-foreground: oklch(0.955 0.004 260);
+  --border: oklch(1 0 0 / 0.08);
+  --border-specular: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.577 0.209 273.9 / 0.75);
+  --overlay-shadow: 0 18px 42px oklch(0 0 0 / 0.58), inset 0 1px 0 var(--border-specular);
+  --card-shadow: inset 0 1px 0 var(--border-specular);
+  --titlebar-opacity: 1;
+}
+
+[data-theme="oled"] {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.975 0.002 260);
+  --sidebar: oklch(0.068 0.002 260);
+  --sidebar-foreground: oklch(0.86 0.004 260);
+  --sidebar-primary: oklch(0.605 0.21 273.9);
+  --sidebar-primary-foreground: oklch(0.99 0.002 273.9);
+  --sidebar-accent: oklch(1 0 0 / 0.07);
+  --sidebar-accent-foreground: oklch(0.975 0.002 260);
+  --sidebar-border: oklch(1 0 0 / 0.11);
+  --sidebar-ring: oklch(0.66 0.19 273.9 / 0.85);
+  --card: oklch(0.105 0.003 260);
+  --card-foreground: oklch(0.975 0.002 260);
+  --popover: oklch(0.145 0.004 260);
+  --popover-foreground: oklch(0.975 0.002 260);
+  --primary: oklch(0.605 0.21 273.9);
+  --primary-foreground: oklch(0.99 0.002 273.9);
+  --secondary: oklch(1 0 0 / 0.08);
+  --secondary-foreground: oklch(0.95 0.003 260);
+  --muted: oklch(1 0 0 / 0.06);
+  --muted-foreground: oklch(0.75 0.005 260);
+  --accent: oklch(1 0 0 / 0.085);
+  --accent-foreground: oklch(0.975 0.002 260);
+  --border: oklch(1 0 0 / 0.13);
+  --border-specular: oklch(1 0 0 / 0.19);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.66 0.19 273.9 / 0.85);
+  --overlay-shadow: 0 0 0 1px oklch(1 0 0 / 0.14), inset 0 1px 0 var(--border-specular);
+  --card-shadow: 0 0 0 1px oklch(1 0 0 / 0.08), inset 0 1px 0 var(--border-specular);
+}
+
+[data-theme="discord-slate"] {
+  --background: oklch(0.175 0.008 268);
+  --foreground: oklch(0.955 0.005 268);
+  --sidebar: oklch(0.202 0.009 268);
+  --sidebar-foreground: oklch(0.86 0.006 268);
+  --sidebar-primary: oklch(0.577 0.209 273.9);
+  --sidebar-primary-foreground: oklch(0.985 0.004 273.9);
+  --sidebar-accent: oklch(1 0 0 / 0.055);
+  --sidebar-accent-foreground: oklch(0.955 0.005 268);
+  --sidebar-border: oklch(1 0 0 / 0.075);
+  --sidebar-ring: oklch(0.577 0.209 273.9 / 0.75);
+  --card: oklch(0.236 0.01 268);
+  --card-foreground: oklch(0.955 0.005 268);
+  --popover: oklch(0.268 0.011 268);
+  --popover-foreground: oklch(0.955 0.005 268);
+  --primary: oklch(0.577 0.209 273.9);
+  --primary-foreground: oklch(0.985 0.004 273.9);
+  --secondary: oklch(1 0 0 / 0.065);
+  --secondary-foreground: oklch(0.94 0.005 268);
+  --muted: oklch(1 0 0 / 0.05);
+  --muted-foreground: oklch(0.745 0.01 268);
+  --accent: oklch(1 0 0 / 0.075);
+  --accent-foreground: oklch(0.955 0.005 268);
+  --border: oklch(1 0 0 / 0.08);
+  --border-specular: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.11);
+  --ring: oklch(0.577 0.209 273.9 / 0.75);
+  --overlay-shadow: 0 14px 36px oklch(0 0 0 / 0.48), inset 0 1px 0 var(--border-specular);
+  --card-shadow: inset 0 1px 0 var(--border-specular);
+}
+
+/* Status, Cluster & Social Value Pillar Tokens (Shared across all 3 themes) */
+:root {
+  --success: oklch(0.695 0.165 155);
+  --success-foreground: oklch(0.835 0.13 155);
+  --warning: oklch(0.775 0.162 78);
+  --warning-foreground: oklch(0.875 0.125 78);
+  --destructive: oklch(0.628 0.215 22);
+  --destructive-foreground: oklch(0.815 0.14 22);
+  --info: oklch(0.715 0.138 215);
+  --info-foreground: oklch(0.84 0.105 215);
+
+  --cluster-a: oklch(0.695 0.165 155);
+  --cluster-b: oklch(0.63 0.198 273.9);
+  --cluster-c: oklch(0.775 0.162 78);
+  --cluster-d: oklch(0.715 0.138 215);
+  --cluster-manual: oklch(0.62 0.01 260);
+
+  --pillar-flex: oklch(0.805 0.145 84);
+  --pillar-lfg: oklch(0.765 0.135 210);
+  --pillar-discovery: oklch(0.745 0.155 298);
+  --pillar-drama: oklch(0.725 0.175 12);
+  --pillar-vibe: oklch(0.76 0.125 172);
+}
+
+/* Isolated Discord Live Preview Theme Scopes */
+[data-discord-theme="ash"] {
+  --discord-surface: oklch(0.322 0.011 268);
+  --discord-surface-elevated: oklch(0.356 0.012 268);
+  --discord-border: oklch(1 0 0 / 0.1);
+  --discord-foreground: oklch(0.97 0.003 268);
+  --discord-muted: oklch(0.8 0.009 268);
+  --discord-online: oklch(0.695 0.165 155);
+  --discord-idle: oklch(0.775 0.162 78);
+  --discord-dnd: oklch(0.628 0.215 22);
+  --discord-link: oklch(0.73 0.14 235);
+}
+
+[data-discord-theme="dark"] {
+  --discord-surface: oklch(0.22 0.008 268);
+  --discord-surface-elevated: oklch(0.252 0.009 268);
+  --discord-border: oklch(1 0 0 / 0.08);
+  --discord-foreground: oklch(0.96 0.004 268);
+  --discord-muted: oklch(0.745 0.01 268);
+  --discord-online: oklch(0.695 0.165 155);
+  --discord-idle: oklch(0.775 0.162 78);
+  --discord-dnd: oklch(0.628 0.215 22);
+  --discord-link: oklch(0.73 0.14 235);
+}
+
+[data-discord-theme="onyx"] {
+  --discord-surface: oklch(0.115 0.004 268);
+  --discord-surface-elevated: oklch(0.15 0.005 268);
+  --discord-border: oklch(1 0 0 / 0.11);
+  --discord-foreground: oklch(0.965 0.003 268);
+  --discord-muted: oklch(0.73 0.009 268);
+  --discord-online: oklch(0.695 0.165 155);
+  --discord-idle: oklch(0.775 0.162 78);
+  --discord-dnd: oklch(0.628 0.215 22);
+  --discord-link: oklch(0.75 0.145 235);
+}
+
+/* Density Profiles */
+:root,
+[data-density="comfortable"] {
+  --control-h-sm: 1.75rem;
+  --control-h-md: 2.125rem;
+  --row-h: 2.5rem;
+  --panel-pad: 1rem;
+  --titlebar-h: 36px;
+}
+
+[data-density="compact"] {
+  --control-h-sm: 1.5rem;
+  --control-h-md: 1.875rem;
+  --row-h: 2rem;
+  --panel-pad: 0.75rem;
+  --titlebar-h: 36px;
+}
+
+[data-density="mini"] {
+  --control-h-sm: 1.375rem;
+  --control-h-md: 1.625rem;
+  --row-h: 1.75rem;
+  --panel-pad: 0.5rem;
+  --titlebar-h: 28px;
+}
+
+/* Unfocused Windows Chrome Receding */
+[data-window-focused="false"] {
+  --titlebar-opacity: 0.58;
+  --border-specular: oklch(1 0 0 / 0.05);
+  --primary: oklch(0.555 0.145 273.9);
+}
+
+/* Accessibility Contrast & Forced-Colors Overrides */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="obsidian"],
+  [data-theme="oled"],
+  [data-theme="discord-slate"] {
+    --border: oklch(1 0 0 / 0.28);
+    --border-specular: oklch(1 0 0 / 0.36);
+    --muted-foreground: oklch(0.84 0.008 260);
+    --ring: oklch(0.78 0.18 273.9);
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-theme="obsidian"],
+  [data-theme="oled"],
+  [data-theme="discord-slate"] {
+    --border: ButtonText;
+    --ring: Highlight;
+  }
+  *:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}

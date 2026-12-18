@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 4,
+  "packId": "call-of-duty-warzone",
+  "appId": "1500967742772215959",
+  "title": "Call of Duty: Warzone",
+  "category": "competitive",
+  "processNames": [
+    "cod.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "cod-crimson",
+      "minRankTier": "Crimson",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Crimson / Iridescent"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if placement}} · {{placement}}{{/if}}",
+    "largeImage": "cod_cover",
+    "largeImageText": "Call of Duty"
+  },
+  "reaNotes": "Offline Warzone/BO6 Ranked emblem + remaining squads ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "cod_alive",
+        "roi": [
+          0.84,
+          0.03,
+          0.13,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "cod-iridescent-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Rebirth Island",
+      "expectedStateContains": "Iridescent",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Resurgence",
+            "map": "Rebirth Island",
+            "rankTier": "Iridescent",
+            "placement": "Top 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cod-plat-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Urzikstan",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Battle Royale",
+            "map": "Urzikstan",
+            "rankTier": "Platinum 2",
+            "placement": "18 Teams"
+          }
+        }
+      ]
+    }
+  ]
+}

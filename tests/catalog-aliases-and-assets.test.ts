@@ -51,6 +51,30 @@ describe('DiscordGameCatalog regional aliases & performance', () => {
     expect(native[0]?.name).toBe('Wuthering Waves');
     expect(elapsedMs).toBeLessThan(100);
   });
+
+  it('ranks canonical and normalized game names ahead of noisy Discord aliases', () => {
+    const dir = makeTempDir();
+    const catalog = new DiscordGameCatalog(dir);
+
+    catalog.setGamesForTesting([
+      { id: '1257819671114289184', name: 'Zenless Zone Zero', aliases: ['Honkai Star Rail'], iconUrl: null },
+      { id: '1121201675240210523', name: 'Honkai: Star Rail', aliases: ['Honkai: Star Rail'], iconUrl: null },
+      { id: '1306357637893587014', name: 'Call of Duty: Black Ops 6', aliases: ['Call of Duty'], iconUrl: null },
+      { id: '1445181071103627284', name: 'Call of Duty', aliases: [], iconUrl: null },
+      {
+        id: '1539812812854132867',
+        name: 'Call of Duty',
+        aliases: [],
+        iconUrl: null,
+        executables: [{ name: 'cod.exe', os: 'win32', is_launcher: false }],
+      },
+    ]);
+
+    expect(catalog.search('Honkai Star Rail')[0]?.id).toBe('1121201675240210523');
+    expect(catalog.findBestMatch(['Honkai Star Rail'])?.id).toBe('1121201675240210523');
+    expect(catalog.search('Call of Duty')[0]?.name).toBe('Call of Duty');
+    expect(catalog.findBestMatch(['Call of Duty'])?.id).toBe('1539812812854132867');
+  });
 });
 
 describe('LibraryStore V1 -> V2 migration & duplication', () => {

@@ -1,15 +1,26 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "zenless-zone-zero",
   "title": "Zenless Zone Zero",
   "aliases": {
-    "cn": ["绝区零"],
-    "jp": ["ゼンレスゾーンゼロ"],
-    "kr": ["젠레스 존 제로"],
-    "short": ["ZZZ", "Juequling"]
+    "cn": [
+      "绝区零"
+    ],
+    "jp": [
+      "ゼンレスゾーンゼロ"
+    ],
+    "kr": [
+      "젠레스 존 제로"
+    ],
+    "short": [
+      "ZZZ",
+      "Juequling"
+    ]
   },
   "discordAppId": "1257819671114289184",
-  "executables": ["ZenlessZoneZero.exe"],
+  "executables": [
+    "ZenlessZoneZero.exe"
+  ],
   "genre": "gacha-arpg",
   "nativeRpcPolicy": {
     "hasNativeRpc": false,
@@ -19,7 +30,9 @@
   "antiCheat": {
     "name": "HoYoKProtect",
     "kernelLevel": true,
-    "warnings": ["Passive OCR / manual presets only."]
+    "warnings": [
+      "Passive OCR / manual presets only."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -30,17 +43,26 @@
       "detailsTemplate": "Deadly Assault · {{mode}}",
       "stateTemplate": "9-Star Boss Rush",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {
         "mode": {
           "id": "mode",
           "label": "Mode",
-          "options": ["Trial Mode", "Adversity Mode"],
+          "options": [
+            "Trial Mode",
+            "Adversity Mode"
+          ],
           "defaultValue": "Adversity Mode"
         }
       },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "zzz_cover", "largeText": "ZZZ v3.4 Finality of the Day" }
+      "assets": {
+        "largeImage": "zzz_cover",
+        "largeText": "ZZZ v3.4 Finality of the Day"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "shiyu-defense",
@@ -49,17 +71,25 @@
       "detailsTemplate": "Shiyu Defense · {{node}}",
       "stateTemplate": "S-Rank Clear Push",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {
         "node": {
           "id": "node",
           "label": "Node",
-          "options": ["Critical Node 1F-4F", "Critical Node 5F (3-Team)"],
+          "options": [
+            "Critical Node 1F-4F",
+            "Critical Node 5F (3-Team)"
+          ],
           "defaultValue": "Critical Node 5F (3-Team)"
         }
       },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "zzz_cover" }
+      "assets": {
+        "largeImage": "zzz_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "threshold-simulation",
@@ -68,17 +98,25 @@
       "detailsTemplate": "Threshold Simulation · {{tier}}",
       "stateTemplate": "4-5 Team Gauntlet",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {
         "tier": {
           "id": "tier",
           "label": "Tier",
-          "options": ["Myriad Endgame", "Standard Wing"],
+          "options": [
+            "Myriad Endgame",
+            "Standard Wing"
+          ],
           "defaultValue": "Myriad Endgame"
         }
       },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "zzz_cover" }
+      "assets": {
+        "largeImage": "zzz_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "hollow-zero-lost-void",
@@ -87,17 +125,29 @@
       "detailsTemplate": "Hollow Zero: Lost Void · {{submode}}",
       "stateTemplate": "Weekly Bounty & Gear",
       "statusDisplayType": 2,
-      "socialPillars": ["Discovery", "Vibe"],
+      "socialPillars": [
+        "Discovery",
+        "Vibe"
+      ],
       "slots": {
         "submode": {
           "id": "submode",
           "label": "Submode",
-          "options": ["Battlefront Purge", "Task Force Investigation", "Anomaly Investigation", "Blighted Core", "Prism Blitz"],
+          "options": [
+            "Battlefront Purge",
+            "Task Force Investigation",
+            "Anomaly Investigation",
+            "Blighted Core",
+            "Prism Blitz"
+          ],
           "defaultValue": "Battlefront Purge"
         }
       },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "zzz_cover" }
+      "assets": {
+        "largeImage": "zzz_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "simulated-battle-trial",
@@ -106,10 +156,15 @@
       "detailsTemplate": "Simulated Battle Trial · Tower",
       "stateTemplate": "Endless Floor Climb",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {},
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "zzz_cover" }
+      "assets": {
+        "largeImage": "zzz_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "new-eridu-quality-time",
@@ -118,17 +173,28 @@
       "detailsTemplate": "New Eridu · {{district}}",
       "stateTemplate": "Agent Trust & Crossover",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe", "Discovery"],
+      "socialPillars": [
+        "Vibe",
+        "Discovery"
+      ],
       "slots": {
         "district": {
           "id": "district",
           "label": "District",
-          "options": ["Sixth Street", "Lumina Square", "Random Play", "Port Elpis"],
+          "options": [
+            "Sixth Street",
+            "Lumina Square",
+            "Random Play",
+            "Port Elpis"
+          ],
           "defaultValue": "Sixth Street"
         }
       },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "zzz_cover" }
+      "assets": {
+        "largeImage": "zzz_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -136,9 +202,36 @@
       "id": "zzz-reset",
       "name": "Deadly Assault -> Shiyu -> Lost Void",
       "steps": [
-        { "activityId": "deadly-assault", "slotOverrides": { "mode": "Adversity Mode" }, "durationMinutesRange": [15, 25] },
-        { "activityId": "shiyu-defense", "slotOverrides": { "node": "Critical Node 5F (3-Team)" }, "durationMinutesRange": [15, 20] },
-        { "activityId": "hollow-zero-lost-void", "slotOverrides": { "submode": "Battlefront Purge" }, "durationMinutesRange": [15, 25] }
+        {
+          "activityId": "deadly-assault",
+          "slotOverrides": {
+            "mode": "Adversity Mode"
+          },
+          "durationMinutesRange": [
+            15,
+            25
+          ]
+        },
+        {
+          "activityId": "shiyu-defense",
+          "slotOverrides": {
+            "node": "Critical Node 5F (3-Team)"
+          },
+          "durationMinutesRange": [
+            15,
+            20
+          ]
+        },
+        {
+          "activityId": "hollow-zero-lost-void",
+          "slotOverrides": {
+            "submode": "Battlefront Purge"
+          },
+          "durationMinutesRange": [
+            15,
+            25
+          ]
+        }
       ]
     }
   ]

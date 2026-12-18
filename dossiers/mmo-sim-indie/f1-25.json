@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 4,
+  "packId": "f1-25",
+  "appId": "1376968272905371698",
+  "title": "F1 25",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "F1_25.exe",
+    "F1_26.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "f1-elite",
+      "requiredFlags": [
+        "elite_league"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Elite League Race"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if circuit}} · {{circuit}}{{/if}}",
+    "state": "{{#if prestige}}P{{position}} · Lap {{lap}}{{/if}}",
+    "largeImage": "f1_cover",
+    "largeImageText": "F1 25"
+  },
+  "reaNotes": "Official EA/Codemasters F1 UDP telemetry packet parser on 127.0.0.1:20777.",
+  "c1": {
+    "kind": "f1_udp",
+    "port": 20777,
+    "bindHost": "127.0.0.1"
+  },
+  "replays": [
+    {
+      "id": "f1-league-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Silverstone",
+      "expectedStateContains": "P2 · Lap 24",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "League Grand Prix",
+            "circuit": "Silverstone",
+            "elite_league": true,
+            "position": 2,
+            "lap": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "f1-tt-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Monza",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Time Trial",
+            "circuit": "Monza",
+            "lap": 3
+          }
+        }
+      ]
+    }
+  ]
+}

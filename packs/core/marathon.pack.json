@@ -1,12 +1,16 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "marathon",
   "title": "Marathon",
   "aliases": {
-    "short": ["Marathon Symbiosis"]
+    "short": [
+      "Marathon Symbiosis"
+    ]
   },
   "discordAppId": "1451409609632911453",
-  "executables": ["Marathon.exe"],
+  "executables": [
+    "Marathon.exe"
+  ],
   "genre": "extraction-shooter",
   "nativeRpcPolicy": {
     "hasNativeRpc": false,
@@ -16,7 +20,9 @@
   "antiCheat": {
     "name": "BattlEye",
     "kernelLevel": true,
-    "warnings": ["BattlEye active: passive WGC/OCR and manual presets only."]
+    "warnings": [
+      "BattlEye active: passive WGC/OCR and manual presets only."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -27,30 +33,60 @@
       "detailsTemplate": "Ranked Extraction · {{stakes}}",
       "stateTemplate": "{{holotag}} · {{shell}}",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "Drama"],
+      "socialPillars": [
+        "Flex",
+        "Drama"
+      ],
       "slots": {
         "stakes": {
           "id": "stakes",
           "label": "Stakes",
-          "options": ["Low Stakes", "Ranked+ High Stakes"],
+          "options": [
+            "Low Stakes",
+            "Ranked+ High Stakes"
+          ],
           "defaultValue": "Ranked+ High Stakes"
         },
         "holotag": {
           "id": "holotag",
           "label": "Holotag",
-          "options": ["Bronze 3", "Silver 1", "Gold 1", "Platinum 1", "Diamond 1", "Pinnacle 1"],
+          "options": [
+            "Bronze 3",
+            "Silver 1",
+            "Gold 1",
+            "Platinum 1",
+            "Diamond 1",
+            "Pinnacle 1"
+          ],
           "defaultValue": "Diamond 1"
         },
         "shell": {
           "id": "shell",
           "label": "Runner Shell",
-          "options": ["Bishop", "Assassin", "Destroyer", "Recon", "Rook", "Sentinel", "Thief", "Triage", "Vandal"],
+          "options": [
+            "Bishop",
+            "Assassin",
+            "Destroyer",
+            "Recon",
+            "Rook",
+            "Sentinel",
+            "Thief",
+            "Triage",
+            "Vandal"
+          ],
           "defaultValue": "Assassin"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "marathon_cover", "largeText": "Marathon: Symbiosis" }
+      "assets": {
+        "largeImage": "marathon_cover",
+        "largeText": "Marathon: Symbiosis"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "cryo-archive",
@@ -59,18 +95,37 @@
       "detailsTemplate": "Cryo Archive · {{shell}}",
       "stateTemplate": "Endgame Vault Raid",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "LFG"],
+      "socialPillars": [
+        "Flex",
+        "LFG"
+      ],
       "slots": {
         "shell": {
           "id": "shell",
           "label": "Runner Shell",
-          "options": ["Bishop", "Assassin", "Destroyer", "Recon", "Rook", "Sentinel", "Thief", "Triage", "Vandal"],
+          "options": [
+            "Bishop",
+            "Assassin",
+            "Destroyer",
+            "Recon",
+            "Rook",
+            "Sentinel",
+            "Thief",
+            "Triage",
+            "Vandal"
+          ],
           "defaultValue": "Bishop"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "marathon_cover" }
+      "assets": {
+        "largeImage": "marathon_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "standard-extraction",
@@ -79,24 +134,49 @@
       "detailsTemplate": "{{zone}} · {{shell}}",
       "stateTemplate": "Tau Ceti IV Extraction",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Discovery"],
+      "socialPillars": [
+        "LFG",
+        "Discovery"
+      ],
       "slots": {
         "zone": {
           "id": "zone",
           "label": "Zone",
-          "options": ["Perimeter · Sporefall", "Dire Marsh", "Night Marsh", "Outpost", "Rook Scav Run"],
+          "options": [
+            "Perimeter · Sporefall",
+            "Dire Marsh",
+            "Night Marsh",
+            "Outpost",
+            "Rook Scav Run"
+          ],
           "defaultValue": "Perimeter · Sporefall"
         },
         "shell": {
           "id": "shell",
           "label": "Runner Shell",
-          "options": ["Bishop", "Assassin", "Destroyer", "Recon", "Rook", "Sentinel", "Thief", "Triage", "Vandal"],
+          "options": [
+            "Bishop",
+            "Assassin",
+            "Destroyer",
+            "Recon",
+            "Rook",
+            "Sentinel",
+            "Thief",
+            "Triage",
+            "Vandal"
+          ],
           "defaultValue": "Rook"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "marathon_cover" }
+      "assets": {
+        "largeImage": "marathon_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "pve-expedition",
@@ -105,24 +185,46 @@
       "detailsTemplate": "PvE Expedition · {{tier}}",
       "stateTemplate": "{{shell}} · 3-Run Series",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Discovery"],
+      "socialPillars": [
+        "LFG",
+        "Discovery"
+      ],
       "slots": {
         "tier": {
           "id": "tier",
           "label": "Tier",
-          "options": ["3-Run Series", "Challenge Run"],
+          "options": [
+            "3-Run Series",
+            "Challenge Run"
+          ],
           "defaultValue": "Challenge Run"
         },
         "shell": {
           "id": "shell",
           "label": "Runner Shell",
-          "options": ["Bishop", "Assassin", "Destroyer", "Recon", "Rook", "Sentinel", "Thief", "Triage", "Vandal"],
+          "options": [
+            "Bishop",
+            "Assassin",
+            "Destroyer",
+            "Recon",
+            "Rook",
+            "Sentinel",
+            "Thief",
+            "Triage",
+            "Vandal"
+          ],
           "defaultValue": "Triage"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "marathon_cover" }
+      "assets": {
+        "largeImage": "marathon_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "deathmatch-3v3",
@@ -131,18 +233,36 @@
       "detailsTemplate": "Deathmatch 3v3 Beta · {{shell}}",
       "stateTemplate": "Symbiosis Arena",
       "statusDisplayType": 2,
-      "socialPillars": ["Drama"],
+      "socialPillars": [
+        "Drama"
+      ],
       "slots": {
         "shell": {
           "id": "shell",
           "label": "Runner Shell",
-          "options": ["Bishop", "Assassin", "Destroyer", "Recon", "Rook", "Sentinel", "Thief", "Triage", "Vandal"],
+          "options": [
+            "Bishop",
+            "Assassin",
+            "Destroyer",
+            "Recon",
+            "Rook",
+            "Sentinel",
+            "Thief",
+            "Triage",
+            "Vandal"
+          ],
           "defaultValue": "Vandal"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "marathon_cover" }
+      "assets": {
+        "largeImage": "marathon_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -150,9 +270,39 @@
       "id": "marathon-symbiosis",
       "name": "Standard Extraction -> Ranked+ -> Cryo Archive",
       "steps": [
-        { "activityId": "standard-extraction", "slotOverrides": { "zone": "Perimeter · Sporefall", "shell": "Rook" }, "durationMinutesRange": [15, 22] },
-        { "activityId": "ranked-extraction", "slotOverrides": { "stakes": "Ranked+ High Stakes", "holotag": "Diamond 1", "shell": "Assassin" }, "durationMinutesRange": [20, 30] },
-        { "activityId": "cryo-archive", "slotOverrides": { "shell": "Bishop" }, "durationMinutesRange": [15, 25] }
+        {
+          "activityId": "standard-extraction",
+          "slotOverrides": {
+            "zone": "Perimeter · Sporefall",
+            "shell": "Rook"
+          },
+          "durationMinutesRange": [
+            15,
+            22
+          ]
+        },
+        {
+          "activityId": "ranked-extraction",
+          "slotOverrides": {
+            "stakes": "Ranked+ High Stakes",
+            "holotag": "Diamond 1",
+            "shell": "Assassin"
+          },
+          "durationMinutesRange": [
+            20,
+            30
+          ]
+        },
+        {
+          "activityId": "cryo-archive",
+          "slotOverrides": {
+            "shell": "Bishop"
+          },
+          "durationMinutesRange": [
+            15,
+            25
+          ]
+        }
       ]
     }
   ]

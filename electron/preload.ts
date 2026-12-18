@@ -46,8 +46,10 @@ const api = {
 
   // Discord catalog
   searchCatalog: (query: string) => invokeIpc('catalog:search', query),
+  listAllCatalog: () => invokeIpc('catalog:listAll'),
   getCatalogStatus: () => invokeIpc('catalog:status'),
   refreshCatalog: () => invokeIpc('catalog:refresh'),
+  resolveCatalogIcon: (appId: string) => invokeIpc('catalog:resolveIcon', appId),
 
   // Assets & badges
   listAssetsForApp: (appId: string, forceRefresh?: boolean) =>
@@ -83,7 +85,9 @@ const api = {
 
   // V3 Activity Packs & Arbitrator
   listPacks: () => invokeIpc('packs:list'),
+  listDossiers: () => invokeIpc('dossiers:list'),
   listArchetypes: () => invokeIpc('packs:archetypes'),
+  reloadPacks: () => invokeIpc('packs:reload'),
   composePackActivity: (opts: IpcInvokeMap['packs:compose']['args'][0]) =>
     invokeIpc('packs:compose', opts),
   selectPackIntoLibrary: (gameId: string) => invokeIpc('packs:selectIntoLibrary', gameId),
@@ -95,6 +99,10 @@ const api = {
   applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
   setMiniMode: (enabled: boolean) => invokeIpc('window:setMiniMode', enabled),
   setAlwaysOnTop: (alwaysOnTop: boolean) => invokeIpc('window:setAlwaysOnTop', alwaysOnTop),
+  minimizeWindow: () => invokeIpc('window:minimize'),
+  toggleMaximizeWindow: () => invokeIpc('window:toggleMaximize'),
+  closeWindow: () => invokeIpc('window:close'),
+  isWindowMaximized: () => invokeIpc('window:isMaximized'),
   getVisionStatus: () => invokeIpc('vision:getStatus'),
   grabVisionFrame: (hwndTitleHint?: string) => invokeIpc('vision:grabFrame', hwndTitleHint),
   saveRoiRule: (gameId: string, rule: IpcInvokeMap['vision:saveRoiRule']['args'][1]) =>
@@ -102,6 +110,30 @@ const api = {
   installValveGsi: (game: 'cs2' | 'dota2') => invokeIpc('wizards:installValveGsi', game),
   checkForzaLoopback: () => invokeIpc('wizards:checkForzaLoopback'),
   checkElevationParity: () => invokeIpc('wizards:checkElevationParity'),
+
+  // V4 Deep Intelligence Inspector & Calibration
+  subscribeV4Inspector: () => invokeIpc('v4:inspector:subscribe'),
+  getV4InspectorSnapshot: () => invokeIpc('v4:inspector:snapshot'),
+  captureV4CalibrationFrame: (hwndTitleHint?: string) =>
+    invokeIpc('v4:calibration:captureFrame', hwndTitleHint),
+  testV4CalibrationPng: (input: IpcInvokeMap['v4:calibration:testPng']['args'][0]) =>
+    invokeIpc('v4:calibration:testPng', input),
+  saveV4CalibrationOffsets: (input: IpcInvokeMap['v4:calibration:saveOffsets']['args'][0]) =>
+    invokeIpc('v4:calibration:saveOffsets', input),
+  setV4PrestigePolicy: (policy: IpcInvokeMap['v4:prestige:setPolicy']['args'][0]) =>
+    invokeIpc('v4:prestige:setPolicy', policy),
+
+  // V4 Part 2: History Sync Stub Controls
+  getStubState: (appId?: string) => invokeIpc('stub:getState', appId),
+  setStubEnabled: (enabled: boolean) => invokeIpc('stub:setEnabled', { enabled }),
+  setStubExecutableOverride: (appId: string, executableName: string | null) =>
+    invokeIpc('stub:setExecutableOverride', { appId, executableName }),
+  clearStubCache: () => invokeIpc('stub:clearCache'),
+
+  // Phase N2: Engine B Console Loopback Bridge
+  getBridgeStatus: () => invokeIpc('bridge:getStatus'),
+  getBridgeSnippet: () => invokeIpc('bridge:getSnippet'),
+  copyBridgeSnippet: () => invokeIpc('bridge:copySnippet'),
 
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>
@@ -112,6 +144,16 @@ const api = {
     onIpcEvent('arbitrator:changed', cb),
   onWindowFocusChange: (cb: (focused: boolean) => void): (() => void) =>
     onIpcEvent('window:focus-changed', cb),
+  onWindowMaximizedChange: (cb: (maximized: boolean) => void): (() => void) =>
+    onIpcEvent('window:maximized-changed', cb),
+  onPacksReloaded: (cb: () => void): (() => void) =>
+    onIpcEvent('packs:reloaded', () => cb()),
+  onV4InspectorEvent: (cb: (entry: IpcEventMap['v4:inspector:event']) => void): (() => void) =>
+    onIpcEvent('v4:inspector:event', cb),
+  onStubStateChanged: (cb: (state: IpcEventMap['stub:stateChanged']) => void): (() => void) =>
+    onIpcEvent('stub:stateChanged', cb),
+  onBridgeStateChanged: (cb: (state: IpcEventMap['bridge:stateChanged']) => void): (() => void) =>
+    onIpcEvent('bridge:stateChanged', cb),
 };
 
 contextBridge.exposeInMainWorld('presenceApi', api);

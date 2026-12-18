@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 4,
+  "packId": "path-of-exile",
+  "appId": "356888453796986880",
+  "title": "Path of Exile",
+  "category": "arpg_extraction",
+  "processNames": [
+    "PathOfExile.exe",
+    "PathOfExileSteam.exe",
+    "pathofexile_x64.exe",
+    "pathofexile_x64steam.exe",
+    "pathofexileegs.exe"
+  ],
+  "channels": [
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "poe-t17-uber",
+      "minNumericMetric": 17,
+      "requiredFlags": [
+        "endgame_map"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "T17 / Uber Pinnacle"
+    },
+    {
+      "id": "poe-delve-600",
+      "minNumericMetric": 600,
+      "requiredFlags": [
+        "delve"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Delve 600+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if league}} · {{league}}{{/if}}",
+    "largeImage": "poe_cover",
+    "largeImageText": "Path of Exile"
+  },
+  "reaNotes": "Offline Client.txt tail-from-EOF log FSM rules.",
+  "c2": {
+    "logPath": "%PROGRAMFILES(X86)%\\Grinding Gear Games\\Path of Exile\\logs\\Client.txt",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "poe-zone",
+        "regex": "You have entered (?<zone>[A-Za-z0-9 '_-]+)\\.",
+        "toState": "Mapping",
+        "extractFields": {
+          "zone": "zone"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "poe-uber-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Absence of Value and Meaning",
+      "expectedStateContains": "T17 / Uber Pinnacle",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Uber Pinnacle",
+            "zone": "Absence of Value and Meaning",
+            "endgame_map": true,
+            "numericMetric": 17,
+            "league": "HC SSF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poe-hideout-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Hideout",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hideout",
+            "zone": "Celestial Hideout",
+            "league": "Standard"
+          }
+        }
+      ]
+    }
+  ]
+}

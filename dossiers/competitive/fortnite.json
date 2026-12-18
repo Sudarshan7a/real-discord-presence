@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "fortnite",
+  "appId": "1402418703554842694",
+  "title": "Fortnite",
+  "category": "competitive",
+  "processNames": [
+    "FortniteClient-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C4",
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "fn-champ-unreal",
+      "minRankTier": "Champion",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Champion / Unreal"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if stormPhase}} · {{stormPhase}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if alive}} · {{alive}} Alive{{/if}}",
+    "largeImage": "fortnite_cover",
+    "largeImageText": "Fortnite"
+  },
+  "reaNotes": "Offline FortniteClient.log read-only cues + storm/alive/ranked emblem HUD ROIs.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "fn_alive",
+        "roi": [
+          0.85,
+          0.18,
+          0.12,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "fn-unreal-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Cash Cup",
+      "expectedStateContains": "Unreal",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Cash Cup Finals",
+            "stormPhase": "Moving Zone",
+            "rankTier": "Unreal",
+            "alive": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "fn-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Battle Royale",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Battle Royale",
+            "stormPhase": "Zone 2",
+            "rankTier": "Gold 2",
+            "alive": 64
+          }
+        }
+      ]
+    }
+  ]
+}

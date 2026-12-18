@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 4,
+  "packId": "where-winds-meet",
+  "appId": "1437509662303059998",
+  "title": "Where Winds Meet",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "wwm.exe",
+    "where winds meet.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "wwm-endgame-boss",
+      "requiredFlags": [
+        "world_boss_trial"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Hero's Realm / Trial"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "wwm_cover",
+    "largeImageText": "Where Winds Meet"
+  },
+  "reaNotes": "Offline boss health bar + Hero Realm banner OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "wwm_boss",
+        "roi": [
+          0.3,
+          0.05,
+          0.4,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            120,
+            100
+          ],
+          [
+            15,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "wwm-trial-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Qianye",
+      "expectedStateContains": "Hero's Realm",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hero's Realm",
+            "boss": "Qianye",
+            "world_boss_trial": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "wwm-roam-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Kaifeng",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Wandering",
+            "boss": "Kaifeng"
+          }
+        }
+      ]
+    }
+  ]
+}

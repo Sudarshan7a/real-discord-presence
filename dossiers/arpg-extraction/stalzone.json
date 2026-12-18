@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 4,
+  "packId": "stalzone",
+  "appId": "1124351909235539978",
+  "title": "STALZONE",
+  "category": "arpg_extraction",
+  "processNames": [
+    "stalzonew.exe",
+    "stalcraftw.exe",
+    "stalcraft.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "stal-north",
+      "requiredFlags": [
+        "northern_zone"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Northern High-Threat"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "stalzone_cover",
+    "largeImageText": "STALZONE"
+  },
+  "reaNotes": "Offline zone header + faction war HUD ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "stal_zone",
+        "roi": [
+          0.03,
+          0.03,
+          0.18,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "stal-north-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Inflow",
+      "expectedStateContains": "Northern High-Threat",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Clan War",
+            "zone": "Inflow",
+            "northern_zone": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "stal-south-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Roadside",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "zone": "Roadside"
+          }
+        }
+      ]
+    }
+  ]
+}

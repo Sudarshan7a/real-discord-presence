@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "packId": "destiny-2",
+  "appId": "372438022647578634",
+  "title": "Destiny 2",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "destiny2.exe"
+  ],
+  "channels": [
+    "C6",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "d2-master-gm",
+      "requiredFlags": [
+        "pinnacle_activity"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Master Raid / GM / Trials"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if activityName}} · {{activityName}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "d2_cover",
+    "largeImageText": "Destiny 2"
+  },
+  "reaNotes": "Offline Bungie Public Activity API response mapping + HUD ROI.",
+  "c6": {
+    "kind": "bungie",
+    "endpoint": "https://www.bungie.net/Platform/Destiny2/"
+  },
+  "replays": [
+    {
+      "id": "d2-contest-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Salvation's Edge",
+      "expectedStateContains": "Master Raid",
+      "signals": [
+        {
+          "channel": "C6",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Master Raid",
+            "activityName": "Salvation's Edge",
+            "pinnacle_activity": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2-tower-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "The Tower",
+      "signals": [
+        {
+          "channel": "C6",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Social",
+            "activityName": "The Tower"
+          }
+        }
+      ]
+    }
+  ]
+}

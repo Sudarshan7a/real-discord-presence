@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 4,
+  "packId": "teamfight-tactics",
+  "appId": "1549082450502623313",
+  "title": "Teamfight Tactics",
+  "category": "competitive",
+  "processNames": [
+    "TFTClient-Win64-Shipping.exe",
+    "TFTClient.exe",
+    "League of Legends.exe"
+  ],
+  "channels": [
+    "C1",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "tft-master",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master+ Lobby"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if stageLabel}} · {{stageLabel}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if trait}} · {{trait}}{{/if}}",
+    "largeImage": "tft_cover",
+    "largeImageText": "Teamfight Tactics"
+  },
+  "reaNotes": "Offline LCU lockfile TFT queue + top-center Stage OCR ROI.",
+  "c1": {
+    "kind": "riot_lockfile",
+    "endpoint": "https://127.0.0.1/chat/v4/presences"
+  },
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "tft_stage",
+        "roi": [
+          0.42,
+          0.01,
+          0.16,
+          0.04
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "tft-gm-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Stage 5-2",
+      "expectedStateContains": "Grandmaster",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked TFT",
+            "rankTier": "Grandmaster"
+          }
+        },
+        {
+          "channel": "C4",
+          "tsOffsetMs": 50,
+          "fields": {
+            "stageLabel": "Stage 5-2",
+            "trait": "Top 4 Push"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tft-plat-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Stage 3-1",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked TFT",
+            "rankTier": "Platinum 1"
+          }
+        },
+        {
+          "channel": "C4",
+          "tsOffsetMs": 50,
+          "fields": {
+            "stageLabel": "Stage 3-1"
+          }
+        }
+      ]
+    }
+  ]
+}

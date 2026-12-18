@@ -25,11 +25,15 @@ function probeSinglePipe(
     let settled = false;
     let rxBuffer: Buffer = Buffer.alloc(0);
 
-    const finish = (result: DiscoveredPipe | null) => {
+    const finish = (result: DiscoveredPipe | null, graceful = false) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      socket.destroy();
+      if (graceful) {
+        socket.end();
+      } else {
+        socket.destroy();
+      }
       resolve(result);
     };
 
@@ -60,12 +64,15 @@ function probeSinglePipe(
           } catch {
             // Ignore close write errors
           }
-          finish({
-            pipeIndex,
-            status: 'available',
-            username: msg.data?.user?.username,
-            userId: msg.data?.user?.id,
-          });
+          finish(
+            {
+              pipeIndex,
+              status: 'available',
+              username: msg.data?.user?.username,
+              userId: msg.data?.user?.id,
+            },
+            true
+          );
         }
       });
     });

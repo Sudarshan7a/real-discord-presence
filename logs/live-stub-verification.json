@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-15T18:02:48.786Z",
+  "discoveredPipes": [
+    "discord-ipc-0"
+  ],
+  "multiDiscordWarningTriggered": false,
+  "holdMs": 1500,
+  "scenarios": {
+    "tier1HistoryCommit": "PASS",
+    "tier2PathAndArgs": "PASS",
+    "tier4IpcOnlyFallback": "PASS",
+    "realGameTakeover": "PASS",
+    "sigkillCrashRecoveryMs": 11
+  },
+  "overallStatus": "PASS"
+}

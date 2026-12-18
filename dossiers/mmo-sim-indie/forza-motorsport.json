@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 4,
+  "packId": "forza-motorsport",
+  "appId": "1161181430911598633",
+  "title": "Forza Motorsport",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "forza_gaming.desktop.x64_release_final.exe",
+    "forza_steamworks_release_final.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "forza-4800",
+      "minNumericMetric": 4800,
+      "requiredFlags": [
+        "s_safety"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "S-Safety 4800+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+    "state": "{{#if prestige}}S-Safety {{rating}}{{/if}}",
+    "largeImage": "forza_cover",
+    "largeImageText": "Forza Motorsport"
+  },
+  "reaNotes": "Official Forza Data Out UDP listener on 127.0.0.1:5300.",
+  "c1": {
+    "kind": "forza_udp",
+    "port": 5300,
+    "bindHost": "127.0.0.1"
+  },
+  "replays": [
+    {
+      "id": "forza-4950-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Laguna Seca",
+      "expectedStateContains": "S-Safety 4950",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Featured Multiplayer",
+            "track": "Laguna Seca",
+            "s_safety": true,
+            "rating": 4950
+          }
+        }
+      ]
+    },
+    {
+      "id": "forza-freeplay-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Suzuka",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Free Play",
+            "track": "Suzuka",
+            "rating": 3100
+          }
+        }
+      ]
+    }
+  ]
+}

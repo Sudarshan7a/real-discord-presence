@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "counter-strike-2",
     "title": "Counter-Strike 2",
     "aliases": {
@@ -12,7 +12,7 @@
         "CS"
       ]
     },
-    "discordAppId": "356869127241072640",
+    "discordAppId": "1158877933042143272",
     "executables": [
       "cs2.exe"
     ],
@@ -98,7 +98,8 @@
         "assets": {
           "largeImage": "cs2_cover",
           "largeText": "Counter-Strike 2"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "competitive",
@@ -139,7 +140,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "cs2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "wingman",
@@ -181,7 +183,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "cs2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "faceit",
@@ -234,7 +237,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "cs2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "deathmatch",
@@ -260,7 +264,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "cs2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [
@@ -301,7 +306,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "overwatch",
     "title": "Overwatch",
     "aliases": {
@@ -319,7 +324,7 @@
         "OW2"
       ]
     },
-    "discordAppId": "356875570916753438",
+    "discordAppId": "356875221078245376",
     "executables": [
       "Overwatch.exe"
     ],
@@ -550,7 +555,7 @@
     ]
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "marvel-rivals",
     "title": "Marvel Rivals",
     "aliases": {
@@ -562,9 +567,10 @@
         "MR"
       ]
     },
-    "discordAppId": "1247227126416146462",
+    "discordAppId": "1314395942253756416",
     "executables": [
-      "Marvel-Win64-Shipping.exe"
+      "Marvel-Win64-Shipping.exe",
+      "marvel.exe"
     ],
     "genre": "tactical-fps",
     "nativeRpcPolicy": {
@@ -636,7 +642,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "marvel_rivals_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "quick-match",
@@ -667,7 +674,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "marvel_rivals_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "pve-zombie-mode",
@@ -699,7 +707,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "marvel_rivals_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "tournament",
@@ -719,7 +728,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "marvel_rivals_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "practice-range",
@@ -735,13 +745,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "marvel_rivals_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "rainbow-six-siege",
     "title": "Rainbow Six Siege",
     "aliases": {
@@ -751,10 +762,12 @@
         "Siege X"
       ]
     },
-    "discordAppId": "463151177836658699",
+    "discordAppId": "356876590342340608",
     "executables": [
       "RainbowSix.exe",
-      "RainbowSix_BE.exe"
+      "RainbowSix_BE.exe",
+      "rainbowsixgame.exe",
+      "rainbowsix_vulkan.exe"
     ],
     "genre": "tactical-fps",
     "nativeRpcPolicy": {
@@ -824,7 +837,8 @@
         "assets": {
           "largeImage": "r6_cover",
           "largeText": "Rainbow Six Siege X"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "dual-front-6v6",
@@ -845,7 +859,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "r6_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "standard",
@@ -876,7 +891,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "r6_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "arcade",
@@ -892,7 +908,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "r6_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "custom-scrim",
@@ -922,13 +939,14 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "r6_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "apex-legends",
     "title": "Apex Legends",
     "aliases": {
@@ -1004,7 +1022,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "apex_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "battle-royale",
@@ -1035,7 +1054,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "apex_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "mixtape",
@@ -1066,7 +1086,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "apex_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "wildcard",
@@ -1086,7 +1107,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "apex_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "firing-range",
@@ -1106,13 +1128,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "apex_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "call-of-duty",
     "title": "Call of Duty",
     "aliases": {
@@ -1123,7 +1146,7 @@
         "BO7"
       ]
     },
-    "discordAppId": "463151177836658699",
+    "discordAppId": "1539812812854132867",
     "executables": [
       "cod.exe"
     ],
@@ -1283,7 +1306,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "battlefield-6",
     "title": "Battlefield 6",
     "aliases": {
@@ -1294,7 +1317,8 @@
     },
     "discordAppId": "1425690433018925056",
     "executables": [
-      "bf6.exe"
+      "bf6.exe",
+      "bf6event.exe"
     ],
     "genre": "tactical-fps",
     "nativeRpcPolicy": {
@@ -1410,7 +1434,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "pubg-battlegrounds",
     "title": "PUBG: BATTLEGROUNDS",
     "aliases": {
@@ -1426,7 +1450,9 @@
     },
     "discordAppId": "1402418717781921935",
     "executables": [
-      "TslGame.exe"
+      "TslGame.exe",
+      "tslgame_be.exe",
+      "tslgame_uc.exe"
     ],
     "genre": "battle-royale",
     "nativeRpcPolicy": {
@@ -1474,7 +1500,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "pubg_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "normal-br",
@@ -1514,7 +1541,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "pubg_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "arcade",
@@ -1530,7 +1558,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "pubg_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "training",
@@ -1546,13 +1575,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "pubg_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "deadlock",
     "title": "Deadlock",
     "aliases": {
@@ -1616,7 +1646,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "deadlock_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "standard",
@@ -1636,7 +1667,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "deadlock_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "street-brawl",
@@ -1656,7 +1688,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "deadlock_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "hideout-sandbox",
@@ -1672,13 +1705,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "deadlock_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "escape-from-tarkov",
     "title": "Escape from Tarkov",
     "aliases": {
@@ -1750,7 +1784,8 @@
         "assets": {
           "largeImage": "eft_cover",
           "largeText": "Escape from Tarkov 1.0"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "pve-zone",
@@ -1783,7 +1818,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "eft_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "eft-arena",
@@ -1803,7 +1839,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "eft_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "hideout-flea",
@@ -1819,7 +1856,8 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "eft_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "stash-tetris",
@@ -1835,7 +1873,8 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "eft_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],
@@ -1865,7 +1904,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "wardogs",
     "title": "WARDOGS",
     "aliases": {
@@ -1873,7 +1912,7 @@
         "WD"
       ]
     },
-    "discordAppId": "1451409609632911453",
+    "discordAppId": "1511573843330732122",
     "executables": [
       "WARDOGS-Win64-Shipping.exe"
     ],

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 4,
+  "packId": "dota-2",
+  "appId": "356875988589740042",
+  "title": "Dota 2",
+  "category": "competitive",
+  "processNames": [
+    "dota2.exe"
+  ],
+  "channels": [
+    "C1",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "immortal-rank",
+      "minRankTier": "Immortal",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Immortal"
+    },
+    {
+      "id": "top-5000",
+      "minNumericMetric": 7500,
+      "requiredFlags": [
+        "immortal"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Immortal Top 5000"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if hero}} · {{hero}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if leaderboard}} #{{leaderboard}}{{/if}}",
+    "largeImage": "dota2_cover",
+    "largeImageText": "Dota 2"
+  },
+  "reaNotes": "Offline Valve GSI Dota 2 hero/map state + OpenDota Immortal leaderboard lookup.",
+  "c1": {
+    "kind": "valve_gsi",
+    "port": 3002,
+    "bindHost": "127.0.0.1"
+  },
+  "c6": {
+    "kind": "opendota",
+    "endpoint": "https://api.opendota.com/api/players/"
+  },
+  "replays": [
+    {
+      "id": "dota2-immortal-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Juggernaut",
+      "expectedStateContains": "Immortal",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked All Pick",
+            "hero": "Juggernaut"
+          }
+        },
+        {
+          "channel": "C6",
+          "tsOffsetMs": 50,
+          "fields": {
+            "rankTier": "Immortal",
+            "immortal": true,
+            "mmr": 8100,
+            "leaderboard": 1420
+          }
+        }
+      ]
+    },
+    {
+      "id": "dota2-archon-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Crystal Maiden",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked All Pick",
+            "hero": "Crystal Maiden"
+          }
+        },
+        {
+          "channel": "C6",
+          "tsOffsetMs": 50,
+          "fields": {
+            "rankTier": "Gold 3"
+          }
+        }
+      ]
+    }
+  ]
+}

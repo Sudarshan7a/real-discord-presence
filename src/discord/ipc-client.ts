@@ -41,7 +41,7 @@ export class HardenedDiscordIpc extends EventEmitter {
   constructor(options: DiscordIpcOptions = {}) {
     super();
     this.pipePathResolver = options.pipePathResolver;
-    this.handshakeTimeoutMs = options.handshakeTimeoutMs ?? 2500;
+    this.handshakeTimeoutMs = options.handshakeTimeoutMs ?? 4500;
     this.requestTimeoutMs = options.requestTimeoutMs ?? 4000;
   }
 
@@ -292,13 +292,17 @@ export class HardenedDiscordIpc extends EventEmitter {
     });
   }
 
-  public async setActivity(activity: SanitizedActivityPayload | null): Promise<number> {
+  public async setActivity(
+    activity: SanitizedActivityPayload | null,
+    options?: { pid?: number }
+  ): Promise<number> {
     if (!this.connected) {
       throw new DiscordIpcError('SOCKET_CLOSED', 'Not connected to Discord.');
     }
 
     const startedAt = Date.now();
     const nonce = crypto.randomUUID();
+    const pid = options?.pid && Number.isInteger(options.pid) && options.pid > 0 ? options.pid : process.pid;
 
     await new Promise<unknown>((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -311,7 +315,7 @@ export class HardenedDiscordIpc extends EventEmitter {
       try {
         this.writeFrame(DiscordOpCode.FRAME, {
           cmd: 'SET_ACTIVITY',
-          args: { pid: process.pid, activity },
+          args: { pid, activity },
           nonce,
         });
       } catch (err) {

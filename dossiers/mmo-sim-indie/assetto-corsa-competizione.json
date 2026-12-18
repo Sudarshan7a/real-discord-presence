@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "packId": "assetto-corsa-competizione",
+  "appId": "1124351838666375228",
+  "title": "Assetto Corsa Competizione",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "AC2-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "acc-lfm-split1",
+      "requiredFlags": [
+        "split1"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "LFM Split 1"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+    "state": "{{#if prestige}}LFM Split 1{{#if lapTime}} · {{lapTime}}{{/if}}{{/if}}",
+    "largeImage": "acc_cover",
+    "largeImageText": "Assetto Corsa Competizione"
+  },
+  "reaNotes": "Official Kunos acpmf_physics / acpmf_graphics / acpmf_static SHM via official_shm.rs.",
+  "c1": {
+    "kind": "official_shm",
+    "shmName": "acpmf_graphics"
+  },
+  "replays": [
+    {
+      "id": "acc-split1-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Monza",
+      "expectedStateContains": "LFM Split 1",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "GT3 Race",
+            "track": "Monza",
+            "split1": true,
+            "lapTime": "1:46.210"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acc-hotlap-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Brands Hatch",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hotlap",
+            "track": "Brands Hatch"
+          }
+        }
+      ]
+    }
+  ]
+}

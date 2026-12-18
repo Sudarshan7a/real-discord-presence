@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 4,
+  "packId": "helldivers-2",
+  "appId": "1205090671527071784",
+  "title": "HELLDIVERS 2",
+  "category": "arpg_extraction",
+  "processNames": [
+    "helldivers2.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "hd2-super-helldive",
+      "minNumericMetric": 10,
+      "requiredFlags": [
+        "helldive"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Super Helldive (D10)"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if planet}} · {{planet}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if mission}} · {{mission}}{{/if}}",
+    "largeImage": "hd2_cover",
+    "largeImageText": "HELLDIVERS 2"
+  },
+  "reaNotes": "Offline difficulty badge (10 Super Helldive) + top-right planet objective OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "hd2_diff",
+        "roi": [
+          0.04,
+          0.05,
+          0.22,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            18,
+            120,
+            180
+          ],
+          [
+            34,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.1
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "hd2-d10-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Malevelon Creek",
+      "expectedStateContains": "Super Helldive (D10)",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Galactic War",
+            "planet": "Malevelon Creek",
+            "helldive": true,
+            "difficulty": 10,
+            "mission": "ICBM Launch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hd2-d4-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Estanu",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Galactic War",
+            "planet": "Estanu",
+            "helldive": true,
+            "difficulty": 4,
+            "mission": "Eradicate"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "counter-strike-2",
+  "appId": "1158877933042143272",
+  "title": "Counter-Strike 2",
+  "category": "competitive",
+  "processNames": [
+    "cs2.exe"
+  ],
+  "channels": [
+    "C1",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "premier-20k",
+      "minNumericMetric": 20000,
+      "requiredFlags": [
+        "premier"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "20k+ Premier"
+    },
+    {
+      "id": "faceit-9-10",
+      "minNumericMetric": 9,
+      "requiredFlags": [
+        "faceit"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "FACEIT Lvl 9-10"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}{{#if score}} ({{score}}){{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if elo}} ({{elo}}){{/if}}{{/if}}{{#if phase}} · {{phase}}{{/if}}",
+    "largeImage": "cs2_cover",
+    "largeImageText": "Counter-Strike 2"
+  },
+  "reaNotes": "Offline Valve GSI JSON payload schema (port 3001) + FACEIT public Elo endpoint.",
+  "c1": {
+    "kind": "valve_gsi",
+    "port": 3001,
+    "bindHost": "127.0.0.1"
+  },
+  "c6": {
+    "kind": "faceit",
+    "endpoint": "https://open.faceit.com/data/v4/players"
+  },
+  "replays": [
+    {
+      "id": "cs2-premier-22k-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "de_mirage",
+      "expectedStateContains": "20k+ Premier",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Premier",
+            "map": "de_mirage",
+            "score": "11-9",
+            "premier": true,
+            "premierRating": 22450,
+            "phase": "live"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cs2-11k-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "de_inferno",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Premier",
+            "map": "de_inferno",
+            "score": "6-5",
+            "premier": true,
+            "premierRating": 11200,
+            "phase": "live"
+          }
+        }
+      ]
+    }
+  ]
+}

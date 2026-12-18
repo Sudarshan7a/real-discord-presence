@@ -1,13 +1,22 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "where-winds-meet",
   "title": "Where Winds Meet",
   "aliases": {
-    "cn": ["燕云十六声"],
-    "short": ["WWM", "Yanyun", "Yanyun Shiliu Sheng"]
+    "cn": [
+      "燕云十六声"
+    ],
+    "short": [
+      "WWM",
+      "Yanyun",
+      "Yanyun Shiliu Sheng"
+    ]
   },
   "discordAppId": "1437509662303059998",
-  "executables": ["wwm.exe"],
+  "executables": [
+    "wwm.exe",
+    "where winds meet.exe"
+  ],
   "genre": "soulslike",
   "nativeRpcPolicy": {
     "hasNativeRpc": false,
@@ -17,7 +26,9 @@
   "antiCheat": {
     "name": "NetEase Shield",
     "kernelLevel": true,
-    "warnings": ["Passive OCR / manual presets only."]
+    "warnings": [
+      "Passive OCR / manual presets only."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -28,18 +39,32 @@
       "detailsTemplate": "Hero's Realm (10P) · {{raid}}",
       "stateTemplate": "Lv.100 Raid Progression",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "LFG"],
+      "socialPillars": [
+        "Flex",
+        "LFG"
+      ],
       "slots": {
         "raid": {
           "id": "raid",
           "label": "Raid",
-          "options": ["Horizon's Chart", "Liminal Ascension", "Zheng E & Snowplum Requiem"],
+          "options": [
+            "Horizon's Chart",
+            "Liminal Ascension",
+            "Zheng E & Snowplum Requiem"
+          ],
           "defaultValue": "Liminal Ascension"
         }
       },
-      "party": { "defaultCurrent": 8, "max": 10 },
+      "party": {
+        "defaultCurrent": 8,
+        "max": 10
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover", "largeText": "Where Winds Meet Lv.100" }
+      "assets": {
+        "largeImage": "wwm_cover",
+        "largeText": "Where Winds Meet Lv.100"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "sword-trial",
@@ -48,18 +73,30 @@
       "detailsTemplate": "Sword Trial (5P) · {{trial}}",
       "stateTemplate": "Lv.100 Co-op Clear",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Flex"],
+      "socialPillars": [
+        "LFG",
+        "Flex"
+      ],
       "slots": {
         "trial": {
           "id": "trial",
           "label": "Trial",
-          "options": ["Rouge & Rite", "Compass & Chime"],
+          "options": [
+            "Rouge & Rite",
+            "Compass & Chime"
+          ],
           "defaultValue": "Rouge & Rite"
         }
       },
-      "party": { "defaultCurrent": 4, "max": 5 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "martial-path-domain",
@@ -68,10 +105,15 @@
       "detailsTemplate": "Martial Path Domain",
       "stateTemplate": "Lv.100 Mastery",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {},
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "abyss-no-hit",
@@ -80,10 +122,16 @@
       "detailsTemplate": "Abyss No-Hit Trial",
       "stateTemplate": "Lv.100 · Zero Damage",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "Drama"],
+      "socialPillars": [
+        "Flex",
+        "Drama"
+      ],
       "slots": {},
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "guild-war",
@@ -92,11 +140,20 @@
       "detailsTemplate": "Guild War · 30v30 Siege",
       "stateTemplate": "Sect Battle Active",
       "statusDisplayType": 2,
-      "socialPillars": ["Drama", "LFG"],
+      "socialPillars": [
+        "Drama",
+        "LFG"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 10, "max": 30 },
+      "party": {
+        "defaultCurrent": 10,
+        "max": 30
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "arena-1v1",
@@ -105,11 +162,20 @@
       "detailsTemplate": "1v1 Martial Arena",
       "stateTemplate": "Ranked Duels",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "Drama"],
+      "socialPillars": [
+        "Flex",
+        "Drama"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 2, "max": 2 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 2
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "transdust-ruins",
@@ -118,10 +184,15 @@
       "detailsTemplate": "Transdust Ruins",
       "stateTemplate": "Gear & Sect Farm",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {},
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "perception-forest",
@@ -130,11 +201,19 @@
       "detailsTemplate": "Perception Forest",
       "stateTemplate": "Extraction Survival",
       "statusDisplayType": 2,
-      "socialPillars": ["Drama"],
+      "socialPillars": [
+        "Drama"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 3, "max": 3 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 3
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "jianghu-tactics",
@@ -143,10 +222,15 @@
       "detailsTemplate": "Jianghu Tactics",
       "stateTemplate": "Strategy & Minigames",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {},
       "timestampPolicy": "session",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "jianghu-world",
@@ -155,18 +239,31 @@
       "detailsTemplate": "Wandering {{region}}",
       "stateTemplate": "Jianghu Open World",
       "statusDisplayType": 2,
-      "socialPillars": ["Discovery", "Vibe"],
+      "socialPillars": [
+        "Discovery",
+        "Vibe"
+      ],
       "slots": {
         "region": {
           "id": "region",
           "label": "Region",
-          "options": ["Qinghe", "Kaifeng", "Hexi"],
+          "options": [
+            "Qinghe",
+            "Kaifeng",
+            "Hexi"
+          ],
           "defaultValue": "Kaifeng"
         }
       },
-      "party": { "defaultCurrent": 1, "max": 4 },
+      "party": {
+        "defaultCurrent": 1,
+        "max": 4
+      },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "wwm_cover" }
+      "assets": {
+        "largeImage": "wwm_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -174,9 +271,36 @@
       "id": "wwm-evening",
       "name": "Sword Trial -> Hero's Realm -> Jianghu",
       "steps": [
-        { "activityId": "sword-trial", "slotOverrides": { "trial": "Compass & Chime" }, "durationMinutesRange": [15, 25] },
-        { "activityId": "heros-realm", "slotOverrides": { "raid": "Zheng E & Snowplum Requiem" }, "durationMinutesRange": [25, 45] },
-        { "activityId": "jianghu-world", "slotOverrides": { "region": "Kaifeng" }, "durationMinutesRange": [20, 40] }
+        {
+          "activityId": "sword-trial",
+          "slotOverrides": {
+            "trial": "Compass & Chime"
+          },
+          "durationMinutesRange": [
+            15,
+            25
+          ]
+        },
+        {
+          "activityId": "heros-realm",
+          "slotOverrides": {
+            "raid": "Zheng E & Snowplum Requiem"
+          },
+          "durationMinutesRange": [
+            25,
+            45
+          ]
+        },
+        {
+          "activityId": "jianghu-world",
+          "slotOverrides": {
+            "region": "Kaifeng"
+          },
+          "durationMinutesRange": [
+            20,
+            40
+          ]
+        }
       ]
     }
   ]

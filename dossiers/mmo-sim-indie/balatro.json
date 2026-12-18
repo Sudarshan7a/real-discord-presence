@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 4,
+  "packId": "balatro",
+  "appId": "1209665818464358430",
+  "title": "Balatro",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Balatro.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "balatro-gold-ante8",
+      "minNumericMetric": 8,
+      "requiredFlags": [
+        "gold_stake"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Gold Stake Ante 8+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if anteLabel}} · {{anteLabel}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if score}} · {{score}}{{/if}}{{/if}}",
+    "largeImage": "balatro_cover",
+    "largeImageText": "Balatro"
+  },
+  "reaNotes": "Offline left-sidebar Ante / Round / Blind / Gold Stake chip OCR ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "balatro_ante",
+        "roi": [
+          0.02,
+          0.55,
+          0.16,
+          0.25
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "balatro-naneinf-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Ante 16",
+      "expectedStateContains": "Gold Stake Ante 8+",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Endless Run",
+            "anteLabel": "Ante 16 · Boss Blind",
+            "gold_stake": true,
+            "ante": 16,
+            "score": "2.4e38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "balatro-white-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ante 3",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "White Stake",
+            "anteLabel": "Ante 3",
+            "ante": 3,
+            "score": "12,500"
+          }
+        }
+      ]
+    }
+  ]
+}

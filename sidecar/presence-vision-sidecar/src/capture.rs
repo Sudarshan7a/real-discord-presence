@@ -48,7 +48,10 @@ pub fn capture_single_hwnd_frame(title_hint: Option<&str>) -> Result<CapturedFra
         capture::{Context, GraphicsCaptureApiHandler},
         frame::Frame,
         graphics_capture_api::InternalCaptureControl,
-        settings::{ColorFormat, CursorCaptureSettings, DrawBorderSettings, Settings},
+        settings::{
+            ColorFormat, CursorCaptureSettings, DirtyRegionSettings, DrawBorderSettings,
+            MinimumUpdateIntervalSettings, SecondaryWindowSettings, Settings,
+        },
         window::Window,
     };
 
@@ -97,6 +100,9 @@ pub fn capture_single_hwnd_frame(title_hint: Option<&str>) -> Result<CapturedFra
         window,
         CursorCaptureSettings::WithoutCursor,
         DrawBorderSettings::WithoutBorder,
+        SecondaryWindowSettings::Default,
+        MinimumUpdateIntervalSettings::Default,
+        DirtyRegionSettings::Default,
         ColorFormat::Rgba8,
         shared.clone(),
     );

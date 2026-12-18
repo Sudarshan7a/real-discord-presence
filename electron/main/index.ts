@@ -1,17 +1,27 @@
 import path from 'node:path';
 import { app, powerMonitor } from 'electron';
 import { StructuredLogger } from '../../src/core/logger';
+import { ConsoleBridgeDriver } from '../../src/core/console-bridge-driver';
+import { ConsoleBridgeServer } from '../../src/core/console-bridge-server';
+import { DossierRegistry } from '../../src/core/dossier-registry';
 import { PackRegistry } from '../../src/core/pack-registry';
 import { PresenceManager } from '../../src/core/presence-manager';
 import { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import { StubProcessManager } from '../../src/core/stub-process-manager';
 import { V3RuntimeCoordinator } from '../../src/core/v3-runtime-coordinator';
 import { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import { AssetInspector } from '../../src/games/asset-inspector';
 import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
 import type { SessionSnapshot } from '../../src/shared/types';
+import { FusionOrchestrator } from '../../src/v4/fusion-orchestrator';
+import { TelemetryBus } from '../../src/v4/telemetry-bus';
+import { VisionSupervisorV2 } from '../../src/v4/vision-supervisor-v2';
 import { HotkeyManager } from './hotkeys';
 import { registerIpcHandlers } from './ipc-handlers';
+import { createPresenceBridgeAdapter, registerBridgeIpcHandlers, toBridgeStatusSummary } from './ipc-bridge-handlers';
+import { registerStubIpcHandlers } from './ipc-stub-handlers';
+import { registerV4IpcHandlers } from './ipc-v4-handlers';
 import { TrayController } from './tray';
 import { registerV3IpcHandlers, resolvePacksRoot } from './v3-ipc-handlers';
 import {
@@ -37,6 +47,8 @@ let hotkeys: HotkeyManager;
 let logger: StructuredLogger;
 let trayController: TrayController;
 let v3Coordinator: V3RuntimeCoordinator | null = null;
+let bridgeServer: ConsoleBridgeServer | null = null;
+let bridgeDriver: ConsoleBridgeDriver | null = null;
 let automationTimer: NodeJS.Timeout | null = null;
 
 const windowOptions: WindowLifecycleOptions = {
@@ -73,6 +85,25 @@ if (gotLock) {
 
     store = new LibraryStore(userDataDir, logger);
     catalog = new DiscordGameCatalog(userDataDir);
+    const catalogStatus = catalog.getStatus();
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    if (!catalogStatus.updatedAt || Date.now() - catalogStatus.updatedAt > sevenDaysMs) {
+      void catalog
+        .refresh()
+        .then((status) => {
+          const resolvedCount = store.resolveFromCatalog(catalog);
+          notifyGamesUpdated();
+          logger.info('catalog', 'Auto-refreshed Discord catalog', {
+            totalGames: status.totalGames,
+            resolvedCount,
+          });
+        })
+        .catch((err: unknown) => {
+          logger.warn('catalog', 'Auto-refresh of Discord catalog failed', {
+            error: err instanceof Error ? err.message : String(err),
+          });
+        });
+    }
     assetInspector = new AssetInspector();
     presence = new PresenceManager(store, { logger });
     hotkeys = new HotkeyManager(store, presence, logger);
@@ -114,17 +145,34 @@ if (gotLock) {
       },
     });
 
+    const stubBinaryPath = app.isPackaged
+      ? path.join(process.resourcesPath, 'sidecar', 'presence-stub.exe')
+      : path.join(app.getAppPath(), 'sidecar', 'presence-stub', 'target', 'release', 'presence-stub.exe');
+    const stubManager = new StubProcessManager({ stubBinaryPath, userDataDir });
+    await stubManager.sweepOrphanedStub();
+
+    const compiledDossiersPath = app.isPackaged
+      ? path.join(process.resourcesPath, 'dossiers', 'v4-dossiers.json')
+      : path.join(app.getAppPath(), 'src', 'generated', 'v4-dossiers.json');
+    const dossierRegistry = DossierRegistry.fromCompiledFile(compiledDossiersPath);
+
     v3Coordinator = new V3RuntimeCoordinator({
       store,
       catalog,
       packRegistry,
+      dossierRegistry,
       arbitrator,
       presence,
       visionSupervisor,
       logger,
       userPacksDir: path.join(userDataDir, 'packs'),
       roiPacksPath: path.join(packsRoot, 'roi', 'core-cluster-d-rois.json'),
-      onPacksReloaded: () => notifyGamesUpdated(),
+      stubManager,
+      onStubStateChanged: (stubState) => sendToRenderer('stub:stateChanged', stubState),
+      onPacksReloaded: () => {
+        notifyGamesUpdated();
+        sendToRenderer('packs:reloaded');
+      },
       onGamesUpdated: () => notifyGamesUpdated(),
     });
 
@@ -157,17 +205,45 @@ if (gotLock) {
       logger,
       getMainWindow,
       notifyGamesUpdated,
+      getStubCoordinator: () => v3Coordinator?.getStubCoordinator() ?? null,
     });
     registerV3IpcHandlers({
       store,
       catalog,
       packRegistry,
+      dossierRegistry,
       arbitrator,
       visionSupervisor,
       logger,
       getMainWindow,
       notifyGamesUpdated,
+      getStubCoordinator: () => v3Coordinator?.getStubCoordinator() ?? null,
     });
+
+    const telemetryBus = new TelemetryBus(250);
+    const fusionOrchestrator = new FusionOrchestrator(telemetryBus);
+    const visionSupervisorV2 = new VisionSupervisorV2({ sidecarPath: sidecarExePath });
+    registerV4IpcHandlers({
+      telemetryBus,
+      fusionOrchestrator,
+      dossierRegistry,
+      visionSupervisor,
+      visionSupervisorV2,
+      packRegistry,
+      logger,
+    });
+    registerStubIpcHandlers({
+      getStubCoordinator: () => v3Coordinator?.getStubCoordinator() ?? null,
+    });
+
+    bridgeServer = new ConsoleBridgeServer();
+    bridgeDriver = new ConsoleBridgeDriver(bridgeServer);
+    bridgeServer.on('statusChanged', () => sendToRenderer('bridge:stateChanged', toBridgeStatusSummary(bridgeServer!)));
+    await bridgeServer.start()
+      .then(({ port }) => logger.info('bridge', `ConsoleBridgeServer listening on 127.0.0.1:${port}`))
+      .catch((err) => logger.warn('bridge', 'ConsoleBridgeServer start failed', { error: err instanceof Error ? err.message : String(err) }));
+    presence.setNativeBridge(createPresenceBridgeAdapter({ server: bridgeServer, driver: bridgeDriver, catalog, packRegistry, dossierRegistry }));
+    registerBridgeIpcHandlers({ bridgeServer });
 
     createMainWindow(windowOptions);
     trayController.setup();
@@ -217,7 +293,9 @@ app.on('before-quit', async (e) => {
       clearInterval(automationTimer);
       automationTimer = null;
     }
-    await v3Coordinator?.dispose().catch(() => {});
+    await v3Coordinator?.shutdown().catch(() => {});
+    await bridgeDriver?.stop().catch(() => {});
+    await bridgeServer?.stop().catch(() => {});
     logger?.info('main', 'Application shutting down');
     if (presence && presence.getSnapshot().activeGameId) {
       e.preventDefault();

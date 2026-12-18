@@ -1,25 +1,42 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "valorant",
   "title": "VALORANT",
   "aliases": {
-    "cn": ["无畏契约"],
-    "jp": ["ヴァロラント"],
-    "kr": ["발로란트"],
-    "short": ["Val", "Valo"]
+    "cn": [
+      "无畏契约"
+    ],
+    "jp": [
+      "ヴァロラント"
+    ],
+    "kr": [
+      "발로란트"
+    ],
+    "short": [
+      "Val",
+      "Valo"
+    ]
   },
   "discordAppId": "700136079562375258",
-  "executables": ["VALORANT-Win64-Shipping.exe"],
+  "executables": [
+    "VALORANT-Win64-Shipping.exe"
+  ],
   "genre": "tactical-fps",
   "nativeRpcPolicy": {
     "hasNativeRpc": true,
     "defaultYieldToNative": true,
-    "missingFields": ["Map Rating C-S", "Agent Hush Pick", "Gauntlet: Glitched"]
+    "missingFields": [
+      "Map Rating C-S",
+      "Agent Hush Pick",
+      "Gauntlet: Glitched"
+    ]
   },
   "antiCheat": {
     "name": "Riot Vanguard",
     "kernelLevel": true,
-    "warnings": ["Riot Vanguard active: yields to native Riot RPC by default; passive OCR/manual only."]
+    "warnings": [
+      "Riot Vanguard active: yields to native Riot RPC by default; passive OCR/manual only."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -30,36 +47,73 @@
       "detailsTemplate": "Competitive · {{map}} ({{mapRating}})",
       "stateTemplate": "{{rank}} · {{agent}}",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "Drama"],
+      "socialPillars": [
+        "Flex",
+        "Drama"
+      ],
       "slots": {
         "map": {
           "id": "map",
           "label": "Map",
-          "options": ["Abyss", "Bind", "Corrode", "Haven", "Lotus", "Summit", "Sunset"],
+          "options": [
+            "Abyss",
+            "Bind",
+            "Corrode",
+            "Haven",
+            "Lotus",
+            "Summit",
+            "Sunset"
+          ],
           "defaultValue": "Summit"
         },
         "mapRating": {
           "id": "mapRating",
           "label": "Map Rating",
-          "options": ["S (450)", "A (350)", "B (250)", "C (150)"],
+          "options": [
+            "S (450)",
+            "A (350)",
+            "B (250)",
+            "C (150)"
+          ],
           "defaultValue": "A (350)"
         },
         "rank": {
           "id": "rank",
           "label": "Rank",
-          "options": ["Gold", "Platinum", "Diamond", "Ascendant", "Immortal", "Radiant"],
+          "options": [
+            "Gold",
+            "Platinum",
+            "Diamond",
+            "Ascendant",
+            "Immortal",
+            "Radiant"
+          ],
           "defaultValue": "Ascendant"
         },
         "agent": {
           "id": "agent",
           "label": "Agent",
-          "options": ["Hush", "Jett", "Clove", "Omen", "Sova", "Cypher"],
+          "options": [
+            "Hush",
+            "Jett",
+            "Clove",
+            "Omen",
+            "Sova",
+            "Cypher"
+          ],
           "defaultValue": "Hush"
         }
       },
-      "party": { "defaultCurrent": 2, "max": 5 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover", "largeText": "VALORANT V26 Act 6 · 13.11" }
+      "assets": {
+        "largeImage": "valorant_cover",
+        "largeText": "VALORANT V26 Act 6 · 13.11"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "premier",
@@ -68,18 +122,35 @@
       "detailsTemplate": "Premier Match · {{map}}",
       "stateTemplate": "5-Stack Tournament",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "LFG"],
+      "socialPillars": [
+        "Flex",
+        "LFG"
+      ],
       "slots": {
         "map": {
           "id": "map",
           "label": "Map",
-          "options": ["Abyss", "Bind", "Corrode", "Haven", "Lotus", "Summit", "Sunset"],
+          "options": [
+            "Abyss",
+            "Bind",
+            "Corrode",
+            "Haven",
+            "Lotus",
+            "Summit",
+            "Sunset"
+          ],
           "defaultValue": "Summit"
         }
       },
-      "party": { "defaultCurrent": 5, "max": 5 },
+      "party": {
+        "defaultCurrent": 5,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "skirmish",
@@ -88,14 +159,40 @@
       "detailsTemplate": "{{mode}} · {{arena}}",
       "stateTemplate": "Fast Tactical Rounds",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Drama"],
+      "socialPillars": [
+        "LFG",
+        "Drama"
+      ],
       "slots": {
-        "mode": { "id": "mode", "label": "Mode", "options": ["Skirmish", "Skirmish: Ascension"], "defaultValue": "Skirmish: Ascension" },
-        "arena": { "id": "arena", "label": "Arena", "options": ["Skirmish A", "Skirmish B", "Skirmish C"], "defaultValue": "Skirmish A" }
+        "mode": {
+          "id": "mode",
+          "label": "Mode",
+          "options": [
+            "Skirmish",
+            "Skirmish: Ascension"
+          ],
+          "defaultValue": "Skirmish: Ascension"
+        },
+        "arena": {
+          "id": "arena",
+          "label": "Arena",
+          "options": [
+            "Skirmish A",
+            "Skirmish B",
+            "Skirmish C"
+          ],
+          "defaultValue": "Skirmish A"
+        }
       },
-      "party": { "defaultCurrent": 3, "max": 5 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "unrated",
@@ -104,14 +201,45 @@
       "detailsTemplate": "Unrated · {{map}}",
       "stateTemplate": "{{agent}} · Casual 5v5",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG"],
+      "socialPillars": [
+        "LFG"
+      ],
       "slots": {
-        "map": { "id": "map", "label": "Map", "options": ["Abyss", "Bind", "Corrode", "Haven", "Lotus", "Summit", "Sunset"], "defaultValue": "Haven" },
-        "agent": { "id": "agent", "label": "Agent", "options": ["Hush", "Reyna", "Sage", "Omen"], "defaultValue": "Hush" }
+        "map": {
+          "id": "map",
+          "label": "Map",
+          "options": [
+            "Abyss",
+            "Bind",
+            "Corrode",
+            "Haven",
+            "Lotus",
+            "Summit",
+            "Sunset"
+          ],
+          "defaultValue": "Haven"
+        },
+        "agent": {
+          "id": "agent",
+          "label": "Agent",
+          "options": [
+            "Hush",
+            "Reyna",
+            "Sage",
+            "Omen"
+          ],
+          "defaultValue": "Hush"
+        }
       },
-      "party": { "defaultCurrent": 3, "max": 5 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "swiftplay",
@@ -120,13 +248,35 @@
       "detailsTemplate": "Swiftplay · {{map}}",
       "stateTemplate": "First to 5",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe", "LFG"],
+      "socialPillars": [
+        "Vibe",
+        "LFG"
+      ],
       "slots": {
-        "map": { "id": "map", "label": "Map", "options": ["Abyss", "Bind", "Corrode", "Haven", "Lotus", "Summit", "Sunset"], "defaultValue": "Sunset" }
+        "map": {
+          "id": "map",
+          "label": "Map",
+          "options": [
+            "Abyss",
+            "Bind",
+            "Corrode",
+            "Haven",
+            "Lotus",
+            "Summit",
+            "Sunset"
+          ],
+          "defaultValue": "Sunset"
+        }
       },
-      "party": { "defaultCurrent": 2, "max": 5 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "gauntlet-glitched",
@@ -135,13 +285,31 @@
       "detailsTemplate": "Gauntlet: Glitched · {{map}}",
       "stateTemplate": "Patch 13.11 Event Mode",
       "statusDisplayType": 2,
-      "socialPillars": ["Discovery", "Drama"],
+      "socialPillars": [
+        "Discovery",
+        "Drama"
+      ],
       "slots": {
-        "map": { "id": "map", "label": "Map", "options": ["Summit", "Bind", "Haven"], "defaultValue": "Summit" }
+        "map": {
+          "id": "map",
+          "label": "Map",
+          "options": [
+            "Summit",
+            "Bind",
+            "Haven"
+          ],
+          "defaultValue": "Summit"
+        }
       },
-      "party": { "defaultCurrent": 2, "max": 5 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "dm-arcade",
@@ -150,18 +318,31 @@
       "detailsTemplate": "{{mode}} · Warmup",
       "stateTemplate": "Aim & Mechanics",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {
         "mode": {
           "id": "mode",
           "label": "Mode",
-          "options": ["Deathmatch", "Team Deathmatch", "Spike Rush", "Escalation"],
+          "options": [
+            "Deathmatch",
+            "Team Deathmatch",
+            "Spike Rush",
+            "Escalation"
+          ],
           "defaultValue": "Team Deathmatch"
         }
       },
-      "party": { "defaultCurrent": 1, "max": 5 },
+      "party": {
+        "defaultCurrent": 1,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "range-replays",
@@ -170,12 +351,25 @@
       "detailsTemplate": "{{mode}}",
       "stateTemplate": "VOD Review & Practice",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {
-        "mode": { "id": "mode", "label": "Area", "options": ["The Range", "Replay Bookmarks"], "defaultValue": "The Range" }
+        "mode": {
+          "id": "mode",
+          "label": "Area",
+          "options": [
+            "The Range",
+            "Replay Bookmarks"
+          ],
+          "defaultValue": "The Range"
+        }
       },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "valorant_cover" }
+      "assets": {
+        "largeImage": "valorant_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -183,9 +377,37 @@
       "id": "val-comp",
       "name": "The Range -> TDM -> Competitive (Summit)",
       "steps": [
-        { "activityId": "range-replays", "slotOverrides": { "mode": "The Range" }, "durationMinutesRange": [5, 10] },
-        { "activityId": "dm-arcade", "slotOverrides": { "mode": "Team Deathmatch" }, "durationMinutesRange": [8, 12] },
-        { "activityId": "competitive", "slotOverrides": { "map": "Summit", "agent": "Hush" }, "durationMinutesRange": [30, 45] }
+        {
+          "activityId": "range-replays",
+          "slotOverrides": {
+            "mode": "The Range"
+          },
+          "durationMinutesRange": [
+            5,
+            10
+          ]
+        },
+        {
+          "activityId": "dm-arcade",
+          "slotOverrides": {
+            "mode": "Team Deathmatch"
+          },
+          "durationMinutesRange": [
+            8,
+            12
+          ]
+        },
+        {
+          "activityId": "competitive",
+          "slotOverrides": {
+            "map": "Summit",
+            "agent": "Hush"
+          },
+          "durationMinutesRange": [
+            30,
+            45
+          ]
+        }
       ]
     }
   ]

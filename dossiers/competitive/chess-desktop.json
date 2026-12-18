@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 4,
+  "packId": "chess-desktop",
+  "appId": "1440130993343168602",
+  "title": "Chess.com",
+  "category": "competitive",
+  "processNames": [
+    "Chess.exe",
+    "lichess-desktop.exe"
+  ],
+  "channels": [
+    "C6"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "chess-2200",
+      "minNumericMetric": 2200,
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "2200+ Rated"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if timeControl}} · {{timeControl}}{{/if}}",
+    "state": "{{#if prestige}}{{elo}} Rating{{/if}}{{#if opening}} · {{opening}}{{/if}}",
+    "largeImage": "chess_cover",
+    "largeImageText": "Chess.com"
+  },
+  "reaNotes": "Offline Lichess / Chess.com public live game API schema.",
+  "c6": {
+    "kind": "lichess",
+    "endpoint": "https://lichess.org/api/user/"
+  },
+  "replays": [
+    {
+      "id": "chess-2400-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Blitz",
+      "expectedStateContains": "2415 Rating",
+      "signals": [
+        {
+          "channel": "C6",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Rated Blitz",
+            "timeControl": "3+0",
+            "elo": 2415,
+            "opening": "Sicilian Najdorf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chess-1400-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Rapid",
+      "signals": [
+        {
+          "channel": "C6",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Rated Rapid",
+            "timeControl": "10+0",
+            "elo": 1450,
+            "opening": "Italian Game"
+          }
+        }
+      ]
+    }
+  ]
+}

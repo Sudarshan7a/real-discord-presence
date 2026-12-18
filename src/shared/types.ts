@@ -1,3 +1,6 @@
+import type { DetectedGameState, PresenceArbitrationState } from './pack-schema';
+import type { DetectableExecutable } from './stub-schema';
+
 export type ActivityType = 0 | 2 | 3 | 5;
 export type StatusDisplayType = 0 | 1 | 2; // 0 = App Name, 1 = State, 2 = Details
 export type TimerMode = 'elapsed' | 'offset' | 'countdown' | 'progress' | 'none';
@@ -54,6 +57,7 @@ export interface SavedGame {
   catalogHints?: string[];
   presets: ActivityPreset[];
   buttons?: PresenceButton[];
+  stubOverrideExecutableName?: string;
 }
 
 export interface PortalAsset {
@@ -91,6 +95,8 @@ export interface CatalogGame {
   name: string;
   aliases: string[];
   iconUrl: string | null;
+  executables?: DetectableExecutable[];
+  third_party_skus?: Array<{ distributor: string; id?: string }>;
 }
 
 export interface CatalogStatus {
@@ -263,6 +269,24 @@ export interface TurnOnOptions {
   countdownMinutes?: number;
   autoRotate?: boolean;
   autoRotateMinutes?: number;
+}
+
+export interface ArbitratorSnapshot extends PresenceArbitrationState {
+  sessionStartedAtMs: number | null;
+  activityStartedAtMs: number | null;
+  pendingSuggestion: DetectedGameState | null;
+  elevationMismatch: boolean;
+  committedPayload: SanitizedActivityPayload | null;
+  soloLocked: boolean;
+}
+
+export interface VisionSidecarStatus {
+  installed: boolean;
+  running: boolean;
+  paused: boolean;
+  activeGameId: string | null;
+  restartAttempts: number;
+  lastError: string | null;
 }
 
 export interface UpdateActivityOptions {

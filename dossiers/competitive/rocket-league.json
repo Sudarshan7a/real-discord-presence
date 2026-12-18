@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 4,
+  "packId": "rocket-league",
+  "appId": "356877880938070016",
+  "title": "Rocket League",
+  "category": "competitive",
+  "processNames": [
+    "RocketLeague.exe"
+  ],
+  "channels": [
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "rl-gc-ssl",
+      "minRankTier": "Grand Champion",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "GC / SSL"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if playlist}} · {{playlist}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+    "largeImage": "rl_cover",
+    "largeImageText": "Rocket League"
+  },
+  "reaNotes": "Offline .replay header parser + BakkesMod C5 bridge + scoreboard OCR.",
+  "c3": {
+    "watchDir": "%USERPROFILE%\\Documents\\My Games\\Rocket League\\TAGame\\Demos",
+    "extensions": [
+      ".replay"
+    ],
+    "headerKind": "filename"
+  },
+  "replays": [
+    {
+      "id": "rl-ssl-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "2v2",
+      "expectedStateContains": "Supersonic Legend",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "playlist": "2v2 Doubles",
+            "rankTier": "Supersonic Legend",
+            "score": "3-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rl-diamond-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "3v3",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "playlist": "3v3 Standard",
+            "rankTier": "Diamond 2",
+            "score": "1-0"
+          }
+        }
+      ]
+    }
+  ]
+}

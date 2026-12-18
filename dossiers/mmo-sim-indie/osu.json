@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 4,
+  "packId": "osu",
+  "appId": "1402418239342120960",
+  "title": "osu!",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "osu!.exe"
+  ],
+  "channels": [
+    "C6",
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "osu-7star",
+      "minNumericMetric": 7,
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "7★+ FC / High PP"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if beatmap}} · {{beatmap}}{{/if}}",
+    "state": "{{#if prestige}}{{stars}}★ · {{pp}}pp{{/if}}",
+    "largeImage": "osu_cover",
+    "largeImageText": "osu!"
+  },
+  "reaNotes": "Offline osu! public user API + beatmap star/PP HUD ROI.",
+  "c6": {
+    "kind": "osu_api",
+    "endpoint": "https://osu.ppy.sh/api/v2/users/"
+  },
+  "replays": [
+    {
+      "id": "osu-8star-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Freedom Dive",
+      "expectedStateContains": "8.1★",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Standard",
+            "beatmap": "Freedom Dive [FOUR DIMENSIONS]",
+            "stars": 8.1,
+            "pp": 820
+          }
+        }
+      ]
+    },
+    {
+      "id": "osu-4star-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Harumachi Clover",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Standard",
+            "beatmap": "Harumachi Clover",
+            "stars": 4.5,
+            "pp": 120
+          }
+        }
+      ]
+    }
+  ]
+}

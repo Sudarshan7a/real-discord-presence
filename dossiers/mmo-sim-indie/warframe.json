@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 4,
+  "packId": "warframe",
+  "appId": "1402418586244612216",
+  "title": "Warframe",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Warframe.x64.exe",
+    "warframe.exe"
+  ],
+  "channels": [
+    "C2",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "wf-eda-levelcap",
+      "requiredFlags": [
+        "steel_path_endgame"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Steel Path / EDA"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if node}} · {{node}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if frame}} · {{frame}}{{/if}}",
+    "largeImage": "warframe_cover",
+    "largeImageText": "Warframe"
+  },
+  "reaNotes": "Offline EE.log read-only mission load parser + level OCR.",
+  "c2": {
+    "logPath": "%LOCALAPPDATA%\\Warframe\\EE.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "wf-mission",
+        "regex": "MissionName:\\s+(?<node>[A-Za-z0-9 _-]+)",
+        "toState": "In Mission",
+        "extractFields": {
+          "node": "node"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "wf-eda-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Albrecht Labs",
+      "expectedStateContains": "Steel Path / EDA",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Elite Deep Archimedea",
+            "node": "Albrecht Labs",
+            "steel_path_endgame": true,
+            "frame": "Dante"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf-orbiter-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Orbiter",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Orbiter",
+            "node": "Orbiter",
+            "frame": "Excalibur"
+          }
+        }
+      ]
+    }
+  ]
+}

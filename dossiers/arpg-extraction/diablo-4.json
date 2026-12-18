@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "diablo-4",
+  "appId": "1113966530531704943",
+  "title": "Diablo IV",
+  "category": "arpg_extraction",
+  "processNames": [
+    "Diablo IV.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "d4-pit-100",
+      "minNumericMetric": 100,
+      "requiredFlags": [
+        "pit_push"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Pit 100+ / Torment IV"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if pitTier}} · Pit {{pitTier}}{{/if}}{{/if}}",
+    "largeImage": "d4_cover",
+    "largeImageText": "Diablo IV"
+  },
+  "reaNotes": "Offline Pit Tier top-right banner OCR + Torment IV boss indicator ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "d4_pit_hud",
+        "roi": [
+          0.8,
+          0.14,
+          0.18,
+          0.08
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            45,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "d4-pit125-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "The Pit",
+      "expectedStateContains": "Pit 125",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "The Pit",
+            "boss": "Torment IV",
+            "pit_push": true,
+            "pitTier": 125
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4-helltide-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Helltide",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Helltide",
+            "boss": "Blood Maiden",
+            "pitTier": 40
+          }
+        }
+      ]
+    }
+  ]
+}

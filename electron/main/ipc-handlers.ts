@@ -4,6 +4,7 @@ import { app, BrowserWindow, clipboard, dialog, ipcMain, IpcMainInvokeEvent, she
 import { buildDebugBundle } from '../../src/core/debug-bundle';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PresenceManager } from '../../src/core/presence-manager';
+import type { StubCoordinator } from '../../src/core/stub-coordinator';
 import { discoverDiscordPipes } from '../../src/discord/pipe-discovery';
 import type { AssetInspector } from '../../src/games/asset-inspector';
 import { parseCrpXml } from '../../src/games/crp-importer';
@@ -35,10 +36,11 @@ export interface IpcHandlerDependencies {
   logger: StructuredLogger;
   getMainWindow: () => BrowserWindow | null;
   notifyGamesUpdated: () => void;
+  getStubCoordinator?: () => StubCoordinator | null;
 }
 
 export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
-  const { store, catalog, assetInspector, presence, hotkeys, logger, getMainWindow, notifyGamesUpdated } = deps;
+  const { store, catalog, assetInspector, presence, hotkeys, logger, getMainWindow, notifyGamesUpdated, getStubCoordinator } = deps;
 
   handleIpc('games:list', (_e, includeHidden) => store.getGames(includeHidden ?? true));
 
@@ -91,7 +93,9 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   });
 
   handleIpc('catalog:search', (_e, query) => catalog.search(query, 35));
+  handleIpc('catalog:listAll', () => catalog.listAll());
   handleIpc('catalog:status', () => catalog.getStatus());
+  handleIpc('catalog:resolveIcon', (_e, appId) => catalog.resolveAppIcon(appId));
   handleIpc('catalog:refresh', async () => {
     const status = await catalog.refresh();
     const resolvedCount = store.resolveFromCatalog(catalog);
@@ -110,9 +114,22 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   handleIpc('assets:smallBadges', () => getSmallBadgePresets());
 
   handleIpc('presence:get', () => presence.getSnapshot());
-  handleIpc('presence:turnOn', (_e, opts) => presence.turnOn(opts));
+  handleIpc('presence:turnOn', async (_e, opts) => {
+    const stubCoord = getStubCoordinator?.();
+    if (stubCoord?.isEnabled()) {
+      await stubCoord.startForManualSession(opts.gameId);
+    }
+    return presence.turnOn(opts);
+  });
   handleIpc('presence:update', (_e, opts) => presence.updateActivity(opts));
-  handleIpc('presence:turnOff', () => presence.turnOff());
+  handleIpc('presence:turnOff', async () => {
+    const stubCoord = getStubCoordinator?.();
+    if (stubCoord) {
+      await stubCoord.stopConcurrent();
+      return presence.getSnapshot();
+    }
+    return presence.turnOff();
+  });
   handleIpc('presence:toggleAfk', () => presence.toggleAfk());
   handleIpc('presence:resume', () => presence.resume());
 

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 4,
+  "packId": "celeste",
+  "appId": "1402416901551816837",
+  "title": "Celeste",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Celeste.exe"
+  ],
+  "channels": [
+    "C3",
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "celeste-farewell-golden",
+      "requiredFlags": [
+        "golden_or_gm"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Farewell Golden / GM"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if chapter}} · {{chapter}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "celeste_cover",
+    "largeImageText": "Celeste"
+  },
+  "reaNotes": "Offline Celeste save XML read-only header watcher + chapter title OCR.",
+  "c3": {
+    "watchDir": "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common\\Celeste\\Saves",
+    "extensions": [
+      ".celeste"
+    ],
+    "headerKind": "xml"
+  },
+  "replays": [
+    {
+      "id": "celeste-fg-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Farewell",
+      "expectedStateContains": "Farewell Golden",
+      "signals": [
+        {
+          "channel": "C3",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Golden Berry Run",
+            "chapter": "Farewell",
+            "golden_or_gm": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "celeste-c1-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Forsaken City",
+      "signals": [
+        {
+          "channel": "C3",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Any% Run",
+            "chapter": "Forsaken City"
+          }
+        }
+      ]
+    }
+  ]
+}

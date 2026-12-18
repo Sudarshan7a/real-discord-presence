@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "roblox",
     "title": "Roblox",
     "aliases": {
@@ -13,7 +13,8 @@
     },
     "discordAppId": "363445589247131668",
     "executables": [
-      "RobloxPlayerBeta.exe"
+      "RobloxPlayerBeta.exe",
+      "roblox.exe"
     ],
     "genre": "survival-sandbox",
     "nativeRpcPolicy": {
@@ -73,7 +74,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "roblox_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "home-hub",
@@ -89,13 +91,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "roblox_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "minecraft",
     "title": "Minecraft",
     "aliases": {
@@ -112,10 +115,11 @@
         "MC"
       ]
     },
-    "discordAppId": "356875570916753438",
+    "discordAppId": "1402418491272986635",
     "executables": [
       "javaw.exe",
-      "Minecraft.Windows.exe"
+      "Minecraft.Windows.exe",
+      "minecraft.exe"
     ],
     "genre": "survival-sandbox",
     "nativeRpcPolicy": {
@@ -170,7 +174,8 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "mc_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "creative-build",
@@ -186,13 +191,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "mc_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "hytale",
     "title": "Hytale",
     "aliases": {
@@ -274,7 +280,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "terraria",
     "title": "Terraria",
     "aliases": {
@@ -372,7 +378,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "rust",
     "title": "Rust",
     "aliases": {
@@ -469,7 +475,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "the-sims-4",
     "title": "The Sims 4",
     "aliases": {
@@ -484,7 +490,8 @@
     "discordAppId": "359509007423242240",
     "executables": [
       "TS4_x64.exe",
-      "TS4_DX9_x64.exe"
+      "TS4_DX9_x64.exe",
+      "ts4.exe"
     ],
     "genre": "cozy-sim",
     "nativeRpcPolicy": {
@@ -548,7 +555,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "stardew-valley",
     "title": "Stardew Valley",
     "aliases": {
@@ -625,7 +632,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "subnautica-2",
     "title": "Subnautica 2",
     "aliases": {

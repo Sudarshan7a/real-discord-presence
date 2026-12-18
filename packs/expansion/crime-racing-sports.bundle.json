@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "grand-theft-auto-vi",
     "title": "Grand Theft Auto VI",
     "aliases": {
@@ -80,7 +80,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "gta-v-fivem",
     "title": "GTA V / FiveM",
     "aliases": {
@@ -93,11 +93,14 @@
         "FiveM"
       ]
     },
-    "discordAppId": "1421192030440263791",
+    "discordAppId": "1402418714716143646",
     "executables": [
       "GTA5.exe",
       "GTA5_Enhanced.exe",
-      "FiveM.exe"
+      "FiveM.exe",
+      "gta5_be.exe",
+      "fivem_gtaprocess.exe",
+      "ragepluginhook.exe"
     ],
     "genre": "racing-sim",
     "nativeRpcPolicy": {
@@ -155,13 +158,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "gtav_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "rdr2-redm",
     "title": "Red Dead Redemption 2 / RedM",
     "aliases": {
@@ -240,7 +244,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "rocket-league",
     "title": "Rocket League",
     "aliases": {
@@ -313,13 +317,14 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "rl_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "forza-horizon-6",
     "title": "Forza Horizon 6",
     "aliases": {
@@ -328,7 +333,7 @@
         "Forza"
       ]
     },
-    "discordAppId": "905961880789590076",
+    "discordAppId": "1445163122284429375",
     "executables": [
       "ForzaHorizon6.exe"
     ],
@@ -423,7 +428,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "ea-sports-fc-27",
     "title": "EA Sports FC 27",
     "aliases": {
@@ -432,7 +437,7 @@
         "EAFC"
       ]
     },
-    "discordAppId": "1421154726023532544",
+    "discordAppId": "1531874756096295054",
     "executables": [
       "FC27.exe"
     ],
@@ -499,7 +504,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "war-thunder",
     "title": "War Thunder",
     "aliases": {
@@ -595,7 +600,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "beamng-drive",
     "title": "BeamNG.drive",
     "aliases": {

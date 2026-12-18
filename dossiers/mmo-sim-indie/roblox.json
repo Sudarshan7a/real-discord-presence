@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 4,
+  "packId": "roblox",
+  "appId": "363445589247131668",
+  "title": "Roblox",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "RobloxPlayerBeta.exe",
+    "roblox.exe"
+  ],
+  "channels": [
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "rbx-verified-comp",
+      "requiredFlags": [
+        "competitive_place"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Competitive Experience"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if placeName}} · {{placeName}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "roblox_cover",
+    "largeImageText": "Roblox"
+  },
+  "reaNotes": "Offline Roblox client log placeId regex (read-only).",
+  "c2": {
+    "logPath": "%LOCALAPPDATA%\\Roblox\\logs\\RobloxPlayer.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "rbx-join",
+        "regex": "placeId:(?<placeId>\\d+)",
+        "toState": "In Experience",
+        "extractFields": {
+          "placeId": "placeId"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "rbx-comp-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Deepwoken",
+      "expectedStateContains": "Competitive Experience",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "In Experience",
+            "placeName": "Deepwoken",
+            "competitive_place": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "rbx-lobby-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Lobby",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Lobby",
+            "placeName": "Hub"
+          }
+        }
+      ]
+    }
+  ]
+}

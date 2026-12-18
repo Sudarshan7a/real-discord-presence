@@ -6,12 +6,25 @@ import { composeActivity } from '../../src/core/activity-composer';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PackRegistry } from '../../src/core/pack-registry';
 import type { PriorityArbitrator } from '../../src/core/priority-arbitrator';
+import type { StubCoordinator } from '../../src/core/stub-coordinator';
 import { buildSavedGameFromPack } from '../../src/core/v3-runtime-coordinator';
 import type { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import type { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import type { LibraryStore } from '../../src/games/library-store';
+import { repairDiscordAppId, resolveGameIconUrl } from '../../src/shared/bundled-icons';
+import { getDiscordMetadata } from '../../src/shared/discord-game-metadata';
+import { dossierToActivityPack, savedGameToActivityPack } from '../../src/shared/pack-fallback';
+import type { DossierRegistry } from '../../src/core/dossier-registry';
 import { handleIpc } from './ipc-handlers';
-import { setMiniMode, setWindowAlwaysOnTop } from './window';
+import {
+  closeMainWindow,
+  isMainWindowMaximized,
+  minimizeMainWindow,
+  sendToRenderer,
+  setMiniMode,
+  setWindowAlwaysOnTop,
+  toggleMaximizeMainWindow,
+} from './window';
 import {
   checkAdminElevationParity,
   checkForzaUwpLoopback,
@@ -22,24 +35,53 @@ export interface V3IpcDependencies {
   store: LibraryStore;
   catalog: DiscordGameCatalog;
   packRegistry: PackRegistry;
+  dossierRegistry?: DossierRegistry;
   arbitrator: PriorityArbitrator;
   visionSupervisor: VisionSupervisor;
   logger: StructuredLogger;
   getMainWindow: () => BrowserWindow | null;
   notifyGamesUpdated: () => void;
+  getStubCoordinator?: () => StubCoordinator | null;
 }
 
 export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
-  const { store, catalog, packRegistry, arbitrator, visionSupervisor, logger, getMainWindow, notifyGamesUpdated } = deps;
+  const {
+    store,
+    catalog,
+    packRegistry,
+    dossierRegistry,
+    arbitrator,
+    visionSupervisor,
+    logger,
+    getMainWindow,
+    notifyGamesUpdated,
+    getStubCoordinator,
+  } = deps;
 
   handleIpc('packs:list', () => packRegistry.listAllPacks().map((r) => r.pack));
   handleIpc('packs:archetypes', () => packRegistry.listArchetypes());
+  handleIpc('packs:reload', () => {
+    packRegistry.reloadFromDisk();
+    const count = packRegistry.listAllPacks().length;
+    logger.info('packs', 'Reloaded packs from disk', { count });
+    sendToRenderer('packs:reloaded');
+    notifyGamesUpdated();
+    return { count };
+  });
 
   handleIpc('packs:compose', (_e, opts) => {
-    const resolved = packRegistry.resolveByGameId(opts.gameId);
-    if (!resolved) return null;
+    const resolvedPack = packRegistry.resolveByGameId(opts.gameId)?.pack;
+    const dossier = !resolvedPack ? dossierRegistry?.getByPackId(opts.gameId) ?? null : null;
+    const saved = !resolvedPack && !dossier ? store.getById(opts.gameId) : undefined;
+    const cat = saved
+      ? catalog.listAll().find((c) => c.id === repairDiscordAppId(saved.clientId)) ?? null
+      : null;
+    const pack =
+      resolvedPack ??
+      (dossier ? dossierToActivityPack(dossier) : saved ? savedGameToActivityPack(saved, cat) : null);
+    if (!pack) return null;
     const composed = composeActivity({
-      pack: resolved.pack,
+      pack,
       activityId: opts.activityId,
       slotOverrides: opts.slotOverrides,
       partyCurrent: opts.partyCurrent,
@@ -55,28 +97,81 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
   });
 
   handleIpc('packs:selectIntoLibrary', (_e, gameId) => {
-    const resolved = packRegistry.resolveByGameId(gameId);
-    if (!resolved) throw new Error(`Unknown V3 pack: ${gameId}`);
-    const pack = resolved.pack;
-    arbitrator.attachGame(pack);
-    logger.info('packs', 'Selected V3 pack in UI', { gameId: pack.gameId, cluster: pack.primaryCluster });
+    const dossierRegistry = deps.dossierRegistry;
+    const resolvedPack = packRegistry.resolveByGameId(gameId)?.pack;
+    const dossierMatch = !resolvedPack ? dossierRegistry?.getByPackId(gameId) ?? null : null;
+    let pack = resolvedPack ?? (dossierMatch ? dossierToActivityPack(dossierMatch) : null);
+
+    if (!pack) {
+      // Support selecting ANY SavedGame or Discord Catalog entry cleanly without throwing
+      const existingSaved = store
+        .getGames(true)
+        .find((g) => g.id === gameId || repairDiscordAppId(g.clientId) === repairDiscordAppId(gameId));
+      const catEntry =
+        catalog.listAll().find((c) => c.id === (existingSaved ? repairDiscordAppId(existingSaved.clientId) : gameId)) ??
+        null;
+      if (existingSaved) {
+        const nextClientId = repairDiscordAppId(existingSaved.clientId) || existingSaved.clientId;
+        const nextIcon = resolveGameIconUrl(existingSaved.id, nextClientId, catEntry?.iconUrl ?? existingSaved.iconUrl);
+        const saved =
+          !existingSaved.enabled || nextClientId !== existingSaved.clientId || nextIcon !== existingSaved.iconUrl
+            ? store.updateGame(existingSaved.id, { enabled: true, clientId: nextClientId, iconUrl: nextIcon })
+            : existingSaved;
+        if (saved !== existingSaved) notifyGamesUpdated();
+        pack = savedGameToActivityPack(saved, catEntry);
+        arbitrator.attachGame(pack);
+        return saved;
+      }
+      if (catEntry) {
+        const saved = store.addFromCatalog(catEntry);
+        notifyGamesUpdated();
+        pack = savedGameToActivityPack(saved, catEntry);
+        arbitrator.attachGame(pack);
+        return saved;
+      }
+      throw new Error(`Unknown V3 pack: ${gameId}`);
+    }
+
+    const canonicalAppId = repairDiscordAppId(pack.discordAppId) || pack.discordAppId;
+    const normalizedPack = canonicalAppId !== pack.discordAppId ? { ...pack, discordAppId: canonicalAppId } : pack;
+    arbitrator.attachGame(normalizedPack);
+    logger.info('packs', 'Selected curated game in UI', {
+      gameId: normalizedPack.gameId,
+      cluster: normalizedPack.primaryCluster,
+    });
+
+    const meta = getDiscordMetadata(normalizedPack.gameId, canonicalAppId);
+    const iconMatch =
+      catalog.listAll().find((c) => c.id === canonicalAppId) ??
+      catalog.search(meta?.discordName ?? normalizedPack.title, 3).find((c) => c.id === canonicalAppId) ??
+      null;
+    const resolvedIcon = resolveGameIconUrl(normalizedPack.gameId, canonicalAppId, iconMatch?.iconUrl ?? null);
 
     const existing = store
       .getGames(true)
-      .find((g) => g.id === pack.gameId || (pack.discordAppId && g.clientId === pack.discordAppId));
+      .find(
+        (g) =>
+          g.id === normalizedPack.gameId ||
+          (canonicalAppId && repairDiscordAppId(g.clientId) === canonicalAppId)
+      );
     if (existing) {
-      if (!existing.enabled) {
-        const enabled = store.updateGame(existing.id, { enabled: true });
+      const nextClientId = repairDiscordAppId(existing.clientId) || canonicalAppId;
+      const nextIcon = resolveGameIconUrl(normalizedPack.gameId, nextClientId, existing.iconUrl) ?? resolvedIcon;
+      if (!existing.enabled || nextClientId !== existing.clientId || nextIcon !== existing.iconUrl) {
+        const updated = store.updateGame(existing.id, {
+          enabled: true,
+          clientId: nextClientId,
+          iconUrl: nextIcon,
+        });
         notifyGamesUpdated();
-        return enabled;
+        return updated;
       }
       return existing;
     }
 
-    const iconMatch = catalog.search(pack.title, 3).find((c) => c.id === pack.discordAppId) ?? null;
-    const saved = store.upsertGame(buildSavedGameFromPack(pack, iconMatch?.iconUrl ?? null));
+    const created = store.upsertGame(buildSavedGameFromPack(normalizedPack, resolvedIcon));
     notifyGamesUpdated();
-    return saved;
+    return created;
   });
 
   handleIpc('arbitrator:getState', () => arbitrator.getSnapshot());
@@ -84,8 +179,13 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     logger.info('arbitrator', `Manual Lock ${locked ? 'enabled' : 'disabled'}`);
     return arbitrator.setManualLock(locked);
   });
-  handleIpc('arbitrator:setManualActivity', (_e, activityId, slots, lock) => {
+  handleIpc('arbitrator:setManualActivity', async (_e, activityId, slots, lock) => {
     logger.info('arbitrator', 'Manual stage activity selected', { activityId, slots, lock: lock ?? false });
+    const activeId = arbitrator.getSnapshot().activeGameId;
+    const stubCoord = getStubCoordinator?.();
+    if (activeId && stubCoord?.isEnabled()) {
+      await stubCoord.startForManualSession(activeId);
+    }
     return arbitrator.setManualActivity(activityId, slots, lock ?? false);
   });
   handleIpc('arbitrator:setYieldToNative', (_e, yieldNative) => {
@@ -105,6 +205,10 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     logger.info('window', `Mini-Mode Always-on-Top ${alwaysOnTop ? 'pinned' : 'unpinned'}`);
     return setWindowAlwaysOnTop(alwaysOnTop);
   });
+  handleIpc('window:minimize', () => minimizeMainWindow());
+  handleIpc('window:toggleMaximize', () => toggleMaximizeMainWindow());
+  handleIpc('window:close', () => closeMainWindow());
+  handleIpc('window:isMaximized', () => isMainWindowMaximized());
 
   handleIpc('vision:getStatus', () => visionSupervisor.getStatus());
   handleIpc('vision:grabFrame', async (_e, hwndTitleHint) => {

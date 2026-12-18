@@ -16,6 +16,10 @@ extraResources:
     to: sidecar
     filter:
       - "*.exe"
+  - from: src/generated
+    to: dossiers
+    filter:
+      - "v4-dossiers.json"
 afterPack: scripts/sign-release.mjs
 win:
   icon: assets/icon.png

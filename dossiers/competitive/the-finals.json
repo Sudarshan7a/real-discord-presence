@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 4,
+  "packId": "the-finals",
+  "appId": "1182713227491147776",
+  "title": "The Finals",
+  "category": "competitive",
+  "processNames": [
+    "Discovery.exe",
+    "discovery-e.exe",
+    "discovery-d.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "finals-diamond-ruby",
+      "minRankTier": "Diamond",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Diamond / Ruby"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if round}} · {{round}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if cash}} · {{cash}}{{/if}}",
+    "largeImage": "finals_cover",
+    "largeImageText": "The Finals"
+  },
+  "reaNotes": "Offline tournament round + cashout HUD ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "finals_cash",
+        "roi": [
+          0.04,
+          0.14,
+          0.15,
+          0.08
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "finals-ruby-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Final Round",
+      "expectedStateContains": "Diamond 1",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Tournament",
+            "round": "Final Round",
+            "rankTier": "Diamond 1",
+            "cash": "$40,000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finals-silver-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Quick Cash",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Quick Cash",
+            "round": "Round 1",
+            "rankTier": "Silver 2",
+            "cash": "$10,000"
+          }
+        }
+      ]
+    }
+  ]
+}

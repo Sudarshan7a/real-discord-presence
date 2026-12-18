@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 4,
+  "packId": "marathon",
+  "appId": "1451409609632911453",
+  "title": "Marathon",
+  "category": "arpg_extraction",
+  "processNames": [
+    "Marathon.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "marathon-pinnacle",
+      "requiredFlags": [
+        "pinnacle_contract"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Pinnacle Extraction"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if runner}} · {{runner}}{{/if}}",
+    "largeImage": "marathon_cover",
+    "largeImageText": "Marathon"
+  },
+  "reaNotes": "Offline Marathon Runner extraction timer + zone header ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "marathon_hud",
+        "roi": [
+          0.8,
+          0.05,
+          0.16,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "marathon-pinnacle-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Tau Ceti IV",
+      "expectedStateContains": "Pinnacle Extraction",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Extraction",
+            "zone": "Tau Ceti IV",
+            "pinnacle_contract": true,
+            "runner": "Glitch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marathon-casual-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Perimeter",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Standard Run",
+            "zone": "Perimeter",
+            "runner": "Locus"
+          }
+        }
+      ]
+    }
+  ]
+}

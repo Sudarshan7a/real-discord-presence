@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "marvel-rivals",
+  "appId": "1314395942253756416",
+  "title": "Marvel Rivals",
+  "category": "competitive",
+  "processNames": [
+    "Marvel-Win64-Shipping.exe",
+    "marvel.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "rivals-celestial",
+      "minRankTier": "Celestial",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Celestial+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if hero}} · {{hero}}{{/if}}",
+    "largeImage": "marvel_rivals_cover",
+    "largeImageText": "Marvel Rivals"
+  },
+  "reaNotes": "Offline scoreboard rank emblem ROI + match map header.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "mr_score",
+        "roi": [
+          0.4,
+          0.02,
+          0.2,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "mr-eternity-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Tokyo 2099",
+      "expectedStateContains": "Eternity",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "Tokyo 2099",
+            "rankTier": "Eternity",
+            "hero": "Luna Snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mr-silver-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Yggsgard",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "Yggsgard",
+            "rankTier": "Silver 1",
+            "hero": "Spider-Man"
+          }
+        }
+      ]
+    }
+  ]
+}

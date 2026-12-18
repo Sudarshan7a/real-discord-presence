@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "street-fighter-6",
+  "appId": "1129504307851567196",
+  "title": "Street Fighter 6",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "StreetFighter6.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "sf6-master-mr",
+      "minRankTier": "Master",
+      "minNumericMetric": 1600,
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master 1600+ MR"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}} · {{rating}} MR{{/if}}",
+    "largeImage": "sf6_cover",
+    "largeImageText": "Street Fighter 6"
+  },
+  "reaNotes": "Offline Master Rate (MR) + match card emblem OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "sf6_mr",
+        "roi": [
+          0.06,
+          0.8,
+          0.18,
+          0.08
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "sf6-1900mr-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Akuma",
+      "expectedStateContains": "1920 MR",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Match",
+            "character": "Akuma",
+            "rankTier": "Master",
+            "rating": 1920
+          }
+        }
+      ]
+    },
+    {
+      "id": "sf6-plat-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ryu",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Match",
+            "character": "Ryu",
+            "rankTier": "Platinum 3",
+            "rating": 0
+          }
+        }
+      ]
+    }
+  ]
+}

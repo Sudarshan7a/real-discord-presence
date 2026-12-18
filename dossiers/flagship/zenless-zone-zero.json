@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 4,
+  "packId": "zenless-zone-zero",
+  "appId": "1257819671114289184",
+  "title": "Zenless Zone Zero",
+  "category": "flagship",
+  "processNames": [
+    "ZenlessZoneZero.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "shiyu-critical",
+      "requiredFlags": [
+        "shiyu_defense"
+      ],
+      "minNumericMetric": 5,
+      "suppressBelowThreshold": true,
+      "label": "Shiyu Critical 5-7"
+    },
+    {
+      "id": "deadly-assault",
+      "requiredFlags": [
+        "deadly_assault"
+      ],
+      "minNumericMetric": 9,
+      "suppressBelowThreshold": true,
+      "label": "Deadly Assault 9★"
+    },
+    {
+      "id": "battle-trial-tower",
+      "requiredFlags": [
+        "battle_trial"
+      ],
+      "minNumericMetric": 25,
+      "suppressBelowThreshold": true,
+      "label": "The Tower Floor 25+"
+    },
+    {
+      "id": "lost-void",
+      "requiredFlags": [
+        "lost_void"
+      ],
+      "minNumericMetric": 8,
+      "suppressBelowThreshold": true,
+      "label": "Lost Void Ether 8+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if frontier}} · {{frontier}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if team}} · {{team}}{{/if}}",
+    "largeImage": "zzz_cover",
+    "largeImageText": "Zenless Zone Zero"
+  },
+  "reaNotes": "Offline Shiyu Defense Critical Node 5-7 timer ROI, Deadly Assault 3-boss star HUD, Simulated Battle Trial Floor counter.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "shiyu_timer",
+        "roi": [
+          0.43,
+          0.04,
+          0.14,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            15,
+            140,
+            200
+          ],
+          [
+            35,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "zzz-deadly-assault-9star-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Deadly Assault",
+      "expectedStateContains": "Deadly Assault 9★",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Deadly Assault",
+            "frontier": "3-Boss Rush",
+            "deadly_assault": true,
+            "stars": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "zzz-story-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Hollow Zero",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hollow Zero",
+            "frontier": "Qualification",
+            "team": "New Eridu"
+          }
+        }
+      ]
+    }
+  ]
+}

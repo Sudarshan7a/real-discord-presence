@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 4,
+  "packId": "rainbow-six-siege",
+  "appId": "356876590342340608",
+  "title": "Rainbow Six Siege",
+  "category": "competitive",
+  "processNames": [
+    "RainbowSix.exe",
+    "RainbowSix_BE.exe",
+    "rainbowsixgame.exe",
+    "rainbowsix_vulkan.exe"
+  ],
+  "channels": [
+    "C4",
+    "C3"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "r6-diamond",
+      "minRankTier": "Diamond",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Diamond / Champion"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+    "largeImage": "r6_cover",
+    "largeImageText": "Rainbow Six Siege"
+  },
+  "reaNotes": "Offline round score HUD + MatchReplay header metadata.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "r6_round",
+        "roi": [
+          0.43,
+          0.02,
+          0.14,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "r6-champion-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Oregon",
+      "expectedStateContains": "Champion",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked",
+            "map": "Oregon",
+            "rankTier": "Champion",
+            "score": "4-4 OT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r6-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Clubhouse",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked",
+            "map": "Clubhouse",
+            "rankTier": "Gold 3",
+            "score": "2-1"
+          }
+        }
+      ]
+    }
+  ]
+}

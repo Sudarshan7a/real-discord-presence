@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 4,
+  "packId": "pubg-battlegrounds",
+  "appId": "1402418717781921935",
+  "title": "PUBG: BATTLEGROUNDS",
+  "category": "competitive",
+  "processNames": [
+    "TslGame.exe",
+    "tslgame_be.exe",
+    "tslgame_uc.exe"
+  ],
+  "channels": [
+    "C4",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "pubg-master",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master Ranked"
+    },
+    {
+      "id": "pubg-top10",
+      "minNumericMetric": 6,
+      "requiredFlags": [
+        "endgame_circle"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Phase 6+ Endgame"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if alive}} · {{alive}} Alive{{/if}}",
+    "largeImage": "pubg_cover",
+    "largeImageText": "PUBG: BATTLEGROUNDS"
+  },
+  "reaNotes": "Offline top-right Alive counter + phase HUD ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "pubg_alive",
+        "roi": [
+          0.87,
+          0.03,
+          0.1,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "pubg-master-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Erangel",
+      "expectedStateContains": "Master Ranked",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Squads",
+            "map": "Erangel",
+            "rankTier": "Master",
+            "alive": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "pubg-bronze-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Miramar",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Normal",
+            "map": "Miramar",
+            "rankTier": "Bronze 1",
+            "alive": 68
+          }
+        }
+      ]
+    }
+  ]
+}

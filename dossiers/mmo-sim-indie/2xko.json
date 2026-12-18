@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 4,
+  "packId": "2xko",
+  "appId": "1417993715611467826",
+  "title": "2XKO",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "2XKO.exe",
+    "Lion-Win64-Shipping.exe",
+    "lion.exe"
+  ],
+  "channels": [
+    "C1",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "2xko-challenger",
+      "minRankTier": "Challenger",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Challenger Lobby"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if duo}} · {{duo}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}",
+    "largeImage": "2xko_cover",
+    "largeImageText": "2XKO"
+  },
+  "reaNotes": "Offline Riot lockfile presence + ranked emblem probe.",
+  "c1": {
+    "kind": "riot_lockfile",
+    "endpoint": "https://127.0.0.1/chat/v4/presences"
+  },
+  "replays": [
+    {
+      "id": "2xko-challenger-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Ekko / Ahri",
+      "expectedStateContains": "Challenger",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Duo",
+            "duo": "Ekko / Ahri",
+            "rankTier": "Challenger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2xko-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Yasuo / Darius",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Casual Lobby",
+            "duo": "Yasuo / Darius",
+            "rankTier": "Gold 1"
+          }
+        }
+      ]
+    }
+  ]
+}

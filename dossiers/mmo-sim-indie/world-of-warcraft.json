@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 4,
+  "packId": "world-of-warcraft",
+  "appId": "356875762940379136",
+  "title": "World of Warcraft",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Wow.exe",
+    "WowClassic.exe",
+    "wow-64.exe"
+  ],
+  "channels": [
+    "C2",
+    "C5",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "wow-mplus-12",
+      "minNumericMetric": 12,
+      "requiredFlags": [
+        "mythic_plus"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Mythic+ 12+ / Mythic Raid"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if instance}} · {{instance}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if keyLevel}} (+{{keyLevel}}){{/if}}{{/if}}",
+    "largeImage": "wow_cover",
+    "largeImageText": "World of Warcraft"
+  },
+  "reaNotes": "Offline WoWCombatLog.txt ENCOUNTER_START regex + Raider.IO M+ score endpoint.",
+  "c2": {
+    "logPath": "%PROGRAMFILES(X86)%\\World of Warcraft\\_retail_\\Logs\\WoWCombatLog.txt",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "wow-enc",
+        "regex": "ENCOUNTER_START,\\d+,\"(?<boss>[^\"]+)\"",
+        "toState": "Raid Encounter",
+        "extractFields": {
+          "boss": "instance"
+        }
+      }
+    ]
+  },
+  "c6": {
+    "kind": "raiderio",
+    "endpoint": "https://raider.io/api/v1/characters/profile"
+  },
+  "replays": [
+    {
+      "id": "wow-m14-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Stonevault",
+      "expectedStateContains": "Mythic+ 12+",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Mythic+ Key",
+            "instance": "The Stonevault",
+            "mythic_plus": true,
+            "numericMetric": 14,
+            "keyLevel": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "wow-lfr-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Dornogal",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Open World",
+            "instance": "Dornogal"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -51,6 +51,7 @@ export const SavedGameSchema = z.object({
   catalogHints: z.array(z.string()).optional(),
   presets: z.array(ActivityPresetSchema).min(1),
   buttons: z.array(PresenceButtonSchema).max(2).optional(),
+  stubOverrideExecutableName: z.string().max(260).optional(),
 });
 
 const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;

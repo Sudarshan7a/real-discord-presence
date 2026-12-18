@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 4,
+  "packId": "wuthering-waves",
+  "appId": "1247227126416146462",
+  "title": "Wuthering Waves",
+  "category": "flagship",
+  "processNames": [
+    "Client-Win64-Shipping.exe",
+    "wuthering waves.exe"
+  ],
+  "channels": [
+    "C4",
+    "C2"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "toa-overdrive",
+      "requiredFlags": [
+        "tower_of_adversity"
+      ],
+      "minNumericMetric": 30,
+      "suppressBelowThreshold": true,
+      "label": "Overdrive / 30+ Crests"
+    },
+    {
+      "id": "whimpering-wastes",
+      "requiredFlags": [
+        "whimpering_wastes"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Whimpering Wastes"
+    },
+    {
+      "id": "hologram-vi",
+      "requiredFlags": [
+        "hologram_calamity"
+      ],
+      "minNumericMetric": 6,
+      "suppressBelowThreshold": true,
+      "label": "Hologram VI"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if server}} · {{server}}{{/if}}",
+    "largeImage": "wuwa_cover",
+    "largeImageText": "Wuthering Waves"
+  },
+  "reaNotes": "Offline UE log zone-load string tokens and Tower of Adversity / Whimpering Wastes / Calamity Hologram VI HUD anchor coordinates.",
+  "c2": {
+    "logPath": "%LOCALAPPDATA%\\Wuthering Waves\\Saved\\Logs\\Client.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "wuwa-map",
+        "regex": "LoadMap:\\s+(?<zone>[A-Za-z0-9_/-]+)",
+        "toState": "Exploring",
+        "extractFields": {
+          "zone": "zone"
+        }
+      }
+    ]
+  },
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "toa_crest_hud",
+        "roi": [
+          0.4,
+          0.04,
+          0.2,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            15,
+            90,
+            180
+          ],
+          [
+            35,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "wuwa-toa-overdrive-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Tower of Adversity",
+      "expectedStateContains": "Overdrive",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Tower of Adversity",
+            "zone": "Overdrive Zone",
+            "tower_of_adversity": true,
+            "stars": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "wuwa-daily-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Exploring",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "zone": "Jinzhou",
+            "server": "SEA"
+          }
+        }
+      ]
+    }
+  ]
+}

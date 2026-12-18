@@ -1,22 +1,32 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "fortnite",
   "title": "Fortnite",
   "aliases": {
-    "short": ["FN", "Fortnite Infinite"]
+    "short": [
+      "FN",
+      "Fortnite Infinite"
+    ]
   },
   "discordAppId": "1402418703554842694",
-  "executables": ["FortniteClient-Win64-Shipping.exe"],
+  "executables": [
+    "FortniteClient-Win64-Shipping.exe"
+  ],
   "genre": "battle-royale",
   "nativeRpcPolicy": {
     "hasNativeRpc": true,
     "defaultYieldToNative": true,
-    "missingFields": ["Detailed Barrier Bay POI", "Infinite Runs Streak"]
+    "missingFields": [
+      "Detailed Barrier Bay POI",
+      "Infinite Runs Streak"
+    ]
   },
   "antiCheat": {
     "name": "Easy Anti-Cheat (EAC)",
     "kernelLevel": true,
-    "warnings": ["EAC active: yields to native Discord party/join RPC by default."]
+    "warnings": [
+      "EAC active: yields to native Discord party/join RPC by default."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -27,30 +37,56 @@
       "detailsTemplate": "Fortnite Infinite · {{mode}}",
       "stateTemplate": "{{poi}} · {{squad}}",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "LFG"],
+      "socialPillars": [
+        "Flex",
+        "LFG"
+      ],
       "slots": {
         "mode": {
           "id": "mode",
           "label": "Mode",
-          "options": ["Battle Royale", "Zero Build", "First-Person Zero Build LTM", "Infinite Runs"],
+          "options": [
+            "Battle Royale",
+            "Zero Build",
+            "First-Person Zero Build LTM",
+            "Infinite Runs"
+          ],
           "defaultValue": "First-Person Zero Build LTM"
         },
         "poi": {
           "id": "poi",
           "label": "Map / POI",
-          "options": ["Barrier Bay", "Ch8 S1 Island"],
+          "options": [
+            "Barrier Bay",
+            "Ch8 S1 Island"
+          ],
           "defaultValue": "Barrier Bay"
         },
         "squad": {
           "id": "squad",
           "label": "Queue",
-          "options": ["Solos", "Duos", "Trios", "Squads"],
+          "options": [
+            "Solos",
+            "Duos",
+            "Trios",
+            "Squads"
+          ],
           "defaultValue": "Squads"
         }
       },
-      "party": { "defaultCurrent": 4, "max": 4, "soloRequiredOptions": ["Solos"] },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 4,
+        "soloRequiredOptions": [
+          "Solos"
+        ]
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover", "largeText": "Fortnite Chapter 8 Season 1" }
+      "assets": {
+        "largeImage": "fortnite_cover",
+        "largeText": "Fortnite Chapter 8 Season 1"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "reload",
@@ -59,13 +95,30 @@
       "detailsTemplate": "Fortnite Reload · {{squad}}",
       "stateTemplate": "Respawn Active",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Drama"],
+      "socialPillars": [
+        "LFG",
+        "Drama"
+      ],
       "slots": {
-        "squad": { "id": "squad", "label": "Queue", "options": ["Duos", "Squads"], "defaultValue": "Squads" }
+        "squad": {
+          "id": "squad",
+          "label": "Queue",
+          "options": [
+            "Duos",
+            "Squads"
+          ],
+          "defaultValue": "Squads"
+        }
       },
-      "party": { "defaultCurrent": 4, "max": 4 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 4
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "blitz-royale",
@@ -74,11 +127,19 @@
       "detailsTemplate": "Blitz Royale · Rapid Match",
       "stateTemplate": "Fast Storm Circles",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 2, "max": 4 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 4
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "fortnite-og",
@@ -87,11 +148,20 @@
       "detailsTemplate": "Fortnite OG · Classic Loot",
       "stateTemplate": "Squads",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe", "LFG"],
+      "socialPillars": [
+        "Vibe",
+        "LFG"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 4, "max": 4 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 4
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "save-the-world",
@@ -100,11 +170,20 @@
       "detailsTemplate": "Save the World · Co-op Defense",
       "stateTemplate": "Storm Shield Mission",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG", "Discovery"],
+      "socialPillars": [
+        "LFG",
+        "Discovery"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 4, "max": 4 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 4
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "lego-odyssey",
@@ -113,13 +192,30 @@
       "detailsTemplate": "LEGO {{mode}}",
       "stateTemplate": "Co-op Village & Life",
       "statusDisplayType": 1,
-      "socialPillars": ["Vibe", "LFG"],
+      "socialPillars": [
+        "Vibe",
+        "LFG"
+      ],
       "slots": {
-        "mode": { "id": "mode", "label": "Mode", "options": ["Odyssey", "Brick Life"], "defaultValue": "Odyssey" }
+        "mode": {
+          "id": "mode",
+          "label": "Mode",
+          "options": [
+            "Odyssey",
+            "Brick Life"
+          ],
+          "defaultValue": "Odyssey"
+        }
       },
-      "party": { "defaultCurrent": 3, "max": 8 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 8
+      },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "festival-main-jam",
@@ -128,13 +224,29 @@
       "detailsTemplate": "Fortnite Festival · {{stage}}",
       "stateTemplate": "Setlist Live",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {
-        "stage": { "id": "stage", "label": "Stage", "options": ["Main Stage", "Jam Stage"], "defaultValue": "Main Stage" }
+        "stage": {
+          "id": "stage",
+          "label": "Stage",
+          "options": [
+            "Main Stage",
+            "Jam Stage"
+          ],
+          "defaultValue": "Main Stage"
+        }
       },
-      "party": { "defaultCurrent": 4, "max": 4 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 4
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "uefn-discover",
@@ -143,11 +255,20 @@
       "detailsTemplate": "UEFN Creative · Discover",
       "stateTemplate": "Custom Island",
       "statusDisplayType": 2,
-      "socialPillars": ["Discovery", "LFG"],
+      "socialPillars": [
+        "Discovery",
+        "LFG"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 4, "max": 16 },
+      "party": {
+        "defaultCurrent": 4,
+        "max": 16
+      },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "fortnite_cover" }
+      "assets": {
+        "largeImage": "fortnite_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -155,8 +276,25 @@
       "id": "fn-night",
       "name": "Blitz -> Infinite BR",
       "steps": [
-        { "activityId": "blitz-royale", "slotOverrides": {}, "durationMinutesRange": [10, 15] },
-        { "activityId": "infinite-br", "slotOverrides": { "mode": "Infinite Runs", "poi": "Barrier Bay" }, "durationMinutesRange": [25, 45] }
+        {
+          "activityId": "blitz-royale",
+          "slotOverrides": {},
+          "durationMinutesRange": [
+            10,
+            15
+          ]
+        },
+        {
+          "activityId": "infinite-br",
+          "slotOverrides": {
+            "mode": "Infinite Runs",
+            "poi": "Barrier Bay"
+          },
+          "durationMinutesRange": [
+            25,
+            45
+          ]
+        }
       ]
     }
   ]

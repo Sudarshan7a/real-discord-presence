@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 4,
+  "packId": "iracing",
+  "appId": "454810317705314334",
+  "title": "iRacing",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "iRacingSim64DX11.exe",
+    "iracingsim64.exe",
+    "iracingsim.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "iracing-3k",
+      "minNumericMetric": 3000,
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "3000+ iRating Top Split"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+    "state": "{{#if prestige}}{{irating}} iRating · {{prestigeLabel}}{{/if}}",
+    "largeImage": "iracing_cover",
+    "largeImageText": "iRacing"
+  },
+  "reaNotes": "Official iRacing SDK named shared memory Local\\IRSDKMemMapFileName via official_shm.rs.",
+  "c1": {
+    "kind": "official_shm",
+    "shmName": "Local\\IRSDKMemMapFileName"
+  },
+  "replays": [
+    {
+      "id": "iracing-4k-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Spa-Francorchamps",
+      "expectedStateContains": "4250 iRating",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "IMSA Official",
+            "track": "Spa-Francorchamps",
+            "irating": 4250
+          }
+        }
+      ]
+    },
+    {
+      "id": "iracing-1400-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Lime Rock",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Practice",
+            "track": "Lime Rock",
+            "irating": 1400
+          }
+        }
+      ]
+    }
+  ]
+}

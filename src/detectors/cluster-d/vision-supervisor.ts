@@ -9,15 +9,9 @@ import {
   type VisualRoiRule,
   VisualRoiRuleSchema,
 } from '../../shared/pack-schema';
+import type { VisionSidecarStatus } from '../../shared/types';
 
-export interface VisionSidecarStatus {
-  installed: boolean;
-  running: boolean;
-  paused: boolean;
-  activeGameId: string | null;
-  restartAttempts: number;
-  lastError: string | null;
-}
+export type { VisionSidecarStatus } from '../../shared/types';
 
 export interface VisionSupervisorOptions {
   sidecarPath?: string;

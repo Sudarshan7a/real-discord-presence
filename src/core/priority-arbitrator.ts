@@ -5,7 +5,12 @@ import type {
   PresenceArbitrationState,
   PriorityLevel,
 } from '../shared/pack-schema';
-import type { SanitizedActivityPayload } from '../shared/types';
+import type {
+  ArbitratorSnapshot,
+  SanitizedActivityPayload,
+} from '../shared/types';
+
+export type { ArbitratorSnapshot } from '../shared/types';
 
 const PRIORITY_RANK: Record<PriorityLevel, number> = {
   MANUAL_LOCK: 0,
@@ -16,15 +21,6 @@ const PRIORITY_RANK: Record<PriorityLevel, number> = {
   DETECTOR_TIER_D: 5,
   SESSION_FLOW_FALLBACK: 6,
 };
-
-export interface ArbitratorSnapshot extends PresenceArbitrationState {
-  sessionStartedAtMs: number | null;
-  activityStartedAtMs: number | null;
-  pendingSuggestion: DetectedGameState | null;
-  elevationMismatch: boolean;
-  committedPayload: SanitizedActivityPayload | null;
-  soloLocked: boolean;
-}
 
 export interface PriorityArbitratorOptions {
   now?: () => number;

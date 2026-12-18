@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 4,
+  "packId": "path-of-exile-2",
+  "appId": "1328876348361412619",
+  "title": "Path of Exile 2",
+  "category": "arpg_extraction",
+  "processNames": [
+    "PathOfExileSteam.exe",
+    "PathOfExile.exe",
+    "PathOfExile_x64.exe",
+    "pathofexile_x64steam.exe",
+    "pathofexileegs.exe",
+    "pathofexile_kg.exe"
+  ],
+  "channels": [
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "poe2-t15-pinnacle",
+      "minNumericMetric": 15,
+      "requiredFlags": [
+        "endgame_map"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "T15+ / Pinnacle"
+    },
+    {
+      "id": "poe2-hardcore",
+      "requiredFlags": [
+        "hardcore"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Hardcore"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if boss}} · {{boss}}{{/if}}{{/if}}",
+    "largeImage": "poe2_cover",
+    "largeImageText": "Path of Exile 2"
+  },
+  "reaNotes": "Offline Client.txt tail-from-EOF regex for \"You have entered <Zone>\" & Pinnacle boss arenas.",
+  "c2": {
+    "logPath": "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "poe2-zone",
+        "regex": "You have entered (?<zone>[A-Za-z0-9 '_-]+)\\.",
+        "toState": "Mapping",
+        "extractFields": {
+          "zone": "zone"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "poe2-arbiter-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "The Arbiter Arena",
+      "expectedStateContains": "T15+ / Pinnacle",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Pinnacle Boss",
+            "zone": "The Arbiter Arena",
+            "boss": "Arbiter of Ash",
+            "endgame_map": true,
+            "tier": 16,
+            "numericMetric": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "poe2-campaign-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Clearfell",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Campaign",
+            "zone": "Clearfell Encampment",
+            "tier": 1
+          }
+        }
+      ]
+    }
+  ]
+}

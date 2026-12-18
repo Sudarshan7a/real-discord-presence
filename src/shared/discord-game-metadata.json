@@ -1,0 +1,1850 @@
+[
+  {
+    "appId": "1417993715611467826",
+    "gameIds": [
+      "2xko"
+    ],
+    "discordName": "2XKO",
+    "rpcName": "2XKO",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "2xko/live/lion/binaries/win64/lion-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "2xko/live/lion/binaries/win64/lion.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1129504181414273136",
+    "gameIds": [
+      "age-of-empires-4"
+    ],
+    "discordName": "Age of Empires IV",
+    "rpcName": "Age of Empires IV",
+    "steamAppId": "1466860",
+    "executables": [
+      {
+        "name": "age of empires iv/reliccardinal.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418440685486130",
+    "gameIds": [
+      "among-us"
+    ],
+    "discordName": "Among Us",
+    "rpcName": "Among Us",
+    "steamAppId": "945360",
+    "executables": [
+      {
+        "name": "among us/among us.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "among us - kopie/among us.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "among us - copy/among us.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "among us - tou/among us.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "542075586886107149",
+    "gameIds": [
+      "apex-legends"
+    ],
+    "discordName": "Apex Legends",
+    "rpcName": "Apex Legends",
+    "steamAppId": "1623570",
+    "executables": [
+      {
+        "name": "apex legends/r5apex.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "apex/r5apex.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "apex/r5apex_dx12.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "r5apex_dx12.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1432419613165228174",
+    "gameIds": [
+      "arc-raiders"
+    ],
+    "discordName": "ARC Raiders",
+    "rpcName": "ARC Raiders",
+    "steamAppId": "1808500",
+    "executables": [
+      {
+        "name": "pioneergame.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1238113262969557002",
+    "gameIds": [
+      "arena-breakout-infinite"
+    ],
+    "discordName": "Arena Breakout: Infinite",
+    "rpcName": "Arena Breakout: Infinite",
+    "steamAppId": "2073620",
+    "executables": [
+      {
+        "name": "win64/uagame.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1461154307171811401",
+    "gameIds": [
+      "arknights-endfield"
+    ],
+    "discordName": "ARKNIGHTS: ENDFIELD",
+    "rpcName": "Arknights:Endfield",
+    "steamAppId": "4732690",
+    "executables": [
+      {
+        "name": "endfield.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1124351838666375228",
+    "gameIds": [
+      "assetto-corsa-competizione"
+    ],
+    "discordName": "Assetto Corsa Competizione",
+    "rpcName": "Assetto Corsa Competizione",
+    "steamAppId": "805550",
+    "executables": [
+      {
+        "name": "win64/ac2-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1209665818464358430",
+    "gameIds": [
+      "balatro"
+    ],
+    "discordName": "Balatro",
+    "rpcName": "Balatro",
+    "steamAppId": "2379780",
+    "executables": [
+      {
+        "name": "balatro/balatro.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1137125502985961543",
+    "gameIds": [
+      "baldurs-gate-3"
+    ],
+    "discordName": "Baldur's Gate III",
+    "rpcName": "Baldur's Gate 3",
+    "steamAppId": "1086940",
+    "executables": [
+      {
+        "name": "bin/bg3.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "bin/bg3_dx11.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1425690433018925056",
+    "gameIds": [
+      "battlefield-6"
+    ],
+    "discordName": "Battlefield 6",
+    "rpcName": "Battlefield 6",
+    "steamAppId": "2807960",
+    "executables": [
+      {
+        "name": "battlefield 6/bf6.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "battlefield 6 event/bf6event.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "bf6event.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "363413743335374859",
+    "gameIds": [
+      "beamng-drive"
+    ],
+    "discordName": "BeamNG.drive",
+    "rpcName": "BeamNG.drive",
+    "steamAppId": "284160",
+    "executables": [
+      {
+        "name": "beamng.drive.x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "beamng.drive.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1272842103910699040",
+    "gameIds": [
+      "black-myth-wukong"
+    ],
+    "discordName": "Black Myth: Wukong",
+    "rpcName": "Black Myth: Wukong",
+    "steamAppId": "2358720",
+    "executables": [
+      {
+        "name": "win64/b1-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1539812812854132867",
+    "gameIds": [
+      "call-of-duty"
+    ],
+    "discordName": "Call of Duty",
+    "rpcName": "Call of Duty",
+    "steamAppId": "1938090",
+    "executables": [
+      {
+        "name": "cod.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1500967742772215959",
+    "gameIds": [
+      "call-of-duty-warzone"
+    ],
+    "discordName": "Call of Duty: Warzone",
+    "rpcName": "Call of Duty®: Warzone™",
+    "steamAppId": "1962663",
+    "executables": [
+      {
+        "name": "cod.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402416901551816837",
+    "gameIds": [
+      "celeste"
+    ],
+    "discordName": "Celeste",
+    "rpcName": "Celeste",
+    "steamAppId": "504230",
+    "executables": [
+      {
+        "name": "celeste.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1440130993343168602",
+    "gameIds": [
+      "chess-desktop"
+    ],
+    "discordName": "Chess.com",
+    "rpcName": "Chess: Play & Learn",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "Chess.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "lichess-desktop.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1158877933042143272",
+    "gameIds": [
+      "counter-strike-2"
+    ],
+    "discordName": "Counter-Strike 2",
+    "rpcName": "Counter-Strike 2",
+    "steamAppId": "730",
+    "executables": [
+      {
+        "name": "win64/cs2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "787443973538971748",
+    "gameIds": [
+      "cyberpunk-2077"
+    ],
+    "discordName": "Cyberpunk 2077",
+    "rpcName": "Cyberpunk 2077",
+    "steamAppId": "1091500",
+    "executables": [
+      {
+        "name": "x64/cyberpunk2077.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "cyberpunk2077.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "357607133254254632",
+    "gameIds": [
+      "dead-by-daylight"
+    ],
+    "discordName": "Dead by Daylight",
+    "rpcName": "Dead by Daylight",
+    "steamAppId": "381210",
+    "executables": [
+      {
+        "name": "deadbydaylight-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "deadbydaylight-egs-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1276737795012165766",
+    "gameIds": [
+      "deadlock"
+    ],
+    "discordName": "Deadlock",
+    "rpcName": "Deadlock",
+    "steamAppId": "1422450",
+    "executables": [
+      {
+        "name": "win64/deadlock.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "428054228511227914",
+    "gameIds": [
+      "deep-rock-galactic"
+    ],
+    "discordName": "Deep Rock Galactic",
+    "rpcName": "Deep Rock Galactic",
+    "steamAppId": "14949",
+    "executables": [
+      {
+        "name": "fsd-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1314682894106497096",
+    "gameIds": [
+      "delta-force"
+    ],
+    "discordName": "Delta Force",
+    "rpcName": "Delta Force",
+    "steamAppId": "2507950",
+    "executables": [
+      {
+        "name": "win64/deltaforceclient-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "deltaforceclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "df_garena/deltaforceclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "372438022647578634",
+    "gameIds": [
+      "destiny-2"
+    ],
+    "discordName": "Destiny 2",
+    "rpcName": "Destiny 2",
+    "steamAppId": "1085660",
+    "executables": [
+      {
+        "name": "destiny2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1113966530531704943",
+    "gameIds": [
+      "diablo-4"
+    ],
+    "discordName": "Diablo IV",
+    "rpcName": "Diablo IV",
+    "steamAppId": "2344520",
+    "executables": [
+      {
+        "name": "diablo iv/diablo iv.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356875988589740042",
+    "gameIds": [
+      "dota-2"
+    ],
+    "discordName": "Dota 2",
+    "rpcName": "Dota 2",
+    "steamAppId": "570",
+    "executables": [
+      {
+        "name": "dota2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1531874756096295054",
+    "gameIds": [
+      "ea-sports-fc-27"
+    ],
+    "discordName": "EA Sports FC 27",
+    "rpcName": "EA Sports FC 27",
+    "steamAppId": "4080220",
+    "executables": [
+      {
+        "name": "FC27.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418436809953330",
+    "gameIds": [
+      "elden-ring"
+    ],
+    "discordName": "ELDEN RING",
+    "rpcName": "ELDEN RING",
+    "steamAppId": "1245620",
+    "executables": [
+      {
+        "name": "game/eldenring.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "406637848297472017",
+    "gameIds": [
+      "escape-from-tarkov"
+    ],
+    "discordName": "Escape from Tarkov",
+    "rpcName": "Escape from Tarkov",
+    "steamAppId": "3932890",
+    "executables": [
+      {
+        "name": "escapefromtarkov.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1376968272905371698",
+    "gameIds": [
+      "f1-25"
+    ],
+    "discordName": "F1 25",
+    "rpcName": "F1® 25",
+    "steamAppId": "1453566",
+    "executables": [
+      {
+        "name": "f1 25/f1_25.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356889262362329098",
+    "gameIds": [
+      "final-fantasy-xiv"
+    ],
+    "discordName": "FINAL FANTASY XIV ONLINE",
+    "rpcName": "FINAL FANTASY XIV Online",
+    "steamAppId": "39210",
+    "executables": [
+      {
+        "name": "ffxiv_dx11.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "ffxiv.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418703554842694",
+    "gameIds": [
+      "fortnite"
+    ],
+    "discordName": "Fortnite",
+    "rpcName": "Fortnite",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "fortniteclient-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1445163122284429375",
+    "gameIds": [
+      "forza-horizon-6"
+    ],
+    "discordName": "Forza Horizon 6",
+    "rpcName": "Forza Horizon 6",
+    "steamAppId": "2483190",
+    "executables": [
+      {
+        "name": "ForzaHorizon6.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1161181430911598633",
+    "gameIds": [
+      "forza-motorsport"
+    ],
+    "discordName": "Forza Motorsport",
+    "rpcName": "Forza Motorsport",
+    "steamAppId": "2440510",
+    "executables": [
+      {
+        "name": "forza motorsport/forza_steamworks_release_final.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1346600025110614026",
+    "gameIds": [
+      "fragpunk"
+    ],
+    "discordName": "FragPunk",
+    "rpcName": "FragPunk",
+    "steamAppId": "2943650",
+    "executables": [
+      {
+        "name": "win64/fragpunk.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "fragpunk.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "762434991303950386",
+    "gameIds": [
+      "genshin-impact"
+    ],
+    "discordName": "Genshin Impact",
+    "rpcName": "Genshin Impact",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "genshinimpact.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356942674672091136",
+    "gameIds": [
+      "geometry-dash"
+    ],
+    "discordName": "Geometry Dash",
+    "rpcName": "Geometry Dash",
+    "steamAppId": "322170",
+    "executables": [
+      {
+        "name": "geometry dash/geometrydash.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "geometrydash.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1445160676522856458",
+    "gameIds": [
+      "grand-theft-auto-vi"
+    ],
+    "discordName": "Grand Theft Auto VI",
+    "rpcName": "Grand Theft Auto VI",
+    "steamAppId": null,
+    "executables": []
+  },
+  {
+    "appId": "1402418714716143646",
+    "gameIds": [
+      "gta-v-fivem"
+    ],
+    "discordName": "Grand Theft Auto V Legacy",
+    "rpcName": "Grand Theft Auto V Legacy",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "grand theft auto v/gta5.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "gta5.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "grand theft auto v/fivem.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "subprocess/fivem_gtaprocess.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "grand theft auto v/ragepluginhook.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "grand theft auto v/gta5_be.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "359511228445491200",
+    "gameIds": [
+      "guild-wars-2"
+    ],
+    "discordName": "Guild Wars 2",
+    "rpcName": "Guild Wars 2",
+    "steamAppId": "27271",
+    "executables": [
+      {
+        "name": "gw2-64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "gw2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1161796385562177627",
+    "gameIds": [
+      "guilty-gear-strive"
+    ],
+    "discordName": "Guilty Gear: Strive",
+    "rpcName": "GUILTY GEAR -STRIVE-",
+    "steamAppId": "1384160",
+    "executables": [
+      {
+        "name": "win64/ggst-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356875890958925834",
+    "gameIds": [
+      "hearthstone"
+    ],
+    "discordName": "Hearthstone",
+    "rpcName": "Hearthstone",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "hearthstone.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1205090671527071784",
+    "gameIds": [
+      "helldivers-2"
+    ],
+    "discordName": "HELLDIVERS 2",
+    "rpcName": "HELLDIVERS™ 2",
+    "steamAppId": "553850",
+    "executables": [
+      {
+        "name": "bin/helldivers2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1413176957381771337",
+    "gameIds": [
+      "hollow-knight-silksong"
+    ],
+    "discordName": "Hollow Knight: Silksong",
+    "rpcName": "Hollow Knight: Silksong",
+    "steamAppId": "1030300",
+    "executables": [
+      {
+        "name": "hollow knight silksong/hollow knight silksong.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1121201675240210523",
+    "gameIds": [
+      "honkai-star-rail"
+    ],
+    "discordName": "Honkai: Star Rail",
+    "rpcName": "Honkai: Star Rail",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "games/starrail.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1458530944955973852",
+    "gameIds": [
+      "hytale"
+    ],
+    "discordName": "Hytale",
+    "rpcName": "Hytale",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "hytaleclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "454810317705314334",
+    "gameIds": [
+      "iracing"
+    ],
+    "discordName": "iRacing",
+    "rpcName": "iRacing",
+    "steamAppId": "266410",
+    "executables": [
+      {
+        "name": "iracingsim64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "iracingsim.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1124352037560266782",
+    "gameIds": [
+      "last-epoch"
+    ],
+    "discordName": "Last Epoch",
+    "rpcName": "Last Epoch",
+    "steamAppId": "899770",
+    "executables": [
+      {
+        "name": "last epoch/last epoch.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418696126992445",
+    "gameIds": [
+      "league-of-legends"
+    ],
+    "discordName": "League of Legends",
+    "rpcName": "League of Legends",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "league of legends.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "garenalolth/gamedata/apps/lolth/lolex.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "garenaloltw/gamedata/apps/loltw/lol.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1167674267748540516",
+    "gameIds": [
+      "lethal-company"
+    ],
+    "discordName": "Lethal Company",
+    "rpcName": "Lethal Company",
+    "steamAppId": "1966720",
+    "executables": [
+      {
+        "name": "lethal company/lethal company.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "505142532297064468",
+    "gameIds": [
+      "magic-arena"
+    ],
+    "discordName": "Magic: The Gathering Arena",
+    "rpcName": "MTGArena",
+    "steamAppId": "2141910",
+    "executables": [
+      {
+        "name": "mtga.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1451409609632911453",
+    "gameIds": [
+      "marathon"
+    ],
+    "discordName": "Marathon",
+    "rpcName": "Marathon",
+    "steamAppId": "3065800",
+    "executables": [
+      {
+        "name": "Marathon.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1314395942253756416",
+    "gameIds": [
+      "marvel-rivals"
+    ],
+    "discordName": "Marvel Rivals",
+    "rpcName": "Marvel Rivals",
+    "steamAppId": "2767030",
+    "executables": [
+      {
+        "name": "win64/marvel-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "win64/marvel.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1515196091140935700",
+    "gameIds": [
+      "meccha-chameleon"
+    ],
+    "discordName": "MECCHA CHAMELEON",
+    "rpcName": "Meccha Chameleon",
+    "steamAppId": "4704690",
+    "executables": [
+      {
+        "name": "MecchaChameleon.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418491272986635",
+    "gameIds": [
+      "minecraft"
+    ],
+    "discordName": "Minecraft",
+    "rpcName": "Minecraft",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "minecraft/runtime/jre-x64/1.8.0_25/bin/javaw.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": ">javaw.exe",
+        "os": "win32",
+        "is_launcher": false,
+        "arguments": "net.minecraft.client.main.Main"
+      },
+      {
+        "name": "content/minecraft.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "minecraft.windows.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1344912009807794256",
+    "gameIds": [
+      "monster-hunter-wilds"
+    ],
+    "discordName": "Monster Hunter Wilds",
+    "rpcName": "Monster Hunter Wilds",
+    "steamAppId": "2246340",
+    "executables": [
+      {
+        "name": "monsterhunterwilds/monsterhunterwilds.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418239342120960",
+    "gameIds": [
+      "osu"
+    ],
+    "discordName": "osu!",
+    "rpcName": "osu!",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "osu!.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356875221078245376",
+    "gameIds": [
+      "overwatch",
+      "overwatch-2"
+    ],
+    "discordName": "Overwatch",
+    "rpcName": "Overwatch",
+    "steamAppId": "2357570",
+    "executables": [
+      {
+        "name": "overwatch.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356888453796986880",
+    "gameIds": [
+      "path-of-exile"
+    ],
+    "discordName": "Path of Exile",
+    "rpcName": "Path of Exile",
+    "steamAppId": "238960",
+    "executables": [
+      {
+        "name": "poe/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile/pathofexile_x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile/pathofexilesteam.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile/pathofexile_x64steam.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "pathofexile/pathofexileegs.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile taiwan/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "流亡黯道/pathofexilesteam.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1328876348361412619",
+    "gameIds": [
+      "path-of-exile-2"
+    ],
+    "discordName": "Path of Exile 2",
+    "rpcName": "Path of Exile 2",
+    "steamAppId": "2694490",
+    "executables": [
+      {
+        "name": "path of exile 2/pathofexilesteam.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2/pathofexile_x64steam.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2 - poe2_production/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "pathofexile2/pathofexileegs.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2/pathofexile_x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile2/pathofexile_kg.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2 taiwan/pathofexilesteam.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "path of exile 2 taiwan/pathofexile.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1384276457596911676",
+    "gameIds": [
+      "peak"
+    ],
+    "discordName": "PEAK",
+    "rpcName": "PEAK",
+    "steamAppId": "3527290",
+    "executables": [
+      {
+        "name": "peak/peak.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1555078804370890823",
+    "gameIds": [
+      "petit-planet"
+    ],
+    "discordName": "Petit Planet",
+    "rpcName": "Petit Planet",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "petitplanet.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418103702524046",
+    "gameIds": [
+      "phasmophobia"
+    ],
+    "discordName": "Phasmophobia",
+    "rpcName": "Phasmophobia",
+    "steamAppId": "739630",
+    "executables": [
+      {
+        "name": "phasmophobia/phasmophobia.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418717781921935",
+    "gameIds": [
+      "pubg-battlegrounds"
+    ],
+    "discordName": "PUBG: BATTLEGROUNDS",
+    "rpcName": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+    "steamAppId": "578080",
+    "executables": [
+      {
+        "name": "win64/tslgame.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "tslgame.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "win64/tslgame_uc.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "win64/tslgame_be.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "tslgame_be.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1344368447928401961",
+    "gameIds": [
+      "r-e-p-o"
+    ],
+    "discordName": "R.E.P.O.",
+    "rpcName": "R.E.P.O.",
+    "steamAppId": "3241660",
+    "executables": [
+      {
+        "name": "repo/repo.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356876590342340608",
+    "gameIds": [
+      "rainbow-six-siege"
+    ],
+    "discordName": "Rainbow Six Siege",
+    "rpcName": "Tom Clancy's Rainbow Six Siege X",
+    "steamAppId": "359550",
+    "executables": [
+      {
+        "name": "tom clancy's rainbow six siege/rainbowsix.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "rainbowsix.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "tom clancy's rainbow six siege/rainbowsix_vulkan.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "rainbowsixgame.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "rainbowsix_be.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418648332898466",
+    "gameIds": [
+      "rdr2-redm"
+    ],
+    "discordName": "Red Dead Redemption 2",
+    "rpcName": "Red Dead Redemption 2",
+    "steamAppId": "1174180",
+    "executables": [
+      {
+        "name": "red dead redemption 2/rdr2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1174041358995042375",
+    "gameIds": [
+      "ready-or-not"
+    ],
+    "discordName": "Ready or Not",
+    "rpcName": "Ready or Not",
+    "steamAppId": "1144200",
+    "executables": [
+      {
+        "name": "win64/readyornot-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1566301766029410356",
+    "gameIds": [
+      "rob-run"
+    ],
+    "discordName": "ROB RUN",
+    "rpcName": "Rob Run",
+    "steamAppId": "4262460",
+    "executables": [
+      {
+        "name": "RobRun-Win64-Shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "363445589247131668",
+    "gameIds": [
+      "roblox"
+    ],
+    "discordName": "ROBLOX",
+    "rpcName": "Roblox",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "robloxplayerbeta.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "roblox.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356877880938070016",
+    "gameIds": [
+      "rocket-league"
+    ],
+    "discordName": "Rocket League",
+    "rpcName": "Rocket League",
+    "steamAppId": "252950",
+    "executables": [
+      {
+        "name": "rocketleague.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418594532298837",
+    "gameIds": [
+      "rust"
+    ],
+    "discordName": "Rust",
+    "rpcName": "Rust",
+    "steamAppId": "252490",
+    "executables": [
+      {
+        "name": "rust/rustclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "rustclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402416796874834143",
+    "gameIds": [
+      "sekiro"
+    ],
+    "discordName": "Sekiro: Shadows Die Twice",
+    "rpcName": "Sekiro™: Shadows Die Twice",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "sekiro/sekiro.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "sekiro.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1479192099734945802",
+    "gameIds": [
+      "slay-the-spire-2"
+    ],
+    "discordName": "Slay the Spire II",
+    "rpcName": "Slay the Spire 2",
+    "steamAppId": "2868840",
+    "executables": [
+      {
+        "name": "slay the spire 2/slaythespire2.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1124351909235539978",
+    "gameIds": [
+      "stalzone"
+    ],
+    "discordName": "STALZONE",
+    "rpcName": "STALZONE",
+    "steamAppId": "1818450",
+    "executables": [
+      {
+        "name": "bin/stalzonew.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "bin/stalcraftw.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "358425800766128128",
+    "gameIds": [
+      "starcraft-2"
+    ],
+    "discordName": "StarCraft II: Battle Chest",
+    "rpcName": "StarCraft II",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "sc2_x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "sc2.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "starcraft ii.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "359509387670192128",
+    "gameIds": [
+      "stardew-valley"
+    ],
+    "discordName": "Stardew Valley",
+    "rpcName": "Stardew Valley",
+    "steamAppId": "413150",
+    "executables": [
+      {
+        "name": "stardew valley/stardew valley.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "stardew valley.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1129504307851567196",
+    "gameIds": [
+      "street-fighter-6"
+    ],
+    "discordName": "Street Fighter 6",
+    "rpcName": "Street Fighter™ 6",
+    "steamAppId": "1364780",
+    "executables": [
+      {
+        "name": "street fighter 6/streetfighter6.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1505320535268261888",
+    "gameIds": [
+      "subnautica-2"
+    ],
+    "discordName": "Subnautica 2",
+    "rpcName": "Subnautica 2",
+    "steamAppId": "1962700",
+    "executables": [
+      {
+        "name": "Subnautica2-Win64-Shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1549082450502623313",
+    "gameIds": [
+      "teamfight-tactics"
+    ],
+    "discordName": "Teamfight Tactics",
+    "rpcName": "TFT: Teamfight Tactics",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "tftclient-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "tftclient.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1200228630245159032",
+    "gameIds": [
+      "tekken-8"
+    ],
+    "discordName": "TEKKEN 8",
+    "rpcName": "TEKKEN 8",
+    "steamAppId": "1778820",
+    "executables": [
+      {
+        "name": "tekken 8/polaris/binaries/win64/polaris-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418344912752671",
+    "gameIds": [
+      "terraria"
+    ],
+    "discordName": "Terraria",
+    "rpcName": "Terraria",
+    "steamAppId": "105600",
+    "executables": [
+      {
+        "name": "terraria/terraria.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "terraria.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1182713227491147776",
+    "gameIds": [
+      "the-finals"
+    ],
+    "discordName": "THE FINALS",
+    "rpcName": "THE FINALS",
+    "steamAppId": "4197310",
+    "executables": [
+      {
+        "name": "win64/discovery.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "wingdk/discovery-e.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "wingdk/discovery-d.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "359509007423242240",
+    "gameIds": [
+      "the-sims-4"
+    ],
+    "discordName": "The Sims 4",
+    "rpcName": "The Sims 4",
+    "steamAppId": "1222670",
+    "executables": [
+      {
+        "name": "ts4_x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "ts4.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "ts4_dx9_x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "700136079562375258",
+    "gameIds": [
+      "valorant"
+    ],
+    "discordName": "VALORANT",
+    "rpcName": "VALORANT",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "win64/valorant-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "357607478105604096",
+    "gameIds": [
+      "war-thunder"
+    ],
+    "discordName": "War Thunder",
+    "rpcName": "War Thunder",
+    "steamAppId": "1478150",
+    "executables": [
+      {
+        "name": "aces.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1511573843330732122",
+    "gameIds": [
+      "wardogs"
+    ],
+    "discordName": "WARDOGS",
+    "rpcName": "Wardogs",
+    "steamAppId": "1867240",
+    "executables": [
+      {
+        "name": "WARDOGS-Win64-Shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1402418586244612216",
+    "gameIds": [
+      "warframe"
+    ],
+    "discordName": "Warframe",
+    "rpcName": "Warframe",
+    "steamAppId": "230410",
+    "executables": [
+      {
+        "name": "warframe.x64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "warframe.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1437509662303059998",
+    "gameIds": [
+      "where-winds-meet"
+    ],
+    "discordName": "Where Winds Meet",
+    "rpcName": "Where Winds Meet",
+    "steamAppId": "3564740",
+    "executables": [
+      {
+        "name": "wwm.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "where winds meet.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "356875762940379136",
+    "gameIds": [
+      "world-of-warcraft"
+    ],
+    "discordName": "World of Warcraft",
+    "rpcName": "World of Warcraft",
+    "steamAppId": null,
+    "executables": [
+      {
+        "name": "_retail_/wow.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "_retail_/wow-64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "_ptr_/wow.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "_beta_/wow.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "_ptr_/wow-64.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "_beta_/wow-64.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1247227126416146462",
+    "gameIds": [
+      "wuthering-waves"
+    ],
+    "discordName": "Wuthering Waves",
+    "rpcName": "Wuthering Waves",
+    "steamAppId": "3513350",
+    "executables": [
+      {
+        "name": "wuthering waves game/client/binaries/win64/client-win64-shipping.exe",
+        "os": "win32",
+        "is_launcher": false
+      },
+      {
+        "name": "wuthering waves.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  },
+  {
+    "appId": "1257819671114289184",
+    "gameIds": [
+      "zenless-zone-zero"
+    ],
+    "discordName": "Zenless Zone Zero",
+    "rpcName": "Zenless Zone Zero",
+    "steamAppId": "4162040",
+    "executables": [
+      {
+        "name": "zenlesszonezero game/zenlesszonezero.exe",
+        "os": "win32",
+        "is_launcher": false
+      }
+    ]
+  }
+]

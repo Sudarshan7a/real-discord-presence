@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "packId": "last-epoch",
+  "appId": "1124352037560266782",
+  "title": "Last Epoch",
+  "category": "arpg_extraction",
+  "processNames": [
+    "Last Epoch.exe"
+  ],
+  "channels": [
+    "C2",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "le-corr-500",
+      "minNumericMetric": 500,
+      "requiredFlags": [
+        "monolith"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "500+ Corruption / Aberroth"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if timeline}} · {{timeline}}{{/if}}",
+    "state": "{{#if prestige}}{{corruption}} Corruption{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+    "largeImage": "le_cover",
+    "largeImageText": "Last Epoch"
+  },
+  "reaNotes": "Offline Player.log read-only scene transitions + Monolith Corruption OCR.",
+  "c2": {
+    "logPath": "%USERPROFILE%\\AppData\\LocalLow\\Eleventh Hour Games\\Last Epoch\\Player.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "le-scene",
+        "regex": "Loaded scene (?<timeline>[A-Za-z0-9_]+)",
+        "toState": "Monolith",
+        "extractFields": {
+          "timeline": "timeline"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "le-aberroth-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Reign of Dragons",
+      "expectedStateContains": "850 Corruption",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Empowered Monolith",
+            "timeline": "Reign of Dragons",
+            "monolith": true,
+            "corruption": 850,
+            "boss": "Aberroth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-normal-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Black Sun",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Monolith",
+            "timeline": "Black Sun",
+            "monolith": true,
+            "corruption": 100
+          }
+        }
+      ]
+    }
+  ]
+}

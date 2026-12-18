@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 4,
+  "packId": "honkai-star-rail",
+  "appId": "1121201675240210523",
+  "title": "Honkai: Star Rail",
+  "category": "flagship",
+  "processNames": [
+    "StarRail.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "moc-12",
+      "requiredFlags": [
+        "memory_of_chaos"
+      ],
+      "minNumericMetric": 12,
+      "suppressBelowThreshold": true,
+      "label": "MoC Stage 12"
+    },
+    {
+      "id": "pf-4",
+      "requiredFlags": [
+        "pure_fiction"
+      ],
+      "minNumericMetric": 60000,
+      "suppressBelowThreshold": true,
+      "label": "Pure Fiction 60k+"
+    },
+    {
+      "id": "as-4",
+      "requiredFlags": [
+        "apocalyptic_shadow"
+      ],
+      "minNumericMetric": 4,
+      "suppressBelowThreshold": true,
+      "label": "Apocalyptic Shadow IV"
+    },
+    {
+      "id": "du-protocol",
+      "requiredFlags": [
+        "divergent_universe"
+      ],
+      "minNumericMetric": 6,
+      "suppressBelowThreshold": true,
+      "label": "Protocol 6+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if stageName}} · {{stageName}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+    "largeImage": "hsr_cover",
+    "largeImageText": "Honkai: Star Rail"
+  },
+  "reaNotes": "Offline HSR v4.7+ MoC Stage 12 cycle badge, Pure Fiction 60k+ score, Apocalyptic Shadow Diff 4 action value, Divergent Universe Protocol 6-8.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "endgame_cycle_hud",
+        "roi": [
+          0.04,
+          0.04,
+          0.16,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            16,
+            100,
+            180
+          ],
+          [
+            34,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "hsr-moc-12-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Memory of Chaos",
+      "expectedStateContains": "MoC Stage 12",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Memory of Chaos",
+            "stageName": "Stage 12 · 0-Cycle",
+            "memory_of_chaos": true,
+            "stage": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "hsr-calyx-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Divergent Universe",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Divergent Universe",
+            "stageName": "Protocol 2",
+            "divergent_universe": true,
+            "protocol": 2,
+            "boss": "Exploration"
+          }
+        }
+      ]
+    }
+  ]
+}

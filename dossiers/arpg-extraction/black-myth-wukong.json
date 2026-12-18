@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "black-myth-wukong",
+  "appId": "1272842103910699040",
+  "title": "Black Myth: Wukong",
+  "category": "arpg_extraction",
+  "processNames": [
+    "b1-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "bmw-gauntlet",
+      "requiredFlags": [
+        "boss_bar"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Pinnacle / Gauntlet"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if chapter}} · {{chapter}}{{/if}}",
+    "largeImage": "bmw_cover",
+    "largeImageText": "Black Myth: Wukong"
+  },
+  "reaNotes": "Offline bottom boss bar anchor + Erlang Shen / Great Sage / Gauntlet of Legends OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "crimson_bar",
+        "roi": [
+          0.28,
+          0.85,
+          0.44,
+          0.03
+        ],
+        "hsvRange": [
+          [
+            0,
+            130,
+            100
+          ],
+          [
+            15,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.18
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "bmw-erlang-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Erlang, the Sacred Divinity",
+      "expectedStateContains": "Pinnacle / Gauntlet",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Gauntlet of Legends",
+            "boss": "Erlang, the Sacred Divinity",
+            "boss_bar": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bmw-roam-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Exploring",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "chapter": "Mount Huaguo"
+          }
+        }
+      ]
+    }
+  ]
+}

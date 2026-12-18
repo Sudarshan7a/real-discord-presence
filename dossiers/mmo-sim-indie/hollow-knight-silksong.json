@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 4,
+  "packId": "hollow-knight-silksong",
+  "appId": "1413176957381771337",
+  "title": "Hollow Knight: Silksong",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Hollow Knight Silksong.exe",
+    "hollow_knight.exe"
+  ],
+  "channels": [
+    "C3",
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "hk-p5-steelsoul",
+      "requiredFlags": [
+        "p5_or_steelsoul"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Pantheon 5 / Steel Soul"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "silksong_cover",
+    "largeImageText": "Hollow Knight: Silksong"
+  },
+  "reaNotes": "Offline save mtime watcher + Pantheon / Steel Soul HUD OCR.",
+  "c3": {
+    "watchDir": "%USERPROFILE%\\AppData\\LocalLow\\Team Cherry",
+    "extensions": [
+      ".dat"
+    ],
+    "headerKind": "filename"
+  },
+  "replays": [
+    {
+      "id": "hk-p5-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Absolute Radiance",
+      "expectedStateContains": "Pantheon 5",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Pantheon of Hallownest",
+            "boss": "Absolute Radiance",
+            "p5_or_steelsoul": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "hk-roam-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Greenpath",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "boss": "Greenpath"
+          }
+        }
+      ]
+    }
+  ]
+}

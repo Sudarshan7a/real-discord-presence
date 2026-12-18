@@ -1,36 +1,65 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { DetectableExecutable } from '../shared/stub-schema';
 import type { CatalogGame, CatalogStatus } from '../shared/types';
-import { expandCatalogQuery } from './regional-aliases';
+import { resolveGameIconUrl } from './bundled-icons';
+import { expandCatalogQuery, normalizeCatalogQuery } from './regional-aliases';
 
 interface RawDetectableApp {
   id?: string;
   name?: string;
   aliases?: string[];
   icon?: string | null;
+  executables?: DetectableExecutable[];
+  third_party_skus?: Array<{ distributor: string; id?: string }>;
 }
 
 interface IndexedCatalogGame {
   game: CatalogGame;
   nameLower: string;
+  nameNormalized: string;
   aliasesLower: string[];
 }
 
 const DETECTABLE_URL = 'https://discord.com/api/v10/applications/detectable';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
+const RPC_APP_BASE_URL = 'https://discord.com/api/v10/applications';
+
 const OFFLINE_SEED_GAMES: CatalogGame[] = [
-  { id: '1247227126416146462', name: 'Wuthering Waves', aliases: ['WuWa', 'Mingchao'], iconUrl: null },
-  { id: '1124350226706767922', name: 'Zenless Zone Zero', aliases: ['ZZZ'], iconUrl: null },
-  { id: '762434991303950386', name: 'Genshin Impact', aliases: ['Genshin'], iconUrl: null },
-  { id: '432980957394370572', name: 'Fortnite', aliases: [], iconUrl: null },
+  {
+    id: '1247227126416146462',
+    name: 'Wuthering Waves',
+    aliases: ['WuWa', 'Mingchao'],
+    iconUrl: resolveGameIconUrl('wuthering-waves', '1247227126416146462'),
+  },
+  {
+    id: '1257819671114289184',
+    name: 'Zenless Zone Zero',
+    aliases: ['ZZZ'],
+    iconUrl: resolveGameIconUrl('zenless-zone-zero', '1257819671114289184'),
+  },
+  {
+    id: '762434991303950386',
+    name: 'Genshin Impact',
+    aliases: ['Genshin'],
+    iconUrl: resolveGameIconUrl('genshin-impact', '762434991303950386'),
+  },
+  {
+    id: '1402418703554842694',
+    name: 'Fortnite',
+    aliases: [],
+    iconUrl: resolveGameIconUrl('fortnite', '1402418703554842694'),
+  },
 ];
 
 export class DiscordGameCatalog {
   private readonly cachePath: string;
   private games: CatalogGame[] = [];
   private indexed: IndexedCatalogGame[] = [];
-  private exactMap = new Map<string, CatalogGame[]>();
+  private exactNameMap = new Map<string, CatalogGame[]>();
+  private normalizedNameMap = new Map<string, CatalogGame[]>();
+  private exactAliasMap = new Map<string, CatalogGame[]>();
   private updatedAt: number | null = null;
   private loading = false;
   private lastError?: string;
@@ -41,19 +70,28 @@ export class DiscordGameCatalog {
   }
 
   private setGames(games: CatalogGame[]): void {
-    this.games = games;
-    this.exactMap.clear();
-    this.indexed = games.map((game) => {
+    const enriched = games.map((game) => ({
+      ...game,
+      iconUrl: resolveGameIconUrl(null, game.id, game.iconUrl),
+    }));
+    this.games = enriched;
+    this.exactNameMap.clear();
+    this.normalizedNameMap.clear();
+    this.exactAliasMap.clear();
+    const pushTo = (map: Map<string, CatalogGame[]>, key: string, game: CatalogGame) => {
+      if (!key) return;
+      const list = map.get(key);
+      if (list) list.push(game);
+      else map.set(key, [game]);
+    };
+    this.indexed = enriched.map((game) => {
       const nameLower = game.name.toLowerCase();
+      const nameNormalized = normalizeCatalogQuery(game.name);
       const aliasesLower = game.aliases.map((a) => a.toLowerCase());
-      const addExact = (key: string) => {
-        const list = this.exactMap.get(key);
-        if (list) list.push(game);
-        else this.exactMap.set(key, [game]);
-      };
-      addExact(nameLower);
-      for (const a of aliasesLower) addExact(a);
-      return { game, nameLower, aliasesLower };
+      pushTo(this.exactNameMap, nameLower, game);
+      pushTo(this.normalizedNameMap, nameNormalized, game);
+      for (const a of aliasesLower) pushTo(this.exactAliasMap, a, game);
+      return { game, nameLower, nameNormalized, aliasesLower };
     });
   }
 
@@ -69,6 +107,10 @@ export class DiscordGameCatalog {
       loading: this.loading,
       lastError: this.lastError,
     };
+  }
+
+  public listAll(): CatalogGame[] {
+    return this.games;
   }
 
   public async init(): Promise<void> {
@@ -114,13 +156,28 @@ export class DiscordGameCatalog {
 
       for (const app of raw) {
         if (!app?.id || !app?.name) continue;
+        const executables = Array.isArray(app.executables)
+          ? app.executables
+              .filter((e) => e && typeof e.name === 'string' && typeof e.os === 'string')
+              .map((e) => ({
+                name: e.name,
+                os: e.os,
+                is_launcher: Boolean(e.is_launcher),
+                ...(e.arguments !== undefined ? { arguments: e.arguments } : {}),
+              }))
+          : undefined;
+        const rawIconUrl = app.icon
+          ? `https://cdn.discordapp.com/app-icons/${app.id}/${app.icon}.png?size=256`
+          : null;
         compact.push({
           id: app.id,
           name: app.name,
           aliases: Array.isArray(app.aliases) ? app.aliases : [],
-          iconUrl: app.icon
-            ? `https://cdn.discordapp.com/app-icons/${app.id}/${app.icon}.png?size=256`
-            : null,
+          iconUrl: resolveGameIconUrl(null, app.id, rawIconUrl),
+          ...(executables && executables.length > 0 ? { executables } : {}),
+          ...(Array.isArray(app.third_party_skus) && app.third_party_skus.length > 0
+            ? { third_party_skus: app.third_party_skus }
+            : {}),
         });
       }
 
@@ -141,33 +198,32 @@ export class DiscordGameCatalog {
     const trimmed = query.trim();
     if (!trimmed) return this.games.slice(0, limit);
 
-    const { rawLower, aliasTargetsLower } = expandCatalogQuery(trimmed);
+    const { rawLower, normalized, aliasTargetsLower } = expandCatalogQuery(trimmed);
     const results: CatalogGame[] = [];
     const seen = new Set<string>();
 
-    const pushUnique = (game: CatalogGame) => {
-      if (!seen.has(game.id)) {
-        seen.add(game.id);
-        results.push(game);
-      }
-    };
-
-    const exactMatches = this.exactMap.get(rawLower);
-    if (exactMatches) {
-      for (const g of exactMatches) {
-        pushUnique(g);
-        if (results.length >= limit) return results;
-      }
-    }
-
-    for (let j = 0; j < aliasTargetsLower.length; j++) {
-      const aliasMatches = this.exactMap.get(aliasTargetsLower[j]!);
-      if (aliasMatches) {
-        for (const g of aliasMatches) {
-          pushUnique(g);
-          if (results.length >= limit) return results;
+    const pushFromMap = (map: Map<string, CatalogGame[]>, key: string): boolean => {
+      const matches = map.get(key);
+      if (!matches) return false;
+      for (const g of matches) {
+        if (!seen.has(g.id)) {
+          seen.add(g.id);
+          results.push(g);
+          if (results.length >= limit) return true;
         }
       }
+      return false;
+    };
+
+    if (pushFromMap(this.exactNameMap, rawLower)) return results;
+    if (normalized && pushFromMap(this.normalizedNameMap, normalized)) return results;
+    for (const target of aliasTargetsLower) {
+      if (pushFromMap(this.exactNameMap, target)) return results;
+      if (pushFromMap(this.normalizedNameMap, normalizeCatalogQuery(target))) return results;
+    }
+    if (pushFromMap(this.exactAliasMap, rawLower)) return results;
+    for (const target of aliasTargetsLower) {
+      if (pushFromMap(this.exactAliasMap, target)) return results;
     }
     if (aliasTargetsLower.length > 0 && results.length > 0) {
       return results;
@@ -239,14 +295,33 @@ export class DiscordGameCatalog {
   }
 
   public findBestMatch(names: string[]): CatalogGame | undefined {
+    const pickBest = (matches: IndexedCatalogGame[]): CatalogGame | undefined => {
+      if (matches.length === 0) return undefined;
+      return (
+        matches.find((e) => (e.game.executables?.length ?? 0) > 0)?.game ??
+        matches[0]!.game
+      );
+    };
+
     for (const target of names) {
       const q = target.trim().toLowerCase();
       if (!q) continue;
+      const hit = pickBest(this.indexed.filter((e) => e.nameLower === q));
+      if (hit) return hit;
+    }
 
-      const exact = this.indexed.find(
-        (e) => e.nameLower === q || e.aliasesLower.includes(q)
-      );
-      if (exact) return exact.game;
+    for (const target of names) {
+      const qNorm = normalizeCatalogQuery(target);
+      if (!qNorm) continue;
+      const hit = pickBest(this.indexed.filter((e) => e.nameNormalized === qNorm));
+      if (hit) return hit;
+    }
+
+    for (const target of names) {
+      const q = target.trim().toLowerCase();
+      if (!q) continue;
+      const hit = pickBest(this.indexed.filter((e) => e.aliasesLower.includes(q)));
+      if (hit) return hit;
     }
 
     for (const target of names) {
@@ -257,6 +332,46 @@ export class DiscordGameCatalog {
     }
 
     return undefined;
+  }
+
+  /**
+   * Resolves a Discord application's real icon URL, falling back to Discord's
+   * `/api/v10/applications/{id}/rpc` endpoint (since `/detectable` omits `icon`).
+   */
+  public async resolveAppIcon(appId: string): Promise<string | null> {
+    const cleanId = appId.trim();
+    if (!/^\d{15,22}$/.test(cleanId)) return null;
+
+    const existing = this.games.find((g) => g.id === cleanId);
+    const bundled = resolveGameIconUrl(null, cleanId, existing?.iconUrl);
+    if (bundled) {
+      if (existing && existing.iconUrl !== bundled) {
+        existing.iconUrl = bundled;
+        this.writeCacheAtomic({ updatedAt: this.updatedAt || Date.now(), games: this.games });
+      }
+      return bundled;
+    }
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      const res = await fetch(`${RPC_APP_BASE_URL}/${cleanId}/rpc`, {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const body = (await res.json()) as { icon?: string | null };
+      if (!body.icon) return null;
+      const url = `https://cdn.discordapp.com/app-icons/${cleanId}/${body.icon}.png?size=256`;
+      if (existing) {
+        existing.iconUrl = url;
+        this.writeCacheAtomic({ updatedAt: this.updatedAt || Date.now(), games: this.games });
+      }
+      return url;
+    } catch {
+      return null;
+    }
   }
 
   private readCache(): { updatedAt: number; games: CatalogGame[] } | null {

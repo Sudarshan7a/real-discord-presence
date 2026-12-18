@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 4,
+  "packId": "escape-from-tarkov",
+  "appId": "406637848297472017",
+  "title": "Escape from Tarkov",
+  "category": "arpg_extraction",
+  "processNames": [
+    "EscapeFromTarkov.exe"
+  ],
+  "channels": [
+    "C2",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "eft-high-risk",
+      "requiredFlags": [
+        "high_risk_raid"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Labs / Kappa Raid"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if timer}} · {{timer}}{{/if}}",
+    "largeImage": "eft_cover",
+    "largeImageText": "Escape from Tarkov"
+  },
+  "reaNotes": "BattlEye-safe read-only local session log cues + top-right raid timer OCR.",
+  "c2": {
+    "logPath": "%LOCALAPPDATA%\\Battlestate Games\\EFT\\Logs\\application.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "eft-raid",
+        "regex": "Location:\\s+(?<map>[A-Za-z0-9_-]+)",
+        "toState": "In Raid",
+        "extractFields": {
+          "map": "map"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "eft-labs-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "The Lab",
+      "expectedStateContains": "Labs / Kappa Raid",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "PMC Raid",
+            "map": "The Lab",
+            "high_risk_raid": true,
+            "timer": "28:14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eft-scav-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Factory",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Scav Raid",
+            "map": "Factory",
+            "timer": "11:02"
+          }
+        }
+      ]
+    }
+  ]
+}

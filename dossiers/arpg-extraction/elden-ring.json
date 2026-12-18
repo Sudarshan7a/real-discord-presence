@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 4,
+  "packId": "elden-ring",
+  "appId": "1402418436809953330",
+  "title": "ELDEN RING",
+  "category": "arpg_extraction",
+  "processNames": [
+    "eldenring.exe",
+    "nightreign.exe"
+  ],
+  "channels": [
+    "C3",
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "er-pinnacle-boss",
+      "requiredFlags": [
+        "boss_bar"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Remembrance / Nightlord"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if region}} · {{region}}{{/if}}",
+    "largeImage": "er_cover",
+    "largeImageText": "ELDEN RING"
+  },
+  "reaNotes": "Offline crimson boss health-bar HSV anchor + bottom boss name OCR + ER0000.sl2 mtime watcher.",
+  "c3": {
+    "watchDir": "%APPDATA%\\EldenRing",
+    "extensions": [
+      ".sl2"
+    ],
+    "headerKind": "filename"
+  },
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "crimson_bar",
+        "roi": [
+          0.25,
+          0.84,
+          0.5,
+          0.03
+        ],
+        "hsvRange": [
+          [
+            0,
+            140,
+            90
+          ],
+          [
+            10,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.2
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "er-malenia-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Malenia",
+      "expectedStateContains": "Remembrance / Nightlord",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Boss Encounter",
+            "boss": "Malenia, Blade of Miquella",
+            "boss_bar": true,
+            "region": "Haligtree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-explore-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Exploring",
+      "signals": [
+        {
+          "channel": "C3",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "region": "Limgrave"
+          }
+        }
+      ]
+    }
+  ]
+}

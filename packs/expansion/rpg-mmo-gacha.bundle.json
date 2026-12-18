@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "honkai-star-rail",
     "title": "Honkai: Star Rail",
     "aliases": {
@@ -74,7 +74,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "hsr_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "trailblaze-story",
@@ -102,13 +103,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "hsr_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "arknights-endfield",
     "title": "Arknights: Endfield",
     "aliases": {
@@ -184,7 +186,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "world-of-warcraft",
     "title": "World of Warcraft",
     "aliases": {
@@ -199,7 +201,8 @@
     "discordAppId": "356875762940379136",
     "executables": [
       "Wow.exe",
-      "WowClassic.exe"
+      "WowClassic.exe",
+      "wow-64.exe"
     ],
     "genre": "mmorpg",
     "nativeRpcPolicy": {
@@ -276,13 +279,14 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "wow_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "path-of-exile-2",
     "title": "Path of Exile 2",
     "aliases": {
@@ -297,7 +301,10 @@
     "executables": [
       "PathOfExileSteam.exe",
       "PathOfExile.exe",
-      "PathOfExile_x64.exe"
+      "PathOfExile_x64.exe",
+      "pathofexile_x64steam.exe",
+      "pathofexileegs.exe",
+      "pathofexile_kg.exe"
     ],
     "genre": "mmorpg",
     "nativeRpcPolicy": {
@@ -358,7 +365,8 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "poe2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],
@@ -387,7 +395,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "warframe",
     "title": "Warframe",
     "aliases": {
@@ -400,7 +408,8 @@
     },
     "discordAppId": "1402418586244612216",
     "executables": [
-      "Warframe.x64.exe"
+      "Warframe.x64.exe",
+      "warframe.exe"
     ],
     "genre": "mmorpg",
     "nativeRpcPolicy": {
@@ -461,7 +470,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "warframe_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],
@@ -483,9 +493,9 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "elden-ring",
-    "title": "ELDEN RING (+ Nightreign)",
+    "title": "ELDEN RING",
     "aliases": {
       "cn": [
         "艾尔登法环"
@@ -495,7 +505,10 @@
       ],
       "short": [
         "ER",
-        "Nightreign"
+        "Nightreign",
+        "Elden Ring",
+        "ELDEN RING (+ Nightreign)",
+        "Elden Ring Nightreign"
       ]
     },
     "discordAppId": "1402418436809953330",
@@ -559,13 +572,14 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "elden_ring_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "baldurs-gate-3",
     "title": "Baldur's Gate III",
     "aliases": {
@@ -641,7 +655,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "cyberpunk-2077",
     "title": "Cyberpunk 2077",
     "aliases": {
@@ -707,13 +721,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "cp2077_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "monster-hunter-wilds",
     "title": "Monster Hunter Wilds",
     "aliases": {
@@ -802,13 +817,14 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "mhwilds_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "hollow-knight-silksong",
     "title": "Hollow Knight: Silksong",
     "aliases": {
@@ -865,7 +881,8 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "silksong_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],

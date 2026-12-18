@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "final-fantasy-xiv",
+  "appId": "356889262362329098",
+  "title": "Final Fantasy XIV",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "ffxiv_dx11.exe",
+    "ffxiv.exe"
+  ],
+  "channels": [
+    "C4",
+    "C5"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "ffxiv-ultimate",
+      "requiredFlags": [
+        "ultimate_or_savage"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Ultimate / Savage F4"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if duty}} · {{duty}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if phase}} · {{phase}}{{/if}}",
+    "largeImage": "ffxiv_cover",
+    "largeImageText": "Final Fantasy XIV"
+  },
+  "reaNotes": "Offline Duty Banner OCR + optional Dalamud C5 status bridge.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "ffxiv_duty",
+        "roi": [
+          0.02,
+          0.02,
+          0.22,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "ffxiv-fru-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Futures Rewritten",
+      "expectedStateContains": "Ultimate / Savage F4",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ultimate Raid",
+            "duty": "Futures Rewritten (Ultimate)",
+            "ultimate_or_savage": true,
+            "phase": "P4 Pandora"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ffxiv-roulette-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Limsa Lominsa",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "City",
+            "duty": "Limsa Lominsa"
+          }
+        }
+      ]
+    }
+  ]
+}

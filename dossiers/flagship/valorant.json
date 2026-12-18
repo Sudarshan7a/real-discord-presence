@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 4,
+  "packId": "valorant",
+  "appId": "700136079562375258",
+  "title": "VALORANT",
+  "category": "flagship",
+  "processNames": [
+    "VALORANT-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C1",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "ascendant-plus",
+      "minRankTier": "Ascendant 1",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Ascendant+ Lobby"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}{{#if score}} ({{score}}){{/if}}",
+    "state": "{{#if prestige}}{{lobbyAvgRank}} Lobby · {{/if}}{{agent}}{{#if queueLabel}} · {{queueLabel}}{{/if}}",
+    "largeImage": "valorant_cover",
+    "largeImageText": "{{#if prestige}}{{lobbyAvgRank}} Lobby · {{/if}}{{map}}"
+  },
+  "reaNotes": "Offline inspection of Riot Client lockfile JSON schema (/chat/v4/presences base64 private payload) and 10-card loading screen rank emblem ROIs (16:9 normalized).",
+  "c1": {
+    "kind": "riot_lockfile",
+    "endpoint": "https://127.0.0.1/chat/v4/presences",
+    "product": "valorant"
+  },
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "loading_banner",
+        "roi": [
+          0.42,
+          0.04,
+          0.16,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.18
+      }
+    ],
+    "ocrRegions": [
+      {
+        "id": "map",
+        "roi": [
+          0.05,
+          0.06,
+          0.22,
+          0.06
+        ],
+        "hsvMask": [
+          [
+            0,
+            0,
+            190
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "triggerAnchor": "loading_banner"
+      }
+    ],
+    "emblemProbes": [
+      {
+        "id": "lobby_slot_0",
+        "roi": [
+          0.12,
+          0.28,
+          0.035,
+          0.055
+        ],
+        "emblemSet": "valorant_ranks_v2",
+        "minScore": 0.82
+      },
+      {
+        "id": "lobby_slot_5",
+        "roi": [
+          0.84,
+          0.28,
+          0.035,
+          0.055
+        ],
+        "emblemSet": "valorant_ranks_v2",
+        "minScore": 0.82
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "valorant-immortal-lobby-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Ascent",
+      "expectedStateContains": "Immortal 2 Lobby",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "Ascent",
+            "score": "8-6",
+            "agent": "Jett",
+            "partySize": 1,
+            "maxPartySize": 5
+          }
+        },
+        {
+          "channel": "C4",
+          "tsOffsetMs": 100,
+          "fields": {
+            "lobbyAvgRank": "Immortal 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "valorant-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Competitive · Ascent (8-6)",
+      "expectedStateContains": "Solo Queue",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "Ascent",
+            "score": "8-6",
+            "rankTier": "Gold 2",
+            "queueLabel": "Solo Queue"
+          }
+        }
+      ]
+    }
+  ]
+}

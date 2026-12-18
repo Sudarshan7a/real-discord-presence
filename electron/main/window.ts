@@ -116,6 +116,36 @@ export function getMainWindow(): BrowserWindow | null {
   return mainWindow;
 }
 
+export function minimizeMainWindow(): void {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.minimize();
+  }
+}
+
+export function toggleMaximizeMainWindow(): { maximized: boolean } {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    return { maximized: false };
+  }
+  if (mainWindow.isMaximized()) {
+    mainWindow.unmaximize();
+  } else {
+    mainWindow.maximize();
+  }
+  return { maximized: mainWindow.isMaximized() };
+}
+
+export function closeMainWindow(): void {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.close();
+  }
+}
+
+export function isMainWindowMaximized(): { maximized: boolean } {
+  return {
+    maximized: Boolean(mainWindow && !mainWindow.isDestroyed() && mainWindow.isMaximized()),
+  };
+}
+
 export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow {
   const iconPath = getAssetPath('icon.png');
   mainWindow = new BrowserWindow({
@@ -123,6 +153,7 @@ export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow
     height: 760,
     minWidth: 980,
     minHeight: 640,
+    frame: false,
     title: 'Game Presence Launcher',
     backgroundColor: '#0e1014',
     autoHideMenuBar: true,
@@ -131,12 +162,31 @@ export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow
       preload: path.join(__dirname, '..', 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      webSecurity: true,
       sandbox: true,
     },
   });
 
   mainWindow.setMenuBarVisibility(false);
-  mainWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+
+  const rendererUrl = !app.isPackaged ? process.env['ELECTRON_RENDERER_URL'] : undefined;
+  if (rendererUrl) {
+    void mainWindow.loadURL(rendererUrl);
+  } else {
+    void mainWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+  }
+
+  mainWindow.on('focus', () => sendToRenderer('window:focus-changed', true));
+  mainWindow.on('blur', () => sendToRenderer('window:focus-changed', false));
+  mainWindow.on('maximize', () => sendToRenderer('window:maximized-changed', true));
+  mainWindow.on('unmaximize', () => sendToRenderer('window:maximized-changed', false));
+  mainWindow.webContents.on('did-finish-load', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      sendToRenderer('window:focus-changed', mainWindow.isFocused());
+      sendToRenderer('window:maximized-changed', mainWindow.isMaximized());
+    }
+  });
 
   mainWindow.on('close', (e) => {
     if (!options.isQuitting() && options.shouldMinimizeToTray()) {

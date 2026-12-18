@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 4,
+  "packId": "deep-rock-galactic",
+  "appId": "428054228511227914",
+  "title": "Deep Rock Galactic",
+  "category": "arpg_extraction",
+  "processNames": [
+    "FSD-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C4",
+    "C5"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "drg-haz5-edd",
+      "minNumericMetric": 5,
+      "requiredFlags": [
+        "hazard_dive"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Hazard 5+ / EDD"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if biome}} · {{biome}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if stage}} · {{stage}}{{/if}}",
+    "largeImage": "drg_cover",
+    "largeImageText": "Deep Rock Galactic"
+  },
+  "reaNotes": "Offline Hazard 5+ / Elite Deep Dive HUD OCR + optional C5 mod bridge.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "drg_mission",
+        "roi": [
+          0.76,
+          0.03,
+          0.22,
+          0.08
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "drg-edd-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Elite Deep Dive",
+      "expectedStateContains": "Hazard 5+ / EDD",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Elite Deep Dive",
+            "biome": "Magma Core",
+            "hazard_dive": true,
+            "hazard": 5.5,
+            "stage": "Stage 3/3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drg-haz3-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Crystal Caverns",
+      "signals": [
+        {
+          "channel": "C5",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Mining Expedition",
+            "biome": "Crystal Caverns",
+            "hazard_dive": true,
+            "hazard": 3
+          }
+        }
+      ]
+    }
+  ]
+}

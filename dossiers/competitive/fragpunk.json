@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 4,
+  "packId": "fragpunk",
+  "appId": "1346600025110614026",
+  "title": "FragPunk",
+  "category": "competitive",
+  "processNames": [
+    "FragPunk.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "fp-master",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master / Punkmaster"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+    "largeImage": "fragpunk_cover",
+    "largeImageText": "FragPunk"
+  },
+  "reaNotes": "Offline Shard Card round header + rank badge ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "fp_round",
+        "roi": [
+          0.43,
+          0.02,
+          0.14,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "fp-master-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Shard Clash",
+      "expectedStateContains": "Master",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Shard Clash Ranked",
+            "map": "Blackmarket",
+            "rankTier": "Master",
+            "score": "5-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fp-silver-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Shard Clash",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Shard Clash",
+            "map": "Akhet",
+            "rankTier": "Silver 3",
+            "score": "2-1"
+          }
+        }
+      ]
+    }
+  ]
+}

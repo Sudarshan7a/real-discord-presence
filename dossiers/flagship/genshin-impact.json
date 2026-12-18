@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 4,
+  "packId": "genshin-impact",
+  "appId": "762434991303950386",
+  "title": "Genshin Impact",
+  "category": "flagship",
+  "processNames": [
+    "GenshinImpact.exe",
+    "YuanShen.exe"
+  ],
+  "channels": [
+    "C4",
+    "C6"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "abyss-12",
+      "minNumericMetric": 12,
+      "requiredFlags": [
+        "spiral_abyss"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Abyss Floor 12"
+    },
+    {
+      "id": "theater-visionary",
+      "requiredFlags": [
+        "imaginarium_theater",
+        "visionary"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Visionary Theater"
+    },
+    {
+      "id": "stygian-onslaught",
+      "minNumericMetric": 5,
+      "requiredFlags": [
+        "stygian_onslaught"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Stygian Onslaught"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if chamber}} · {{chamber}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if stars}} · {{stars}}★{{/if}}{{/if}}{{#if region}} · {{region}}{{/if}}",
+    "largeImage": "genshin_cover",
+    "largeImageText": "Genshin Impact"
+  },
+  "reaNotes": "Offline 16:9 HUD layout analysis for Spiral Abyss timer/floor header, Imaginarium Theater Act header, and Stygian Onslaught boss bar.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "abyss_timer",
+        "roi": [
+          0.44,
+          0.03,
+          0.12,
+          0.04
+        ],
+        "hsvRange": [
+          [
+            15,
+            110,
+            180
+          ],
+          [
+            32,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.15
+      }
+    ],
+    "ocrRegions": [
+      {
+        "id": "chamber",
+        "roi": [
+          0.36,
+          0.06,
+          0.28,
+          0.05
+        ],
+        "hsvMask": [
+          [
+            0,
+            0,
+            195
+          ],
+          [
+            180,
+            45,
+            255
+          ]
+        ],
+        "triggerAnchor": "abyss_timer"
+      }
+    ]
+  },
+  "c6": {
+    "kind": "enka_showcase",
+    "endpoint": "https://enka.network/api/uid/"
+  },
+  "replays": [
+    {
+      "id": "genshin-abyss-12-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Spiral Abyss",
+      "expectedStateContains": "Abyss Floor 12",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Spiral Abyss",
+            "chamber": "Floor 12-3",
+            "floor": 12,
+            "spiral_abyss": true,
+            "stars": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "genshin-abyss-9-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Spiral Abyss · Floor 9-1",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Spiral Abyss",
+            "chamber": "Floor 9-1",
+            "floor": 9,
+            "spiral_abyss": true,
+            "region": "Teyvat"
+          }
+        }
+      ]
+    }
+  ]
+}

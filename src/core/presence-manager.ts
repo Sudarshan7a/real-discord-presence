@@ -7,6 +7,7 @@ import type {
   DiagnosticEvent,
   IpcTraceEntry,
   PauseReason,
+  SanitizedActivityPayload,
   SavedGame,
   SessionSnapshot,
   TimerMode,
@@ -23,11 +24,18 @@ const MIN_UPDATE_INTERVAL_MS = 15_500;
 const MAX_DIAGNOSTIC_LOGS = 30;
 const DYNAMIC_TIME_REFRESH_MS = 60_000;
 
+export interface NativeBridgeTransport {
+  isConnected(): boolean;
+  publish(game: SavedGame, payload: SanitizedActivityPayload, snapshot: SessionSnapshot): Promise<void>;
+  clear(): Promise<void>;
+}
+
 export interface PresenceManagerOptions {
   ipc?: HardenedDiscordIpc;
   ipcOptions?: DiscordIpcOptions;
   conflictWatcher?: ConflictWatcher;
   logger?: StructuredLogger;
+  nativeBridge?: NativeBridgeTransport;
   now?: () => number;
 }
 
@@ -35,8 +43,10 @@ export class PresenceManager extends EventEmitter {
   private readonly ipc: HardenedDiscordIpc;
   private readonly conflictWatcher: ConflictWatcher;
   private readonly logger?: StructuredLogger;
+  private nativeBridge: NativeBridgeTransport | null = null;
   private readonly nowFn: () => number;
   private activeGame: SavedGame | null = null;
+  private boundPid: number | null = null;
   private lastPushAt = 0;
   private flushTimer: NodeJS.Timeout | null = null;
   private reconnectTimer: NodeJS.Timeout | null = null;
@@ -75,6 +85,7 @@ export class PresenceManager extends EventEmitter {
     this.ipc = options.ipc ?? new HardenedDiscordIpc(options.ipcOptions);
     this.conflictWatcher = options.conflictWatcher ?? new ConflictWatcher();
     this.logger = options.logger;
+    this.nativeBridge = options.nativeBridge ?? null;
     this.nowFn = options.now ?? (() => Date.now());
 
     this.ipc.on('disconnected', () => {
@@ -99,6 +110,22 @@ export class PresenceManager extends EventEmitter {
 
   public getIpcTrace(): IpcTraceEntry[] {
     return this.ipc.getTrace();
+  }
+
+  public setBoundPid(pid: number | null): void {
+    this.boundPid = pid && Number.isInteger(pid) && pid > 0 ? pid : null;
+  }
+
+  public setNativeBridge(bridge: NativeBridgeTransport | null): void {
+    this.nativeBridge = bridge;
+  }
+
+  public getBoundPid(): number | null {
+    return this.boundPid;
+  }
+
+  public async clearActivity(): Promise<void> {
+    await this.turnOff();
   }
 
   public handleSystemResume(): void {
@@ -374,8 +401,13 @@ export class PresenceManager extends EventEmitter {
 
     await this.enqueue(async () => {
       try {
+        await this.nativeBridge?.clear();
+      } catch {
+        // Ignore bridge clear errors during shutdown
+      }
+      try {
         if (this.ipc.connected) {
-          await this.ipc.setActivity(null);
+          await this.ipc.setActivity(null, { pid: this.boundPid ?? undefined });
         }
       } catch {
         // Ignore if Discord already closed
@@ -411,6 +443,15 @@ export class PresenceManager extends EventEmitter {
     await this.enqueue(async () => {
       if (!this.activeGame || gen !== this.sessionGen) return;
       try {
+        if (this.nativeBridge?.isConnected()) {
+          if (reason === 'system_idle' && settings.idleAfk.behavior === 'afk_status') {
+            const afkPayload = buildPresencePayload(game, this.snapshot, settings, new Date(this.nowFn()));
+            await this.nativeBridge.publish(game, afkPayload, this.snapshot);
+          } else {
+            await this.nativeBridge.clear();
+          }
+          return;
+        }
         if (reason === 'system_idle' && settings.idleAfk.behavior === 'afk_status') {
           if (!this.ipc.connected) {
             await this.ipc.connect(game.clientId, settings.preferredPipeIndex);
@@ -459,6 +500,12 @@ export class PresenceManager extends EventEmitter {
 
   private async scheduleCoalescedPush(): Promise<void> {
     const gen = this.sessionGen;
+    if (this.nativeBridge?.isConnected()) {
+      this.snapshot.rateLimitUntil = null;
+      this.emitChange();
+      await this.enqueue(() => this.pushNow(gen));
+      return;
+    }
     const elapsed = this.nowFn() - this.lastPushAt;
     if (elapsed >= MIN_UPDATE_INTERVAL_MS) {
       this.snapshot.rateLimitUntil = null;
@@ -496,6 +543,33 @@ export class PresenceManager extends EventEmitter {
 
     const settings = this.store.getSettings();
     try {
+      if (this.nativeBridge?.isConnected()) {
+        const payload = buildPresencePayload(game, this.snapshot, settings, new Date(this.nowFn()));
+        if (this.ipc.connected) {
+          await this.ipc.setActivity(null, { pid: this.boundPid ?? undefined }).catch(() => {});
+          await this.ipc.disconnect().catch(() => {});
+        }
+        const t0 = this.nowFn();
+        await this.nativeBridge.publish(game, payload, this.snapshot);
+        if (this.isPausedOrStale(gen)) return;
+        const ackMs = Math.max(1, this.nowFn() - t0);
+        this.lastPushAt = this.nowFn();
+        this.reconnectAttempt = 0;
+        this.snapshot.status = 'active';
+        this.snapshot.lastAckMs = ackMs;
+        this.snapshot.rateLimitUntil = null;
+        this.snapshot.errorCode = undefined;
+        this.snapshot.errorMessage = undefined;
+        this.log('info', `Engine B Console Bridge SET_STATE (${ackMs}ms)`, {
+          gameId: game.id,
+          clientId: game.clientId,
+          details: payload.details,
+          state: payload.state,
+        });
+        this.emitChange();
+        return;
+      }
+
       const info = await this.ipc.connect(game.clientId, settings.preferredPipeIndex);
       if (this.isPausedOrStale(gen)) return;
 
@@ -509,7 +583,7 @@ export class PresenceManager extends EventEmitter {
         new Date(this.nowFn())
       );
 
-      const ackMs = await this.ipc.setActivity(payload);
+      const ackMs = await this.ipc.setActivity(payload, { pid: this.boundPid ?? undefined });
       if (this.isPausedOrStale(gen)) return;
 
       this.lastPushAt = this.nowFn();

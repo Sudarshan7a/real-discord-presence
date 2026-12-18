@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 4,
+  "packId": "starcraft-2",
+  "appId": "358425800766128128",
+  "title": "StarCraft II",
+  "category": "competitive",
+  "processNames": [
+    "SC2_x64.exe",
+    "SC2.exe",
+    "starcraft ii.exe"
+  ],
+  "channels": [
+    "C1",
+    "C3"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "sc2-master-gm",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master / GM"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if matchup}} · {{matchup}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if map}} · {{map}}{{/if}}",
+    "largeImage": "sc2_cover",
+    "largeImageText": "StarCraft II"
+  },
+  "reaNotes": "Offline SC2 local Web API (127.0.0.1:6119) + .SC2Replay header parser.",
+  "c1": {
+    "kind": "sc2_local",
+    "port": 6119,
+    "endpoint": "http://127.0.0.1:6119/game"
+  },
+  "c3": {
+    "watchDir": "%USERPROFILE%\\Documents\\StarCraft II\\Accounts",
+    "extensions": [
+      ".SC2Replay"
+    ],
+    "headerKind": "filename"
+  },
+  "replays": [
+    {
+      "id": "sc2-gm-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "TvZ",
+      "expectedStateContains": "Grandmaster",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "1v1 Ladder",
+            "matchup": "TvZ",
+            "rankTier": "Grandmaster",
+            "map": "Abyssal Reef"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc2-diamond-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "PvP",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "1v1 Ladder",
+            "matchup": "PvP",
+            "rankTier": "Diamond 2",
+            "map": "Alcyone"
+          }
+        }
+      ]
+    }
+  ]
+}

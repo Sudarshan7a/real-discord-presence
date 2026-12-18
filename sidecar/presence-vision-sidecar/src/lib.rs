@@ -1,3 +1,9 @@
 pub mod capture;
+pub mod emblem_matcher;
+pub mod hsv_mask;
+pub mod ocr_burst;
+pub mod official_shm;
 pub mod pipeline;
+pub mod protocol;
 pub mod roi;
+pub mod wgc_capture;

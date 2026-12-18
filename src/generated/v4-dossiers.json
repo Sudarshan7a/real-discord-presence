@@ -1,0 +1,5794 @@
+{
+  "schemaVersion": 4,
+  "compiledAt": "2026-12-18T03:29:54.714Z",
+  "totalDossiers": 63,
+  "dossiers": [
+    {
+      "schemaVersion": 4,
+      "packId": "2xko",
+      "appId": "1417993715611467826",
+      "title": "2XKO",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "2XKO.exe",
+        "Lion-Win64-Shipping.exe",
+        "lion.exe"
+      ],
+      "channels": [
+        "C1",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "2xko-challenger",
+          "minRankTier": "Challenger",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Challenger Lobby"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Riot lockfile presence + ranked emblem probe.",
+      "templates": {
+        "details": "{{mode}}{{#if duo}} · {{duo}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}",
+        "largeImage": "2xko_cover",
+        "largeImageText": "2XKO"
+      },
+      "c1": {
+        "kind": "riot_lockfile",
+        "endpoint": "https://127.0.0.1/chat/v4/presences"
+      },
+      "replays": [
+        {
+          "id": "2xko-challenger-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Ekko / Ahri",
+          "expectedStateContains": "Challenger",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Duo",
+                "duo": "Ekko / Ahri",
+                "rankTier": "Challenger"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2xko-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Yasuo / Darius",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Casual Lobby",
+                "duo": "Yasuo / Darius",
+                "rankTier": "Gold 1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "age-of-empires-4",
+      "appId": "1129504181414273136",
+      "title": "Age of Empires IV",
+      "category": "competitive",
+      "processNames": [
+        "RelicCardinal.exe"
+      ],
+      "channels": [
+        "C3",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "aoe4-conqueror",
+          "minRankTier": "Conqueror",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Conqueror I-III"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline replay watcher + aoe4world.com public player rating lookup.",
+      "templates": {
+        "details": "{{mode}}{{#if civ}} · {{civ}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if map}} · {{map}}{{/if}}",
+        "largeImage": "aoe4_cover",
+        "largeImageText": "Age of Empires IV"
+      },
+      "c3": {
+        "watchDir": "%USERPROFILE%\\Documents\\My Games\\Age of Empires IV\\playback",
+        "extensions": [
+          ".rec"
+        ],
+        "headerKind": "filename"
+      },
+      "c6": {
+        "kind": "aoe4world",
+        "endpoint": "https://aoe4world.com/api/v0/players/"
+      },
+      "replays": [
+        {
+          "id": "aoe4-conq-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Byzantines",
+          "expectedStateContains": "Conqueror",
+          "signals": [
+            {
+              "channel": "C3",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "1v1 Ranked",
+                "civ": "Byzantines",
+                "map": "Dry Arabia"
+              }
+            },
+            {
+              "channel": "C6",
+              "tsOffsetMs": 20,
+              "fields": {
+                "rankTier": "Conqueror III"
+              }
+            }
+          ]
+        },
+        {
+          "id": "aoe4-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "English",
+          "signals": [
+            {
+              "channel": "C3",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "1v1 Ranked",
+                "civ": "English",
+                "map": "Lipany"
+              }
+            },
+            {
+              "channel": "C6",
+              "tsOffsetMs": 20,
+              "fields": {
+                "rankTier": "Gold II"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "apex-legends",
+      "appId": "542075586886107149",
+      "title": "Apex Legends",
+      "category": "competitive",
+      "processNames": [
+        "r5apex.exe",
+        "r5apex_dx12.exe"
+      ],
+      "channels": [
+        "C4",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "apex-master-pred",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master / Predator"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline top-right squads/kills HUD ROI + top-left ranked emblem 16x16 matcher.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if squadsLeft}} · {{squadsLeft}} Squads{{/if}}",
+        "largeImage": "apex_cover",
+        "largeImageText": "Apex Legends"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "apex_hud",
+            "roi": [
+              0.82,
+              0.03,
+              0.15,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "apex-pred-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Storm Point",
+          "expectedStateContains": "Apex Predator",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Leagues",
+                "map": "Storm Point",
+                "rankTier": "Apex Predator",
+                "squadsLeft": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "apex-plat-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Worlds Edge",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Leagues",
+                "map": "Worlds Edge",
+                "rankTier": "Platinum 4",
+                "squadsLeft": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "arena-breakout-infinite",
+      "appId": "1238113262969557002",
+      "title": "Arena Breakout: Infinite",
+      "category": "arpg_extraction",
+      "processNames": [
+        "UAGame.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "abi-forbidden",
+          "requiredFlags": [
+            "forbidden_zone"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Forbidden Zone / Legend"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Forbidden Zone banner + Legend rank badge ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "abi_cover",
+        "largeImageText": "Arena Breakout: Infinite"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "abi_hud",
+            "roi": [
+              0.8,
+              0.04,
+              0.16,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "abi-forbidden-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Armory",
+          "expectedStateContains": "Forbidden Zone",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Forbidden Zone",
+                "map": "Armory",
+                "forbidden_zone": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "abi-normal-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Farm",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Normal Raid",
+                "map": "Farm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "assetto-corsa-competizione",
+      "appId": "1124351838666375228",
+      "title": "Assetto Corsa Competizione",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "AC2-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "acc-lfm-split1",
+          "requiredFlags": [
+            "split1"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "LFM Split 1"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Official Kunos acpmf_physics / acpmf_graphics / acpmf_static SHM via official_shm.rs.",
+      "templates": {
+        "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+        "state": "{{#if prestige}}LFM Split 1{{#if lapTime}} · {{lapTime}}{{/if}}{{/if}}",
+        "largeImage": "acc_cover",
+        "largeImageText": "Assetto Corsa Competizione"
+      },
+      "c1": {
+        "kind": "official_shm",
+        "shmName": "acpmf_graphics"
+      },
+      "replays": [
+        {
+          "id": "acc-split1-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Monza",
+          "expectedStateContains": "LFM Split 1",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "GT3 Race",
+                "track": "Monza",
+                "split1": true,
+                "lapTime": "1:46.210"
+              }
+            }
+          ]
+        },
+        {
+          "id": "acc-hotlap-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Brands Hatch",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hotlap",
+                "track": "Brands Hatch"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "balatro",
+      "appId": "1209665818464358430",
+      "title": "Balatro",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Balatro.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "balatro-gold-ante8",
+          "minNumericMetric": 8,
+          "requiredFlags": [
+            "gold_stake"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Gold Stake Ante 8+"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline left-sidebar Ante / Round / Blind / Gold Stake chip OCR ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if anteLabel}} · {{anteLabel}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if score}} · {{score}}{{/if}}{{/if}}",
+        "largeImage": "balatro_cover",
+        "largeImageText": "Balatro"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "balatro_ante",
+            "roi": [
+              0.02,
+              0.55,
+              0.16,
+              0.25
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "balatro-naneinf-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Ante 16",
+          "expectedStateContains": "Gold Stake Ante 8+",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Endless Run",
+                "anteLabel": "Ante 16 · Boss Blind",
+                "gold_stake": true,
+                "ante": 16,
+                "score": "2.4e38"
+              }
+            }
+          ]
+        },
+        {
+          "id": "balatro-white-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ante 3",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "White Stake",
+                "anteLabel": "Ante 3",
+                "ante": 3,
+                "score": "12,500"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "black-myth-wukong",
+      "appId": "1272842103910699040",
+      "title": "Black Myth: Wukong",
+      "category": "arpg_extraction",
+      "processNames": [
+        "b1-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "bmw-gauntlet",
+          "requiredFlags": [
+            "boss_bar"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Pinnacle / Gauntlet"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline bottom boss bar anchor + Erlang Shen / Great Sage / Gauntlet of Legends OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if chapter}} · {{chapter}}{{/if}}",
+        "largeImage": "bmw_cover",
+        "largeImageText": "Black Myth: Wukong"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "crimson_bar",
+            "roi": [
+              0.28,
+              0.85,
+              0.44,
+              0.03
+            ],
+            "hsvRange": [
+              [
+                0,
+                130,
+                100
+              ],
+              [
+                15,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.18
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "bmw-erlang-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Erlang, the Sacred Divinity",
+          "expectedStateContains": "Pinnacle / Gauntlet",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Gauntlet of Legends",
+                "boss": "Erlang, the Sacred Divinity",
+                "boss_bar": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "bmw-roam-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Exploring",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "chapter": "Mount Huaguo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "call-of-duty-warzone",
+      "appId": "1500967742772215959",
+      "title": "Call of Duty: Warzone",
+      "category": "competitive",
+      "processNames": [
+        "cod.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "cod-crimson",
+          "minRankTier": "Crimson",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Crimson / Iridescent"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Warzone/BO6 Ranked emblem + remaining squads ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if placement}} · {{placement}}{{/if}}",
+        "largeImage": "cod_cover",
+        "largeImageText": "Call of Duty"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "cod_alive",
+            "roi": [
+              0.84,
+              0.03,
+              0.13,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "cod-iridescent-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Rebirth Island",
+          "expectedStateContains": "Iridescent",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Resurgence",
+                "map": "Rebirth Island",
+                "rankTier": "Iridescent",
+                "placement": "Top 3"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cod-plat-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Urzikstan",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Battle Royale",
+                "map": "Urzikstan",
+                "rankTier": "Platinum 2",
+                "placement": "18 Teams"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "celeste",
+      "appId": "1402416901551816837",
+      "title": "Celeste",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Celeste.exe"
+      ],
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "celeste-farewell-golden",
+          "requiredFlags": [
+            "golden_or_gm"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Farewell Golden / GM"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline Celeste save XML read-only header watcher + chapter title OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if chapter}} · {{chapter}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "celeste_cover",
+        "largeImageText": "Celeste"
+      },
+      "c3": {
+        "watchDir": "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common\\Celeste\\Saves",
+        "extensions": [
+          ".celeste"
+        ],
+        "headerKind": "xml"
+      },
+      "replays": [
+        {
+          "id": "celeste-fg-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Farewell",
+          "expectedStateContains": "Farewell Golden",
+          "signals": [
+            {
+              "channel": "C3",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Golden Berry Run",
+                "chapter": "Farewell",
+                "golden_or_gm": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "celeste-c1-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Forsaken City",
+          "signals": [
+            {
+              "channel": "C3",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Any% Run",
+                "chapter": "Forsaken City"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "chess-desktop",
+      "appId": "1440130993343168602",
+      "title": "Chess.com",
+      "category": "competitive",
+      "processNames": [
+        "Chess.exe",
+        "lichess-desktop.exe"
+      ],
+      "channels": [
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "chess-2200",
+          "minNumericMetric": 2200,
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "2200+ Rated"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline Lichess / Chess.com public live game API schema.",
+      "templates": {
+        "details": "{{mode}}{{#if timeControl}} · {{timeControl}}{{/if}}",
+        "state": "{{#if prestige}}{{elo}} Rating{{/if}}{{#if opening}} · {{opening}}{{/if}}",
+        "largeImage": "chess_cover",
+        "largeImageText": "Chess.com"
+      },
+      "c6": {
+        "kind": "lichess",
+        "endpoint": "https://lichess.org/api/user/"
+      },
+      "replays": [
+        {
+          "id": "chess-2400-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Blitz",
+          "expectedStateContains": "2415 Rating",
+          "signals": [
+            {
+              "channel": "C6",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Rated Blitz",
+                "timeControl": "3+0",
+                "elo": 2415,
+                "opening": "Sicilian Najdorf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "chess-1400-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Rapid",
+          "signals": [
+            {
+              "channel": "C6",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Rated Rapid",
+                "timeControl": "10+0",
+                "elo": 1450,
+                "opening": "Italian Game"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "counter-strike-2",
+      "appId": "1158877933042143272",
+      "title": "Counter-Strike 2",
+      "category": "competitive",
+      "processNames": [
+        "cs2.exe"
+      ],
+      "channels": [
+        "C1",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "premier-20k",
+          "minNumericMetric": 20000,
+          "requiredFlags": [
+            "premier"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "20k+ Premier"
+        },
+        {
+          "id": "faceit-9-10",
+          "minNumericMetric": 9,
+          "requiredFlags": [
+            "faceit"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "FACEIT Lvl 9-10"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Valve GSI JSON payload schema (port 3001) + FACEIT public Elo endpoint.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}{{#if score}} ({{score}}){{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if elo}} ({{elo}}){{/if}}{{/if}}{{#if phase}} · {{phase}}{{/if}}",
+        "largeImage": "cs2_cover",
+        "largeImageText": "Counter-Strike 2"
+      },
+      "c1": {
+        "kind": "valve_gsi",
+        "port": 3001,
+        "bindHost": "127.0.0.1"
+      },
+      "c6": {
+        "kind": "faceit",
+        "endpoint": "https://open.faceit.com/data/v4/players"
+      },
+      "replays": [
+        {
+          "id": "cs2-premier-22k-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "de_mirage",
+          "expectedStateContains": "20k+ Premier",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Premier",
+                "map": "de_mirage",
+                "score": "11-9",
+                "premier": true,
+                "premierRating": 22450,
+                "phase": "live"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cs2-11k-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "de_inferno",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Premier",
+                "map": "de_inferno",
+                "score": "6-5",
+                "premier": true,
+                "premierRating": 11200,
+                "phase": "live"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "cyberpunk-2077",
+      "appId": "787443973538971748",
+      "title": "Cyberpunk 2077",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Cyberpunk2077.exe"
+      ],
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "cp-very-hard",
+          "requiredFlags": [
+            "very_hard"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Very Hard / Dogtown"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline save metadata.9.json + district HUD OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if district}} · {{district}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "cp2077_cover",
+        "largeImageText": "Cyberpunk 2077"
+      },
+      "c3": {
+        "watchDir": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+        "extensions": [
+          ".json"
+        ],
+        "headerKind": "json",
+        "jsonFields": {
+          "difficulty": "difficulty"
+        }
+      },
+      "replays": [
+        {
+          "id": "cp-reaper-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Arasaka Tower",
+          "expectedStateContains": "Very Hard",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Don't Fear The Reaper",
+                "district": "Arasaka Tower",
+                "very_hard": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cp-cruise-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Watson",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Free Roam",
+                "district": "Watson"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "deadlock",
+      "appId": "1276737795012165766",
+      "title": "Deadlock",
+      "category": "competitive",
+      "processNames": [
+        "deadlock.exe"
+      ],
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "deadlock-phantom",
+          "minRankTier": "Phantom",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Phantom+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Deadlock match HUD souls counter & badge ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if hero}} · {{hero}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if souls}} · {{souls}} Souls{{/if}}",
+        "largeImage": "deadlock_cover",
+        "largeImageText": "Deadlock"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "dl_timer",
+            "roi": [
+              0.46,
+              0.01,
+              0.08,
+              0.04
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "deadlock-eternus-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Haze",
+          "expectedStateContains": "Eternus",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked",
+                "hero": "Haze",
+                "rankTier": "Eternus 4",
+                "souls": "54k"
+              }
+            }
+          ]
+        },
+        {
+          "id": "deadlock-seeker-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Abrams",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Standard",
+                "hero": "Abrams",
+                "rankTier": "Seeker 2",
+                "souls": "21k"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "deep-rock-galactic",
+      "appId": "428054228511227914",
+      "title": "Deep Rock Galactic",
+      "category": "arpg_extraction",
+      "processNames": [
+        "FSD-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C4",
+        "C5"
+      ],
+      "prestigeGates": [
+        {
+          "id": "drg-haz5-edd",
+          "minNumericMetric": 5,
+          "requiredFlags": [
+            "hazard_dive"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Hazard 5+ / EDD"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Hazard 5+ / Elite Deep Dive HUD OCR + optional C5 mod bridge.",
+      "templates": {
+        "details": "{{mode}}{{#if biome}} · {{biome}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if stage}} · {{stage}}{{/if}}",
+        "largeImage": "drg_cover",
+        "largeImageText": "Deep Rock Galactic"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "drg_mission",
+            "roi": [
+              0.76,
+              0.03,
+              0.22,
+              0.08
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "drg-edd-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Elite Deep Dive",
+          "expectedStateContains": "Hazard 5+ / EDD",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Elite Deep Dive",
+                "biome": "Magma Core",
+                "hazard_dive": true,
+                "hazard": 5.5,
+                "stage": "Stage 3/3"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drg-haz3-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Crystal Caverns",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Mining Expedition",
+                "biome": "Crystal Caverns",
+                "hazard_dive": true,
+                "hazard": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "delta-force",
+      "appId": "1314682894106497096",
+      "title": "Delta Force",
+      "category": "arpg_extraction",
+      "processNames": [
+        "DeltaForceClient-Win64-Shipping.exe",
+        "deltaforceclient.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "df-classified",
+          "requiredFlags": [
+            "classified_ops"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Classified Ops / Pinnacle"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Hazard Ops map + Pinnacle rank emblem ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "delta_force_cover",
+        "largeImageText": "Delta Force"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "df_hud",
+            "roi": [
+              0.82,
+              0.04,
+              0.15,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "df-hard-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Space City",
+          "expectedStateContains": "Classified Ops",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hazard Operations",
+                "map": "Space City",
+                "classified_ops": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "df-easy-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Zero Dam",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hazard Operations",
+                "map": "Zero Dam"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "destiny-2",
+      "appId": "372438022647578634",
+      "title": "Destiny 2",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "destiny2.exe"
+      ],
+      "channels": [
+        "C6",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "d2-master-gm",
+          "requiredFlags": [
+            "pinnacle_activity"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Master Raid / GM / Trials"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Bungie Public Activity API response mapping + HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if activityName}} · {{activityName}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "d2_cover",
+        "largeImageText": "Destiny 2"
+      },
+      "c6": {
+        "kind": "bungie",
+        "endpoint": "https://www.bungie.net/Platform/Destiny2/"
+      },
+      "replays": [
+        {
+          "id": "d2-contest-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Salvation's Edge",
+          "expectedStateContains": "Master Raid",
+          "signals": [
+            {
+              "channel": "C6",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Master Raid",
+                "activityName": "Salvation's Edge",
+                "pinnacle_activity": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "d2-tower-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "The Tower",
+          "signals": [
+            {
+              "channel": "C6",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Social",
+                "activityName": "The Tower"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "diablo-4",
+      "appId": "1113966530531704943",
+      "title": "Diablo IV",
+      "category": "arpg_extraction",
+      "processNames": [
+        "Diablo IV.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "d4-pit-100",
+          "minNumericMetric": 100,
+          "requiredFlags": [
+            "pit_push"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Pit 100+ / Torment IV"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Pit Tier top-right banner OCR + Torment IV boss indicator ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if pitTier}} · Pit {{pitTier}}{{/if}}{{/if}}",
+        "largeImage": "d4_cover",
+        "largeImageText": "Diablo IV"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "d4_pit_hud",
+            "roi": [
+              0.8,
+              0.14,
+              0.18,
+              0.08
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                45,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "d4-pit125-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "The Pit",
+          "expectedStateContains": "Pit 125",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "The Pit",
+                "boss": "Torment IV",
+                "pit_push": true,
+                "pitTier": 125
+              }
+            }
+          ]
+        },
+        {
+          "id": "d4-helltide-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Helltide",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Helltide",
+                "boss": "Blood Maiden",
+                "pitTier": 40
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "dota-2",
+      "appId": "356875988589740042",
+      "title": "Dota 2",
+      "category": "competitive",
+      "processNames": [
+        "dota2.exe"
+      ],
+      "channels": [
+        "C1",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "immortal-rank",
+          "minRankTier": "Immortal",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Immortal"
+        },
+        {
+          "id": "top-5000",
+          "minNumericMetric": 7500,
+          "requiredFlags": [
+            "immortal"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Immortal Top 5000"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Valve GSI Dota 2 hero/map state + OpenDota Immortal leaderboard lookup.",
+      "templates": {
+        "details": "{{mode}}{{#if hero}} · {{hero}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if leaderboard}} #{{leaderboard}}{{/if}}",
+        "largeImage": "dota2_cover",
+        "largeImageText": "Dota 2"
+      },
+      "c1": {
+        "kind": "valve_gsi",
+        "port": 3002,
+        "bindHost": "127.0.0.1"
+      },
+      "c6": {
+        "kind": "opendota",
+        "endpoint": "https://api.opendota.com/api/players/"
+      },
+      "replays": [
+        {
+          "id": "dota2-immortal-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Juggernaut",
+          "expectedStateContains": "Immortal",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked All Pick",
+                "hero": "Juggernaut"
+              }
+            },
+            {
+              "channel": "C6",
+              "tsOffsetMs": 50,
+              "fields": {
+                "rankTier": "Immortal",
+                "immortal": true,
+                "mmr": 8100,
+                "leaderboard": 1420
+              }
+            }
+          ]
+        },
+        {
+          "id": "dota2-archon-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Crystal Maiden",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked All Pick",
+                "hero": "Crystal Maiden"
+              }
+            },
+            {
+              "channel": "C6",
+              "tsOffsetMs": 50,
+              "fields": {
+                "rankTier": "Gold 3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "elden-ring",
+      "appId": "1402418436809953330",
+      "title": "ELDEN RING",
+      "category": "arpg_extraction",
+      "processNames": [
+        "eldenring.exe",
+        "nightreign.exe"
+      ],
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "er-pinnacle-boss",
+          "requiredFlags": [
+            "boss_bar"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Remembrance / Nightlord"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline crimson boss health-bar HSV anchor + bottom boss name OCR + ER0000.sl2 mtime watcher.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if region}} · {{region}}{{/if}}",
+        "largeImage": "er_cover",
+        "largeImageText": "ELDEN RING"
+      },
+      "c3": {
+        "watchDir": "%APPDATA%\\EldenRing",
+        "extensions": [
+          ".sl2"
+        ],
+        "headerKind": "filename"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "crimson_bar",
+            "roi": [
+              0.25,
+              0.84,
+              0.5,
+              0.03
+            ],
+            "hsvRange": [
+              [
+                0,
+                140,
+                90
+              ],
+              [
+                10,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.2
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "er-malenia-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Malenia",
+          "expectedStateContains": "Remembrance / Nightlord",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Boss Encounter",
+                "boss": "Malenia, Blade of Miquella",
+                "boss_bar": true,
+                "region": "Haligtree"
+              }
+            }
+          ]
+        },
+        {
+          "id": "er-explore-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Exploring",
+          "signals": [
+            {
+              "channel": "C3",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "region": "Limgrave"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "escape-from-tarkov",
+      "appId": "406637848297472017",
+      "title": "Escape from Tarkov",
+      "category": "arpg_extraction",
+      "processNames": [
+        "EscapeFromTarkov.exe"
+      ],
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "eft-high-risk",
+          "requiredFlags": [
+            "high_risk_raid"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Labs / Kappa Raid"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "BattlEye-safe read-only local session log cues + top-right raid timer OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if timer}} · {{timer}}{{/if}}",
+        "largeImage": "eft_cover",
+        "largeImageText": "Escape from Tarkov"
+      },
+      "c2": {
+        "logPath": "%LOCALAPPDATA%\\Battlestate Games\\EFT\\Logs\\application.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "eft-raid",
+            "regex": "Location:\\s+(?<map>[A-Za-z0-9_-]+)",
+            "toState": "In Raid",
+            "extractFields": {
+              "map": "map"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "eft-labs-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "The Lab",
+          "expectedStateContains": "Labs / Kappa Raid",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "PMC Raid",
+                "map": "The Lab",
+                "high_risk_raid": true,
+                "timer": "28:14"
+              }
+            }
+          ]
+        },
+        {
+          "id": "eft-scav-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Factory",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Scav Raid",
+                "map": "Factory",
+                "timer": "11:02"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "f1-25",
+      "appId": "1376968272905371698",
+      "title": "F1 25",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "F1_25.exe",
+        "F1_26.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "f1-elite",
+          "requiredFlags": [
+            "elite_league"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Elite League Race"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Official EA/Codemasters F1 UDP telemetry packet parser on 127.0.0.1:20777.",
+      "templates": {
+        "details": "{{mode}}{{#if circuit}} · {{circuit}}{{/if}}",
+        "state": "{{#if prestige}}P{{position}} · Lap {{lap}}{{/if}}",
+        "largeImage": "f1_cover",
+        "largeImageText": "F1 25"
+      },
+      "c1": {
+        "kind": "f1_udp",
+        "port": 20777,
+        "bindHost": "127.0.0.1"
+      },
+      "replays": [
+        {
+          "id": "f1-league-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Silverstone",
+          "expectedStateContains": "P2 · Lap 24",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "League Grand Prix",
+                "circuit": "Silverstone",
+                "elite_league": true,
+                "position": 2,
+                "lap": 24
+              }
+            }
+          ]
+        },
+        {
+          "id": "f1-tt-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Monza",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Time Trial",
+                "circuit": "Monza",
+                "lap": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "final-fantasy-xiv",
+      "appId": "356889262362329098",
+      "title": "Final Fantasy XIV",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "ffxiv_dx11.exe",
+        "ffxiv.exe"
+      ],
+      "channels": [
+        "C4",
+        "C5"
+      ],
+      "prestigeGates": [
+        {
+          "id": "ffxiv-ultimate",
+          "requiredFlags": [
+            "ultimate_or_savage"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Ultimate / Savage F4"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Duty Banner OCR + optional Dalamud C5 status bridge.",
+      "templates": {
+        "details": "{{mode}}{{#if duty}} · {{duty}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if phase}} · {{phase}}{{/if}}",
+        "largeImage": "ffxiv_cover",
+        "largeImageText": "Final Fantasy XIV"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "ffxiv_duty",
+            "roi": [
+              0.02,
+              0.02,
+              0.22,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "ffxiv-fru-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Futures Rewritten",
+          "expectedStateContains": "Ultimate / Savage F4",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ultimate Raid",
+                "duty": "Futures Rewritten (Ultimate)",
+                "ultimate_or_savage": true,
+                "phase": "P4 Pandora"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ffxiv-roulette-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Limsa Lominsa",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "City",
+                "duty": "Limsa Lominsa"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "fortnite",
+      "appId": "1402418703554842694",
+      "title": "Fortnite",
+      "category": "competitive",
+      "processNames": [
+        "FortniteClient-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "fn-champ-unreal",
+          "minRankTier": "Champion",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Champion / Unreal"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline FortniteClient.log read-only cues + storm/alive/ranked emblem HUD ROIs.",
+      "templates": {
+        "details": "{{mode}}{{#if stormPhase}} · {{stormPhase}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if alive}} · {{alive}} Alive{{/if}}",
+        "largeImage": "fortnite_cover",
+        "largeImageText": "Fortnite"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "fn_alive",
+            "roi": [
+              0.85,
+              0.18,
+              0.12,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "fn-unreal-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Cash Cup",
+          "expectedStateContains": "Unreal",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Cash Cup Finals",
+                "stormPhase": "Moving Zone",
+                "rankTier": "Unreal",
+                "alive": 18
+              }
+            }
+          ]
+        },
+        {
+          "id": "fn-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Battle Royale",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Battle Royale",
+                "stormPhase": "Zone 2",
+                "rankTier": "Gold 2",
+                "alive": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "forza-motorsport",
+      "appId": "1161181430911598633",
+      "title": "Forza Motorsport",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "forza_gaming.desktop.x64_release_final.exe",
+        "forza_steamworks_release_final.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "forza-4800",
+          "minNumericMetric": 4800,
+          "requiredFlags": [
+            "s_safety"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "S-Safety 4800+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Official Forza Data Out UDP listener on 127.0.0.1:5300.",
+      "templates": {
+        "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+        "state": "{{#if prestige}}S-Safety {{rating}}{{/if}}",
+        "largeImage": "forza_cover",
+        "largeImageText": "Forza Motorsport"
+      },
+      "c1": {
+        "kind": "forza_udp",
+        "port": 5300,
+        "bindHost": "127.0.0.1"
+      },
+      "replays": [
+        {
+          "id": "forza-4950-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Laguna Seca",
+          "expectedStateContains": "S-Safety 4950",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Featured Multiplayer",
+                "track": "Laguna Seca",
+                "s_safety": true,
+                "rating": 4950
+              }
+            }
+          ]
+        },
+        {
+          "id": "forza-freeplay-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Suzuka",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Free Play",
+                "track": "Suzuka",
+                "rating": 3100
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "fragpunk",
+      "appId": "1346600025110614026",
+      "title": "FragPunk",
+      "category": "competitive",
+      "processNames": [
+        "FragPunk.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "fp-master",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master / Punkmaster"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Shard Card round header + rank badge ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+        "largeImage": "fragpunk_cover",
+        "largeImageText": "FragPunk"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "fp_round",
+            "roi": [
+              0.43,
+              0.02,
+              0.14,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "fp-master-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Shard Clash",
+          "expectedStateContains": "Master",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Shard Clash Ranked",
+                "map": "Blackmarket",
+                "rankTier": "Master",
+                "score": "5-4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fp-silver-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Shard Clash",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Shard Clash",
+                "map": "Akhet",
+                "rankTier": "Silver 3",
+                "score": "2-1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "genshin-impact",
+      "appId": "762434991303950386",
+      "title": "Genshin Impact",
+      "category": "flagship",
+      "processNames": [
+        "GenshinImpact.exe",
+        "YuanShen.exe"
+      ],
+      "channels": [
+        "C4",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "abyss-12",
+          "minNumericMetric": 12,
+          "requiredFlags": [
+            "spiral_abyss"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Abyss Floor 12"
+        },
+        {
+          "id": "theater-visionary",
+          "requiredFlags": [
+            "imaginarium_theater",
+            "visionary"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Visionary Theater"
+        },
+        {
+          "id": "stygian-onslaught",
+          "minNumericMetric": 5,
+          "requiredFlags": [
+            "stygian_onslaught"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Stygian Onslaught"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline 16:9 HUD layout analysis for Spiral Abyss timer/floor header, Imaginarium Theater Act header, and Stygian Onslaught boss bar.",
+      "templates": {
+        "details": "{{mode}}{{#if chamber}} · {{chamber}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if stars}} · {{stars}}★{{/if}}{{/if}}{{#if region}} · {{region}}{{/if}}",
+        "largeImage": "genshin_cover",
+        "largeImageText": "Genshin Impact"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "abyss_timer",
+            "roi": [
+              0.44,
+              0.03,
+              0.12,
+              0.04
+            ],
+            "hsvRange": [
+              [
+                15,
+                110,
+                180
+              ],
+              [
+                32,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.15
+          }
+        ],
+        "ocrRegions": [
+          {
+            "id": "chamber",
+            "roi": [
+              0.36,
+              0.06,
+              0.28,
+              0.05
+            ],
+            "hsvMask": [
+              [
+                0,
+                0,
+                195
+              ],
+              [
+                180,
+                45,
+                255
+              ]
+            ],
+            "triggerAnchor": "abyss_timer"
+          }
+        ]
+      },
+      "c6": {
+        "kind": "enka_showcase",
+        "endpoint": "https://enka.network/api/uid/"
+      },
+      "replays": [
+        {
+          "id": "genshin-abyss-12-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Spiral Abyss",
+          "expectedStateContains": "Abyss Floor 12",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Spiral Abyss",
+                "chamber": "Floor 12-3",
+                "floor": 12,
+                "spiral_abyss": true,
+                "stars": 36
+              }
+            }
+          ]
+        },
+        {
+          "id": "genshin-abyss-9-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Spiral Abyss · Floor 9-1",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Spiral Abyss",
+                "chamber": "Floor 9-1",
+                "floor": 9,
+                "spiral_abyss": true,
+                "region": "Teyvat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "gta-v-fivem",
+      "appId": "1402418714716143646",
+      "title": "GTA V / FiveM",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "GTA5.exe",
+        "GTA5_Enhanced.exe",
+        "FiveM.exe",
+        "gta5_be.exe",
+        "fivem_gtaprocess.exe",
+        "ragepluginhook.exe"
+      ],
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "fivem-heist",
+          "requiredFlags": [
+            "verified_heist"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Heist / Comp Race"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline CitizenFX_log server connection regex with raw IPv4 masking.",
+      "templates": {
+        "details": "{{mode}}{{#if server}} · {{server}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "gta5_cover",
+        "largeImageText": "GTA V / FiveM"
+      },
+      "c2": {
+        "logPath": "%LOCALAPPDATA%\\FiveM\\FiveM.app\\logs\\CitizenFX_log_0.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "cfx-connect",
+            "regex": "Connecting to (?<server>[A-Za-z0-9._-]+)",
+            "toState": "Connected",
+            "extractFields": {
+              "server": "server"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "fivem-heist-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Pacific Standard",
+          "expectedStateContains": "Heist / Comp Race",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Pacific Standard Heist",
+                "server": "NoPixel WL",
+                "verified_heist": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "fivem-chill-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Los Santos",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Free Roam",
+                "server": "Los Santos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "guild-wars-2",
+      "appId": "359511228445491200",
+      "title": "Guild Wars 2",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Gw2-64.exe",
+        "gw2.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "gw2-cm",
+          "requiredFlags": [
+            "challenge_mode"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Raid CM / Fractal 100 CM"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Official Guild Wars 2 MumbleLink shared memory struct (read-only allowlisted OpenFileMappingW).",
+      "templates": {
+        "details": "{{mode}}{{#if mapName}} · {{mapName}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "gw2_cover",
+        "largeImageText": "Guild Wars 2"
+      },
+      "c1": {
+        "kind": "official_shm",
+        "shmName": "MumbleLink"
+      },
+      "replays": [
+        {
+          "id": "gw2-cm-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Sunqua Peak",
+          "expectedStateContains": "Raid CM",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Fractal CM 100",
+                "mapName": "Sunqua Peak",
+                "challenge_mode": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gw2-lions-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Lion's Arch",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Open World",
+                "mapName": "Lion's Arch"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "guilty-gear-strive",
+      "appId": "1161796385562177627",
+      "title": "Guilty Gear -Strive-",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "GGST-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "ggst-celestial",
+          "requiredFlags": [
+            "celestial_floor"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Celestial Floor"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Celestial badge + R-Code match HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+        "state": "{{#if prestige}}Celestial Floor{{/if}}",
+        "largeImage": "ggst_cover",
+        "largeImageText": "Guilty Gear -Strive-"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "ggst_hud",
+            "roi": [
+              0.05,
+              0.06,
+              0.15,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                18,
+                120,
+                180
+              ],
+              [
+                34,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "ggst-celestial-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Sol Badguy",
+          "expectedStateContains": "Celestial Floor",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Tower Match",
+                "character": "Sol Badguy",
+                "celestial_floor": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ggst-floor8-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ky Kiske",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Tower Match",
+                "character": "Ky Kiske"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "hearthstone",
+      "appId": "356875890958925834",
+      "title": "Hearthstone",
+      "category": "competitive",
+      "processNames": [
+        "Hearthstone.exe"
+      ],
+      "channels": [
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "hs-legend-1k",
+          "minRankTier": "Legend",
+          "minNumericMetric": 1,
+          "requiredFlags": [
+            "legend"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Legend"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline Power.log non-locking FSM rules for GameState CREATE_GAME / TAG_CHANGE.",
+      "templates": {
+        "details": "{{mode}}{{#if format}} · {{format}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if legendRank}} #{{legendRank}}{{/if}}{{/if}}{{#if hero}} · {{hero}}{{/if}}",
+        "largeImage": "hs_cover",
+        "largeImageText": "Hearthstone"
+      },
+      "c2": {
+        "logPath": "%PROGRAMFILES(X86)%\\Hearthstone\\Logs\\Power.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "hs-game",
+            "regex": "CREATE_GAME",
+            "toState": "In Match",
+            "staticFields": {
+              "format": "Standard"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "hs-legend-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Ranked Standard",
+          "expectedStateContains": "Legend",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Standard",
+                "rankTier": "Legend",
+                "legend": true,
+                "legendRank": 412,
+                "numericMetric": 412,
+                "hero": "Mage"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hs-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ranked Standard",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Standard",
+                "rankTier": "Gold 5",
+                "hero": "Warrior"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "helldivers-2",
+      "appId": "1205090671527071784",
+      "title": "HELLDIVERS 2",
+      "category": "arpg_extraction",
+      "processNames": [
+        "helldivers2.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "hd2-super-helldive",
+          "minNumericMetric": 10,
+          "requiredFlags": [
+            "helldive"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Super Helldive (D10)"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline difficulty badge (10 Super Helldive) + top-right planet objective OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if planet}} · {{planet}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if mission}} · {{mission}}{{/if}}",
+        "largeImage": "hd2_cover",
+        "largeImageText": "HELLDIVERS 2"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "hd2_diff",
+            "roi": [
+              0.04,
+              0.05,
+              0.22,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                18,
+                120,
+                180
+              ],
+              [
+                34,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.1
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "hd2-d10-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Malevelon Creek",
+          "expectedStateContains": "Super Helldive (D10)",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Galactic War",
+                "planet": "Malevelon Creek",
+                "helldive": true,
+                "difficulty": 10,
+                "mission": "ICBM Launch"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hd2-d4-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Estanu",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Galactic War",
+                "planet": "Estanu",
+                "helldive": true,
+                "difficulty": 4,
+                "mission": "Eradicate"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "hollow-knight-silksong",
+      "appId": "1413176957381771337",
+      "title": "Hollow Knight: Silksong",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Hollow Knight Silksong.exe",
+        "hollow_knight.exe"
+      ],
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "hk-p5-steelsoul",
+          "requiredFlags": [
+            "p5_or_steelsoul"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Pantheon 5 / Steel Soul"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline save mtime watcher + Pantheon / Steel Soul HUD OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "silksong_cover",
+        "largeImageText": "Hollow Knight: Silksong"
+      },
+      "c3": {
+        "watchDir": "%USERPROFILE%\\AppData\\LocalLow\\Team Cherry",
+        "extensions": [
+          ".dat"
+        ],
+        "headerKind": "filename"
+      },
+      "replays": [
+        {
+          "id": "hk-p5-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Absolute Radiance",
+          "expectedStateContains": "Pantheon 5",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Pantheon of Hallownest",
+                "boss": "Absolute Radiance",
+                "p5_or_steelsoul": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "hk-roam-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Greenpath",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "boss": "Greenpath"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "honkai-star-rail",
+      "appId": "1121201675240210523",
+      "title": "Honkai: Star Rail",
+      "category": "flagship",
+      "processNames": [
+        "StarRail.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "moc-12",
+          "minNumericMetric": 12,
+          "requiredFlags": [
+            "memory_of_chaos"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "MoC Stage 12"
+        },
+        {
+          "id": "pf-4",
+          "minNumericMetric": 60000,
+          "requiredFlags": [
+            "pure_fiction"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Pure Fiction 60k+"
+        },
+        {
+          "id": "as-4",
+          "minNumericMetric": 4,
+          "requiredFlags": [
+            "apocalyptic_shadow"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Apocalyptic Shadow IV"
+        },
+        {
+          "id": "du-protocol",
+          "minNumericMetric": 6,
+          "requiredFlags": [
+            "divergent_universe"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Protocol 6+"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline HSR v4.7+ MoC Stage 12 cycle badge, Pure Fiction 60k+ score, Apocalyptic Shadow Diff 4 action value, Divergent Universe Protocol 6-8.",
+      "templates": {
+        "details": "{{mode}}{{#if stageName}} · {{stageName}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+        "largeImage": "hsr_cover",
+        "largeImageText": "Honkai: Star Rail"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "endgame_cycle_hud",
+            "roi": [
+              0.04,
+              0.04,
+              0.16,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                16,
+                100,
+                180
+              ],
+              [
+                34,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "hsr-moc-12-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Memory of Chaos",
+          "expectedStateContains": "MoC Stage 12",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Memory of Chaos",
+                "stageName": "Stage 12 · 0-Cycle",
+                "memory_of_chaos": true,
+                "stage": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "hsr-calyx-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Divergent Universe",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Divergent Universe",
+                "stageName": "Protocol 2",
+                "divergent_universe": true,
+                "protocol": 2,
+                "boss": "Exploration"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "iracing",
+      "appId": "454810317705314334",
+      "title": "iRacing",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "iRacingSim64DX11.exe",
+        "iracingsim64.exe",
+        "iracingsim.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "iracing-3k",
+          "minNumericMetric": 3000,
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "3000+ iRating Top Split"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Official iRacing SDK named shared memory Local\\IRSDKMemMapFileName via official_shm.rs.",
+      "templates": {
+        "details": "{{mode}}{{#if track}} · {{track}}{{/if}}",
+        "state": "{{#if prestige}}{{irating}} iRating · {{prestigeLabel}}{{/if}}",
+        "largeImage": "iracing_cover",
+        "largeImageText": "iRacing"
+      },
+      "c1": {
+        "kind": "official_shm",
+        "shmName": "Local\\IRSDKMemMapFileName"
+      },
+      "replays": [
+        {
+          "id": "iracing-4k-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Spa-Francorchamps",
+          "expectedStateContains": "4250 iRating",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "IMSA Official",
+                "track": "Spa-Francorchamps",
+                "irating": 4250
+              }
+            }
+          ]
+        },
+        {
+          "id": "iracing-1400-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Lime Rock",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Practice",
+                "track": "Lime Rock",
+                "irating": 1400
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "last-epoch",
+      "appId": "1124352037560266782",
+      "title": "Last Epoch",
+      "category": "arpg_extraction",
+      "processNames": [
+        "Last Epoch.exe"
+      ],
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "le-corr-500",
+          "minNumericMetric": 500,
+          "requiredFlags": [
+            "monolith"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "500+ Corruption / Aberroth"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Player.log read-only scene transitions + Monolith Corruption OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if timeline}} · {{timeline}}{{/if}}",
+        "state": "{{#if prestige}}{{corruption}} Corruption{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+        "largeImage": "le_cover",
+        "largeImageText": "Last Epoch"
+      },
+      "c2": {
+        "logPath": "%USERPROFILE%\\AppData\\LocalLow\\Eleventh Hour Games\\Last Epoch\\Player.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "le-scene",
+            "regex": "Loaded scene (?<timeline>[A-Za-z0-9_]+)",
+            "toState": "Monolith",
+            "extractFields": {
+              "timeline": "timeline"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "le-aberroth-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Reign of Dragons",
+          "expectedStateContains": "850 Corruption",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Empowered Monolith",
+                "timeline": "Reign of Dragons",
+                "monolith": true,
+                "corruption": 850,
+                "boss": "Aberroth"
+              }
+            }
+          ]
+        },
+        {
+          "id": "le-normal-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Black Sun",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Monolith",
+                "timeline": "Black Sun",
+                "monolith": true,
+                "corruption": 100
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "league-of-legends",
+      "appId": "1402418696126992445",
+      "title": "League of Legends",
+      "category": "competitive",
+      "processNames": [
+        "League of Legends.exe",
+        "lolex.exe",
+        "lol.exe"
+      ],
+      "channels": [
+        "C1"
+      ],
+      "prestigeGates": [
+        {
+          "id": "master-plus",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline LCU lockfile + Live Client Data API (127.0.0.1:2999) JSON inspection.",
+      "templates": {
+        "details": "{{mode}}{{#if champion}} · {{champion}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if lp}} ({{lp}} LP){{/if}}",
+        "largeImage": "lol_cover",
+        "largeImageText": "League of Legends"
+      },
+      "c1": {
+        "kind": "riot_lockfile",
+        "endpoint": "https://127.0.0.1:2999/liveclientdata/allgamedata"
+      },
+      "replays": [
+        {
+          "id": "lol-challenger-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Ahri",
+          "expectedStateContains": "Challenger",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Solo/Duo",
+                "champion": "Ahri",
+                "rankTier": "Challenger",
+                "lp": 1120
+              }
+            }
+          ]
+        },
+        {
+          "id": "lol-emerald-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Garen",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Solo/Duo",
+                "champion": "Garen",
+                "rankTier": "Emerald 2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "magic-arena",
+      "appId": "505142532297064468",
+      "title": "MTG Arena",
+      "category": "competitive",
+      "processNames": [
+        "MTGA.exe"
+      ],
+      "channels": [
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "mtga-mythic",
+          "minNumericMetric": 1,
+          "requiredFlags": [
+            "mythic"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Mythic Top 1200"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline Player.log JSON FSM for MatchGameRoomStateChangedEvent and Mythic rank.",
+      "templates": {
+        "details": "{{mode}}{{#if format}} · {{format}}{{/if}}",
+        "state": "{{#if prestige}}Mythic #{{mythicRank}}{{/if}}{{#if event}} · {{event}}{{/if}}",
+        "largeImage": "mtga_cover",
+        "largeImageText": "MTG Arena"
+      },
+      "c2": {
+        "logPath": "%APPDATA%\\..\\LocalLow\\Wizards Of The Coast\\MTGA\\Player.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "mtga-match",
+            "regex": "MatchGameRoomStateType_Playing",
+            "toState": "In Match",
+            "staticFields": {
+              "format": "Premier Draft"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "mtga-mythic-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Constructed",
+          "expectedStateContains": "Mythic #320",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Constructed",
+                "format": "Standard Bo3",
+                "mythic": true,
+                "mythicRank": 320,
+                "numericMetric": 320
+              }
+            }
+          ]
+        },
+        {
+          "id": "mtga-plat-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Constructed",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Constructed",
+                "format": "Standard Bo1",
+                "rankTier": "Platinum 2",
+                "event": "Ladder"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "marathon",
+      "appId": "1451409609632911453",
+      "title": "Marathon",
+      "category": "arpg_extraction",
+      "processNames": [
+        "Marathon.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "marathon-pinnacle",
+          "requiredFlags": [
+            "pinnacle_contract"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Pinnacle Extraction"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Marathon Runner extraction timer + zone header ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if runner}} · {{runner}}{{/if}}",
+        "largeImage": "marathon_cover",
+        "largeImageText": "Marathon"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "marathon_hud",
+            "roi": [
+              0.8,
+              0.05,
+              0.16,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "marathon-pinnacle-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Tau Ceti IV",
+          "expectedStateContains": "Pinnacle Extraction",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Extraction",
+                "zone": "Tau Ceti IV",
+                "pinnacle_contract": true,
+                "runner": "Glitch"
+              }
+            }
+          ]
+        },
+        {
+          "id": "marathon-casual-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Perimeter",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Standard Run",
+                "zone": "Perimeter",
+                "runner": "Locus"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "marvel-rivals",
+      "appId": "1314395942253756416",
+      "title": "Marvel Rivals",
+      "category": "competitive",
+      "processNames": [
+        "Marvel-Win64-Shipping.exe",
+        "marvel.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "rivals-celestial",
+          "minRankTier": "Celestial",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Celestial+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline scoreboard rank emblem ROI + match map header.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if hero}} · {{hero}}{{/if}}",
+        "largeImage": "marvel_rivals_cover",
+        "largeImageText": "Marvel Rivals"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "mr_score",
+            "roi": [
+              0.4,
+              0.02,
+              0.2,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "mr-eternity-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Tokyo 2099",
+          "expectedStateContains": "Eternity",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "Tokyo 2099",
+                "rankTier": "Eternity",
+                "hero": "Luna Snow"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mr-silver-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Yggsgard",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "Yggsgard",
+                "rankTier": "Silver 1",
+                "hero": "Spider-Man"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "minecraft",
+      "appId": "1402418491272986635",
+      "title": "Minecraft",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "javaw.exe",
+        "Minecraft.Windows.exe",
+        "minecraft.exe"
+      ],
+      "channels": [
+        "C2",
+        "C5"
+      ],
+      "prestigeGates": [
+        {
+          "id": "mc-hardcore-100",
+          "minNumericMetric": 100,
+          "requiredFlags": [
+            "hardcore"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Hardcore Day 100+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline latest.log dimension/advancement regex + Fabric/Forge C5 mod bridge.",
+      "templates": {
+        "details": "{{mode}}{{#if dimension}} · {{dimension}}{{/if}}",
+        "state": "{{#if prestige}}Hardcore Day {{day}}{{/if}}",
+        "largeImage": "mc_cover",
+        "largeImageText": "Minecraft"
+      },
+      "c2": {
+        "logPath": "%APPDATA%\\.minecraft\\logs\\latest.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "mc-adv",
+            "regex": "has made the advancement \\[(?<adv>[^\\]]+)\\]",
+            "toState": "Playing",
+            "extractFields": {
+              "adv": "advancement"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "mc-hc-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "The End",
+          "expectedStateContains": "Hardcore Day 240",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hardcore Survival",
+                "dimension": "The End",
+                "hardcore": true,
+                "day": 240
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc-creative-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Overworld",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Creative Building",
+                "dimension": "Overworld",
+                "day": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "monster-hunter-wilds",
+      "appId": "1344912009807794256",
+      "title": "Monster Hunter Wilds",
+      "category": "arpg_extraction",
+      "processNames": [
+        "MonsterHunterWilds.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "mhw-tempered",
+          "requiredFlags": [
+            "tempered_apex"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Tempered Apex / Arch"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline quest objective header + Tempered purple icon HSV probe.",
+      "templates": {
+        "details": "{{mode}}{{#if target}} · {{target}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if locale}} · {{locale}}{{/if}}",
+        "largeImage": "mhw_cover",
+        "largeImageText": "Monster Hunter Wilds"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "quest_hud",
+            "roi": [
+              0.03,
+              0.16,
+              0.2,
+              0.06
+            ],
+            "hsvRange": [
+              [
+                125,
+                110,
+                130
+              ],
+              [
+                155,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.1
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "mhw-arch-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Arkveld",
+          "expectedStateContains": "Tempered Apex",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Investigation",
+                "target": "Tempered Arkveld",
+                "tempered_apex": true,
+                "locale": "Windward Plains"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mhw-gather-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Expedition",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Expedition",
+                "target": "Chatacabra",
+                "locale": "Scarlet Forest"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "osu",
+      "appId": "1402418239342120960",
+      "title": "osu!",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "osu!.exe"
+      ],
+      "channels": [
+        "C6",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "osu-7star",
+          "minNumericMetric": 7,
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "7★+ FC / High PP"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline osu! public user API + beatmap star/PP HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if beatmap}} · {{beatmap}}{{/if}}",
+        "state": "{{#if prestige}}{{stars}}★ · {{pp}}pp{{/if}}",
+        "largeImage": "osu_cover",
+        "largeImageText": "osu!"
+      },
+      "c6": {
+        "kind": "osu_api",
+        "endpoint": "https://osu.ppy.sh/api/v2/users/"
+      },
+      "replays": [
+        {
+          "id": "osu-8star-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Freedom Dive",
+          "expectedStateContains": "8.1★",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Standard",
+                "beatmap": "Freedom Dive [FOUR DIMENSIONS]",
+                "stars": 8.1,
+                "pp": 820
+              }
+            }
+          ]
+        },
+        {
+          "id": "osu-4star-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Harumachi Clover",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Standard",
+                "beatmap": "Harumachi Clover",
+                "stars": 4.5,
+                "pp": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "overwatch-2",
+      "appId": "356875221078245376",
+      "title": "Overwatch 2",
+      "category": "competitive",
+      "processNames": [
+        "Overwatch.exe"
+      ],
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "ow2-gm-champ",
+          "minRankTier": "Grandmaster",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "GM / Champion"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline scoreboard rank emblem ROI + Overwatch.log map transition strings.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if role}} · {{role}}{{/if}}",
+        "largeImage": "ow2_cover",
+        "largeImageText": "Overwatch 2"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "ow_tab",
+            "roi": [
+              0.4,
+              0.08,
+              0.2,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                45,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "ow2-champion-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "King's Row",
+          "expectedStateContains": "Champion",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "King's Row",
+                "rankTier": "Champion 3",
+                "role": "Support"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ow2-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ilios",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "Ilios",
+                "rankTier": "Gold 1",
+                "role": "Damage"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "path-of-exile",
+      "appId": "356888453796986880",
+      "title": "Path of Exile",
+      "category": "arpg_extraction",
+      "processNames": [
+        "PathOfExile.exe",
+        "PathOfExileSteam.exe",
+        "pathofexile_x64.exe",
+        "pathofexile_x64steam.exe",
+        "pathofexileegs.exe"
+      ],
+      "channels": [
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "poe-t17-uber",
+          "minNumericMetric": 17,
+          "requiredFlags": [
+            "endgame_map"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "T17 / Uber Pinnacle"
+        },
+        {
+          "id": "poe-delve-600",
+          "minNumericMetric": 600,
+          "requiredFlags": [
+            "delve"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Delve 600+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Client.txt tail-from-EOF log FSM rules.",
+      "templates": {
+        "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if league}} · {{league}}{{/if}}",
+        "largeImage": "poe_cover",
+        "largeImageText": "Path of Exile"
+      },
+      "c2": {
+        "logPath": "%PROGRAMFILES(X86)%\\Grinding Gear Games\\Path of Exile\\logs\\Client.txt",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "poe-zone",
+            "regex": "You have entered (?<zone>[A-Za-z0-9 '_-]+)\\.",
+            "toState": "Mapping",
+            "extractFields": {
+              "zone": "zone"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "poe-uber-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Absence of Value and Meaning",
+          "expectedStateContains": "T17 / Uber Pinnacle",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Uber Pinnacle",
+                "zone": "Absence of Value and Meaning",
+                "endgame_map": true,
+                "numericMetric": 17,
+                "league": "HC SSF"
+              }
+            }
+          ]
+        },
+        {
+          "id": "poe-hideout-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Hideout",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hideout",
+                "zone": "Celestial Hideout",
+                "league": "Standard"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "path-of-exile-2",
+      "appId": "1328876348361412619",
+      "title": "Path of Exile 2",
+      "category": "arpg_extraction",
+      "processNames": [
+        "PathOfExileSteam.exe",
+        "PathOfExile.exe",
+        "PathOfExile_x64.exe",
+        "pathofexile_x64steam.exe",
+        "pathofexileegs.exe",
+        "pathofexile_kg.exe"
+      ],
+      "channels": [
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "poe2-t15-pinnacle",
+          "minNumericMetric": 15,
+          "requiredFlags": [
+            "endgame_map"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "T15+ / Pinnacle"
+        },
+        {
+          "id": "poe2-hardcore",
+          "requiredFlags": [
+            "hardcore"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Hardcore"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Client.txt tail-from-EOF regex for \"You have entered <Zone>\" & Pinnacle boss arenas.",
+      "templates": {
+        "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if boss}} · {{boss}}{{/if}}{{/if}}",
+        "largeImage": "poe2_cover",
+        "largeImageText": "Path of Exile 2"
+      },
+      "c2": {
+        "logPath": "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "poe2-zone",
+            "regex": "You have entered (?<zone>[A-Za-z0-9 '_-]+)\\.",
+            "toState": "Mapping",
+            "extractFields": {
+              "zone": "zone"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "poe2-arbiter-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "The Arbiter Arena",
+          "expectedStateContains": "T15+ / Pinnacle",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Pinnacle Boss",
+                "zone": "The Arbiter Arena",
+                "boss": "Arbiter of Ash",
+                "endgame_map": true,
+                "tier": 16,
+                "numericMetric": 16
+              }
+            }
+          ]
+        },
+        {
+          "id": "poe2-campaign-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Clearfell",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Campaign",
+                "zone": "Clearfell Encampment",
+                "tier": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "petit-planet",
+      "appId": "1555078804370890823",
+      "title": "Petit Planet",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "PetitPlanet.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "pp-showcase",
+          "requiredFlags": [
+            "starry_island"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Starry Island Co-op"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline biome banner + co-op visit indicator OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if biome}} · {{biome}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "petit_planet_cover",
+        "largeImageText": "Petit Planet"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "pp_biome",
+            "roi": [
+              0.04,
+              0.04,
+              0.2,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                45,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "pp-coop-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Starry Island",
+          "expectedStateContains": "Starry Island Co-op",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Co-op Visit",
+                "biome": "Starry Island",
+                "starry_island": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pp-solo-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Home Orchard",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Crafting",
+                "biome": "Home Orchard"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "pubg-battlegrounds",
+      "appId": "1402418717781921935",
+      "title": "PUBG: BATTLEGROUNDS",
+      "category": "competitive",
+      "processNames": [
+        "TslGame.exe",
+        "tslgame_be.exe",
+        "tslgame_uc.exe"
+      ],
+      "channels": [
+        "C4",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "pubg-master",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master Ranked"
+        },
+        {
+          "id": "pubg-top10",
+          "minNumericMetric": 6,
+          "requiredFlags": [
+            "endgame_circle"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Phase 6+ Endgame"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline top-right Alive counter + phase HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if alive}} · {{alive}} Alive{{/if}}",
+        "largeImage": "pubg_cover",
+        "largeImageText": "PUBG: BATTLEGROUNDS"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "pubg_alive",
+            "roi": [
+              0.87,
+              0.03,
+              0.1,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "pubg-master-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Erangel",
+          "expectedStateContains": "Master Ranked",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Squads",
+                "map": "Erangel",
+                "rankTier": "Master",
+                "alive": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "pubg-bronze-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Miramar",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Normal",
+                "map": "Miramar",
+                "rankTier": "Bronze 1",
+                "alive": 68
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "rainbow-six-siege",
+      "appId": "356876590342340608",
+      "title": "Rainbow Six Siege",
+      "category": "competitive",
+      "processNames": [
+        "RainbowSix.exe",
+        "RainbowSix_BE.exe",
+        "rainbowsixgame.exe",
+        "rainbowsix_vulkan.exe"
+      ],
+      "channels": [
+        "C4",
+        "C3"
+      ],
+      "prestigeGates": [
+        {
+          "id": "r6-diamond",
+          "minRankTier": "Diamond",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Diamond / Champion"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline round score HUD + MatchReplay header metadata.",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+        "largeImage": "r6_cover",
+        "largeImageText": "Rainbow Six Siege"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "r6_round",
+            "roi": [
+              0.43,
+              0.02,
+              0.14,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "r6-champion-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Oregon",
+          "expectedStateContains": "Champion",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked",
+                "map": "Oregon",
+                "rankTier": "Champion",
+                "score": "4-4 OT"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r6-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Clubhouse",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked",
+                "map": "Clubhouse",
+                "rankTier": "Gold 3",
+                "score": "2-1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "roblox",
+      "appId": "363445589247131668",
+      "title": "Roblox",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "RobloxPlayerBeta.exe",
+        "roblox.exe"
+      ],
+      "channels": [
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "rbx-verified-comp",
+          "requiredFlags": [
+            "competitive_place"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Competitive Experience"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Roblox client log placeId regex (read-only).",
+      "templates": {
+        "details": "{{mode}}{{#if placeName}} · {{placeName}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "roblox_cover",
+        "largeImageText": "Roblox"
+      },
+      "c2": {
+        "logPath": "%LOCALAPPDATA%\\Roblox\\logs\\RobloxPlayer.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "rbx-join",
+            "regex": "placeId:(?<placeId>\\d+)",
+            "toState": "In Experience",
+            "extractFields": {
+              "placeId": "placeId"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "rbx-comp-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Deepwoken",
+          "expectedStateContains": "Competitive Experience",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "In Experience",
+                "placeName": "Deepwoken",
+                "competitive_place": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "rbx-lobby-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Lobby",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Lobby",
+                "placeName": "Hub"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "rocket-league",
+      "appId": "356877880938070016",
+      "title": "Rocket League",
+      "category": "competitive",
+      "processNames": [
+        "RocketLeague.exe"
+      ],
+      "channels": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "prestigeGates": [
+        {
+          "id": "rl-gc-ssl",
+          "minRankTier": "Grand Champion",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "GC / SSL"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline .replay header parser + BakkesMod C5 bridge + scoreboard OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if playlist}} · {{playlist}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if score}} · {{score}}{{/if}}",
+        "largeImage": "rl_cover",
+        "largeImageText": "Rocket League"
+      },
+      "c3": {
+        "watchDir": "%USERPROFILE%\\Documents\\My Games\\Rocket League\\TAGame\\Demos",
+        "extensions": [
+          ".replay"
+        ],
+        "headerKind": "filename"
+      },
+      "replays": [
+        {
+          "id": "rl-ssl-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "2v2",
+          "expectedStateContains": "Supersonic Legend",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "playlist": "2v2 Doubles",
+                "rankTier": "Supersonic Legend",
+                "score": "3-2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rl-diamond-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "3v3",
+          "signals": [
+            {
+              "channel": "C5",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "playlist": "3v3 Standard",
+                "rankTier": "Diamond 2",
+                "score": "1-0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "sekiro",
+      "appId": "1402416796874834143",
+      "title": "Sekiro: Shadows Die Twice",
+      "category": "arpg_extraction",
+      "processNames": [
+        "sekiro.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "sekiro-charmless-bell",
+          "requiredFlags": [
+            "charmless_bell"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Charmless + Demon Bell"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline top-left Demon Bell + Kuro Charm icon HSV probes + top-left boss banner OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}Charmless + Demon Bell{{/if}}",
+        "largeImage": "sekiro_cover",
+        "largeImageText": "Sekiro"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "boss_banner",
+            "roi": [
+              0.05,
+              0.08,
+              0.25,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "sekiro-mortal-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Inner Isshin",
+          "expectedStateContains": "Charmless + Demon Bell",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Mortal Journey",
+                "boss": "Inner Isshin",
+                "charmless_bell": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "sekiro-normal-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ashina Outskirts",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "boss": "Ashina Outskirts"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "stalzone",
+      "appId": "1124351909235539978",
+      "title": "STALZONE",
+      "category": "arpg_extraction",
+      "processNames": [
+        "stalzonew.exe",
+        "stalcraftw.exe",
+        "stalcraft.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "stal-north",
+          "requiredFlags": [
+            "northern_zone"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Northern High-Threat"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline zone header + faction war HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "stalzone_cover",
+        "largeImageText": "STALZONE"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "stal_zone",
+            "roi": [
+              0.03,
+              0.03,
+              0.18,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "stal-north-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Inflow",
+          "expectedStateContains": "Northern High-Threat",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Clan War",
+                "zone": "Inflow",
+                "northern_zone": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "stal-south-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Roadside",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "zone": "Roadside"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "starcraft-2",
+      "appId": "358425800766128128",
+      "title": "StarCraft II",
+      "category": "competitive",
+      "processNames": [
+        "SC2_x64.exe",
+        "SC2.exe",
+        "starcraft ii.exe"
+      ],
+      "channels": [
+        "C1",
+        "C3"
+      ],
+      "prestigeGates": [
+        {
+          "id": "sc2-master-gm",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master / GM"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline SC2 local Web API (127.0.0.1:6119) + .SC2Replay header parser.",
+      "templates": {
+        "details": "{{mode}}{{#if matchup}} · {{matchup}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if map}} · {{map}}{{/if}}",
+        "largeImage": "sc2_cover",
+        "largeImageText": "StarCraft II"
+      },
+      "c1": {
+        "kind": "sc2_local",
+        "port": 6119,
+        "endpoint": "http://127.0.0.1:6119/game"
+      },
+      "c3": {
+        "watchDir": "%USERPROFILE%\\Documents\\StarCraft II\\Accounts",
+        "extensions": [
+          ".SC2Replay"
+        ],
+        "headerKind": "filename"
+      },
+      "replays": [
+        {
+          "id": "sc2-gm-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "TvZ",
+          "expectedStateContains": "Grandmaster",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "1v1 Ladder",
+                "matchup": "TvZ",
+                "rankTier": "Grandmaster",
+                "map": "Abyssal Reef"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sc2-diamond-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "PvP",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "1v1 Ladder",
+                "matchup": "PvP",
+                "rankTier": "Diamond 2",
+                "map": "Alcyone"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "street-fighter-6",
+      "appId": "1129504307851567196",
+      "title": "Street Fighter 6",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "StreetFighter6.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "sf6-master-mr",
+          "minRankTier": "Master",
+          "minNumericMetric": 1600,
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master 1600+ MR"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Master Rate (MR) + match card emblem OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}} · {{rating}} MR{{/if}}",
+        "largeImage": "sf6_cover",
+        "largeImageText": "Street Fighter 6"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "sf6_mr",
+            "roi": [
+              0.06,
+              0.8,
+              0.18,
+              0.08
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "sf6-1900mr-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Akuma",
+          "expectedStateContains": "1920 MR",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Match",
+                "character": "Akuma",
+                "rankTier": "Master",
+                "rating": 1920
+              }
+            }
+          ]
+        },
+        {
+          "id": "sf6-plat-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Ryu",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Match",
+                "character": "Ryu",
+                "rankTier": "Platinum 3",
+                "rating": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "teamfight-tactics",
+      "appId": "1549082450502623313",
+      "title": "Teamfight Tactics",
+      "category": "competitive",
+      "processNames": [
+        "TFTClient-Win64-Shipping.exe",
+        "TFTClient.exe",
+        "League of Legends.exe"
+      ],
+      "channels": [
+        "C1",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "tft-master",
+          "minRankTier": "Master",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Master+ Lobby"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline LCU lockfile TFT queue + top-center Stage OCR ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if stageLabel}} · {{stageLabel}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if trait}} · {{trait}}{{/if}}",
+        "largeImage": "tft_cover",
+        "largeImageText": "Teamfight Tactics"
+      },
+      "c1": {
+        "kind": "riot_lockfile",
+        "endpoint": "https://127.0.0.1/chat/v4/presences"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "tft_stage",
+            "roi": [
+              0.42,
+              0.01,
+              0.16,
+              0.04
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "tft-gm-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Stage 5-2",
+          "expectedStateContains": "Grandmaster",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked TFT",
+                "rankTier": "Grandmaster"
+              }
+            },
+            {
+              "channel": "C4",
+              "tsOffsetMs": 50,
+              "fields": {
+                "stageLabel": "Stage 5-2",
+                "trait": "Top 4 Push"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tft-plat-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Stage 3-1",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked TFT",
+                "rankTier": "Platinum 1"
+              }
+            },
+            {
+              "channel": "C4",
+              "tsOffsetMs": 50,
+              "fields": {
+                "stageLabel": "Stage 3-1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "tekken-8",
+      "appId": "1200228630245159032",
+      "title": "Tekken 8",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Polaris-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "t8-tekken-king",
+          "minRankTier": "Tekken King",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Tekken King+"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline Tekken 8 rank plate OCR ROI on loading & HUD corners.",
+      "templates": {
+        "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}",
+        "largeImage": "tekken8_cover",
+        "largeImageText": "Tekken 8"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "t8_rank",
+            "roi": [
+              0.04,
+              0.12,
+              0.18,
+              0.07
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "t8-god-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Kazuya",
+          "expectedStateContains": "God of Destruction",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Match",
+                "character": "Kazuya",
+                "rankTier": "God of Destruction"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t8-garyu-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Jin",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Match",
+                "character": "Jin",
+                "rankTier": "Garyu"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "the-finals",
+      "appId": "1182713227491147776",
+      "title": "The Finals",
+      "category": "competitive",
+      "processNames": [
+        "Discovery.exe",
+        "discovery-e.exe",
+        "discovery-d.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "finals-diamond-ruby",
+          "minRankTier": "Diamond",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Diamond / Ruby"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline tournament round + cashout HUD ROI.",
+      "templates": {
+        "details": "{{mode}}{{#if round}} · {{round}}{{/if}}",
+        "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if cash}} · {{cash}}{{/if}}",
+        "largeImage": "finals_cover",
+        "largeImageText": "The Finals"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "finals_cash",
+            "roi": [
+              0.04,
+              0.14,
+              0.15,
+              0.08
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "finals-ruby-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Final Round",
+          "expectedStateContains": "Diamond 1",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Ranked Tournament",
+                "round": "Final Round",
+                "rankTier": "Diamond 1",
+                "cash": "$40,000"
+              }
+            }
+          ]
+        },
+        {
+          "id": "finals-silver-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Quick Cash",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Quick Cash",
+                "round": "Round 1",
+                "rankTier": "Silver 2",
+                "cash": "$10,000"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "valorant",
+      "appId": "700136079562375258",
+      "title": "VALORANT",
+      "category": "flagship",
+      "processNames": [
+        "VALORANT-Win64-Shipping.exe"
+      ],
+      "channels": [
+        "C1",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "ascendant-plus",
+          "minRankTier": "Ascendant 1",
+          "requiredFlags": [],
+          "suppressBelowThreshold": true,
+          "label": "Ascendant+ Lobby"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline inspection of Riot Client lockfile JSON schema (/chat/v4/presences base64 private payload) and 10-card loading screen rank emblem ROIs (16:9 normalized).",
+      "templates": {
+        "details": "{{mode}}{{#if map}} · {{map}}{{/if}}{{#if score}} ({{score}}){{/if}}",
+        "state": "{{#if prestige}}{{lobbyAvgRank}} Lobby · {{/if}}{{agent}}{{#if queueLabel}} · {{queueLabel}}{{/if}}",
+        "largeImage": "valorant_cover",
+        "largeImageText": "{{#if prestige}}{{lobbyAvgRank}} Lobby · {{/if}}{{map}}"
+      },
+      "c1": {
+        "kind": "riot_lockfile",
+        "endpoint": "https://127.0.0.1/chat/v4/presences",
+        "product": "valorant"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "loading_banner",
+            "roi": [
+              0.42,
+              0.04,
+              0.16,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                0,
+                180
+              ],
+              [
+                180,
+                40,
+                255
+              ]
+            ],
+            "minCoverage": 0.18
+          }
+        ],
+        "ocrRegions": [
+          {
+            "id": "map",
+            "roi": [
+              0.05,
+              0.06,
+              0.22,
+              0.06
+            ],
+            "hsvMask": [
+              [
+                0,
+                0,
+                190
+              ],
+              [
+                180,
+                50,
+                255
+              ]
+            ],
+            "triggerAnchor": "loading_banner"
+          }
+        ],
+        "emblemProbes": [
+          {
+            "id": "lobby_slot_0",
+            "roi": [
+              0.12,
+              0.28,
+              0.035,
+              0.055
+            ],
+            "emblemSet": "valorant_ranks_v2",
+            "minScore": 0.82
+          },
+          {
+            "id": "lobby_slot_5",
+            "roi": [
+              0.84,
+              0.28,
+              0.035,
+              0.055
+            ],
+            "emblemSet": "valorant_ranks_v2",
+            "minScore": 0.82
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "valorant-immortal-lobby-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Ascent",
+          "expectedStateContains": "Immortal 2 Lobby",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "Ascent",
+                "score": "8-6",
+                "agent": "Jett",
+                "partySize": 1,
+                "maxPartySize": 5
+              }
+            },
+            {
+              "channel": "C4",
+              "tsOffsetMs": 100,
+              "fields": {
+                "lobbyAvgRank": "Immortal 2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "valorant-gold-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Competitive · Ascent (8-6)",
+          "expectedStateContains": "Solo Queue",
+          "signals": [
+            {
+              "channel": "C1",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Competitive",
+                "map": "Ascent",
+                "score": "8-6",
+                "rankTier": "Gold 2",
+                "queueLabel": "Solo Queue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "warframe",
+      "appId": "1402418586244612216",
+      "title": "Warframe",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Warframe.x64.exe",
+        "warframe.exe"
+      ],
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "wf-eda-levelcap",
+          "requiredFlags": [
+            "steel_path_endgame"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Steel Path / EDA"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline EE.log read-only mission load parser + level OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if node}} · {{node}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if frame}} · {{frame}}{{/if}}",
+        "largeImage": "warframe_cover",
+        "largeImageText": "Warframe"
+      },
+      "c2": {
+        "logPath": "%LOCALAPPDATA%\\Warframe\\EE.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "wf-mission",
+            "regex": "MissionName:\\s+(?<node>[A-Za-z0-9 _-]+)",
+            "toState": "In Mission",
+            "extractFields": {
+              "node": "node"
+            }
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "wf-eda-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Albrecht Labs",
+          "expectedStateContains": "Steel Path / EDA",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Elite Deep Archimedea",
+                "node": "Albrecht Labs",
+                "steel_path_endgame": true,
+                "frame": "Dante"
+              }
+            }
+          ]
+        },
+        {
+          "id": "wf-orbiter-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Orbiter",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Orbiter",
+                "node": "Orbiter",
+                "frame": "Excalibur"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "where-winds-meet",
+      "appId": "1437509662303059998",
+      "title": "Where Winds Meet",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "wwm.exe",
+        "where winds meet.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "wwm-endgame-boss",
+          "requiredFlags": [
+            "world_boss_trial"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Hero's Realm / Trial"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline boss health bar + Hero Realm banner OCR.",
+      "templates": {
+        "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+        "largeImage": "wwm_cover",
+        "largeImageText": "Where Winds Meet"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "wwm_boss",
+            "roi": [
+              0.3,
+              0.05,
+              0.4,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                0,
+                120,
+                100
+              ],
+              [
+                15,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "wwm-trial-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Qianye",
+          "expectedStateContains": "Hero's Realm",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hero's Realm",
+                "boss": "Qianye",
+                "world_boss_trial": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "wwm-roam-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Kaifeng",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Wandering",
+                "boss": "Kaifeng"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "world-of-warcraft",
+      "appId": "356875762940379136",
+      "title": "World of Warcraft",
+      "category": "mmo_sim_indie",
+      "processNames": [
+        "Wow.exe",
+        "WowClassic.exe",
+        "wow-64.exe"
+      ],
+      "channels": [
+        "C2",
+        "C5",
+        "C6"
+      ],
+      "prestigeGates": [
+        {
+          "id": "wow-mplus-12",
+          "minNumericMetric": 12,
+          "requiredFlags": [
+            "mythic_plus"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Mythic+ 12+ / Mythic Raid"
+        }
+      ],
+      "soloLocked": false,
+      "reaNotes": "Offline WoWCombatLog.txt ENCOUNTER_START regex + Raider.IO M+ score endpoint.",
+      "templates": {
+        "details": "{{mode}}{{#if instance}} · {{instance}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{#if keyLevel}} (+{{keyLevel}}){{/if}}{{/if}}",
+        "largeImage": "wow_cover",
+        "largeImageText": "World of Warcraft"
+      },
+      "c2": {
+        "logPath": "%PROGRAMFILES(X86)%\\World of Warcraft\\_retail_\\Logs\\WoWCombatLog.txt",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "wow-enc",
+            "regex": "ENCOUNTER_START,\\d+,\"(?<boss>[^\"]+)\"",
+            "toState": "Raid Encounter",
+            "extractFields": {
+              "boss": "instance"
+            }
+          }
+        ]
+      },
+      "c6": {
+        "kind": "raiderio",
+        "endpoint": "https://raider.io/api/v1/characters/profile"
+      },
+      "replays": [
+        {
+          "id": "wow-m14-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Stonevault",
+          "expectedStateContains": "Mythic+ 12+",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Mythic+ Key",
+                "instance": "The Stonevault",
+                "mythic_plus": true,
+                "numericMetric": 14,
+                "keyLevel": 14
+              }
+            }
+          ]
+        },
+        {
+          "id": "wow-lfr-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Dornogal",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Open World",
+                "instance": "Dornogal"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "wuthering-waves",
+      "appId": "1247227126416146462",
+      "title": "Wuthering Waves",
+      "category": "flagship",
+      "processNames": [
+        "Client-Win64-Shipping.exe",
+        "wuthering waves.exe"
+      ],
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "prestigeGates": [
+        {
+          "id": "toa-overdrive",
+          "minNumericMetric": 30,
+          "requiredFlags": [
+            "tower_of_adversity"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Overdrive / 30+ Crests"
+        },
+        {
+          "id": "whimpering-wastes",
+          "requiredFlags": [
+            "whimpering_wastes"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Whimpering Wastes"
+        },
+        {
+          "id": "hologram-vi",
+          "minNumericMetric": 6,
+          "requiredFlags": [
+            "hologram_calamity"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Hologram VI"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline UE log zone-load string tokens and Tower of Adversity / Whimpering Wastes / Calamity Hologram VI HUD anchor coordinates.",
+      "templates": {
+        "details": "{{mode}}{{#if zone}} · {{zone}}{{/if}}{{#if boss}} · {{boss}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if server}} · {{server}}{{/if}}",
+        "largeImage": "wuwa_cover",
+        "largeImageText": "Wuthering Waves"
+      },
+      "c2": {
+        "logPath": "%LOCALAPPDATA%\\Wuthering Waves\\Saved\\Logs\\Client.log",
+        "tailFromEnd": true,
+        "rules": [
+          {
+            "id": "wuwa-map",
+            "regex": "LoadMap:\\s+(?<zone>[A-Za-z0-9_/-]+)",
+            "toState": "Exploring",
+            "extractFields": {
+              "zone": "zone"
+            }
+          }
+        ]
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "toa_crest_hud",
+            "roi": [
+              0.4,
+              0.04,
+              0.2,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                15,
+                90,
+                180
+              ],
+              [
+                35,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.14
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "wuwa-toa-overdrive-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Tower of Adversity",
+          "expectedStateContains": "Overdrive",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Tower of Adversity",
+                "zone": "Overdrive Zone",
+                "tower_of_adversity": true,
+                "stars": 36
+              }
+            }
+          ]
+        },
+        {
+          "id": "wuwa-daily-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Exploring",
+          "signals": [
+            {
+              "channel": "C2",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Exploring",
+                "zone": "Jinzhou",
+                "server": "SEA"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 4,
+      "packId": "zenless-zone-zero",
+      "appId": "1257819671114289184",
+      "title": "Zenless Zone Zero",
+      "category": "flagship",
+      "processNames": [
+        "ZenlessZoneZero.exe"
+      ],
+      "channels": [
+        "C4"
+      ],
+      "prestigeGates": [
+        {
+          "id": "shiyu-critical",
+          "minNumericMetric": 5,
+          "requiredFlags": [
+            "shiyu_defense"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Shiyu Critical 5-7"
+        },
+        {
+          "id": "deadly-assault",
+          "minNumericMetric": 9,
+          "requiredFlags": [
+            "deadly_assault"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Deadly Assault 9★"
+        },
+        {
+          "id": "battle-trial-tower",
+          "minNumericMetric": 25,
+          "requiredFlags": [
+            "battle_trial"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "The Tower Floor 25+"
+        },
+        {
+          "id": "lost-void",
+          "minNumericMetric": 8,
+          "requiredFlags": [
+            "lost_void"
+          ],
+          "suppressBelowThreshold": true,
+          "label": "Lost Void Ether 8+"
+        }
+      ],
+      "soloLocked": true,
+      "reaNotes": "Offline Shiyu Defense Critical Node 5-7 timer ROI, Deadly Assault 3-boss star HUD, Simulated Battle Trial Floor counter.",
+      "templates": {
+        "details": "{{mode}}{{#if frontier}} · {{frontier}}{{/if}}",
+        "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if team}} · {{team}}{{/if}}",
+        "largeImage": "zzz_cover",
+        "largeImageText": "Zenless Zone Zero"
+      },
+      "c4": {
+        "pollHz": 1,
+        "anchors": [
+          {
+            "id": "shiyu_timer",
+            "roi": [
+              0.43,
+              0.04,
+              0.14,
+              0.05
+            ],
+            "hsvRange": [
+              [
+                15,
+                140,
+                200
+              ],
+              [
+                35,
+                255,
+                255
+              ]
+            ],
+            "minCoverage": 0.12
+          }
+        ]
+      },
+      "replays": [
+        {
+          "id": "zzz-deadly-assault-9star-pass",
+          "expectedPrestige": true,
+          "expectedDetailsContains": "Deadly Assault",
+          "expectedStateContains": "Deadly Assault 9★",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Deadly Assault",
+                "frontier": "3-Boss Rush",
+                "deadly_assault": true,
+                "stars": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "zzz-story-suppressed",
+          "expectedPrestige": false,
+          "expectedDetailsContains": "Hollow Zero",
+          "signals": [
+            {
+              "channel": "C4",
+              "tsOffsetMs": 0,
+              "fields": {
+                "mode": "Hollow Zero",
+                "frontier": "Qualification",
+                "team": "New Eridu"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

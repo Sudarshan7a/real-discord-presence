@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "arc-raiders",
     "title": "ARC Raiders",
     "aliases": {
@@ -144,7 +144,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "helldivers-2",
     "title": "HELLDIVERS 2",
     "aliases": {
@@ -215,7 +215,8 @@
         "assets": {
           "largeImage": "hd2_cover",
           "largeText": "HELLDIVERS 2 Update 8.0"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "major-order",
@@ -247,7 +248,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "hd2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "super-helldive",
@@ -279,7 +281,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "hd2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       },
       {
         "id": "super-destroyer",
@@ -299,13 +302,14 @@
         "timestampPolicy": "session",
         "assets": {
           "largeImage": "hd2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "r-e-p-o",
     "title": "R.E.P.O.",
     "aliases": {
@@ -313,7 +317,7 @@
         "REPO"
       ]
     },
-    "discordAppId": "1402418703554842694",
+    "discordAppId": "1344368447928401961",
     "executables": [
       "REPO.exe"
     ],
@@ -490,7 +494,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "peak",
     "title": "PEAK",
     "aliases": {
@@ -498,7 +502,7 @@
         "PEAK"
       ]
     },
-    "discordAppId": "1402418703554842694",
+    "discordAppId": "1384276457596911676",
     "executables": [
       "PEAK.exe"
     ],
@@ -644,7 +648,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "phasmophobia",
     "title": "Phasmophobia",
     "aliases": {
@@ -652,7 +656,7 @@
         "Phasmo"
       ]
     },
-    "discordAppId": "762434991303950386",
+    "discordAppId": "1402418103702524046",
     "executables": [
       "Phasmophobia.exe"
     ],
@@ -807,7 +811,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "dead-by-daylight",
     "title": "Dead by Daylight",
     "aliases": {
@@ -817,7 +821,8 @@
     },
     "discordAppId": "357607133254254632",
     "executables": [
-      "DeadByDaylight-Win64-Shipping.exe"
+      "DeadByDaylight-Win64-Shipping.exe",
+      "deadbydaylight-egs-shipping.exe"
     ],
     "genre": "extraction-shooter",
     "nativeRpcPolicy": {
@@ -944,7 +949,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "among-us",
     "title": "Among Us",
     "aliases": {
@@ -952,7 +957,7 @@
         "Amogus"
       ]
     },
-    "discordAppId": "477175586805252107",
+    "discordAppId": "1402418440685486130",
     "executables": [
       "Among Us.exe"
     ],
@@ -1102,7 +1107,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "lethal-company",
     "title": "Lethal Company",
     "aliases": {
@@ -1257,7 +1262,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "ready-or-not",
     "title": "Ready or Not",
     "aliases": {
@@ -1407,7 +1412,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "meccha-chameleon",
     "title": "MECCHA CHAMELEON",
     "aliases": {
@@ -1415,7 +1420,7 @@
         "Chameleon"
       ]
     },
-    "discordAppId": "1555078804370890823",
+    "discordAppId": "1515196091140935700",
     "executables": [
       "MecchaChameleon.exe"
     ],
@@ -1537,7 +1542,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "rob-run",
     "title": "ROB RUN",
     "aliases": {
@@ -1545,7 +1550,7 @@
         "RobRun"
       ]
     },
-    "discordAppId": "1451409609632911453",
+    "discordAppId": "1566301766029410356",
     "executables": [
       "RobRun-Win64-Shipping.exe"
     ],

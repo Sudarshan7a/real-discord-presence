@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 4,
+  "packId": "apex-legends",
+  "appId": "542075586886107149",
+  "title": "Apex Legends",
+  "category": "competitive",
+  "processNames": [
+    "r5apex.exe",
+    "r5apex_dx12.exe"
+  ],
+  "channels": [
+    "C4",
+    "C6"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "apex-master-pred",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master / Predator"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if squadsLeft}} · {{squadsLeft}} Squads{{/if}}",
+    "largeImage": "apex_cover",
+    "largeImageText": "Apex Legends"
+  },
+  "reaNotes": "Offline top-right squads/kills HUD ROI + top-left ranked emblem 16x16 matcher.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "apex_hud",
+        "roi": [
+          0.82,
+          0.03,
+          0.15,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "apex-pred-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Storm Point",
+      "expectedStateContains": "Apex Predator",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Leagues",
+            "map": "Storm Point",
+            "rankTier": "Apex Predator",
+            "squadsLeft": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "apex-plat-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Worlds Edge",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Leagues",
+            "map": "Worlds Edge",
+            "rankTier": "Platinum 4",
+            "squadsLeft": 12
+          }
+        }
+      ]
+    }
+  ]
+}

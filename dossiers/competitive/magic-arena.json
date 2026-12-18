@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 4,
+  "packId": "magic-arena",
+  "appId": "505142532297064468",
+  "title": "MTG Arena",
+  "category": "competitive",
+  "processNames": [
+    "MTGA.exe"
+  ],
+  "channels": [
+    "C2"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "mtga-mythic",
+      "requiredFlags": [
+        "mythic"
+      ],
+      "minNumericMetric": 1,
+      "suppressBelowThreshold": true,
+      "label": "Mythic Top 1200"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if format}} · {{format}}{{/if}}",
+    "state": "{{#if prestige}}Mythic #{{mythicRank}}{{/if}}{{#if event}} · {{event}}{{/if}}",
+    "largeImage": "mtga_cover",
+    "largeImageText": "MTG Arena"
+  },
+  "reaNotes": "Offline Player.log JSON FSM for MatchGameRoomStateChangedEvent and Mythic rank.",
+  "c2": {
+    "logPath": "%APPDATA%\\..\\LocalLow\\Wizards Of The Coast\\MTGA\\Player.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "mtga-match",
+        "regex": "MatchGameRoomStateType_Playing",
+        "toState": "In Match",
+        "staticFields": {
+          "format": "Premier Draft"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "mtga-mythic-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Constructed",
+      "expectedStateContains": "Mythic #320",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Constructed",
+            "format": "Standard Bo3",
+            "mythic": true,
+            "mythicRank": 320,
+            "numericMetric": 320
+          }
+        }
+      ]
+    },
+    {
+      "id": "mtga-plat-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Constructed",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Constructed",
+            "format": "Standard Bo1",
+            "rankTier": "Platinum 2",
+            "event": "Ladder"
+          }
+        }
+      ]
+    }
+  ]
+}

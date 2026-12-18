@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "packId": "gta-v-fivem",
+  "appId": "1402418714716143646",
+  "title": "GTA V / FiveM",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "GTA5.exe",
+    "GTA5_Enhanced.exe",
+    "FiveM.exe",
+    "gta5_be.exe",
+    "fivem_gtaprocess.exe",
+    "ragepluginhook.exe"
+  ],
+  "channels": [
+    "C2",
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "fivem-heist",
+      "requiredFlags": [
+        "verified_heist"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Heist / Comp Race"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if server}} · {{server}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "gta5_cover",
+    "largeImageText": "GTA V / FiveM"
+  },
+  "reaNotes": "Offline CitizenFX_log server connection regex with raw IPv4 masking.",
+  "c2": {
+    "logPath": "%LOCALAPPDATA%\\FiveM\\FiveM.app\\logs\\CitizenFX_log_0.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "cfx-connect",
+        "regex": "Connecting to (?<server>[A-Za-z0-9._-]+)",
+        "toState": "Connected",
+        "extractFields": {
+          "server": "server"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "fivem-heist-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Pacific Standard",
+      "expectedStateContains": "Heist / Comp Race",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Pacific Standard Heist",
+            "server": "NoPixel WL",
+            "verified_heist": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fivem-chill-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Los Santos",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Free Roam",
+            "server": "Los Santos"
+          }
+        }
+      ]
+    }
+  ]
+}

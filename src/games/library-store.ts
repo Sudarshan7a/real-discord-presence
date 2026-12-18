@@ -10,6 +10,7 @@ import type {
   StatusDisplayType,
 } from '../shared/types';
 import { ActivityPresetSchema, AppSettingsSchema, SavedGameSchema } from './schema';
+import { repairDiscordAppId, resolveGameIconUrl } from './bundled-icons';
 import { STARTER_GAMES } from './defaults';
 import { DiscordGameCatalog } from './discord-catalog';
 import type { StructuredLogger } from '../core/logger';
@@ -36,7 +37,19 @@ export class LibraryStore {
   private load(): void {
     const loadedGames = readAndMigrateLibrary(this.libraryPath, SavedGameSchema, this.logger);
     if (loadedGames && loadedGames.length > 0) {
-      this.games = loadedGames;
+      let repaired = false;
+      this.games = loadedGames.map((g) => {
+        const nextClientId = repairDiscordAppId(g.clientId);
+        const nextIconUrl = resolveGameIconUrl(g.id, nextClientId, g.iconUrl) ?? g.iconUrl ?? null;
+        if (nextClientId !== g.clientId || nextIconUrl !== (g.iconUrl ?? null)) {
+          repaired = true;
+          return { ...g, clientId: nextClientId, iconUrl: nextIconUrl };
+        }
+        return g;
+      });
+      if (repaired) {
+        this.saveGames(true);
+      }
     } else {
       this.games = structuredClone(STARTER_GAMES);
       this.saveGames(false);
@@ -77,21 +90,34 @@ export class LibraryStore {
     return this.getSettings();
   }
 
-  /** Resolves missing official App IDs and official icons for starter games using the Discord catalog */
+  /** Resolves missing/deprecated official App IDs and official icons using bundled icons & the Discord catalog */
   public resolveFromCatalog(catalog: DiscordGameCatalog): number {
     let resolvedCount = 0;
+    const catalogAll = catalog.listAll();
+    const byId = new Map(catalogAll.map((c) => [c.id, c]));
+
     for (let i = 0; i < this.games.length; i++) {
       const g = this.games[i]!;
-      if (g.source !== 'catalog') continue;
-      if (g.clientId && g.iconUrl) continue;
+      const repairedId = repairDiscordAppId(g.clientId);
+      const bundledIcon = resolveGameIconUrl(g.id, repairedId, g.iconUrl);
+      if (g.source !== 'catalog') {
+        if (repairedId !== g.clientId || (bundledIcon && bundledIcon !== g.iconUrl)) {
+          this.games[i] = { ...g, clientId: repairedId, iconUrl: bundledIcon };
+          resolvedCount++;
+        }
+        continue;
+      }
 
+      const exactMatch = repairedId ? byId.get(repairedId) : undefined;
       const hints = g.catalogHints?.length ? g.catalogHints : [g.name];
-      const match = catalog.findBestMatch(hints);
-      if (match) {
+      const match = exactMatch ?? catalog.findBestMatch(hints);
+      const nextClientId = repairedId || match?.id || '';
+      const nextIconUrl = resolveGameIconUrl(g.id, nextClientId, g.iconUrl ?? match?.iconUrl);
+      if (nextClientId !== g.clientId || (nextIconUrl && nextIconUrl !== g.iconUrl)) {
         this.games[i] = {
           ...g,
-          clientId: g.clientId || match.id,
-          iconUrl: g.iconUrl || match.iconUrl,
+          clientId: nextClientId,
+          iconUrl: nextIconUrl ?? null,
         };
         resolvedCount++;
       }
@@ -104,18 +130,30 @@ export class LibraryStore {
   }
 
   public addFromCatalog(game: CatalogGame): SavedGame {
-    const existing = this.games.find((g) => g.clientId === game.id);
+    const cleanId = repairDiscordAppId(game.id) || game.id;
+    const resolvedIcon = resolveGameIconUrl(null, cleanId, game.iconUrl);
+    const existing = this.games.find(
+      (g) => g.clientId === cleanId || repairDiscordAppId(g.clientId) === cleanId
+    );
     if (existing) {
-      if (!existing.enabled) {
-        return this.updateGame(existing.id, { enabled: true });
+      const needsUpdate =
+        !existing.enabled ||
+        existing.clientId !== cleanId ||
+        (resolvedIcon && existing.iconUrl !== resolvedIcon);
+      if (needsUpdate) {
+        return this.updateGame(existing.id, {
+          enabled: true,
+          clientId: cleanId,
+          iconUrl: resolvedIcon ?? existing.iconUrl,
+        });
       }
       return existing;
     }
 
     return this.addCustomGame({
       name: game.name,
-      clientId: game.id,
-      iconUrl: game.iconUrl,
+      clientId: cleanId,
+      iconUrl: resolvedIcon,
       source: 'catalog',
       details: 'In Lobby',
       state: 'Ready to Play',

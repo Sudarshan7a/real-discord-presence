@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "sekiro",
+  "appId": "1402416796874834143",
+  "title": "Sekiro: Shadows Die Twice",
+  "category": "arpg_extraction",
+  "processNames": [
+    "sekiro.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "sekiro-charmless-bell",
+      "requiredFlags": [
+        "charmless_bell"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Charmless + Demon Bell"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if boss}} · {{boss}}{{/if}}",
+    "state": "{{#if prestige}}Charmless + Demon Bell{{/if}}",
+    "largeImage": "sekiro_cover",
+    "largeImageText": "Sekiro"
+  },
+  "reaNotes": "Offline top-left Demon Bell + Kuro Charm icon HSV probes + top-left boss banner OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "boss_banner",
+        "roi": [
+          0.05,
+          0.08,
+          0.25,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "sekiro-mortal-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Inner Isshin",
+      "expectedStateContains": "Charmless + Demon Bell",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Mortal Journey",
+            "boss": "Inner Isshin",
+            "charmless_bell": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sekiro-normal-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ashina Outskirts",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Exploring",
+            "boss": "Ashina Outskirts"
+          }
+        }
+      ]
+    }
+  ]
+}

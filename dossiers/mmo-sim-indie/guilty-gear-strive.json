@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "guilty-gear-strive",
+  "appId": "1161796385562177627",
+  "title": "Guilty Gear -Strive-",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "GGST-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "ggst-celestial",
+      "requiredFlags": [
+        "celestial_floor"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Celestial Floor"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+    "state": "{{#if prestige}}Celestial Floor{{/if}}",
+    "largeImage": "ggst_cover",
+    "largeImageText": "Guilty Gear -Strive-"
+  },
+  "reaNotes": "Offline Celestial badge + R-Code match HUD ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "ggst_hud",
+        "roi": [
+          0.05,
+          0.06,
+          0.15,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            18,
+            120,
+            180
+          ],
+          [
+            34,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "ggst-celestial-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Sol Badguy",
+      "expectedStateContains": "Celestial Floor",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Tower Match",
+            "character": "Sol Badguy",
+            "celestial_floor": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ggst-floor8-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ky Kiske",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Tower Match",
+            "character": "Ky Kiske"
+          }
+        }
+      ]
+    }
+  ]
+}

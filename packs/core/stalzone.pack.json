@@ -1,12 +1,20 @@
 {
-  "packVersion": "3.0.0",
+  "packVersion": "4.0.0",
   "gameId": "stalzone",
   "title": "STALZONE",
   "aliases": {
-    "short": ["STALCRAFT: X", "STALCRAFT", "SZ"]
+    "short": [
+      "STALCRAFT: X",
+      "STALCRAFT",
+      "SZ"
+    ]
   },
   "discordAppId": "1124351909235539978",
-  "executables": ["stalcraftw.exe", "stalcraft.exe"],
+  "executables": [
+    "stalzonew.exe",
+    "stalcraftw.exe",
+    "stalcraft.exe"
+  ],
   "genre": "mmorpg",
   "nativeRpcPolicy": {
     "hasNativeRpc": false,
@@ -16,7 +24,9 @@
   "antiCheat": {
     "name": "EXENS / EAC",
     "kernelLevel": true,
-    "warnings": ["EXENS/EAC active: passive OCR/manual presets only."]
+    "warnings": [
+      "EXENS/EAC active: passive OCR/manual presets only."
+    ]
   },
   "primaryCluster": "D_PASSIVE_OCR",
   "activities": [
@@ -27,11 +37,21 @@
       "detailsTemplate": "Subdivision Battles · Clan Wars",
       "stateTemplate": "Contested Base Fight",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex", "Drama"],
+      "socialPillars": [
+        "Flex",
+        "Drama"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 5, "max": 20 },
+      "party": {
+        "defaultCurrent": 5,
+        "max": 20
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "stalzone_cover", "largeText": "STALZONE" }
+      "assets": {
+        "largeImage": "stalzone_cover",
+        "largeText": "STALZONE"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "north-extraction",
@@ -40,18 +60,34 @@
       "detailsTemplate": "North Extraction · {{zone}}",
       "stateTemplate": "Artifact & PvP Run",
       "statusDisplayType": 2,
-      "socialPillars": ["Drama", "LFG"],
+      "socialPillars": [
+        "Drama",
+        "LFG"
+      ],
       "slots": {
         "zone": {
           "id": "zone",
           "label": "Zone",
-          "options": ["Forge-11", "Stillwaters", "Labyrinth", "Lyubech-3", "Black Detour", "Reflection"],
+          "options": [
+            "Forge-11",
+            "Stillwaters",
+            "Labyrinth",
+            "Lyubech-3",
+            "Black Detour",
+            "Reflection"
+          ],
           "defaultValue": "Forge-11"
         }
       },
-      "party": { "defaultCurrent": 3, "max": 5 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "stalzone_cover" }
+      "assets": {
+        "largeImage": "stalzone_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "session-battles",
@@ -60,14 +96,40 @@
       "detailsTemplate": "Session Battles · {{mode}}",
       "stateTemplate": "{{league}} League",
       "statusDisplayType": 2,
-      "socialPillars": ["Flex"],
+      "socialPillars": [
+        "Flex"
+      ],
       "slots": {
-        "mode": { "id": "mode", "label": "Mode", "options": ["GOST-17", "Dead Time", "Clan Skirmish"], "defaultValue": "GOST-17" },
-        "league": { "id": "league", "label": "League", "options": ["Platinum", "Ice", "Gold"], "defaultValue": "Platinum" }
+        "mode": {
+          "id": "mode",
+          "label": "Mode",
+          "options": [
+            "GOST-17",
+            "Dead Time",
+            "Clan Skirmish"
+          ],
+          "defaultValue": "GOST-17"
+        },
+        "league": {
+          "id": "league",
+          "label": "League",
+          "options": [
+            "Platinum",
+            "Ice",
+            "Gold"
+          ],
+          "defaultValue": "Platinum"
+        }
       },
-      "party": { "defaultCurrent": 2, "max": 5 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "stalzone_cover" }
+      "assets": {
+        "largeImage": "stalzone_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "operations",
@@ -76,11 +138,19 @@
       "detailsTemplate": "Co-op Operations",
       "stateTemplate": "Raid Encounter",
       "statusDisplayType": 2,
-      "socialPillars": ["LFG"],
+      "socialPillars": [
+        "LFG"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 3, "max": 5 },
+      "party": {
+        "defaultCurrent": 3,
+        "max": 5
+      },
       "timestampPolicy": "activity",
-      "assets": { "largeImage": "stalzone_cover" }
+      "assets": {
+        "largeImage": "stalzone_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "emissions-outposts",
@@ -89,11 +159,20 @@
       "detailsTemplate": "Emissions & Outpost Capture",
       "stateTemplate": "Farming Signals & Artefacts",
       "statusDisplayType": 2,
-      "socialPillars": ["Discovery", "Drama"],
+      "socialPillars": [
+        "Discovery",
+        "Drama"
+      ],
       "slots": {},
-      "party": { "defaultCurrent": 2, "max": 5 },
+      "party": {
+        "defaultCurrent": 2,
+        "max": 5
+      },
       "timestampPolicy": "session",
-      "assets": { "largeImage": "stalzone_cover" }
+      "assets": {
+        "largeImage": "stalzone_cover"
+      },
+      "v4PrestigeReady": true
     },
     {
       "id": "hideout",
@@ -102,10 +181,15 @@
       "detailsTemplate": "In Hideout · Crafting & Builds",
       "stateTemplate": "Sorting Stash",
       "statusDisplayType": 2,
-      "socialPillars": ["Vibe"],
+      "socialPillars": [
+        "Vibe"
+      ],
       "slots": {},
       "timestampPolicy": "session",
-      "assets": { "largeImage": "stalzone_cover" }
+      "assets": {
+        "largeImage": "stalzone_cover"
+      },
+      "v4PrestigeReady": true
     }
   ],
   "sessionFlows": [
@@ -113,9 +197,35 @@
       "id": "stalzone-run",
       "name": "Hideout -> North Extraction -> Session Battles",
       "steps": [
-        { "activityId": "hideout", "slotOverrides": {}, "durationMinutesRange": [4, 8] },
-        { "activityId": "north-extraction", "slotOverrides": { "zone": "Forge-11" }, "durationMinutesRange": [20, 35] },
-        { "activityId": "session-battles", "slotOverrides": { "mode": "GOST-17", "league": "Platinum" }, "durationMinutesRange": [15, 25] }
+        {
+          "activityId": "hideout",
+          "slotOverrides": {},
+          "durationMinutesRange": [
+            4,
+            8
+          ]
+        },
+        {
+          "activityId": "north-extraction",
+          "slotOverrides": {
+            "zone": "Forge-11"
+          },
+          "durationMinutesRange": [
+            20,
+            35
+          ]
+        },
+        {
+          "activityId": "session-battles",
+          "slotOverrides": {
+            "mode": "GOST-17",
+            "league": "Platinum"
+          },
+          "durationMinutesRange": [
+            15,
+            25
+          ]
+        }
       ]
     }
   ]

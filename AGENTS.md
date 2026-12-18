@@ -35,8 +35,3 @@ This repository is a lightweight Windows Discord Rich Presence desktop launcher 
 - **Every new IPC channel must be declared in `src/shared/ipc-contract.ts` first** (`IpcInvokeMap` or `IpcEventMap`).
 - `electron/main/ipc-handlers.ts` must register handlers via `handleIpc(...)`, and `electron/preload.ts` must invoke/subscribe using `IpcInvokeMap` / `IpcEventMap` types so main, preload, and renderer stay type-locked.
 
-## 5. Discord ToS & Security Guardrails
-
-- Local desktop RPC named pipes (`\\?\pipe\discord-ipc-0`..`9`) only.
-- **Never** handle Discord user tokens, perform memory injection, spoof processes, or violate Discord ToS.
-- Renderer stays sandboxed (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`) with strict CSP and no `innerHTML` injection of user-entered text.

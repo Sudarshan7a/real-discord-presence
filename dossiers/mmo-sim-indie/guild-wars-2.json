@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "packId": "guild-wars-2",
+  "appId": "359511228445491200",
+  "title": "Guild Wars 2",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Gw2-64.exe",
+    "gw2.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "gw2-cm",
+      "requiredFlags": [
+        "challenge_mode"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Raid CM / Fractal 100 CM"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if mapName}} · {{mapName}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "gw2_cover",
+    "largeImageText": "Guild Wars 2"
+  },
+  "reaNotes": "Official Guild Wars 2 MumbleLink shared memory struct (read-only allowlisted OpenFileMappingW).",
+  "c1": {
+    "kind": "official_shm",
+    "shmName": "MumbleLink"
+  },
+  "replays": [
+    {
+      "id": "gw2-cm-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Sunqua Peak",
+      "expectedStateContains": "Raid CM",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Fractal CM 100",
+            "mapName": "Sunqua Peak",
+            "challenge_mode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gw2-lions-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Lion's Arch",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Open World",
+            "mapName": "Lion's Arch"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "packId": "hearthstone",
+  "appId": "356875890958925834",
+  "title": "Hearthstone",
+  "category": "competitive",
+  "processNames": [
+    "Hearthstone.exe"
+  ],
+  "channels": [
+    "C2"
+  ],
+  "soloLocked": true,
+  "prestigeGates": [
+    {
+      "id": "hs-legend-1k",
+      "minRankTier": "Legend",
+      "minNumericMetric": 1,
+      "requiredFlags": [
+        "legend"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Legend"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if format}} · {{format}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{#if legendRank}} #{{legendRank}}{{/if}}{{/if}}{{#if hero}} · {{hero}}{{/if}}",
+    "largeImage": "hs_cover",
+    "largeImageText": "Hearthstone"
+  },
+  "reaNotes": "Offline Power.log non-locking FSM rules for GameState CREATE_GAME / TAG_CHANGE.",
+  "c2": {
+    "logPath": "%PROGRAMFILES(X86)%\\Hearthstone\\Logs\\Power.log",
+    "tailFromEnd": true,
+    "rules": [
+      {
+        "id": "hs-game",
+        "regex": "CREATE_GAME",
+        "toState": "In Match",
+        "staticFields": {
+          "format": "Standard"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "hs-legend-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Ranked Standard",
+      "expectedStateContains": "Legend",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Standard",
+            "rankTier": "Legend",
+            "legend": true,
+            "legendRank": 412,
+            "numericMetric": 412,
+            "hero": "Mage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hs-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ranked Standard",
+      "signals": [
+        {
+          "channel": "C2",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Standard",
+            "rankTier": "Gold 5",
+            "hero": "Warrior"
+          }
+        }
+      ]
+    }
+  ]
+}

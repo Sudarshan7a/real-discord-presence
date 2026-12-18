@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "petit-planet",
+  "appId": "1555078804370890823",
+  "title": "Petit Planet",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "PetitPlanet.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "pp-showcase",
+      "requiredFlags": [
+        "starry_island"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Starry Island Co-op"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if biome}} · {{biome}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "petit_planet_cover",
+    "largeImageText": "Petit Planet"
+  },
+  "reaNotes": "Offline biome banner + co-op visit indicator OCR.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "pp_biome",
+        "roi": [
+          0.04,
+          0.04,
+          0.2,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            45,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "pp-coop-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Starry Island",
+      "expectedStateContains": "Starry Island Co-op",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Co-op Visit",
+            "biome": "Starry Island",
+            "starry_island": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "pp-solo-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Home Orchard",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Crafting",
+            "biome": "Home Orchard"
+          }
+        }
+      ]
+    }
+  ]
+}

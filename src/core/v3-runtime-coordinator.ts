@@ -7,19 +7,28 @@ import { ClusterBLogTailDetector } from '../detectors/cluster-b/log-rule-profile
 import { createClusterCDetectors, type ClusterCRegistry } from '../detectors/cluster-c';
 import type { VisionSupervisor } from '../detectors/cluster-d/vision-supervisor';
 import type { DetectedGameState, GameActivityPack, VisualRoiRule } from '../shared/pack-schema';
-import type { ActivityPreset, SanitizedActivityPayload, SavedGame } from '../shared/types';
+import { repairDiscordAppId, resolveGameIconUrl } from '../shared/bundled-icons';
+import { getDiscordMetadata } from '../shared/discord-game-metadata';
+import { dossierToActivityPack, savedGameToActivityPack } from '../shared/pack-fallback';
+import type { DossierRegistry } from './dossier-registry';
+import type { StubRuntimeState } from '../shared/stub-schema';
+import type { ActivityPreset, DiscoveredPipe, SanitizedActivityPayload, SavedGame } from '../shared/types';
 import { composeActivity } from './activity-composer';
 import type { StructuredLogger } from './logger';
 import type { PackRegistry } from './pack-registry';
 import type { PresenceManager } from './presence-manager';
 import type { ArbitratorSnapshot, PriorityArbitrator } from './priority-arbitrator';
 import { ProcessWatcher, type ProcessSnapshotProvider, type ProcessWatcherSnapshot } from './process-watcher';
+import { StubCoordinator } from './stub-coordinator';
+import type { StubProcessManager } from './stub-process-manager';
+import type { StubSafetyPolicy } from './stub-safety-policy';
 import { UserPackWatcher } from './user-pack-watcher';
 
 export interface V3CoordinatorOptions {
   store: LibraryStore;
   catalog: DiscordGameCatalog;
   packRegistry: PackRegistry;
+  dossierRegistry?: DossierRegistry;
   arbitrator: PriorityArbitrator;
   presence: PresenceManager;
   visionSupervisor: VisionSupervisor;
@@ -29,6 +38,10 @@ export interface V3CoordinatorOptions {
   pollIntervalMs?: number;
   startNetworkListeners?: boolean;
   processProvider?: ProcessSnapshotProvider;
+  stubManager?: StubProcessManager;
+  stubPolicy?: StubSafetyPolicy;
+  pipeDiscoverer?: () => Promise<DiscoveredPipe[]>;
+  onStubStateChanged?: (state: StubRuntimeState) => void;
   onPacksReloaded?: () => void;
   onGamesUpdated?: () => void;
 }
@@ -87,6 +100,7 @@ export class V3RuntimeCoordinator {
   private readonly clusterA: ClusterARegistry;
   private readonly clusterB: ClusterBLogTailDetector;
   private readonly clusterC: ClusterCRegistry;
+  private readonly stubCoordinator: StubCoordinator | null;
   private readonly roiRulesByGame = new Map<string, VisualRoiRule[]>();
   private detectorTimer: NodeJS.Timeout | null = null;
   private latestProcessSnap: ProcessWatcherSnapshot | null = null;
@@ -98,6 +112,21 @@ export class V3RuntimeCoordinator {
     this.loadRoiRules(opts.roiPacksPath);
 
     this.processWatcher = new ProcessWatcher(opts.packRegistry, opts.processProvider);
+    this.stubCoordinator = opts.stubManager
+      ? new StubCoordinator({
+          store: opts.store,
+          catalog: opts.catalog,
+          packRegistry: opts.packRegistry,
+          dossierRegistry: opts.dossierRegistry,
+          presence: opts.presence,
+          processWatcher: this.processWatcher,
+          stubManager: opts.stubManager,
+          stubPolicy: opts.stubPolicy,
+          logger: opts.logger,
+          pipeDiscoverer: opts.pipeDiscoverer,
+          onStateChanged: opts.onStubStateChanged,
+        })
+      : null;
     this.userPackWatcher = new UserPackWatcher(opts.userPacksDir, opts.packRegistry, {
       onReload: () => {
         this.opts.logger.info('packs', 'Hot-reloaded user override packs from disk');
@@ -171,6 +200,11 @@ export class V3RuntimeCoordinator {
     const isFocused = Boolean(snap.matchedProcess?.isFocused);
 
     if (matchedPack) {
+      if (snap.matchedProcess && this.stubCoordinator) {
+        await this.stubCoordinator.yieldToRealGame(snap.matchedProcess.pid);
+      } else if (snap.matchedProcess) {
+        this.opts.presence.setBoundPid(snap.matchedProcess.pid);
+      }
       if (this.lastMatchedGameId !== matchedPack.gameId) {
         this.lastMatchedGameId = matchedPack.gameId;
         this.opts.logger.info('process', `Detected running V3 game: ${matchedPack.title}`, {
@@ -199,9 +233,20 @@ export class V3RuntimeCoordinator {
     } else if (this.lastMatchedGameId !== null) {
       this.opts.logger.info('process', `Foreground/running match ended: ${this.lastMatchedGameId}`);
       this.lastMatchedGameId = null;
+      if (!this.opts.stubManager?.getActiveStub()) {
+        this.opts.presence.setBoundPid(null);
+      }
       this.opts.visionSupervisor.setForegroundFocus(false);
       this.opts.arbitrator.handleFocusChange(false);
     }
+  }
+
+  public getProcessWatcher(): ProcessWatcher {
+    return this.processWatcher;
+  }
+
+  public getStubCoordinator(): StubCoordinator | null {
+    return this.stubCoordinator;
   }
 
   public async pollActiveGameDetectors(): Promise<DetectedGameState | null> {
@@ -247,13 +292,38 @@ export class V3RuntimeCoordinator {
     return detected;
   }
 
+  public resolvePackOrFallback(gameId: string): GameActivityPack | null {
+    const resolved = this.opts.packRegistry.resolveByGameId(gameId);
+    if (resolved) return resolved.pack;
+
+    const dossier = this.opts.dossierRegistry?.getByPackId(gameId);
+    if (dossier) return dossierToActivityPack(dossier);
+
+    const saved =
+      this.opts.store.getById(gameId) ??
+      this.opts.store.getGames(true).find((g) => repairDiscordAppId(g.clientId) === repairDiscordAppId(gameId));
+    if (saved) {
+      const cat =
+        this.opts.catalog.listAll().find((c) => c.id === repairDiscordAppId(saved.clientId)) ?? null;
+      return savedGameToActivityPack(saved, cat);
+    }
+
+    const cat = this.opts.catalog.listAll().find((c) => c.id === repairDiscordAppId(gameId));
+    if (cat) {
+      const added = this.opts.store.addFromCatalog(cat);
+      this.opts.onGamesUpdated?.();
+      return savedGameToActivityPack(added, cat);
+    }
+    return null;
+  }
+
   public async handleArbitratorPublish(payload: SanitizedActivityPayload, arbState: ArbitratorSnapshot): Promise<void> {
     if (!arbState.activeGameId) return;
-    const resolved = this.opts.packRegistry.resolveByGameId(arbState.activeGameId);
-    if (!resolved) return;
+    const pack = this.resolvePackOrFallback(arbState.activeGameId);
+    if (!pack) return;
 
-    const saved = this.ensureSavedGame(resolved.pack);
-    this.opts.logger.info('arbitrator', `Publishing IPC for ${resolved.pack.gameId}`, {
+    const saved = this.ensureSavedGame(pack);
+    this.opts.logger.info('arbitrator', `Publishing IPC for ${pack.gameId}`, {
       priority: arbState.activePriority,
       activityId: arbState.currentState?.activityId,
       details: payload.details,
@@ -268,9 +338,15 @@ export class V3RuntimeCoordinator {
         activityType: payload.type,
         statusDisplayType: payload.status_display_type ?? 0,
         details: payload.details ?? '',
+        detailsUrl: payload.details_url,
         state: payload.state ?? '',
+        stateUrl: payload.state_url,
+        largeUrl: payload.assets?.large_url,
+        smallImage: payload.assets?.small_image,
         smallText: payload.assets?.small_text,
+        smallUrl: payload.assets?.small_url,
         partySize: payload.party?.size,
+        buttons: payload.buttons,
       });
     } else {
       await this.opts.presence.turnOn({
@@ -279,9 +355,15 @@ export class V3RuntimeCoordinator {
         activityType: payload.type,
         statusDisplayType: payload.status_display_type ?? 0,
         details: payload.details ?? '',
+        detailsUrl: payload.details_url,
         state: payload.state ?? '',
+        stateUrl: payload.state_url,
+        largeUrl: payload.assets?.large_url,
+        smallImage: payload.assets?.small_image,
         smallText: payload.assets?.small_text,
+        smallUrl: payload.assets?.small_url,
         partySize: payload.party?.size,
+        buttons: payload.buttons,
       });
     }
   }
@@ -296,14 +378,33 @@ export class V3RuntimeCoordinator {
   }
 
   public ensureSavedGame(pack: GameActivityPack): SavedGame {
+    const appId = repairDiscordAppId(pack.discordAppId) || pack.discordAppId;
+    const meta = getDiscordMetadata(pack.gameId, appId);
+    const catalogMatch =
+      this.opts.catalog.listAll().find((c) => c.id === appId) ??
+      this.opts.catalog.search(meta?.discordName ?? pack.title, 3).find((c) => c.id === appId) ??
+      null;
+    const resolvedIcon = resolveGameIconUrl(pack.gameId, appId, catalogMatch?.iconUrl ?? null);
+
     const existing = this.opts.store
       .getGames(true)
-      .find((g) => g.id === pack.gameId || (pack.discordAppId && g.clientId === pack.discordAppId));
+      .find((g) => g.id === pack.gameId || (appId && repairDiscordAppId(g.clientId) === appId));
     if (existing) {
-      return existing.enabled ? existing : this.opts.store.updateGame(existing.id, { enabled: true });
+      const nextClientId = repairDiscordAppId(existing.clientId) || appId;
+      const nextIcon = resolveGameIconUrl(pack.gameId, nextClientId, existing.iconUrl) ?? resolvedIcon;
+      if (!existing.enabled || nextClientId !== existing.clientId || nextIcon !== existing.iconUrl) {
+        const updated = this.opts.store.updateGame(existing.id, {
+          enabled: true,
+          clientId: nextClientId,
+          iconUrl: nextIcon,
+        });
+        this.opts.onGamesUpdated?.();
+        return updated;
+      }
+      return existing;
     }
-    const iconMatch = this.opts.catalog.search(pack.title, 3).find((c) => c.id === pack.discordAppId) ?? null;
-    const saved = this.opts.store.upsertGame(buildSavedGameFromPack(pack, iconMatch?.iconUrl ?? null));
+    const normalizedPack = appId !== pack.discordAppId ? { ...pack, discordAppId: appId } : pack;
+    const saved = this.opts.store.upsertGame(buildSavedGameFromPack(normalizedPack, resolvedIcon));
     this.opts.onGamesUpdated?.();
     return saved;
   }
@@ -317,7 +418,15 @@ export class V3RuntimeCoordinator {
     this.processWatcher.stop();
     this.userPackWatcher.stop();
     this.opts.visionSupervisor.dispose();
+    await this.stubCoordinator?.stopStubOnly().catch(() => {});
     await this.clusterA.disposeAll().catch(() => {});
+  }
+
+  public async shutdown(): Promise<void> {
+    if (this.stubCoordinator) {
+      await this.stubCoordinator.stopConcurrent().catch(() => {});
+    }
+    await this.dispose();
   }
 
   private loadRoiRules(roiPacksPath?: string): void {

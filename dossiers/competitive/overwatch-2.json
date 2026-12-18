@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 4,
+  "packId": "overwatch-2",
+  "appId": "356875221078245376",
+  "title": "Overwatch 2",
+  "category": "competitive",
+  "processNames": [
+    "Overwatch.exe"
+  ],
+  "channels": [
+    "C4",
+    "C2"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "ow2-gm-champ",
+      "minRankTier": "Grandmaster",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "GM / Champion"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if role}} · {{role}}{{/if}}",
+    "largeImage": "ow2_cover",
+    "largeImageText": "Overwatch 2"
+  },
+  "reaNotes": "Offline scoreboard rank emblem ROI + Overwatch.log map transition strings.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "ow_tab",
+        "roi": [
+          0.4,
+          0.08,
+          0.2,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            45,
+            255
+          ]
+        ],
+        "minCoverage": 0.14
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "ow2-champion-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "King's Row",
+      "expectedStateContains": "Champion",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "King's Row",
+            "rankTier": "Champion 3",
+            "role": "Support"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow2-gold-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Ilios",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Competitive",
+            "map": "Ilios",
+            "rankTier": "Gold 1",
+            "role": "Damage"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,14 @@
+import type { InspectorEventEntry, PrestigePolicy, VisionTickEvent } from '../v4/telemetry-types';
+import type { GameDossier } from './dossier-schema';
 import type { GameActivityPack, VisualRoiRule } from './pack-schema';
+import type { StubRuntimeState } from './stub-schema';
+
+export interface BridgeStatusSummary {
+  running: boolean;
+  connected: boolean;
+  clientCount: number;
+  port: number | null;
+}
 import type {
   ActivityPreset,
   ActivityType,
@@ -47,8 +57,10 @@ export interface IpcInvokeMap {
   'games:removePreset': { args: [gameId: string, presetId: string]; result: SavedGame };
 
   'catalog:search': { args: [query: string]; result: CatalogGame[] };
+  'catalog:listAll': { args: []; result: CatalogGame[] };
   'catalog:status': { args: []; result: CatalogStatus };
   'catalog:refresh': { args: []; result: { status: CatalogStatus; resolvedCount: number } };
+  'catalog:resolveIcon': { args: [appId: string]; result: string | null };
 
   'assets:listForApp': {
     args: [appId: string, forceRefresh?: boolean];
@@ -95,9 +107,15 @@ export interface IpcInvokeMap {
 
   'window:setMiniMode': { args: [enabled: boolean]; result: { miniMode: boolean } };
   'window:setAlwaysOnTop': { args: [alwaysOnTop: boolean]; result: { alwaysOnTop: boolean } };
+  'window:minimize': { args: []; result: void };
+  'window:toggleMaximize': { args: []; result: { maximized: boolean } };
+  'window:close': { args: []; result: void };
+  'window:isMaximized': { args: []; result: { maximized: boolean } };
 
   'packs:list': { args: []; result: GameActivityPack[] };
+  'dossiers:list': { args: []; result: GameDossier[] };
   'packs:archetypes': { args: []; result: GameActivityPack[] };
+  'packs:reload': { args: []; result: { count: number } };
   'packs:compose': {
     args: [
       opts: {
@@ -140,6 +158,43 @@ export interface IpcInvokeMap {
     args: [];
     result: { mismatch: boolean; appElevated: boolean; discordElevated: boolean; summary: string };
   };
+
+  'v4:inspector:subscribe': {
+    args: [];
+    result: { history: InspectorEventEntry[]; prestigePolicy: PrestigePolicy; activeDossiers: number };
+  };
+  'v4:inspector:snapshot': {
+    args: [];
+    result: { history: InspectorEventEntry[]; prestigePolicy: PrestigePolicy; activeDossiers: number };
+  };
+  'v4:calibration:captureFrame': {
+    args: [hwndTitleHint?: string];
+    result: { ok: boolean; dataUrl?: string; width?: number; height?: number; error?: string };
+  };
+  'v4:calibration:testPng': {
+    args: [input: { packId: string; pngBase64: string }];
+    result: { ok: boolean; tick: VisionTickEvent | null; error?: string };
+  };
+  'v4:calibration:saveOffsets': {
+    args: [input: { packId: string; rule: VisualRoiRule }];
+    result: { savedPath: string; rule: VisualRoiRule };
+  };
+  'v4:prestige:setPolicy': {
+    args: [policy: PrestigePolicy];
+    result: { prestigePolicy: PrestigePolicy };
+  };
+
+  'stub:getState': { args: [appId?: string]; result: StubRuntimeState };
+  'stub:setEnabled': { args: [input: { enabled: boolean }]; result: StubRuntimeState };
+  'stub:setExecutableOverride': {
+    args: [input: { appId: string; executableName: string | null }];
+    result: StubRuntimeState;
+  };
+  'stub:clearCache': { args: []; result: { clearedFiles: number } };
+
+  'bridge:getStatus': { args: []; result: BridgeStatusSummary };
+  'bridge:getSnippet': { args: []; result: { snippet: string; port: number | null } };
+  'bridge:copySnippet': { args: []; result: { copied: boolean; port: number | null; connected: boolean } };
 }
 
 export interface IpcEventMap {
@@ -147,6 +202,11 @@ export interface IpcEventMap {
   'games:updated': void;
   'arbitrator:changed': ArbitratorSnapshot;
   'window:focus-changed': boolean;
+  'window:maximized-changed': boolean;
+  'packs:reloaded': void;
+  'v4:inspector:event': InspectorEventEntry;
+  'stub:stateChanged': StubRuntimeState;
+  'bridge:stateChanged': BridgeStatusSummary;
 }
 
 export type IpcInvokeChannel = keyof IpcInvokeMap;

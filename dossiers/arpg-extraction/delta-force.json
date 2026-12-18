@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 4,
+  "packId": "delta-force",
+  "appId": "1314682894106497096",
+  "title": "Delta Force",
+  "category": "arpg_extraction",
+  "processNames": [
+    "DeltaForceClient-Win64-Shipping.exe",
+    "deltaforceclient.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "df-classified",
+      "requiredFlags": [
+        "classified_ops"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Classified Ops / Pinnacle"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if map}} · {{map}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}",
+    "largeImage": "delta_force_cover",
+    "largeImageText": "Delta Force"
+  },
+  "reaNotes": "Offline Hazard Ops map + Pinnacle rank emblem ROI.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "df_hud",
+        "roi": [
+          0.82,
+          0.04,
+          0.15,
+          0.05
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            40,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "df-hard-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Space City",
+      "expectedStateContains": "Classified Ops",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hazard Operations",
+            "map": "Space City",
+            "classified_ops": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "df-easy-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Zero Dam",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Hazard Operations",
+            "map": "Zero Dam"
+          }
+        }
+      ]
+    }
+  ]
+}

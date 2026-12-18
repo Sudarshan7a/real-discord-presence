@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 4,
+  "packId": "tekken-8",
+  "appId": "1200228630245159032",
+  "title": "Tekken 8",
+  "category": "mmo_sim_indie",
+  "processNames": [
+    "Polaris-Win64-Shipping.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "t8-tekken-king",
+      "minRankTier": "Tekken King",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Tekken King+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if character}} · {{character}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}",
+    "largeImage": "tekken8_cover",
+    "largeImageText": "Tekken 8"
+  },
+  "reaNotes": "Offline Tekken 8 rank plate OCR ROI on loading & HUD corners.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "t8_rank",
+        "roi": [
+          0.04,
+          0.12,
+          0.18,
+          0.07
+        ],
+        "hsvRange": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            180,
+            50,
+            255
+          ]
+        ],
+        "minCoverage": 0.12
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "t8-god-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Kazuya",
+      "expectedStateContains": "God of Destruction",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Match",
+            "character": "Kazuya",
+            "rankTier": "God of Destruction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8-garyu-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Jin",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Match",
+            "character": "Jin",
+            "rankTier": "Garyu"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 [
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "league-of-legends",
     "title": "League of Legends",
     "aliases": {
@@ -18,9 +18,11 @@
         "League"
       ]
     },
-    "discordAppId": "401518684763586560",
+    "discordAppId": "1402418696126992445",
     "executables": [
-      "League of Legends.exe"
+      "League of Legends.exe",
+      "lolex.exe",
+      "lol.exe"
     ],
     "genre": "moba",
     "nativeRpcPolicy": {
@@ -107,7 +109,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "lol_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],
@@ -121,7 +124,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "dota-2",
     "title": "Dota 2",
     "aliases": {
@@ -214,7 +217,8 @@
         "timestampPolicy": "activity",
         "assets": {
           "largeImage": "dota2_cover"
-        }
+        },
+        "v4PrestigeReady": true
       }
     ],
     "sessionFlows": [],
@@ -228,7 +232,7 @@
     }
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "slay-the-spire-2",
     "title": "Slay the Spire II",
     "aliases": {
@@ -308,7 +312,7 @@
     "sessionFlows": []
   },
   {
-    "packVersion": "3.0.0",
+    "packVersion": "4.0.0",
     "gameId": "geometry-dash",
     "title": "Geometry Dash",
     "aliases": {

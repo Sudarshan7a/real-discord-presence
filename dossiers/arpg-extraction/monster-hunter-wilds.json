@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 4,
+  "packId": "monster-hunter-wilds",
+  "appId": "1344912009807794256",
+  "title": "Monster Hunter Wilds",
+  "category": "arpg_extraction",
+  "processNames": [
+    "MonsterHunterWilds.exe"
+  ],
+  "channels": [
+    "C4"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "mhw-tempered",
+      "requiredFlags": [
+        "tempered_apex"
+      ],
+      "suppressBelowThreshold": true,
+      "label": "Tempered Apex / Arch"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if target}} · {{target}}{{/if}}",
+    "state": "{{#if prestige}}{{prestigeLabel}}{{/if}}{{#if locale}} · {{locale}}{{/if}}",
+    "largeImage": "mhw_cover",
+    "largeImageText": "Monster Hunter Wilds"
+  },
+  "reaNotes": "Offline quest objective header + Tempered purple icon HSV probe.",
+  "c4": {
+    "pollHz": 1,
+    "anchors": [
+      {
+        "id": "quest_hud",
+        "roi": [
+          0.03,
+          0.16,
+          0.2,
+          0.06
+        ],
+        "hsvRange": [
+          [
+            125,
+            110,
+            130
+          ],
+          [
+            155,
+            255,
+            255
+          ]
+        ],
+        "minCoverage": 0.1
+      }
+    ]
+  },
+  "replays": [
+    {
+      "id": "mhw-arch-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Arkveld",
+      "expectedStateContains": "Tempered Apex",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Investigation",
+            "target": "Tempered Arkveld",
+            "tempered_apex": true,
+            "locale": "Windward Plains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mhw-gather-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Expedition",
+      "signals": [
+        {
+          "channel": "C4",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Expedition",
+            "target": "Chatacabra",
+            "locale": "Scarlet Forest"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 4,
+  "packId": "league-of-legends",
+  "appId": "1402418696126992445",
+  "title": "League of Legends",
+  "category": "competitive",
+  "processNames": [
+    "League of Legends.exe",
+    "lolex.exe",
+    "lol.exe"
+  ],
+  "channels": [
+    "C1"
+  ],
+  "soloLocked": false,
+  "prestigeGates": [
+    {
+      "id": "master-plus",
+      "minRankTier": "Master",
+      "requiredFlags": [],
+      "suppressBelowThreshold": true,
+      "label": "Master+"
+    }
+  ],
+  "templates": {
+    "details": "{{mode}}{{#if champion}} · {{champion}}{{/if}}",
+    "state": "{{#if prestige}}{{rankTier}}{{/if}}{{#if lp}} ({{lp}} LP){{/if}}",
+    "largeImage": "lol_cover",
+    "largeImageText": "League of Legends"
+  },
+  "reaNotes": "Offline LCU lockfile + Live Client Data API (127.0.0.1:2999) JSON inspection.",
+  "c1": {
+    "kind": "riot_lockfile",
+    "endpoint": "https://127.0.0.1:2999/liveclientdata/allgamedata"
+  },
+  "replays": [
+    {
+      "id": "lol-challenger-pass",
+      "expectedPrestige": true,
+      "expectedDetailsContains": "Ahri",
+      "expectedStateContains": "Challenger",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Solo/Duo",
+            "champion": "Ahri",
+            "rankTier": "Challenger",
+            "lp": 1120
+          }
+        }
+      ]
+    },
+    {
+      "id": "lol-emerald-suppressed",
+      "expectedPrestige": false,
+      "expectedDetailsContains": "Garen",
+      "signals": [
+        {
+          "channel": "C1",
+          "tsOffsetMs": 0,
+          "fields": {
+            "mode": "Ranked Solo/Duo",
+            "champion": "Garen",
+            "rankTier": "Emerald 2"
+          }
+        }
+      ]
+    }
+  ]
+}

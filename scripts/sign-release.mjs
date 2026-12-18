@@ -19,6 +19,7 @@ export default async function afterPackSignHook(context) {
   const targets = [
     path.join(appOutDir, `${context.packager.appInfo.productFilename}.exe`),
     path.join(appOutDir, 'resources', 'sidecar', 'presence-vision-sidecar.exe'),
+    path.join(appOutDir, 'resources', 'sidecar', 'presence-stub.exe'),
   ].filter((p) => fs.existsSync(p));
 
   for (const bin of targets) {
