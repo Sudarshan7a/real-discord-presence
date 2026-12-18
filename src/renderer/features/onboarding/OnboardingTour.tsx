@@ -166,27 +166,32 @@ export function OnboardingTour() {
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{step.summary}</p>
         </div>
 
-        <div className="rounded-lg border border-warning/35 bg-warning/10 p-2.5">
+        <div className="min-w-0 rounded-lg border border-warning/35 bg-warning/10 p-2.5">
           <div className="text-[10px] font-semibold tracking-wide text-warning uppercase">
             Requirements Before This Step
           </div>
           <ul className="mt-1 space-y-1 text-[11px] text-foreground/90">
             {step.prerequisites.map((req) => (
-              <li key={req} className="flex items-start gap-1.5">
+              <li key={req} className="flex min-w-0 items-start gap-1.5">
                 <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-warning" strokeWidth={1.75} />
-                <span>{req}</span>
+                <span
+                  className="min-w-0 flex-1"
+                  style={{ overflowWrap: 'anywhere' }}
+                >
+                  {req}
+                </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-lg border border-border bg-card/60 p-2.5">
+        <div className="min-w-0 rounded-lg border border-border bg-card/60 p-2.5">
           <div className="text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
             How to Use It
           </div>
           <ol className="mt-1 list-decimal space-y-1 pl-4 text-[11px] text-foreground/90">
             {step.howToUse.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line} className="break-words">{line}</li>
             ))}
           </ol>
         </div>
