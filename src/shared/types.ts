@@ -185,6 +185,7 @@ export interface SessionSnapshot {
   detailsUrl?: string;
   state: string;
   stateUrl?: string;
+  largeImage?: string;
   largeUrl?: string;
   smallImage?: string | null;
   smallText?: string;
@@ -258,6 +259,7 @@ export interface TurnOnOptions {
   detailsUrl?: string;
   state?: string;
   stateUrl?: string;
+  largeImage?: string;
   largeUrl?: string;
   smallImage?: string | null;
   smallText?: string;
@@ -297,6 +299,7 @@ export interface UpdateActivityOptions {
   detailsUrl?: string;
   state: string;
   stateUrl?: string;
+  largeImage?: string;
   largeUrl?: string;
   smallImage?: string | null;
   smallText?: string;
@@ -308,4 +311,19 @@ export interface UpdateActivityOptions {
   countdownMinutes?: number;
   autoRotate?: boolean;
   autoRotateMinutes?: number;
+}
+
+export interface ManualActivityOverrides {
+  statusDisplayType?: StatusDisplayType;
+  detailsUrl?: string;
+  stateUrl?: string;
+  largeImageOverride?: string;
+  largeUrl?: string;
+  smallImageOverride?: string;
+  smallUrl?: string;
+  partySize?: [number, number];
+  buttons?: PresenceButton[];
+  timerMode?: 'session' | 'activity' | 'countdown';
+  countdownSeconds?: number;
+  resetActivityTimer?: boolean;
 }

@@ -332,38 +332,33 @@ export class V3RuntimeCoordinator {
 
     const snap = this.opts.presence.getSnapshot();
     const sameActive = snap.activeGameId === saved.id && (snap.status === 'active' || snap.status === 'connecting');
+    const isCountdown = Boolean(payload.timestamps?.end && !payload.timestamps?.start);
+    const countdownMinutes = isCountdown && payload.timestamps?.end
+      ? Math.max(1, Math.min(1440, Math.round((payload.timestamps.end - Math.floor(Date.now() / 1000)) / 60)))
+      : undefined;
+    const commonOpts = {
+      presetId: arbState.currentState?.activityId,
+      activityType: payload.type,
+      statusDisplayType: payload.status_display_type ?? 0,
+      details: payload.details ?? '',
+      detailsUrl: payload.details_url,
+      state: payload.state ?? '',
+      stateUrl: payload.state_url,
+      largeImage: payload.assets?.large_image,
+      largeUrl: payload.assets?.large_url,
+      smallImage: payload.assets?.small_image,
+      smallText: payload.assets?.small_text,
+      smallUrl: payload.assets?.small_url,
+      partySize: payload.party?.size,
+      buttons: payload.buttons,
+      ...(isCountdown ? { timerMode: 'countdown' as const, countdownMinutes } : {}),
+    };
     if (sameActive) {
-      await this.opts.presence.updateActivity({
-        presetId: arbState.currentState?.activityId,
-        activityType: payload.type,
-        statusDisplayType: payload.status_display_type ?? 0,
-        details: payload.details ?? '',
-        detailsUrl: payload.details_url,
-        state: payload.state ?? '',
-        stateUrl: payload.state_url,
-        largeUrl: payload.assets?.large_url,
-        smallImage: payload.assets?.small_image,
-        smallText: payload.assets?.small_text,
-        smallUrl: payload.assets?.small_url,
-        partySize: payload.party?.size,
-        buttons: payload.buttons,
-      });
+      await this.opts.presence.updateActivity(commonOpts);
     } else {
       await this.opts.presence.turnOn({
         gameId: saved.id,
-        presetId: arbState.currentState?.activityId,
-        activityType: payload.type,
-        statusDisplayType: payload.status_display_type ?? 0,
-        details: payload.details ?? '',
-        detailsUrl: payload.details_url,
-        state: payload.state ?? '',
-        stateUrl: payload.state_url,
-        largeUrl: payload.assets?.large_url,
-        smallImage: payload.assets?.small_image,
-        smallText: payload.assets?.small_text,
-        smallUrl: payload.assets?.small_url,
-        partySize: payload.party?.size,
-        buttons: payload.buttons,
+        ...commonOpts,
       });
     }
   }

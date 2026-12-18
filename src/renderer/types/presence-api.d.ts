@@ -91,7 +91,8 @@ export interface PresenceApi {
   setManualActivity(
     activityId: IpcInvokeMap['arbitrator:setManualActivity']['args'][0],
     slots: IpcInvokeMap['arbitrator:setManualActivity']['args'][1],
-    lock?: IpcInvokeMap['arbitrator:setManualActivity']['args'][2]
+    lock?: IpcInvokeMap['arbitrator:setManualActivity']['args'][2],
+    overrides?: IpcInvokeMap['arbitrator:setManualActivity']['args'][3]
   ): Promise<IpcInvokeMap['arbitrator:setManualActivity']['result']>;
   setYieldToNative(
     yieldNative: IpcInvokeMap['arbitrator:setYieldToNative']['args'][0]

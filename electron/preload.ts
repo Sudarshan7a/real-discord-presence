@@ -93,8 +93,12 @@ const api = {
   selectPackIntoLibrary: (gameId: string) => invokeIpc('packs:selectIntoLibrary', gameId),
   getArbitratorState: () => invokeIpc('arbitrator:getState'),
   setManualLock: (locked: boolean) => invokeIpc('arbitrator:setManualLock', locked),
-  setManualActivity: (activityId: string, slots: Record<string, string>, lock?: boolean) =>
-    invokeIpc('arbitrator:setManualActivity', activityId, slots, lock),
+  setManualActivity: (
+    activityId: string,
+    slots: Record<string, string>,
+    lock?: boolean,
+    overrides?: IpcInvokeMap['arbitrator:setManualActivity']['args'][3]
+  ) => invokeIpc('arbitrator:setManualActivity', activityId, slots, lock, overrides),
   setYieldToNative: (yieldNative: boolean) => invokeIpc('arbitrator:setYieldToNative', yieldNative),
   applyArbitratorSuggestion: () => invokeIpc('arbitrator:applySuggestion'),
   setMiniMode: (enabled: boolean) => invokeIpc('window:setMiniMode', enabled),

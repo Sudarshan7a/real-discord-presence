@@ -157,6 +157,16 @@
   --discord-link: oklch(0.75 0.145 235);
 }
 
+[data-discord-theme] {
+  --preview-surface: var(--discord-surface);
+  --preview-card: var(--discord-surface-elevated);
+  --preview-border: var(--discord-border);
+  --preview-text-primary: var(--discord-foreground);
+  --preview-text-muted: var(--discord-muted);
+  --preview-button-bg: oklch(1 0 0 / 0.08);
+  --preview-button-hover: oklch(1 0 0 / 0.15);
+}
+
 /* Density Profiles */
 :root,
 [data-density="comfortable"] {

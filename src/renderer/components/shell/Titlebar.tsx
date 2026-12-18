@@ -120,7 +120,7 @@ export function Titlebar() {
         <div className="mr-1.5 flex items-center gap-1.5 opacity-[var(--titlebar-opacity)] transition-opacity">
           <button
             type="button"
-            onClick={() => useShellStore.getState().setWorkspace('settings')}
+            onClick={() => useShellStore.getState().setSettingsOpen(true)}
             className="inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-background/50 px-2.5 font-mono text-[11px] text-muted-foreground tabular-nums transition-colors hover:border-border-specular hover:text-foreground"
           >
             <span

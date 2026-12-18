@@ -146,7 +146,7 @@ export function DetectionControlBar({ onOpenSettings }: DetectionControlBarProps
           >
             <PictureInPicture2 className="size-3.5 text-muted-foreground" strokeWidth={1.75} />
           </TooltipTrigger>
-          <TooltipPopup>Companion Mini-Mode (Ctrl+M)</TooltipPopup>
+          <TooltipPopup>Companion Mini-Mode (Ctrl+Shift+M)</TooltipPopup>
         </Tooltip>
 
         <Tooltip>

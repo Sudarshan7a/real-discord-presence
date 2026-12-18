@@ -253,4 +253,79 @@ describe('PriorityArbitrator & ProcessWatcher', () => {
     expect(snap.foreground?.pid).toBe(4242);
     expect(snap.elevationMismatch).toBe(true);
   });
+
+  it('applies ManualActivityOverrides (URLs, buttons, artwork, party, countdown) while honoring soloLocked', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-18T10:00:00Z'));
+
+    const published: SanitizedActivityPayload[] = [];
+    const arb = new PriorityArbitrator({
+      onPublishIpc: (p) => {
+        published.push(p);
+      },
+    });
+
+    const pack = makeTestPack({
+      activities: [
+        {
+          id: 'raid',
+          category: 'endgame',
+          label: 'Raid',
+          detailsTemplate: 'Raid · {{difficulty}}',
+          stateTemplate: 'Boss Run',
+          statusDisplayType: 0,
+          socialPillars: ['Flex'],
+          slots: {
+            difficulty: {
+              id: 'difficulty',
+              label: 'Difficulty',
+              options: ['Normal', 'Solo Dire'],
+              defaultValue: 'Normal',
+            },
+          },
+          party: { defaultCurrent: 1, max: 4, soloRequiredOptions: ['Solo Dire'] },
+          timestampPolicy: 'activity',
+          assets: { largeImage: 'cs2_logo' },
+        },
+      ],
+    });
+
+    arb.attachGame(pack);
+    const snap = arb.setManualActivity('raid', { difficulty: 'Normal' }, true, {
+      statusDisplayType: 2,
+      detailsUrl: 'https://example.com/details',
+      stateUrl: 'https://example.com/state',
+      largeImageOverride: 'https://cdn.example.com/anim.webp',
+      largeUrl: 'https://example.com/large',
+      smallImageOverride: 'pc',
+      smallUrl: 'https://example.com/small',
+      partySize: [3, 5],
+      buttons: [
+        { label: 'Join Lobby', url: 'https://example.com/join' },
+        { label: 'Invalid HTTP', url: 'http://insecure.example.com' },
+      ],
+      timerMode: 'countdown',
+      countdownSeconds: 900,
+    });
+
+    expect(snap.committedPayload?.status_display_type).toBe(2);
+    expect(snap.committedPayload?.details_url).toBe('https://example.com/details');
+    expect(snap.committedPayload?.state_url).toBe('https://example.com/state');
+    expect(snap.committedPayload?.assets?.large_image).toBe('https://cdn.example.com/anim.webp');
+    expect(snap.committedPayload?.assets?.large_url).toBe('https://example.com/large');
+    expect(snap.committedPayload?.assets?.small_image).toBe('pc');
+    expect(snap.committedPayload?.assets?.small_url).toBe('https://example.com/small');
+    expect(snap.committedPayload?.party?.size).toEqual([3, 5]);
+    expect(snap.committedPayload?.buttons).toEqual([
+      { label: 'Join Lobby', url: 'https://example.com/join' },
+    ]);
+    expect(snap.committedPayload?.timestamps?.end).toBe(Math.floor(Date.now() / 1000) + 900);
+
+    const soloSnap = arb.setManualActivity('raid', { difficulty: 'Solo Dire' }, true, {
+      partySize: [4, 4],
+    });
+    expect(soloSnap.soloLocked).toBe(true);
+    expect(soloSnap.committedPayload?.party).toBeUndefined();
+    arb.dispose();
+  });
 });

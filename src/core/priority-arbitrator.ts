@@ -1,12 +1,15 @@
-import { composeActivity } from './activity-composer';
-import type {
-  DetectedGameState,
-  GameActivityPack,
-  PresenceArbitrationState,
-  PriorityLevel,
+import { clampDiscordString, composeActivity } from './activity-composer';
+import {
+  isStrictHttpsUrl,
+  isValidAssetRef,
+  type DetectedGameState,
+  type GameActivityPack,
+  type PresenceArbitrationState,
+  type PriorityLevel,
 } from '../shared/pack-schema';
 import type {
   ArbitratorSnapshot,
+  ManualActivityOverrides,
   SanitizedActivityPayload,
 } from '../shared/types';
 
@@ -63,6 +66,7 @@ export class PriorityArbitrator {
   private pendingSuggestion: DetectedGameState | null = null;
   private committedPayload: SanitizedActivityPayload | null = null;
   private soloLocked = false;
+  private manualOverrides: ManualActivityOverrides | null = null;
 
   private readonly detectorStates = new Map<PriorityLevel, DetectedGameState>();
   private tierDCandidateKey: string | null = null;
@@ -122,6 +126,7 @@ export class PriorityArbitrator {
       this.tierDCandidateKey = null;
       this.pendingSuggestion = null;
       this.manualLocked = false;
+      this.manualOverrides = null;
       this.yieldingToNative = pack.nativeRpcPolicy.hasNativeRpc && pack.nativeRpcPolicy.defaultYieldToNative;
       this.sessionStartedAtMs = now;
       this.activityStartedAtMs = now;
@@ -165,6 +170,7 @@ export class PriorityArbitrator {
     this.activityStartedAtMs = null;
     this.activePriority = 'SESSION_FLOW_FALLBACK';
     this.manualLocked = false;
+    this.manualOverrides = null;
     this.yieldingToNative = false;
     void this.onClearIpc?.();
     this.emitChange();
@@ -186,11 +192,16 @@ export class PriorityArbitrator {
   public setManualActivity(
     activityId: string,
     slots: Record<string, string>,
-    lock = true
+    lock = true,
+    overrides?: ManualActivityOverrides
   ): ArbitratorSnapshot {
     if (!this.activePack) return this.getSnapshot();
     this.manualLocked = lock;
     this.yieldingToNative = false;
+    this.manualOverrides = overrides ? { ...overrides } : null;
+    if (overrides?.resetActivityTimer) {
+      this.activityStartedAtMs = this.nowFn();
+    }
     const state: DetectedGameState = {
       gameId: this.activePack.gameId,
       cluster: 'E_MANUAL_FLOW',
@@ -338,8 +349,10 @@ export class PriorityArbitrator {
     this.activePriority = priority;
 
     const activityDef = this.activePack.activities.find((a) => a.id === state.activityId);
+    const activeManual = state.sourceLabel === 'Manual Selection' ? this.manualOverrides : null;
+    const effectiveTimerMode = activeManual?.timerMode ?? activityDef?.timestampPolicy;
     const tsSec =
-      activityDef?.timestampPolicy === 'session'
+      effectiveTimerMode === 'session'
         ? Math.floor((this.sessionStartedAtMs ?? now) / 1000)
         : Math.floor((this.activityStartedAtMs ?? now) / 1000);
 
@@ -347,15 +360,77 @@ export class PriorityArbitrator {
       pack: this.activePack,
       activityId: state.activityId,
       slotOverrides: state.slots,
+      partyCurrent: activeManual?.partySize?.[0],
       startTimestamp: state.inGameTimestampStart ?? tsSec,
       endTimestamp: state.inGameTimestampEnd,
+      countdownSeconds: activeManual?.countdownSeconds,
       nowMs: now,
     });
 
-    this.committedPayload = composed.payload;
+    const payload: SanitizedActivityPayload = { ...composed.payload };
+    if (activeManual) {
+      this.applyManualOverrides(payload, activeManual, composed.soloLocked, tsSec, now);
+    }
+
+    this.committedPayload = payload;
     this.soloLocked = composed.soloLocked;
-    this.scheduleCoalescedIpc(composed.payload);
+    this.scheduleCoalescedIpc(payload);
     this.emitChange();
+  }
+
+  private applyManualOverrides(
+    payload: SanitizedActivityPayload,
+    ov: ManualActivityOverrides,
+    soloLocked: boolean,
+    tsSec: number,
+    nowMs: number
+  ): void {
+    if (ov.statusDisplayType !== undefined) {
+      payload.status_display_type = ov.statusDisplayType;
+    }
+    if (ov.detailsUrl !== undefined) {
+      const u = ov.detailsUrl.trim();
+      if (u && isStrictHttpsUrl(u) && payload.details) payload.details_url = u;
+      else delete payload.details_url;
+    }
+    if (ov.stateUrl !== undefined) {
+      const u = ov.stateUrl.trim();
+      if (u && isStrictHttpsUrl(u) && payload.state) payload.state_url = u;
+      else delete payload.state_url;
+    }
+    if (ov.largeImageOverride?.trim() && isValidAssetRef(ov.largeImageOverride)) {
+      payload.assets = { ...(payload.assets ?? {}), large_image: ov.largeImageOverride.trim() };
+    }
+    if (ov.smallImageOverride?.trim() && isValidAssetRef(ov.smallImageOverride)) {
+      payload.assets = { ...(payload.assets ?? {}), small_image: ov.smallImageOverride.trim() };
+    }
+    if (ov.largeUrl?.trim() && isStrictHttpsUrl(ov.largeUrl.trim()) && payload.assets?.large_image) {
+      payload.assets = { ...payload.assets, large_url: ov.largeUrl.trim() };
+    }
+    if (ov.smallUrl?.trim() && isStrictHttpsUrl(ov.smallUrl.trim()) && payload.assets?.small_image) {
+      payload.assets = { ...payload.assets, small_url: ov.smallUrl.trim() };
+    }
+    if (ov.partySize && !soloLocked) {
+      const max = Math.max(1, Math.min(64, Math.floor(ov.partySize[1])));
+      const cur = Math.max(1, Math.min(max, Math.floor(ov.partySize[0])));
+      payload.party = { id: payload.party?.id ?? `${this.activePack?.gameId ?? 'gpe'}-party`, size: [cur, max] };
+    }
+    if (ov.buttons && ov.buttons.length > 0) {
+      const cleanButtons = ov.buttons
+        .filter((b) => b.label.trim().length > 0 && isStrictHttpsUrl(b.url.trim()))
+        .slice(0, 2)
+        .map((b) => ({
+          label: (clampDiscordString(b.label) ?? b.label.trim()).slice(0, 32),
+          url: b.url.trim(),
+        }));
+      if (cleanButtons.length > 0) payload.buttons = cleanButtons;
+    }
+    if (ov.timerMode === 'countdown') {
+      const secs = Math.max(60, Math.floor(ov.countdownSeconds ?? 1800));
+      payload.timestamps = { end: Math.floor(nowMs / 1000) + secs };
+    } else if (ov.timerMode === 'session' || ov.timerMode === 'activity') {
+      payload.timestamps = { start: tsSec };
+    }
   }
 
   private scheduleCoalescedIpc(payload: SanitizedActivityPayload): void {

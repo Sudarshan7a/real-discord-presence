@@ -24,7 +24,8 @@ function useHashRoute(): string {
 export function App() {
   const hash = useHashRoute();
   const isMini = hash === '#/mini';
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsOpen = useShellStore((s) => s.isSettingsOpen);
+  const setSettingsOpen = useShellStore((s) => s.setSettingsOpen);
   const inspectorOpen = useShellStore((s) => s.isSignalInspectorOpen);
   const setInspectorOpen = useShellStore((s) => s.setSignalInspectorOpen);
 

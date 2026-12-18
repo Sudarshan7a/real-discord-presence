@@ -119,7 +119,21 @@ export function StageComposer() {
     const snap = await api.setManualActivity(
       composed.activity.id,
       draft.slotOverrides,
-      true
+      true,
+      {
+        statusDisplayType: draft.statusDisplayType,
+        detailsUrl: draft.detailsUrl,
+        stateUrl: draft.stateUrl,
+        largeImageOverride: draft.largeImageOverride,
+        largeUrl: draft.largeUrl,
+        smallImageOverride: draft.smallImageOverride,
+        smallUrl: draft.smallUrl,
+        partySize: [draft.partyCurrent, draft.partyMax],
+        buttons: draft.buttons,
+        timerMode: draft.timerMode,
+        countdownSeconds: draft.countdownMinutes * 60,
+        resetActivityTimer: draft.resetActivityTimerOnApply,
+      }
     );
     usePresenceStore.getState().applyArbitratorSnapshot(snap);
     draft.markApplied(composed.signature);

@@ -179,14 +179,14 @@ export function registerV3IpcHandlers(deps: V3IpcDependencies): void {
     logger.info('arbitrator', `Manual Lock ${locked ? 'enabled' : 'disabled'}`);
     return arbitrator.setManualLock(locked);
   });
-  handleIpc('arbitrator:setManualActivity', async (_e, activityId, slots, lock) => {
+  handleIpc('arbitrator:setManualActivity', async (_e, activityId, slots, lock, overrides) => {
     logger.info('arbitrator', 'Manual stage activity selected', { activityId, slots, lock: lock ?? false });
     const activeId = arbitrator.getSnapshot().activeGameId;
     const stubCoord = getStubCoordinator?.();
     if (activeId && stubCoord?.isEnabled()) {
       await stubCoord.startForManualSession(activeId);
     }
-    return arbitrator.setManualActivity(activityId, slots, lock ?? false);
+    return arbitrator.setManualActivity(activityId, slots, lock ?? false, overrides);
   });
   handleIpc('arbitrator:setYieldToNative', (_e, yieldNative) => {
     logger.info('arbitrator', `Yield to Native RPC ${yieldNative ? 'enabled' : 'disabled'}`);

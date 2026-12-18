@@ -22,6 +22,7 @@ interface ShellState {
   isMaximized: boolean;
   isMiniMode: boolean;
   isSignalInspectorOpen: boolean;
+  isSettingsOpen: boolean;
   activeWizard: WizardId | null;
 
   setWorkspace: (view: WorkspaceView) => void;
@@ -35,6 +36,7 @@ interface ShellState {
   setMiniMode: (mini: boolean) => void;
   setSignalInspectorOpen: (open: boolean) => void;
   toggleSignalInspector: () => void;
+  setSettingsOpen: (open: boolean) => void;
   setActiveWizard: (wizard: WizardId | null) => void;
   registerPanelControllers: (fns: {
     toggleSidebar: () => void;
@@ -85,6 +87,7 @@ export const useShellStore = create<ShellState>((set, get) => ({
   isMaximized: false,
   isMiniMode: false,
   isSignalInspectorOpen: false,
+  isSettingsOpen: false,
   activeWizard: null,
 
   setWorkspace: (activeWorkspace) => {
@@ -125,6 +128,7 @@ export const useShellStore = create<ShellState>((set, get) => ({
   setMiniMode: (isMiniMode) => set({ isMiniMode }),
   setSignalInspectorOpen: (isSignalInspectorOpen) => set({ isSignalInspectorOpen }),
   toggleSignalInspector: () => set((s) => ({ isSignalInspectorOpen: !s.isSignalInspectorOpen })),
+  setSettingsOpen: (isSettingsOpen) => set({ isSettingsOpen }),
   setActiveWizard: (activeWizard) => set({ activeWizard }),
 
   registerPanelControllers: (fns) => {

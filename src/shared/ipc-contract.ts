@@ -20,6 +20,7 @@ import type {
   DiscoveredPipe,
   ImageValidationResult,
   IpcTraceEntry,
+  ManualActivityOverrides,
   PortalAsset,
   SanitizedActivityPayload,
   SavedGame,
@@ -99,7 +100,12 @@ export interface IpcInvokeMap {
   'arbitrator:getState': { args: []; result: ArbitratorSnapshot };
   'arbitrator:setManualLock': { args: [locked: boolean]; result: ArbitratorSnapshot };
   'arbitrator:setManualActivity': {
-    args: [activityId: string, slots: Record<string, string>, lock?: boolean];
+    args: [
+      activityId: string,
+      slots: Record<string, string>,
+      lock?: boolean,
+      overrides?: ManualActivityOverrides,
+    ];
     result: ArbitratorSnapshot;
   };
   'arbitrator:setYieldToNative': { args: [yieldNative: boolean]; result: ArbitratorSnapshot };

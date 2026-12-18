@@ -87,7 +87,7 @@ export function buildPresencePayload(
     stateUrl: snapshot.stateUrl ?? preset?.stateUrl,
     startTimestamp: snapshot.startTimestamp ?? undefined,
     endTimestamp: snapshot.endTimestamp ?? undefined,
-    largeImage: preset?.largeImageOverride ?? game.iconUrl ?? undefined,
+    largeImage: snapshot.largeImage ?? preset?.largeImageOverride ?? game.iconUrl ?? undefined,
     largeText: preset?.largeText ?? game.largeText ?? game.name,
     largeUrl: snapshot.largeUrl ?? preset?.largeUrl ?? game.largeUrl,
     smallImage: snapshot.smallImage ?? preset?.smallImage ?? game.smallImage ?? undefined,
