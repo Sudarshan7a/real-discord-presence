@@ -1,9 +1,8 @@
 import { create } from 'zustand';
 
-export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'learn' | 'settings';
+export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'settings';
 export type LibraryViewMode = 'grid' | 'list';
 export type WizardId = 'valve-gsi' | 'forza-loopback' | 'elevation-parity';
-export type LearnTabId = 'guide' | 'under-the-hood' | 'functions' | 'discord-changes';
 
 interface ShellPersisted {
   activeWorkspace?: WorkspaceView;
@@ -28,11 +27,9 @@ interface ShellState {
   isTourOpen: boolean;
   tourStepIndex: number;
   hasDismissedWelcomeBanner: boolean;
-  activeLearnTab: LearnTabId;
   activeWizard: WizardId | null;
 
   setWorkspace: (view: WorkspaceView) => void;
-  setActiveLearnTab: (tab: LearnTabId) => void;
   startTour: (stepIndex?: number) => void;
   closeTour: () => void;
   setTourStepIndex: (index: number) => void;
@@ -87,10 +84,17 @@ function writePersisted(s: ShellState): void {
 }
 
 let panelControllers: { toggleSidebar: () => void; toggleInspector: () => void } | null = null;
-const initial = readPersisted();
+const rawInitial = readPersisted();
+const initialWorkspace: WorkspaceView =
+  rawInitial.activeWorkspace === 'flows' ||
+  rawInitial.activeWorkspace === 'roi-studio' ||
+  rawInitial.activeWorkspace === 'settings'
+    ? rawInitial.activeWorkspace
+    : 'stage';
+const initial = rawInitial;
 
 export const useShellStore = create<ShellState>((set, get) => ({
-  activeWorkspace: initial.activeWorkspace ?? 'stage',
+  activeWorkspace: initialWorkspace,
   libraryViewMode: initial.libraryViewMode ?? 'list',
   selectedGameId: initial.selectedGameId ?? null,
   isSidebarCollapsed: initial.isSidebarCollapsed ?? false,
@@ -103,15 +107,12 @@ export const useShellStore = create<ShellState>((set, get) => ({
   isTourOpen: false,
   tourStepIndex: 0,
   hasDismissedWelcomeBanner: initial.hasDismissedWelcomeBanner ?? false,
-  activeLearnTab: 'guide',
   activeWizard: null,
 
   setWorkspace: (activeWorkspace) => {
     set({ activeWorkspace });
     writePersisted(get());
   },
-
-  setActiveLearnTab: (activeLearnTab) => set({ activeLearnTab }),
 
   startTour: (stepIndex = 0) =>
     set({ isTourOpen: true, tourStepIndex: Math.max(0, stepIndex) }),

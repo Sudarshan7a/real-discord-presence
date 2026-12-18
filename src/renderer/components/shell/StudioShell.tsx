@@ -9,7 +9,6 @@ import { useLibraryCatalog } from '@/features/library/useLibraryCatalog';
 import { VirtualCoverGrid } from '@/features/library/VirtualCoverGrid';
 import { VirtualSidebarList } from '@/features/library/VirtualSidebarList';
 import { DiscordLivePreview } from '@/features/preview/DiscordLivePreview';
-import { LearningCenter } from '@/features/learning/LearningCenter';
 import { RoiCalibrationStudio } from '@/features/vision/RoiCalibrationStudio';
 import { useShellStore } from '@/store/useShellStore';
 
@@ -107,8 +106,6 @@ export function StudioShell() {
           <FlowTimeline />
         ) : activeWorkspace === 'roi-studio' ? (
           <RoiCalibrationStudio />
-        ) : activeWorkspace === 'learn' ? (
-          <LearningCenter />
         ) : (
           <StageComposer />
         )}

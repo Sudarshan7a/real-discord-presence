@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   Compass,
   Copy,
   Gamepad2,
@@ -106,26 +105,6 @@ export function Titlebar() {
           <TooltipTrigger
             render={
               <Button
-                aria-label="Open Learning Center"
-                aria-pressed={activeWorkspace === 'learn'}
-                variant={activeWorkspace === 'learn' ? 'secondary' : 'ghost'}
-                size="xs"
-                data-tour="learn-button"
-                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
-                onClick={() => void executeAction('nav.learn')}
-              >
-                <BookOpen className="size-3.5 text-primary" strokeWidth={1.75} />
-                <span>Learn</span>
-              </Button>
-            }
-          />
-          <TooltipPopup>Learning Center &amp; Manual (Ctrl+4)</TooltipPopup>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
                 aria-label="Start Guided Onboarding Tour"
                 variant="ghost"
                 size="xs"
@@ -162,6 +141,7 @@ export function Titlebar() {
         <div className="mr-1.5 flex items-center gap-1.5 opacity-[var(--titlebar-opacity)] transition-opacity">
           <button
             type="button"
+            data-tour="ipc-settings"
             onClick={() => useShellStore.getState().setSettingsOpen(true)}
             className="inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-background/50 px-2.5 font-mono text-[11px] text-muted-foreground tabular-nums transition-colors hover:border-border-specular hover:text-foreground"
           >

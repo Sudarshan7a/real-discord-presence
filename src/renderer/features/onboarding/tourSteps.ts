@@ -1,4 +1,4 @@
-import type { LearnTabId, WorkspaceView } from '@/store/useShellStore';
+import type { WorkspaceView } from '@/store/useShellStore';
 
 export interface TourStep {
   id: string;
@@ -7,7 +7,6 @@ export interface TourStep {
   targetSelector: string;
   requiredWorkspace: WorkspaceView;
   ensurePanel?: 'sidebar' | 'preview';
-  learnTab?: LearnTabId;
   prerequisites: string[];
   howToUse: string[];
 }
@@ -21,7 +20,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
     targetSelector: '[data-tour="sidebar"]',
     requiredWorkspace: 'stage',
     ensurePanel: 'sidebar',
-    learnTab: 'guide',
     prerequisites: [
       'Wait a few seconds on first launch for the 19k+ Discord catalog sync (curated flagship games work immediately offline).',
     ],
@@ -37,7 +35,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'Compose rich status lines without writing JSON. Choose a Category tab, select an Activity Card (Flex, LFG, Discovery, Drama, Vibe), toggle Modifier Pills, and verify Party Size (auto-locked to 1/1 when Solo-Required rules apply).',
     targetSelector: '[data-tour="stage"]',
     requiredWorkspace: 'stage',
-    learnTab: 'guide',
     prerequisites: [
       'Discord Desktop must be open on Windows (not web browser).',
       'In Discord User Settings -> Activity Privacy, turn ON "Share your detected activity".',
@@ -55,7 +52,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'Raw Discord IPC shows your Rich Presence card but never updates "Last played" History or Registered Games. Here you have two optional tools: Engine B Console Bridge (ws://127.0.0.1 for instant <50ms switching across 100% of games) and Engine A Process Stub (107 KB zero-CPU stub with a 02:00 eligibility timer).',
     targetSelector: '[data-tour="stub-bridge"]',
     requiredWorkspace: 'stage',
-    learnTab: 'under-the-hood',
     prerequisites: [
       'For Console Bridge: quit Discord once, add "DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING": true to %APPDATA%\\discord\\settings.json, then reopen Discord.',
       'For Process Stub: keep anti-cheat safe — never expect stub spawning while Vanguard/ACE/FACEIT runs (it safely yields to IPC-only).',
@@ -72,7 +68,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'Expand this drawer to set status_display_type (0=Game Name, 1=State, 2=Details in member list), clickable https:// links, animated WebP/AVIF/GIF artwork, up to 2 Custom Buttons, and Session / Activity / Countdown timers.',
     targetSelector: '[data-tour="advanced-rpc"]',
     requiredWorkspace: 'stage',
-    learnTab: 'guide',
     prerequisites: [
       'All URLs and custom image overrides must use strict https:// (or an app portal asset key).',
       'Remember: Discord intentionally hides clickable Custom Buttons on your own profile preview — friends see them!',
@@ -90,7 +85,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
     targetSelector: '[data-tour="preview"]',
     requiredWorkspace: 'stage',
     ensurePanel: 'preview',
-    learnTab: 'guide',
     prerequisites: [
       'None — Staged Draft previews update locally in real time without touching Discord.',
     ],
@@ -106,7 +100,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'Automate realistic multi-stage sessions (e.g. Queue -> Match -> Post-Match). Drag cards to reorder, toggle Loop, enable ±20% human-like duration jitter, and optionally auto-increment numeric slots (Floor 12-1 -> 12-2) on every cycle.',
     targetSelector: '[data-tour="flow-timeline"]',
     requiredWorkspace: 'flows',
-    learnTab: 'guide',
     prerequisites: [
       'Ensure your target game has at least 2 steps (add one from Stage via "Add to Flow" or click "+ Add Step").',
     ],
@@ -122,7 +115,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'See who owns your Discord status right now. Click the left Arbitrator pill to inspect all 7 priority levels, toggle Manual Lock (Ctrl+Shift+L) or Yield Native (Ctrl+Shift+Y), check Vision Sidecar idle RAM (0 MB), or open the V4 Live Signal Inspector (Ctrl+Shift+I).',
     targetSelector: '[data-tour="detection-bar"]',
     requiredWorkspace: 'stage',
-    learnTab: 'under-the-hood',
     prerequisites: [
       'Run Discord Desktop and Presence Studio at the same standard Windows user level (avoid "Elevation Mismatch").',
     ],
@@ -138,7 +130,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'For Cluster D games (VALORANT, Genshin, WuWa, ZZZ, HSR), draw or adjust HUD OCR regions on a live WGC frame or offline PNG, test dHash + HSV + WinRT OCR results live, and save overrides to %APPDATA%\\packs.',
     targetSelector: '[data-tour="roi-studio"]',
     requiredWorkspace: 'roi-studio',
-    learnTab: 'under-the-hood',
     prerequisites: [
       'Run Cluster D games in Borderless Windowed mode (Windows Graphics Capture cannot grab exclusive fullscreen).',
       'Optional presence-vision-sidecar.exe must be present for live WGC capture / PNG replay.',
@@ -154,7 +145,6 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
       'Jump anywhere in milliseconds using scopes: > for Actions, @ for Live Auto games, / for Current Game activities, or compound queries like "genshin dire". Press Shift+Enter to instant-apply, or pop out the 360×210 Companion Mini-Mode (Ctrl+Shift+M).',
     targetSelector: '[data-tour="command-palette"]',
     requiredWorkspace: 'stage',
-    learnTab: 'guide',
     prerequisites: [
       'Works from any pane inside Presence Studio, even while typing in inputs.',
     ],
@@ -163,18 +153,18 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
     ],
   },
   {
-    id: 'learning-center',
-    title: '10. Learning Center, Wizards & Discord Update Playbook',
+    id: 'settings-wizards-handbook',
+    title: '10. Settings, Setup Wizards & Offline HTML Handbook',
     summary:
-      'Open Learn (Ctrl+4) anytime for plain-English guides, under-the-hood binary packet diagrams, the searchable Every Function Encyclopedia, Setup Wizards (Valve GSI / Forza UWP / Health), and the exact "What If Discord Changes?" repair matrix.',
-    targetSelector: '[data-tour="learn-button"]',
+      'Click the Titlebar IPC pill anytime to configure Discord themes, Quiet Hours, Idle AFK, Conflict Pause, Setup Wizards (Valve GSI / Forza UWP / Elevation Parity), or Debug Bundles. For deep explanations of every function and Discord change repair recipe, open the offline interactive handbook.',
+    targetSelector: '[data-tour="ipc-settings"]',
     requiredWorkspace: 'stage',
-    learnTab: 'discord-changes',
     prerequisites: [
-      'Click "Open Learning Center" anytime if Discord updates or a detector needs calibration.',
+      'Open docs/learning-guide/presence-studio-interactive-guide.html in any browser for the full searchable handbook & wire lab.',
     ],
     howToUse: [
-      'Use the 4 tabs inside Learn: How to Use, Under the Hood, Every Function, and Sources & Discord Changes.',
+      'Click the IPC status pill (or Settings & Wizards below) to tune privacy, hotkeys, and telemetry setup.',
+      'Export a sanitized Debug Bundle from Settings before troubleshooting IPC or detector issues.',
     ],
   },
 ];

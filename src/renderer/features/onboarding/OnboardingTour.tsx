@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Compass, X } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Compass, SlidersHorizontal, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TOUR_STEPS } from '@/features/onboarding/tourSteps';
@@ -19,7 +19,7 @@ export function OnboardingTour() {
   const isSidebarCollapsed = useShellStore((s) => s.isSidebarCollapsed);
   const isInspectorCollapsed = useShellStore((s) => s.isInspectorCollapsed);
   const setWorkspace = useShellStore((s) => s.setWorkspace);
-  const setActiveLearnTab = useShellStore((s) => s.setActiveLearnTab);
+  const setSettingsOpen = useShellStore((s) => s.setSettingsOpen);
   const setTourStepIndex = useShellStore((s) => s.setTourStepIndex);
   const closeTour = useShellStore((s) => s.closeTour);
 
@@ -196,13 +196,12 @@ export function OnboardingTour() {
             size="xs"
             variant="ghost"
             onClick={() => {
-              if (step.learnTab) setActiveLearnTab(step.learnTab);
-              setWorkspace('learn');
               closeTour();
+              setSettingsOpen(true);
             }}
           >
-            <BookOpen className="size-3.5" strokeWidth={1.75} />
-            <span>Open Learning Center</span>
+            <SlidersHorizontal className="size-3.5" strokeWidth={1.75} />
+            <span>Settings &amp; Wizards</span>
           </Button>
 
           <div className="flex items-center gap-1.5">

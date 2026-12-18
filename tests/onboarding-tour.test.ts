@@ -24,7 +24,7 @@ describe('Interactive Guided Onboarding Tour steps', () => {
     expect(ids).toContain('flow-timeline');
     expect(ids).toContain('detection-hud');
     expect(ids).toContain('command-palette');
-    expect(ids).toContain('learning-center');
+    expect(ids).toContain('settings-wizards-handbook');
   });
 
   it('requires every step to specify prerequisites, actionable steps, and a matching data-tour attribute in renderer', () => {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Compass, Play, Plus, X } from 'lucide-react';
+import { Compass, Play, Plus, X } from 'lucide-react';
 import type { ComposableActivityTemplate } from '@shared/pack-schema';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -176,10 +176,6 @@ export function StageComposer() {
           <div className="flex items-center gap-1.5">
             <Button size="xs" variant="default" onClick={() => startTour(0)}>
               Start Guided Tour
-            </Button>
-            <Button size="xs" variant="outline" onClick={() => setWorkspace('learn')}>
-              <BookOpen className="size-3" strokeWidth={1.75} />
-              <span>Open Learn</span>
             </Button>
             <Button
               size="icon-xs"

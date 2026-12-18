@@ -1,6 +1,5 @@
 import {
   Activity,
-  BookOpen,
   Command,
   Compass,
   FileArchive,
@@ -174,16 +173,6 @@ export const STUDIO_ACTIONS: readonly StudioAction[] = [
     shortcut: 'Mod+3',
     isActive: (ctx) => ctx.activeWorkspace === 'roi-studio',
     execute: () => useShellStore.getState().setWorkspace('roi-studio'),
-  },
-  {
-    id: 'nav.learn',
-    label: 'Open Learning Center & Docs',
-    keywords: ['learn', 'docs', 'tutorial', 'manual', 'dots', 'bridge', 'help'],
-    category: 'navigation',
-    icon: BookOpen,
-    shortcut: 'Mod+4',
-    isActive: (ctx) => ctx.activeWorkspace === 'learn',
-    execute: () => useShellStore.getState().setWorkspace('learn'),
   },
   {
     id: 'theme.cycle',

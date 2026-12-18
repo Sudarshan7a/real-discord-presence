@@ -21,7 +21,6 @@ export type ActionId =
   | 'nav.stage'
   | 'nav.flows'
   | 'nav.roiStudio'
-  | 'nav.learn'
   | 'theme.cycle'
   | 'diag.reloadPacks'
   | 'diag.exportDebugBundle';
@@ -34,7 +33,7 @@ export interface ActionContext {
   manualLock: boolean;
   yieldToNative: boolean;
   libraryViewMode: 'grid' | 'list';
-  activeWorkspace: 'stage' | 'flows' | 'roi-studio' | 'learn' | 'settings';
+  activeWorkspace: 'stage' | 'flows' | 'roi-studio' | 'settings';
 }
 
 export interface StudioAction {
