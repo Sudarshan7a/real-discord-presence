@@ -58,7 +58,12 @@ export function AdvancedPresenceDrawer() {
   if (buttons.length > 0) summaryParts.push(`${buttons.length} Btn`);
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border border-border bg-card/40">
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      data-tour="advanced-rpc"
+      className="rounded-lg border border-border bg-card/40"
+    >
       <CollapsibleTrigger
         className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-medium text-foreground hover:bg-accent/40"
       >

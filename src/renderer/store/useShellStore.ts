@@ -11,6 +11,7 @@ interface ShellPersisted {
   selectedGameId?: string | null;
   isSidebarCollapsed?: boolean;
   isInspectorCollapsed?: boolean;
+  hasDismissedWelcomeBanner?: boolean;
 }
 
 interface ShellState {
@@ -24,11 +25,18 @@ interface ShellState {
   isMiniMode: boolean;
   isSignalInspectorOpen: boolean;
   isSettingsOpen: boolean;
+  isTourOpen: boolean;
+  tourStepIndex: number;
+  hasDismissedWelcomeBanner: boolean;
   activeLearnTab: LearnTabId;
   activeWizard: WizardId | null;
 
   setWorkspace: (view: WorkspaceView) => void;
   setActiveLearnTab: (tab: LearnTabId) => void;
+  startTour: (stepIndex?: number) => void;
+  closeTour: () => void;
+  setTourStepIndex: (index: number) => void;
+  dismissWelcomeBanner: () => void;
   setLibraryViewMode: (mode: LibraryViewMode) => void;
   toggleLibraryViewMode: () => void;
   selectGame: (gameId: string | null) => void;
@@ -70,6 +78,7 @@ function writePersisted(s: ShellState): void {
         selectedGameId: s.selectedGameId,
         isSidebarCollapsed: s.isSidebarCollapsed,
         isInspectorCollapsed: s.isInspectorCollapsed,
+        hasDismissedWelcomeBanner: s.hasDismissedWelcomeBanner,
       } satisfies ShellPersisted)
     );
   } catch {
@@ -91,6 +100,9 @@ export const useShellStore = create<ShellState>((set, get) => ({
   isMiniMode: false,
   isSignalInspectorOpen: false,
   isSettingsOpen: false,
+  isTourOpen: false,
+  tourStepIndex: 0,
+  hasDismissedWelcomeBanner: initial.hasDismissedWelcomeBanner ?? false,
   activeLearnTab: 'guide',
   activeWizard: null,
 
@@ -100,6 +112,18 @@ export const useShellStore = create<ShellState>((set, get) => ({
   },
 
   setActiveLearnTab: (activeLearnTab) => set({ activeLearnTab }),
+
+  startTour: (stepIndex = 0) =>
+    set({ isTourOpen: true, tourStepIndex: Math.max(0, stepIndex) }),
+
+  closeTour: () => set({ isTourOpen: false }),
+
+  setTourStepIndex: (index) => set({ tourStepIndex: Math.max(0, index) }),
+
+  dismissWelcomeBanner: () => {
+    set({ hasDismissedWelcomeBanner: true });
+    writePersisted(get());
+  },
 
   setLibraryViewMode: (libraryViewMode) => {
     set({ libraryViewMode });

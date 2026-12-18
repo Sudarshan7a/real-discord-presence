@@ -13,6 +13,7 @@ export type ActionId =
   | 'ui.toggleInspector'
   | 'ui.toggleLibraryView'
   | 'ui.openMiniMode'
+  | 'ui.startTour'
   | 'presence.toggleManualLock'
   | 'presence.toggleYieldNative'
   | 'presence.clearActive'

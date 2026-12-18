@@ -68,6 +68,7 @@ export function StudioShell() {
         collapsedSize={0}
         groupResizeBehavior="preserve-pixel-size"
         onResize={(size) => setSidebarCollapsed(size.asPercentage === 0)}
+        data-tour="sidebar"
         className="flex flex-col bg-sidebar"
       >
         <LibraryToolbar
@@ -125,6 +126,7 @@ export function StudioShell() {
         collapsedSize={0}
         groupResizeBehavior="preserve-pixel-size"
         onResize={(size) => setInspectorCollapsed(size.asPercentage === 0)}
+        data-tour="preview"
         className="bg-sidebar"
       >
         <DiscordLivePreview />

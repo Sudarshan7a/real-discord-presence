@@ -6,6 +6,7 @@ import { StudioShell } from '@/components/shell/StudioShell';
 import { Titlebar } from '@/components/shell/Titlebar';
 import { CommandPalette } from '@/features/command/CommandPalette';
 import { CompanionMiniWindow } from '@/features/mini/CompanionMiniWindow';
+import { OnboardingTour } from '@/features/onboarding/OnboardingTour';
 import { SettingsDialog } from '@/features/settings/SettingsDialog';
 import { DsWorkbench } from '@/features/workbench/DsWorkbench';
 import { SetupHealthWizard } from '@/features/wizards/SetupHealthWizard';
@@ -82,6 +83,7 @@ export function App() {
       <CommandPalette />
       <SetupHealthWizard />
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
+      <OnboardingTour />
     </>
   );
 }

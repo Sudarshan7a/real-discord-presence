@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Compass,
   Copy,
   Gamepad2,
   Minus,
@@ -120,12 +121,31 @@ export function Titlebar() {
           />
           <TooltipPopup>Learning Center &amp; Manual (Ctrl+4)</TooltipPopup>
         </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                aria-label="Start Guided Onboarding Tour"
+                variant="ghost"
+                size="xs"
+                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
+                onClick={() => void executeAction('ui.startTour')}
+              >
+                <Compass className="size-3.5 text-info" strokeWidth={1.75} />
+                <span>Tour</span>
+              </Button>
+            }
+          />
+          <TooltipPopup>Interactive Guided Tour (F1)</TooltipPopup>
+        </Tooltip>
       </div>
 
       {/* Center Zone: Command Palette Trigger */}
       <div className="flex flex-1 justify-center px-3 opacity-[var(--titlebar-opacity)] transition-opacity">
         <button
           type="button"
+          data-tour="command-palette"
           onClick={() => void executeAction('ui.openCommandPalette')}
           className="flex h-7 w-full max-w-[340px] items-center justify-between gap-2 rounded-md border border-border bg-background/60 px-2.5 text-xs text-muted-foreground transition-colors hover:border-border-specular hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [-webkit-app-region:no-drag]"
         >

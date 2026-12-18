@@ -120,7 +120,7 @@ export function FlowTimeline() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div data-tour="flow-timeline" className="flex h-full min-h-0 flex-col">
       {/* Flow Transport Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3">
         <div className="flex items-center gap-2">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Plus } from 'lucide-react';
+import { BookOpen, Compass, Play, Plus, X } from 'lucide-react';
 import type { ComposableActivityTemplate } from '@shared/pack-schema';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -33,6 +33,10 @@ const CATEGORY_LABELS: Record<ComposableActivityTemplate['category'], string> = 
 
 export function StageComposer() {
   const selectedGameId = useShellStore((s) => s.selectedGameId);
+  const hasDismissedWelcomeBanner = useShellStore((s) => s.hasDismissedWelcomeBanner);
+  const dismissWelcomeBanner = useShellStore((s) => s.dismissWelcomeBanner);
+  const startTour = useShellStore((s) => s.startTour);
+  const setWorkspace = useShellStore((s) => s.setWorkspace);
 
   const packs = usePresenceStore((s) => s.packs);
   const games = usePresenceStore((s) => s.games);
@@ -160,7 +164,35 @@ export function StageComposer() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div data-tour="stage" className="flex h-full min-h-0 flex-col">
+      {!hasDismissedWelcomeBanner ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/25 bg-primary/10 px-5 py-2 text-xs">
+          <div className="flex items-center gap-2 text-foreground">
+            <Compass className="size-3.5 shrink-0 text-primary" strokeWidth={1.75} />
+            <span>
+              <strong>New to Presence Studio?</strong> Take a step-by-step tour of colored dots, The Bridge, Flow Timeline &amp; Advanced RPC.
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Button size="xs" variant="default" onClick={() => startTour(0)}>
+              Start Guided Tour
+            </Button>
+            <Button size="xs" variant="outline" onClick={() => setWorkspace('learn')}>
+              <BookOpen className="size-3" strokeWidth={1.75} />
+              <span>Open Learn</span>
+            </Button>
+            <Button
+              size="icon-xs"
+              variant="ghost"
+              aria-label="Dismiss welcome banner"
+              onClick={dismissWelcomeBanner}
+            >
+              <X className="size-3" strokeWidth={1.75} />
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
       <StageHeader
         pack={activePack}
         iconUrl={savedGame?.iconUrl ?? null}

@@ -2,6 +2,7 @@ import {
   Activity,
   BookOpen,
   Command,
+  Compass,
   FileArchive,
   Gamepad2,
   GitBranch,
@@ -94,6 +95,15 @@ export const STUDIO_ACTIONS: readonly StudioAction[] = [
       const res = await window.presenceApi?.setMiniMode(next);
       useShellStore.getState().setMiniMode(res?.miniMode ?? next);
     },
+  },
+  {
+    id: 'ui.startTour',
+    label: 'Start Guided Onboarding Tour',
+    keywords: ['tour', 'onboarding', 'walkthrough', 'guide', 'tutorial'],
+    category: 'navigation',
+    icon: Compass,
+    shortcut: 'F1',
+    execute: () => useShellStore.getState().startTour(0),
   },
   {
     id: 'presence.toggleManualLock',

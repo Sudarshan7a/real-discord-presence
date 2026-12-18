@@ -32,6 +32,7 @@ export function DetectionControlBar({ onOpenSettings }: DetectionControlBarProps
   return (
     <Toolbar
       data-slot="detection-control-bar"
+      data-tour="detection-bar"
       className="flex h-[42px] w-full shrink-0 items-center justify-between border-t border-border bg-sidebar px-3 text-xs"
     >
       <ArbitratorStatusPill />

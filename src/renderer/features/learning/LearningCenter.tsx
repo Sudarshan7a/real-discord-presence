@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, Cpu, FileCode2, Keyboard, Wrench } from 'lucide-react';
+import { ArrowLeft, BookOpen, Compass, Cpu, FileCode2, Keyboard, Wrench } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -22,6 +22,7 @@ export function LearningCenter() {
   const setSignalInspectorOpen = useShellStore((s) => s.setSignalInspectorOpen);
   const setSettingsOpen = useShellStore((s) => s.setSettingsOpen);
   const setActiveWizard = useShellStore((s) => s.setActiveWizard);
+  const startTour = useShellStore((s) => s.startTour);
 
   const runFeatureAction = (target?: FeatureGuideCard['targetAction']) => {
     if (!target) return;
@@ -35,7 +36,7 @@ export function LearningCenter() {
     } else if (target === 'wizard-gsi') {
       setActiveWizard('valve-gsi');
     } else if (target === 'tour') {
-      setWorkspace('stage');
+      startTour(0);
     }
   };
 
@@ -58,6 +59,10 @@ export function LearningCenter() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Button size="xs" variant="default" onClick={() => startTour(0)}>
+            <Compass className="size-3.5" strokeWidth={1.75} />
+            <span>Start Guided Tour</span>
+          </Button>
           <Button size="xs" variant="outline" onClick={() => setWorkspace('stage')}>
             <ArrowLeft className="size-3.5" strokeWidth={1.75} />
             <span>Back to Stage</span>

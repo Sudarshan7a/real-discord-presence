@@ -70,7 +70,10 @@ export function StubHistoryControls({ appId }: StubHistoryControlsProps) {
   };
 
   return (
-    <div className="flex flex-col gap-2.5 rounded-xl border border-border bg-card/40 p-3.5 text-xs">
+    <div
+      data-tour="stub-bridge"
+      className="flex flex-col gap-2.5 rounded-xl border border-border bg-card/40 p-3.5 text-xs"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
         <div className="flex items-center gap-2">
           <Link2 className="size-3.5 text-muted-foreground" strokeWidth={1.75} />

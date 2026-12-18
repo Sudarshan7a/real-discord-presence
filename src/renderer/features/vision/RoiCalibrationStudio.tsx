@@ -149,7 +149,7 @@ export function RoiCalibrationStudio() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div data-tour="roi-studio" className="flex h-full min-h-0 flex-col bg-background">
       {/* Top Darkroom Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <div className="flex items-center gap-2">
