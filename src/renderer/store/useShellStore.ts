@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 
-export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'settings';
+export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'learn' | 'settings';
 export type LibraryViewMode = 'grid' | 'list';
 export type WizardId = 'valve-gsi' | 'forza-loopback' | 'elevation-parity';
+export type LearnTabId = 'guide' | 'under-the-hood' | 'functions' | 'discord-changes';
 
 interface ShellPersisted {
   activeWorkspace?: WorkspaceView;
@@ -23,9 +24,11 @@ interface ShellState {
   isMiniMode: boolean;
   isSignalInspectorOpen: boolean;
   isSettingsOpen: boolean;
+  activeLearnTab: LearnTabId;
   activeWizard: WizardId | null;
 
   setWorkspace: (view: WorkspaceView) => void;
+  setActiveLearnTab: (tab: LearnTabId) => void;
   setLibraryViewMode: (mode: LibraryViewMode) => void;
   toggleLibraryViewMode: () => void;
   selectGame: (gameId: string | null) => void;
@@ -88,12 +91,15 @@ export const useShellStore = create<ShellState>((set, get) => ({
   isMiniMode: false,
   isSignalInspectorOpen: false,
   isSettingsOpen: false,
+  activeLearnTab: 'guide',
   activeWizard: null,
 
   setWorkspace: (activeWorkspace) => {
     set({ activeWorkspace });
     writePersisted(get());
   },
+
+  setActiveLearnTab: (activeLearnTab) => set({ activeLearnTab }),
 
   setLibraryViewMode: (libraryViewMode) => {
     set({ libraryViewMode });

@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Copy,
   Gamepad2,
   Minus,
@@ -28,8 +29,9 @@ export function Titlebar() {
     }))
   );
 
-  const { isSidebarCollapsed, isInspectorCollapsed, isMaximized } = useShellStore(
+  const { activeWorkspace, isSidebarCollapsed, isInspectorCollapsed, isMaximized } = useShellStore(
     useShallow((s) => ({
+      activeWorkspace: s.activeWorkspace,
       isSidebarCollapsed: s.isSidebarCollapsed,
       isInspectorCollapsed: s.isInspectorCollapsed,
       isMaximized: s.isMaximized,
@@ -97,6 +99,26 @@ export function Titlebar() {
             }
           />
           <TooltipPopup>Toggle Live Preview (Ctrl+I)</TooltipPopup>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                aria-label="Open Learning Center"
+                aria-pressed={activeWorkspace === 'learn'}
+                variant={activeWorkspace === 'learn' ? 'secondary' : 'ghost'}
+                size="xs"
+                data-tour="learn-button"
+                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
+                onClick={() => void executeAction('nav.learn')}
+              >
+                <BookOpen className="size-3.5 text-primary" strokeWidth={1.75} />
+                <span>Learn</span>
+              </Button>
+            }
+          />
+          <TooltipPopup>Learning Center &amp; Manual (Ctrl+4)</TooltipPopup>
         </Tooltip>
       </div>
 
