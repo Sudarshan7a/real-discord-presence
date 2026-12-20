@@ -23,7 +23,7 @@
     "diag:native": "node scripts/diagnose-native-detection.mjs",
     "audit:safety": "node scripts/audit-safety.mjs",
     "release:verify:v4": "pnpm run audit:safety && pnpm run compile:dossiers && pnpm run validate:packs && pnpm typecheck && pnpm test && pnpm run test:replays && pnpm build",
-    "dist:win": "pnpm run audit:safety && pnpm run validate:packs && pnpm run build:sidecars && pnpm run build && electron-builder --win nsis portable"
+    "dist:win": "pnpm run audit:safety && pnpm run validate:packs && pnpm run build:sidecars && pnpm run build && electron-builder --win nsis portable --publish never"
   },
   "dependencies": {
     "@animate-ui/react": "^2.5.1",

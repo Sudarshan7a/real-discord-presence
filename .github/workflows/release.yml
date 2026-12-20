@@ -44,15 +44,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build Rust sidecars (release)
+        run: pnpm run build:sidecars
+
       - name: Full verification gate
         run: |
           pnpm typecheck
           pnpm test
           pnpm run release:verify:v4
           pnpm run validate:packs
-
-      - name: Build Rust sidecars (release)
-        run: pnpm run build:sidecars
 
       - name: Build Windows release artifacts
         run: pnpm run dist:win
