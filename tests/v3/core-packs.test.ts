@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { composeActivity } from '../../src/core/activity-composer';
+import { composeActivity } from '../../src/shared/activity-composer';
 import { GameActivityPack, GameActivityPackSchema } from '../../src/shared/pack-schema';
 
 const ROOT = path.resolve(__dirname, '../..');

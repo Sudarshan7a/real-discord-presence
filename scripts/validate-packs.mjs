@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const ASSET_KEY_RE = /^[a-zA-Z0-9_-]{1,256}$/;
+const ASSET_KEY_RE = /^[a-zA-Z0-9_-]{1,300}$/;
 
 function isStrictHttpsUrl(value) {
   try {
@@ -19,13 +19,13 @@ function isStrictHttpsUrl(value) {
 
 function isValidAssetRef(value) {
   const t = String(value ?? '').trim();
-  if (!t || t.length > 256) return false;
+  if (!t || t.length > 300) return false;
   if (t.includes('://') || t.includes(':')) return isStrictHttpsUrl(t);
   return ASSET_KEY_RE.test(t);
 }
 
 const HttpsUrlSchema = z.string().min(1).max(512).refine(isStrictHttpsUrl);
-const AssetRefSchema = z.string().min(1).max(256).refine(isValidAssetRef);
+const AssetRefSchema = z.string().min(1).max(300).refine(isValidAssetRef);
 
 const PackSchema = z.object({
   packVersion: z.string().min(1),

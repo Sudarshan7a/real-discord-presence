@@ -29,9 +29,8 @@ export function Titlebar() {
     }))
   );
 
-  const { activeWorkspace, isSidebarCollapsed, isInspectorCollapsed, isMaximized } = useShellStore(
+  const { isSidebarCollapsed, isInspectorCollapsed, isMaximized } = useShellStore(
     useShallow((s) => ({
-      activeWorkspace: s.activeWorkspace,
       isSidebarCollapsed: s.isSidebarCollapsed,
       isInspectorCollapsed: s.isInspectorCollapsed,
       isMaximized: s.isMaximized,

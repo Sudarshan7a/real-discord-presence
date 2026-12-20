@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presence Studio · Complete Visual, Feature &amp; Architecture Handbook</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #12151c;
+      --surface-2: #181c26;
+      --border: #262c3a;
+      --text: #eef1f7;
+      --muted: #98a2b3;
+      --accent: #6c7cff;
+      --accent-soft: rgba(108, 124, 255, 0.14);
+      --cluster-a: #34d399;
+      --cluster-b: #6c7cff;
+      --cluster-c: #f59e0b;
+      --cluster-d: #22d3ee;
+      --cluster-manual: #8b95a7;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #131722 0%, var(--bg) 100%);
+      padding: 20px 24px 16px;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      max-width: 860px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge strong { color: var(--text); }
+
+    nav.tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 12, 16, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #3d465b; }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 24px 72px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+    h3 { margin: 0 0 8px; font-size: 15px; font-weight: 650; }
+    p.lead { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-spaced { margin-bottom: 14px; }
+    .section-block { margin-top: 24px; }
+
+    .shot-thumb {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #08090c;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .shot-thumb:hover {
+      border-color: var(--accent);
+    }
+    .shot-cap {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-btn, .stage-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dot-btn:hover, .stage-btn:hover { border-color: #3d465b; }
+    .dot-btn.selected, .stage-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dot-btn .mini-pill {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .list-clean {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #d6dbe6;
+    }
+    .list-clean li { margin-bottom: 4px; }
+
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .code-box {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #090b0f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    input[type="text"], select {
+      background: #090b0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: var(--sans);
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .byte-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .byte-box {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #090b0f;
+      text-align: center;
+      min-width: 44px;
+    }
+    .byte-box .lbl {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .warn-text { color: var(--warn); font-size: 12.5px; font-weight: 600; }
+    .ok-text { color: var(--ok); font-size: 12.5px; font-weight: 600; }
+    .muted-small { color: var(--muted); font-size: 12.5px; }
+    .sym-chip {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #090b0f;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #c7d2fe;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .callout-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+    .callout-num {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Lightbox Overlay */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 7, 10, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .lb-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <h1>Presence Studio · Single Complete Learning &amp; Architecture Handbook</h1>
+          <p class="subtitle">
+            Complete interactive manual for <span class="mono">game-presence-emulator v4.0.0</span> covering real app screenshots, every colored dot, every feature,
+            how every abstraction works under the hood (zero backdoors), every exported function, where all protocol knowledge came from, and how to update the app if Discord changes.
+          </p>
+        </div>
+        <div class="badge">Offline Standalone · Single Learning Hub</div>
+      </div>
+      <div class="pill-row">
+        <span class="badge">Guided Tour Inside App: <strong>F1</strong> (or Titlebar <strong>Tour</strong>)</span>
+        <span class="badge">Command Palette: <strong>Ctrl+K</strong></span>
+        <span class="badge">Flow Timeline: <strong>Ctrl+2</strong></span>
+        <span class="badge">Vision ROI Studio: <strong>Ctrl+3</strong></span>
+        <span class="badge">V4 Inspector: <strong>Ctrl+Shift+I</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Handbook sections">
+    <div class="tab-bar" id="tabBar"></div>
+  </nav>
+
+  <main>
+    <section id="panel-tour" class="panel active"></section>
+    <section id="panel-dots" class="panel"></section>
+    <section id="panel-features" class="panel"></section>
+    <section id="panel-internals" class="panel"></section>
+    <section id="panel-functions" class="panel"></section>
+    <section id="panel-maintenance" class="panel"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot Zoom View">
+    <img id="lbImg" alt="Presence Studio Screenshot" />
+    <div class="lightbox-bar">
+      <button type="button" class="lb-btn" id="lbPrev">Prev</button>
+      <span id="lbCaption"></span>
+      <button type="button" class="lb-btn" id="lbNext">Next</button>
+      <button type="button" class="lb-btn" id="lbClose">Close (Esc)</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      var SCREENSHOTS = [
+        {
+          id: 'main',
+          src: './screenshots/01-studio-main-view.png',
+          title: '1. Main 3-Pane Studio, Sidebar Dots, Stage Composer & Dual Live Preview',
+          caption: 'Left Library shows Green (API), Blue-Indigo (LOG), Yellow (MOD), Cyan (OCR), and No-Dot (Manual) badges. Center holds Activity Cards, Modifier Pills, Party Size, and Console Bridge / History Stub controls. Right shows Member Row + Profile Card + live timers.'
+        },
+        {
+          id: 'adv',
+          src: './screenshots/02-advanced-rpc-drawer.png',
+          title: '2. Advanced RPC, Links & Timers Drawer',
+          caption: 'Expanded inside Stage Composer: Member-List Display (0=Game Name, 1=State, 2=Details), strict https:// clickable URLs, animated artwork, Custom Buttons (visible to friends), and Elapsed / Step / Countdown timer modes.'
+        },
+        {
+          id: 'arb',
+          src: './screenshots/03-arbitrator-and-v4-inspector.png',
+          title: '3. 7-Level Priority Arbitrator Popover & V4 Live Signal Inspector (Ctrl+Shift+I)',
+          caption: 'Bottom-left Arbitrator pill expands to inspect all 7 priority layers (Manual Lock -> Native Yield -> Cluster A -> B -> C -> D -> Flow Fallback). Right drawer displays live C1..C6 signals, Prestige Gate policy, and sanitized JSON export.'
+        },
+        {
+          id: 'flow',
+          src: './screenshots/04-state-flow-timeline.png',
+          title: '4. State Flow Timeline (Ctrl+2)',
+          caption: 'Drag-to-reorder horizontal Rich Presence storyboard with Loop toggle, +/-20% human-like timing jitter, and autoStep counter progression.'
+        },
+        {
+          id: 'roi',
+          src: './screenshots/05-vision-roi-studio.png',
+          title: '5. Vision ROI Calibration Studio (Ctrl+3)',
+          caption: 'Grab live WGC frames or load offline PNG screenshots, inspect resolution-independent normalized regions, test regex rules safely, and click Save Override to write custom Cluster D rules into %APPDATA%.'
+        },
+        {
+          id: 'cmd',
+          src: './screenshots/06-command-palette.png',
+          title: '6. Instant Command Palette (Ctrl+K)',
+          caption: 'Search across 19,000+ games, studio actions (>), Live Auto games (@), and current game activities (/) with instant Shift+Enter apply.'
+        },
+        {
+          id: 'wiz',
+          src: './screenshots/07-settings-and-wizards.png',
+          title: '7. Studio Settings & Built-in Setup Wizards',
+          caption: 'Clicked via Titlebar IPC status pill or bottom-right gear icon: Appearance, Quiet Hours / Idle AFK / Conflict Pause, User Pack Hot-Reload, Valve GSI 1-Click Wizard, Forza UWP Loopback Helper, and Windows Elevation Health Check.'
+        },
+        {
+          id: 'tour',
+          src: './screenshots/08-guided-onboarding-tour.png',
+          title: '8. In-App Interactive Guided Onboarding Tour (F1)',
+          caption: 'Click Tour in Titlebar or press F1 anytime inside Presence Studio to walk step-by-step across the live UI with explicit "Requirements Before This Step" and "How to Use It" instructions.'
+        }
+      ];
+
+      // --- Lightbox Logic ---
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCaption');
+      var lbIndex = 0;
+
+      function openLightbox(idx) {
+        lbIndex = (idx + SCREENSHOTS.length) % SCREENSHOTS.length;
+        var item = SCREENSHOTS[lbIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbCap.textContent = item.title;
+        lb.classList.add('open');
+      }
+
+      document.getElementById('lbPrev').addEventListener('click', function () { openLightbox(lbIndex - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { openLightbox(lbIndex + 1); });
+      document.getElementById('lbClose').addEventListener('click', function () { lb.classList.remove('open'); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.classList.remove('open'); });
+      window.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+      });
+
+      function makeShotCard(shotIdx) {
+        var s = SCREENSHOTS[shotIdx];
+        var box = el('div', 'card');
+        box.appendChild(el('h3', '', s.title));
+        var img = document.createElement('img');
+        img.className = 'shot-thumb';
+        img.src = s.src;
+        img.alt = s.title;
+        img.addEventListener('click', function () { openLightbox(shotIdx); });
+        img.addEventListener('error', function () {
+          box.appendChild(el('p', 'warn-text', 'Screenshot not found at ' + s.src + ' — keep the screenshots/ folder beside this HTML file.'));
+        });
+        box.appendChild(img);
+        box.appendChild(el('div', 'shot-cap', s.caption + ' (Click image to zoom.)'));
+        return box;
+      }
+
+      var TABS = [
+        { id: 'tour', label: '1. Overview & Real UI Screenshots' },
+        { id: 'dots', label: '2. Colored Dots & Catalog' },
+        { id: 'features', label: '3. Every App Feature' },
+        { id: 'internals', label: '4. Under the Hood & Wire Lab' },
+        { id: 'functions', label: '5. Every Function Index' },
+        { id: 'maintenance', label: '6. Knowledge Origins & Discord Changes' }
+      ];
+
+      var DOT_DATA = [
+        {
+          id: 'A',
+          title: 'Green Dot · Cluster A (Official Local API)',
+          pill: 'API',
+          color: '#34d399',
+          confidence: '1.00 (Priority Level 3 · Highest Auto)',
+          summary: 'Highest automatic detection accuracy. Reads official localhost telemetry that the game itself exposes or pushes to 127.0.0.1.',
+          mechanism: 'Valve GSI HTTP POST (:3713 CS2/Dota 2), Riot League Live Client HTTPS (:2999), War Thunder local HTTP (:8111, ignoring tactical map_obj.json), Forza DataOut UDP (:8001), BeamNG OutGauge UDP (:4444). In V4 dossiers, C1 also reads Riot lockfile + StarCraft II (:6119) + 5 official SHM regions.',
+          prereqs: [
+            'Game must be running locally on the same Windows PC.',
+            'CS2 / Dota 2: click the Titlebar IPC pill -> Detection & Packs -> Valve GSI Wizard once.',
+            'Forza MS Store (UWP): run CheckNetIsolation loopback exemption shown in Forza UWP Wizard.'
+          ],
+          examples: ['Counter-Strike 2', 'Dota 2', 'League of Legends', 'War Thunder', 'Forza Horizon 6', 'BeamNG.drive']
+        },
+        {
+          id: 'B',
+          title: 'Blue-Indigo Dot · Cluster B (Read-Only Log Tail)',
+          pill: 'LOG',
+          color: '#6c7cff',
+          confidence: '0.85 (Priority Level 4)',
+          summary: 'Watches the game\'s own plain-text log file on disk in non-locking read-only mode ("r") and extracts map, wave, raid, or BloxstrapRPC events within ~2 seconds.',
+          mechanism: 'LogTailEngine finds the newest log (expandWindowsPathVars), opens it read-only ("r"), seeks up to 64 KB from EOF, tracks byte offsets across rotations, merges bursts over 2,000 ms (LogBurstCoalescer), and runs profile regex + parseRobloxLogLine.',
+          prereqs: [
+            'Game must be running and writing normal logs (Player.log, Client.txt, EE.log, Roblox logs).',
+            'Never acquires exclusive file locks so the game writes/rotates logs uninterrupted.'
+          ],
+          examples: ['Roblox (BloxstrapRPC)', 'Path of Exile 2', 'Escape from Tarkov', 'Warframe', 'Lethal Company', 'Phasmophobia']
+        },
+        {
+          id: 'C',
+          title: 'Yellow-Amber Dot · Cluster C (Window Title & Mod Bridge)',
+          pill: 'MOD',
+          color: '#f59e0b',
+          confidence: '0.80 (Priority Level 5)',
+          summary: 'Reads optional authorized JSON mod status files, CitizenFX (FiveM/RedM) logs with raw IP redaction, and safe game window titlebars.',
+          mechanism: 'Evaluated in precedence: ModBridgeWatcher (%APPDATA%\\game-presence-emulator\\bridges\\*.status.json, max 64 KB), CfxLogDetector (strips IPv4/IPv6 addresses via maskRawIpAddresses before publishing), and WindowTitleDetector (parseWindowTitle).',
+          prereqs: [
+            'Window-title detection works immediately whenever the game window exists.',
+            'Mod-bridge packs update whenever an external mod writes its JSON status file.'
+          ],
+          examples: ['Minecraft', 'GTA V (FiveM)', 'World of Warcraft', 'Stardew Valley', 'Baldur\'s Gate III', 'Cyberpunk 2077']
+        },
+        {
+          id: 'D',
+          title: 'Cyan Dot · Cluster D (Passive Vision OCR & Emblems)',
+          pill: 'OCR',
+          color: '#22d3ee',
+          confidence: '0.75 (Priority Level 6 · 2-Tick Hysteresis)',
+          summary: 'For games without local APIs or log details: captures focused frames using Windows Graphics Capture ONLY while that Cluster D game window is in the foreground (0 MB idle RAM otherwise).',
+          mechanism: 'Spawns sidecar/bin/presence-vision-sidecar.exe -> single-shot WGC HWND capture -> Stage-1 64-bit dHash gate & HSV color pixel anchors -> Stage-2 3-sample WinRT OCR burst majority voting & 16x16 emblem cosine similarity -> 2-tick Arbitrator hysteresis.',
+          prereqs: [
+            'Run game in Borderless Windowed mode (exclusive fullscreen blocks Windows Graphics Capture).',
+            'Customize or re-calibrate boxes any time in Vision ROI Studio (Ctrl+3).'
+          ],
+          examples: ['VALORANT', 'Genshin Impact', 'Wuthering Waves', 'Zenless Zone Zero', 'Honkai: Star Rail', 'Fortnite']
+        },
+        {
+          id: 'manual',
+          title: 'No Sidebar Dot (Gray in Stage Header) · Manual Flow & 25k Catalog',
+          pill: 'MANUAL',
+          color: '#8b95a7',
+          confidence: 'Priority Level 7 (or Level 1 when Manual Lock is ON)',
+          summary: 'Games without automatic telemetry detectors. Controlled directly from Stage Composer (Ctrl+1) or automated cleanly with State Flow Timeline (Ctrl+2).',
+          mechanism: 'Backed by curated E_MANUAL_FLOW packs (e.g. Terraria, Grand Theft Auto VI, Rust), 12 Universal Genre Archetypes, your Custom App IDs, and 19,000–25,000+ Discord Detectable Catalog titles via savedGameToActivityPack.',
+          prereqs: [
+            'Discord Desktop open on Windows (not web-only browser).',
+            'Discord Activity Privacy ("Share your detected activity") ON and Discord status not Invisible.'
+          ],
+          examples: ['Terraria', 'Rust', 'Single-player story titles', 'Custom Developer Portal apps', 'Any Discord Catalog title']
+        }
+      ];
+
+      var FEATURE_CARDS = [
+        {
+          name: 'Stage Composer, Pillars, Modifiers & Solo-Lock (Ctrl+1)',
+          tag: 'Core Stage · Shot #1',
+          desc: 'Choose a Value Pillar tab (Endgame, Story, Farming, Co-op, Chill), pick an Activity Card, toggle Modifier Pills (map, difficulty, act, mode), adjust Party Size, and click Apply Presence (Ctrl+Enter). Solo-Required activities enforce Solo-Lock (1/1). Any accidentally pasted IPv4 address triggers an inline redaction warning before reaching Discord.'
+        },
+        {
+          name: 'Advanced RPC, Links & Timers Drawer',
+          tag: 'Modern Discord · Shot #2',
+          desc: 'Expand below Party Size to pick friend-list display priority (status_display_type: 0=Game Name, 1=State, 2=Details), attach strict https:// clickable links (details_url, state_url, large/small artwork links), override external WebP/AVIF/GIF artwork, add up to 2 clickable Custom Buttons (1–32 char labels; Discord intentionally hides clickable buttons from your own preview — friends see them!), and choose Elapsed Session, Step Elapsed, Countdown (N min remaining), or Hidden timers.'
+        },
+        {
+          name: 'Console Bridge ("The Bridge" · Engine B)',
+          tag: 'ws://127.0.0.1:23210 · Shot #1',
+          desc: 'Why normal pipe RPC doesn\'t mark "Registered Games" or "Last Played": Discord separates Rich Presence pipes from its RunningGameStore. Clicking Copy Console Bridge Snippet copies a token-protected script you paste once into Discord Desktop DevTools (Ctrl+Shift+I -> Console; requires enabling Discord\'s DANGEROUS_ENABLE_DEVTOOLS... key once in %APPDATA%\\discord\\settings.json). Gives <50ms instant switching across 100% of games (undoable via window.__gpeBridgeStop()).'
+        },
+        {
+          name: 'Local Process Stub ("Last Played" · Engine A)',
+          tag: '107 KB Rust Binary · Opt-In',
+          desc: 'Disabled by default. When toggled ON in Stage Composer, StubSafetyPolicy checks that the real game isn\'t already running, no UAC elevation mismatch exists, and no kernel anti-cheat driver (Vanguard, EAC, BattlEye, ACE, FACEIT) is active. Safe launches stage sidecar/bin/presence-stub.exe inside %LOCALAPPDATA%\\game-presence-emulator\\stubs\\, bind its PID to SET_ACTIVITY, and run a 02:00 (120s) countdown for Discord Activity History.'
+        },
+        {
+          name: 'State Flow Timeline (Ctrl+2)',
+          tag: 'Automation & Jitter · Shot #4',
+          desc: 'Build a multi-step presence storyboard (e.g., Lobby -> Match -> Boss -> Post-Match). Drag cards horizontally to reorder, enable Loop, toggle +/-20% human-like timing jitter (computeJitteredDurationMs), and configure autoStep counters (e.g. Run 1/3 -> 2/3, Floor 12-1 -> 12-2). Runs at Arbitrator Level 7 so real auto-detected games automatically take over when launched.'
+        },
+        {
+          name: '7-Level Arbitrator HUD, Manual Lock & Yield Native',
+          tag: 'Bottom HUD · Shot #3',
+          desc: 'Left pill displays who currently owns Discord (1. Manual Lock > 2. Native Yield > 3. Cluster A > 4. B > 5. C > 6. D > 7. Flow Fallback), plus the 90s Alt-Tab Grace TTL and 15s trailing IPC coalescer. Manual Lock (Ctrl+Shift+L) freezes Stage copy while turning incoming detections into Accept/Dismiss toasts. Yield Native (Ctrl+Shift+Y) steps aside whenever a real game runs native Discord RPC/Quests.'
+        },
+        {
+          name: 'V4 Live Signal Inspector (Ctrl+Shift+I) & Prestige Gate',
+          tag: '6-Channel V4 Engine · Shot #3',
+          desc: 'Inspect live fused C1..C6 channel provenance (C1 Local API 1.00 > C5 Mod Bridge 0.92 > C2 Log FSM 0.85 > C3 Save Watcher 0.80 > C4 Vision FSM 0.75 > C6 Public Escalation 0.70), 3s dwell hysteresis, and switch Prestige Gate between strict / balanced / off across 13 ranked ladders to hide early low-tier clutter and showcase high ranks.'
+        },
+        {
+          name: 'Vision ROI Studio (Ctrl+3), Command Palette (Ctrl+K), Wizards & Mini-Mode',
+          tag: 'Tools & Power UX · Shots #5–7',
+          desc: 'Draw resolution-independent normalized OCR/HSV/Emblem boxes on live WGC captures or PNG screenshots and Save Override to %APPDATA%. Press Ctrl+K with > (actions), @ (Live Auto games), / (current game activities) and Shift+Enter to apply instantly. Open Settings via Titlebar IPC pill for Quiet Hours, Idle AFK, Conflict Pause, Valve GSI / Forza UWP / Elevation Health Wizards, Debug Bundle export, and Ctrl+Shift+M for 360x210 always-on-top Mini-Mode.'
+        }
+      ];
+
+      var ARCHITECTURE_STAGES = [
+        {
+          step: '1. Zero-Backdoor Safety Boundary (scripts/audit-safety.mjs)',
+          plain: 'Presence Studio refuses to pass safety checks if any dangerous OS, memory, token, or injection pattern exists in source code.',
+          tech: 'Static AST/text scanner checks 235+ files across src/, electron/, and sidecar/.\n• Bans process memory readers, remote threads, global input hooks, DLL injection, shell: true, eval(, new Function(, innerHTML, nodeIntegration: true, contextIsolation: false, webSecurity: false, external Google Fonts CDN.\n• Bans reading Discord Local Storage/leveldb, mfa tokens, discord.com/api/v*/quests, and War Thunder /map_obj.json.\n• Allows OpenFileMappingW strictly inside sidecar/presence-vision-sidecar/src/official_shm.rs for 5 documented read-only telemetry names (IRSDKMemMapFileName, MumbleLink, acpmf_physics, acpmf_graphics, acpmf_static).\n• Enforces 127.0.0.1 loopback in V4 C1 adapters and canonical assertContainedPath in StubProcessManager.'
+        },
+        {
+          step: '2. Read-Only ProcessWatcher & 3-Tier PackRegistry',
+          plain: 'Every 3s, Presence Studio checks which Windows apps are open & focused, selecting the best pack from User Overrides > Curated Packs > Archetypes/Catalog.',
+          tech: 'Files: src/core/process-watcher.ts, pack-registry.ts, user-pack-watcher.ts.\n• Uses PowerShell GetForegroundWindow + Get-Process read-only snapshot, ignoring Presence Studio\'s own PID and active stub PIDs.\n• PackRegistry resolves in strict order: 1. User Packs (%APPDATA%\\game-presence-emulator\\packs, hot-reloaded on change) -> 2. 61 Curated Flagship Packs (packs/core & packs/expansion) -> 3. 12 Universal Genre Archetypes & 19k–25k+ Discord Detectable Catalog titles.'
+        },
+        {
+          step: '3. Detection Clusters A–D (V3 Live) & V4 C1–C6 Pipeline',
+          plain: 'Captures live game mode/map/state strictly from official local endpoints, non-locking log tails, safe mod/window cues, or focused single-frame WGC screenshots.',
+          tech: 'V3 live runtime (v3-runtime-coordinator.ts): Cluster A (Valve GSI :3713, Riot Live Client :2999, War Thunder :8111, Forza/BeamNG UDP), Cluster B (LogTailEngine read-only "r" 64 KB lookback + 2s LogBurstCoalescer), Cluster C (ModBridgeWatcher 64 KB max + IP-masked CfxLogDetector + WindowTitleDetector), Cluster D (VisionSupervisor -> presence-vision-sidecar.exe only when focused).\nV4 intelligence (v4/*): TelemetryBus -> FusionOrchestrator (3s dwell across C1 1.00 .. C6 0.70) -> PrestigeGate -> PrestigeCopyCompiler feeding 63 Dossiers (126/126 replays) and the live Inspector Drawer.'
+        },
+        {
+          step: '4. 7-Level PriorityArbitrator & PresenceManager',
+          plain: 'Prevents flapping between Alt-Tab windows, batches fast pipe updates so Discord doesn\'t rate-limit you, and runs Quiet Hours / Idle AFK / Conflict Pause.',
+          tech: 'Files: src/core/priority-arbitrator.ts, activity-builder.ts, presence-manager.ts, privacy-guard.ts, conflict-watcher.ts.\n• Order: manual_lock > native_yield > cluster_a > cluster_b > cluster_c > cluster_d > session_flow.\n• Safeguards: 2-tick Tier-D hysteresis, 90s Alt-Tab grace TTL, 15s trailing IPC coalescer, applyManualOverrides merge.\n• PresenceManager serializes all actions on an async opQueue, refreshes {{time}}/{{date}} dynamically every minute, and checks privacy + conflict processes every 5s.'
+        },
+        {
+          step: '5. Discord Wire Protocol (8-Byte Pipes) or Engine B WebSocket',
+          plain: 'Sanitizes your copy (2..128 chars, masks raw IPv4, strict https://) and writes binary frames to \\\\.\\pipe\\discord-ipc-0..9 — OR sends instant Flux updates via The Bridge.',
+          tech: 'Files: src/discord/ipc-framing.ts, pipe-discovery.ts, ipc-client.ts, payload-sanitizer.ts; src/core/console-bridge-server.ts.\n• Pipe framing: 8-byte UInt32LE header [opcode (0..4), byteLength] + UTF-8 JSON ({ cmd: "SET_ACTIVITY", args: { pid, activity }, nonce }). 30s PING keepalive, exponential reconnect backoff, 25-entry trace ring.\n• Engine B Bridge: WS server on 127.0.0.1:23210/43210 checking loopback IP, Host, Discord Origin, subprotocol gpe-console-bridge-v1, and per-session hex token; Console snippet hooks RunningGameStore & FluxDispatcher dynamically.'
+        },
+        {
+          step: '6. Electron Security Boundary & Typed Preload Contract',
+          plain: 'The React UI runs in a sandbox with zero filesystem or Windows API access, speaking through one locked TypeScript contract.',
+          tech: 'Files: src/shared/ipc-contract.ts, electron/preload.ts, electron/main/*, src/renderer/*.\n• Enforces contextIsolation: true, nodeIntegration: false, sandbox: true, strict Content-Security-Policy.\n• Every invoke channel (IpcInvokeMap) and push event (IpcEventMap) is declared in src/shared/ipc-contract.ts so Main, Preload, and React stores stay type-locked.'
+        }
+      ];
+
+      var FUNCTION_INDEX = [
+        { layer: 'discord', file: 'src/discord/ipc-framing.ts', syms: ['DiscordOpCode', 'DiscordIpcMessage', 'getDefaultDiscordPipePath', 'encodeDiscordFrame', 'decodeDiscordFrames'], desc: '8-byte LE binary header + frame encoder/decoder across opcodes 0..4 (HANDSHAKE, FRAME, CLOSE, PING, PONG).' },
+        { layer: 'discord', file: 'src/discord/pipe-discovery.ts', syms: ['PipeDiscoveryOptions', 'discoverDiscordPipes'], desc: 'Probes \\\\.\\pipe\\discord-ipc-0..9 sockets and detects UIPI EACCES elevation mismatches.' },
+        { layer: 'discord', file: 'src/discord/ipc-client.ts', syms: ['DiscordIpcOptions', 'HardenedDiscordIpc'], desc: 'Manages Discord pipe handshake ({ v: 1, client_id }), SET_ACTIVITY, nonce promise map, 30s PING, exponential backoff, and 25-entry trace ring buffer.' },
+        { layer: 'discord', file: 'src/discord/payload-sanitizer.ts', syms: ['sanitizeActivity'], desc: 'Enforces 2-char minimum (pads 1-char strings), 128-char details/state/tooltip caps, 512-char https:// URLs, 256-char image keys, valid types [0,2,3,5], status_display_type [0,1,2], and max 2 buttons (1..32 chars).' },
+        { layer: 'shared', file: 'src/shared/ipc-contract.ts', syms: ['BridgeStatusSummary', 'AddCustomGameInput', 'IpcInvokeMap', 'IpcEventMap'], desc: 'Single Source of Truth typing every Main-Preload-Renderer IPC channel and push event.' },
+        { layer: 'shared', file: 'src/shared/activity-composer.ts', syms: ['composeActivity', 'clampDiscordString', 'containsRawIpv4', 'RAW_IPV4_RE'], desc: 'Renders activity templates with modifier pills, blocks/masks raw IPv4 strings, and honors soloRequired party locking.' },
+        { layer: 'shared', file: 'src/shared/bundled-icons.ts', syms: ['BUNDLED_APP_ICONS_BY_APP_ID', 'DEPRECATED_APP_ID_MIGRATIONS', 'repairDiscordAppId', 'resolveGameIconUrl', 'resolveActivityAssetUrl'], desc: 'Repairs retired App IDs, bundles icons offline, and rejects non-HTTPS image links.' },
+        { layer: 'shared', file: 'src/shared/dossier-schema.ts', syms: ['GameDossierSchema', 'C6_ALLOWED_HOSTS', 'C1OfficialShmAllowlist', 'isLoopbackUrl', 'isAllowedC6Url'], desc: 'Zod schema + security allowlists for V4 Game Dossiers, 11 C6 hosts, loopback URLs, and 5 official SHM targets.' },
+        { layer: 'core', file: 'src/core/presence-manager.ts', syms: ['PresenceManager', 'NativeBridgeTransport'], desc: 'Async opQueue coordinator routing to Discord pipe IPC or Engine B Console Bridge, driving 1m dynamic template refresh and 5s privacy/AFK/conflict checks.' },
+        { layer: 'core', file: 'src/core/priority-arbitrator.ts', syms: ['PriorityArbitrator', 'applyManualOverrides'], desc: '7-Level Arbitrator enforcing Manual Lock > Native Yield > Cluster A > B > C > D > Flow, 2-tick Tier-D hysteresis, 90s Alt-Tab Grace TTL, 15s IPC coalescer, and Pending Offers.' },
+        { layer: 'core', file: 'src/core/activity-builder.ts', syms: ['computeSessionTimestamps', 'buildPresencePayload'], desc: 'Computes elapsed / step / countdown / none timestamps and builds sanitized Discord activity payloads.' },
+        { layer: 'core', file: 'src/core/v3-runtime-coordinator.ts', syms: ['V3RuntimeCoordinator', 'buildSavedGameFromPack'], desc: 'Live V3 detection orchestrator connecting ProcessWatcher, PackRegistry, Clusters A–D, VisionSupervisor, SessionFlowEngine, StubCoordinator, Arbitrator & PresenceManager.' },
+        { layer: 'core', file: 'src/core/console-bridge-server.ts', syms: ['ConsoleBridgeServer', 'DEFAULT_BRIDGE_PORTS', 'ALLOWED_DISCORD_ORIGINS', 'BRIDGE_ID'], desc: 'Localhost WS server (127.0.0.1:23210/43210) verifying loopback IP, Host, Discord Origin, subprotocol, and session hex token.' },
+        { layer: 'core', file: 'src/core/console-snippet-generator.ts', syms: ['generateConsoleBridgeSnippet'], desc: 'Generates inspectable Discord DevTools snippet discovering FluxDispatcher and patching 6 RunningGameStore getters safely (with window.__gpeBridgeStop).' },
+        { layer: 'core', file: 'src/core/console-bridge-driver.ts', syms: ['ConsoleBridgeDriver', 'DEFAULT_BRIDGE_VIRTUAL_PID'], desc: 'Bridges PresenceManager calls (setActivity / clearActivity / heartbeat) to Engine B ConsoleBridgeServer.' },
+        { layer: 'core', file: 'src/core/stub-coordinator.ts & stub-safety-policy.ts', syms: ['StubCoordinator', 'StubSafetyPolicy', 'queryWindowsAntiCheatRuntimes', 'HISTORY_ELIGIBLE_MS'], desc: 'Engine A opt-in coordinator blocking unsafe launches under kernel anti-cheat/overlap/UAC mismatch and tracking the 02:00 (120,000 ms) Last Played timer.' },
+        { layer: 'core', file: 'src/core/stub-process-manager.ts & stub-ui-formatters.ts', syms: ['StubProcessManager', 'defaultStubsRootDir', 'getCompatibilityPillLabel', 'formatEligibilityReadout'], desc: 'Stages presence-stub.exe cleanly inside %LOCALAPPDATA% via hardlink/copy (EXDEV fallback), containment checks, shell: false, and stdin EOF cleanup.' },
+        { layer: 'core', file: 'src/core/session-flow-engine.ts', syms: ['SessionFlowEngine', 'calculateJitteredDurationMs', 'advanceAutoStepValue', 'advanceStepSlotOverrides'], desc: 'Runs multi-step State Flow playlists with randomized jitter and autoStep fraction (Run 1/3 -> 2/3) / numeric (Floor 12-1 -> 12-2) counters.' },
+        { layer: 'core', file: 'src/core/process-watcher.ts, privacy-guard.ts, conflict-watcher.ts, debug-bundle.ts', syms: ['ProcessWatcher', 'queryWindowsProcessesReadOnly', 'isWithinQuietHours', 'shouldTriggerIdleAfk', 'ConflictWatcher', 'parseTasklistCsv', 'buildDebugBundle', 'redactUserPaths'], desc: 'OS process monitoring, Quiet Hours / Idle AFK / Conflict Pause automation, and PII-redacted diagnostic bundles.' },
+        { layer: 'core', file: 'src/core/pack-registry.ts, pack-search-index.ts, user-pack-watcher.ts, dossier-registry.ts', syms: ['PackRegistry', 'PackSearchIndex', 'rankCompoundPaletteQueries', 'UserPackWatcher', 'DossierRegistry'], desc: '3-tier pack loading/hot-reload, sub-20ms search index, and V4 dossier registry.' },
+        { layer: 'core', file: 'src/core/native-detection-driver.ts & activity-lifecycle-manager.ts', syms: ['NativeDetectionDriver', 'ActivityLifecycleManager'], desc: 'Tested auxiliary lifecycle manager & selection interfaces for native detection orchestration.' },
+        { layer: 'detectors', file: 'src/detectors/cluster-a/*', syms: ['createClusterADetectors', 'ValveGsiDetector', 'LolLiveClientDetector', 'WarThunderDetector', 'UdpTelemetryDetector', 'installValveGsiConfig', 'checkForzaUwpLoopbackHelper'], desc: 'Cluster A official localhost HTTP/HTTPS/UDP telemetry detectors & config helpers.' },
+        { layer: 'detectors', file: 'src/detectors/cluster-b/*', syms: ['LogTailEngine', 'LogBurstCoalescer', 'ClusterBLogTailDetector', 'CLUSTER_B_LOG_PROFILES', 'parseRobloxLogLine', 'resolveNewestMatchingFile'], desc: 'Cluster B non-locking read-only log tailer (64 KB seek, 2s burst merge) and BloxstrapRPC parser.' },
+        { layer: 'detectors', file: 'src/detectors/cluster-c/*', syms: ['createClusterCDetectors', 'ModBridgeWatcher', 'CfxLogDetector', 'WindowTitleDetector', 'maskRawIpAddresses', 'parseWindowTitle'], desc: 'Cluster C mod status JSON watcher, IP-masked CitizenFX logs, and window title parsers.' },
+        { layer: 'detectors', file: 'src/detectors/cluster-d/vision-supervisor.ts', syms: ['VisionSupervisor', 'computeNormalizedRoiRect'], desc: 'Cluster D zero-idle-RAM supervisor spawning presence-vision-sidecar.exe only while focused.' },
+        { layer: 'v4', file: 'src/v4/telemetry-bus.ts, fusion-orchestrator.ts, prestige-gate.ts, prestige-copy-compiler.ts', syms: ['TelemetryBus', 'FusionOrchestrator', 'PrestigeGate', 'PrestigeCopyCompiler', 'cleanAndClampDiscordField', 'CHANNEL_AUTHORITY_WEIGHTS', 'sanitizeInspectorExport'], desc: 'V4 6-channel bus, 3s dwell authority fusion, 13-ladder Prestige Gate, {{#if}} template compiler, and Inspector sanitizer.' },
+        { layer: 'v4', file: 'src/v4/engines/*', syms: ['C1LoopbackMultiplexer', 'C2LogFsmEngine', 'compileSafeRegex', 'C3SaveWatcherEngine', 'C4VisionFsmEngine', 'normalizeOcrWithDictionary', 'C5ModBridgeEngine', 'C6LadderClient', 'resolveSafeGamePath', 'VisionSupervisorV2'], desc: 'V4 C1..C6 engines with ReDoS guard, path traversal prevention, Levenshtein OCR cleanup, and 5-min cached C6 allowlist.' },
+        { layer: 'games', file: 'src/games/* & src/storage/migrations.ts', syms: ['LibraryStore', 'DiscordGameCatalog', 'AssetInspector', 'expandCatalogQuery', 'parseCrpXml', 'resolveStubExecutable', 'findGuardedAntiCheatServices', 'validateImageInput', 'atomicWriteJson', 'readAndMigrateLibrary'], desc: 'Catalog sync (19k–25k+), regional CJK aliases, .crp importer, stub executable scorer, and atomic .bak JSON migrations.' },
+        { layer: 'electron', file: 'electron/main/*', syms: ['handleIpc', 'registerIpcHandlers', 'registerV3IpcHandlers', 'registerBridgeIpcHandlers', 'registerStubIpcHandlers', 'registerV4IpcHandlers', 'createMainWindow', 'setMiniMode', 'TrayController', 'HotkeyManager', 'installValveGsiConfig', 'checkForzaUwpLoopback', 'checkAdminElevationParity'], desc: 'Electron Main host boot, BrowserWindow + 360x210 Mini-Mode, Tray, Global Hotkeys, IPC handlers, and Setup Wizards.' },
+        { layer: 'sidecar', file: 'sidecar/presence-vision-sidecar/src/*', syms: ['capture_single_hwnd_frame', 'compute_dhash_64', 'evaluate_pixel_anchor', 'evaluate_burst_winrt', 'match_emblem_crop', 'project_roi', 'read_allowlisted_shm'], desc: 'Rust sidecar: single-shot WGC HWND capture, 64-bit dHash gate, HSV anchors, 3-sample WinRT OCR, cosine emblems, and 5-target SHM.' },
+        { layer: 'sidecar', file: 'sidecar/presence-stub/src/main.rs', syms: ['presence-stub (~107 KB binary)'], desc: 'Minimal Win32 child executable sleeping on stdin EOF at zero CPU so it closes instantly with Electron.' },
+        { layer: 'ui', file: 'src/renderer/**', syms: ['StudioShell', 'Titlebar', 'VirtualSidebarList', 'StageComposer', 'AdvancedPresenceDrawer', 'DiscordLivePreview', 'FlowTimeline', 'DetectionControlBar', 'LiveSignalInspector', 'RoiCalibrationStudio', 'CommandPalette', 'SettingsDialog', 'SetupHealthWizard', 'OnboardingTour', 'CompanionMiniWindow'], desc: 'Shipping React 19 UI (note: electron/renderer/ contains older unused legacy DOM code).' },
+        { layer: 'scripts', file: 'scripts/*', syms: ['audit-safety.mjs', 'validate-packs.mjs', 'compile-dossiers.ts', 'run-replay-matrix.ts', 'diagnose-native-detection.mjs', 'live-discord-smoke-v4.mjs', 'live-stub-verification.mjs'], desc: 'Safety scanner, pack validator, dossier compiler, 126-replay verification matrix, and live Discord/Stub diagnostics.' }
+      ];
+
+      var KNOWLEDGE_SOURCES = [
+        {
+          title: '1. Discord Local Named-Pipe RPC Protocol (SET_ACTIVITY)',
+          items: [
+            'Windows named pipes: \\\\.\\pipe\\discord-ipc-0 through \\\\.\\pipe\\discord-ipc-9',
+            '8-byte UInt32LE header (opcode 0..4 + length) + JSON { cmd: "SET_ACTIVITY", args: { pid, activity }, nonce }',
+            'Supports type [0,2,3,5], status_display_type [0,1,2], 2..128 char text, https:// links, up to 2 buttons (1..32 chars)',
+            'Verified via tests/mock-discord-ipc.ts and live node scripts/live-discord-smoke-v4.mjs'
+          ]
+        },
+        {
+          title: '2. Discord Public Unauthenticated v10 REST APIs & CDN',
+          items: [
+            'https://discord.com/api/v10/applications/detectable (game titles, IDs, executables)',
+            'https://discord.com/api/v10/games/detectable/exclusions (utilities excluded by Discord)',
+            'https://discord.com/api/v10/applications/{appId}/rpc & /oauth2/applications/{appId}/assets',
+            'https://cdn.discordapp.com/app-icons/{appId}/{hash}.png?size=256',
+            'Verified live via scripts/diagnose-native-detection.mjs (pnpm run diag:native)'
+          ]
+        },
+        {
+          title: '3. Discord Desktop Client Internals (DevTools Webpack Inspection)',
+          items: [
+            '%APPDATA%\\discord\\settings.json -> DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING',
+            'Dynamically locates RunningGameStore & FluxDispatcher inside window.webpackChunkdiscord_app by method names rather than fragile numeric chunk IDs',
+            'Revealed why SET_ACTIVITY IPC alone never writes "Last Played" / Registered Games'
+          ]
+        },
+        {
+          title: '4. Game Telemetry APIs, Plain Logs, WinRT Docs & C6 Allowlist',
+          items: [
+            'Valve GSI (:3713), Riot Live Client (:2999) + lockfile, War Thunder (:8111 w/o /map_obj.json), Forza (:8001), BeamNG (:4444), SC2 (:6119)',
+            'Unity Player.log, PoE Client.txt, Warframe EE.log, Roblox [BloxstrapRPC], FiveM CitizenFX.log',
+            'WinRT Windows.Graphics.Capture + Windows.Media.Ocr, Windows UIPI pipe parity, UWP CheckNetIsolation',
+            'Strict 11-domain C6_ALLOWED_HOSTS (faceit, opendota, chess.com, lichess, osu, steam, raider.io, enka, akasha, aoe4world, bungie)'
+          ]
+        }
+      ];
+
+      var REPAIR_PLAYBOOK = [
+        {
+          symptom: 'Console Bridge prints "No webpackChunk* found" or Registered Games stops turning green',
+          cause: 'Discord renamed its Webpack chunk global, refactored RunningGameStore getter names, altered Flux action payloads, added a new Discord domain, or tightened CSP.',
+          files: 'src/core/console-snippet-generator.ts · src/core/console-bridge-server.ts · src/core/console-bridge-driver.ts',
+          fix: 'Inside Discord DevTools (Ctrl+Shift+I -> Console), inspect Object.getOwnPropertyNames(window).filter(k => k.toLowerCase().includes("webpack")), inspect RunningGameStore prototype methods & FluxDispatcher actions, and update predicates/hooks in generateConsoleBridgeSnippet() or ALLOWED_DISCORD_ORIGINS.',
+          verify: 'pnpm typecheck; pnpm test tests/native/console-bridge.test.ts'
+        },
+        {
+          symptom: 'Discord rejects SET_ACTIVITY or hides buttons, links, timers, or status_display_type',
+          cause: 'Discord changed Rich Presence field caps, valid activity types, URL validation rules, or button object schema.',
+          files: 'src/discord/payload-sanitizer.ts · src/shared/activity-composer.ts · src/core/activity-builder.ts · src/core/priority-arbitrator.ts',
+          fix: 'Run `node scripts/live-discord-smoke-v4.mjs` against running Discord Desktop to read the raw error payload, then adjust sanitizeActivity(), composeActivity(), and payload tests. (Note: Discord always hides clickable buttons on your own profile card — check from an alt/friend account.)',
+          verify: 'pnpm typecheck; pnpm test tests/payload-sanitizer.test.ts tests/v3/priority-arbitrator.test.ts'
+        },
+        {
+          symptom: 'Discord Desktop is open, yet launcher shows "Disconnected" or PIPE_ACCESS_DENIED',
+          cause: 'Either Discord runs as Administrator while Presence Studio runs as standard user (Windows UIPI blocks named pipes with EACCES), or Discord changed pipe naming (discord-ipc-0..9) or binary opcodes/handshake.',
+          files: 'src/discord/ipc-framing.ts · src/discord/pipe-discovery.ts · src/discord/ipc-client.ts · electron/main/wizards-service.ts',
+          fix: 'Click Titlebar IPC pill -> Detection & Packs -> Elevation Health first. If elevation matches and pipe still fails, update getDefaultDiscordPipePath() / DiscordOpCode / { v: 1, client_id } handshake.',
+          verify: 'pnpm run diag:native; pnpm test tests/ipc-client.test.ts'
+        },
+        {
+          symptom: 'Game icon missing, INVALID_CLIENT_ID error, or /detectable catalog schema drift',
+          cause: 'Discord retired/migrated an Application ID, changed CDN icon URL paths, or changed /api/v10/applications/detectable fields.',
+          files: 'src/shared/bundled-icons.ts · src/games/discord-catalog.ts · src/games/asset-inspector.ts · packs/ · dossiers/',
+          fix: 'Map oldId -> newId inside DEPRECATED_APP_ID_MIGRATIONS (auto-repairs user libraries on boot!), update pack/dossier IDs, then recompile & validate.',
+          verify: 'pnpm run compile:dossiers; pnpm run validate:packs; pnpm test tests/v4/game-integrity-and-fallback.test.ts'
+        },
+        {
+          symptom: 'Local Process Stub finishes 02:00 yet Discord "Last Played" ignores it, or new anti-cheat added',
+          cause: 'Discord updated detectable executables/exclusions, requires newer window cues, or the game changed its executable name or anti-cheat driver.',
+          files: 'src/games/executable-resolver.ts · src/shared/starter10-manifest.ts · src/core/stub-safety-policy.ts · sidecar/presence-stub/src/main.rs',
+          fix: 'Update executable scoring/exclusions or anti-cheat list, rebuild binary with `pnpm run build:stub` if needed, or use Engine B Console Bridge instead.',
+          verify: 'pnpm test tests/stub/executable-resolver.test.ts tests/stub/e2e-stub-matrix.test.ts'
+        },
+        {
+          symptom: 'Discord throttles updates or rapid switches lag/drop',
+          cause: 'Discord tightened SET_ACTIVITY pipe rate limits.',
+          files: 'src/core/priority-arbitrator.ts (15s trailing IPC coalescer & 2s burst merge) · src/core/presence-manager.ts · src/discord/ipc-client.ts',
+          fix: 'Adjust coalesce intervals in priority-arbitrator.ts / presence-manager.ts, or link Engine B Console Bridge to bypass named-pipe coalescing.',
+          verify: 'pnpm typecheck; pnpm test tests/v3/priority-arbitrator.test.ts tests/presence-manager.test.ts'
+        },
+        {
+          symptom: 'A game update changed HUD layout (Cluster D), logs (Cluster B), or localhost JSON (Cluster A)',
+          cause: 'Game patch shifted pixel coordinates, log message wording, or API port/keys.',
+          files: 'Vision ROI Studio (Ctrl+3) -> %APPDATA%\\game-presence-emulator\\packs · src/detectors/cluster-{a,b,c}/ · dossiers/ · packs/',
+          fix: 'No-code HUD fix: press Ctrl+3, grab frame or load PNG, drag the ROI box, click Save Override to User Pack. For log/API schema changes, update detector/dossier and run the full replay suite.',
+          verify: 'pnpm run compile:dossiers; pnpm run validate:packs; pnpm run test:replays'
+        },
+        {
+          symptom: 'Forza MS Store UDP stays silent after Windows update',
+          cause: 'AppContainer UWP loopback isolation re-engaged.',
+          files: 'electron/main/wizards-service.ts · src/detectors/cluster-a/udp-telemetry-detector.ts',
+          fix: 'Click Titlebar IPC pill -> Detection & Packs -> Forza UWP Wizard and run the printed CheckNetIsolation command in an elevated PowerShell window.',
+          verify: 'pnpm test tests/v3/cluster-a.test.ts'
+        }
+      ];
+
+      // --- Tab Navigation ---
+      var tabBar = document.getElementById('tabBar');
+      var activeTab = 'tour';
+
+      function setTab(id) {
+        activeTab = id;
+        var btns = tabBar.querySelectorAll('.tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === id);
+        }
+        TABS.forEach(function (t) {
+          var p = document.getElementById('panel-' + t.id);
+          if (p) p.classList.toggle('active', t.id === id);
+        });
+      }
+
+      TABS.forEach(function (t) {
+        var b = el('button', 'tab-btn' + (t.id === activeTab ? ' active' : ''), t.label);
+        b.setAttribute('data-tab', t.id);
+        b.addEventListener('click', function () { setTab(t.id); });
+        tabBar.appendChild(b);
+      });
+
+      // --- Tab 1: Overview & Real Screenshots ---
+      (function renderOverviewTab() {
+        var root = document.getElementById('panel-tour');
+        root.appendChild(el('h2', '', 'Start Here: Plain-English Overview & Annotated UI Tour'));
+        root.appendChild(el('p', 'lead', 'Presence Studio turns complex Discord RPC protocols and safe read-only game detectors into a crisp 3-pane desktop launcher. Click any screenshot below to zoom full screen.'));
+
+        // Anatomy of main screen
+        var heroCard = el('div', 'card card-spaced');
+        heroCard.appendChild(makeShotCard(0));
+        var callouts = el('div', 'callout-grid');
+        [
+          ['1', 'Titlebar & Quick Controls', 'Left icons toggle Sidebar (Ctrl+B), Preview (Ctrl+I), and the F1 Guided Tour. Center Palette (Ctrl+K) searches 19k+ games & commands. Right green pill (discord-ipc-0) opens Settings & Setup Wizards; PiP button toggles 360x210 Mini-Mode (Ctrl+Shift+M).'],
+          ['2', 'Left Sidebar & Colored Dots', 'Green = Local API (Cluster A), Blue-Indigo = Log Tail (B), Yellow = Window/Mod (C), Cyan = Vision OCR (D), No Dot = Manual / Flow. Filter with All / Flagship / Live Auto / Pinned.'],
+          ['3', 'Stage Composer & Bridge/Stub', 'Choose Value Pillars (Endgame/Story/etc.), click Activity Cards, toggle Modifier Pills, connect Console Bridge (:23210), toggle opt-in History Stub, or expand Advanced RPC, Links & Timers.'],
+          ['4', 'Dual Live Preview & Bottom HUD', 'Preview shows exact Friend Member List row + full Profile Card across Ash/Dark/Onyx themes. Bottom bar shows the 7-Level Arbitrator pill, Vision sidecar RAM/rate, V4 Inspector (Ctrl+Shift+I), Manual Lock, and Yield Native.']
+        ].forEach(function (c) {
+          var ci = el('div', 'callout-item');
+          var hdr = el('div', '');
+          hdr.style.fontWeight = '700';
+          hdr.style.marginBottom = '4px';
+          hdr.appendChild(el('span', 'callout-num', c[0]));
+          hdr.appendChild(document.createTextNode(c[1]));
+          ci.appendChild(hdr);
+          ci.appendChild(el('div', 'muted-small', c[2]));
+          callouts.appendChild(ci);
+        });
+        heroCard.appendChild(callouts);
+        root.appendChild(heroCard);
+
+        // Quickstart card
+        var qs = el('div', 'card section-block');
+        qs.appendChild(el('h3', '', '5-Minute First-Run Checklist'));
+        var ol = el('ol', 'list-clean');
+        [
+          'Keep Discord Desktop running on Windows (not web-only Discord) at the same standard elevation level.',
+          'In Discord User Settings -> Activity Privacy, turn ON "Share your detected activity with others" and set status to Online/Idle/DND (never Invisible).',
+          'Pick any game in the left sidebar -> choose an Activity Card + Modifier Pills -> click Apply Presence (Ctrl+Enter).',
+          'Want Registered Games / "Last Played" history too? Click Copy Console Bridge Snippet once into Discord DevTools (Ctrl+Shift+I) — OR flip Sync "Last Played" History (opt-in Rust stub).'
+        ].forEach(function (step) { ol.appendChild(el('li', '', step)); });
+        qs.appendChild(ol);
+        root.appendChild(qs);
+
+        // Complete Screenshot Gallery
+        var galHeader = el('h2', '');
+        galHeader.textContent = 'Every Workspace & Overlay Captured Live (Click Any Image to Zoom)';
+        galHeader.style.marginTop = '24px';
+        root.appendChild(galHeader);
+
+        var grid = el('div', 'grid-2');
+        for (var i = 1; i < SCREENSHOTS.length; i++) {
+          grid.appendChild(makeShotCard(i));
+        }
+        root.appendChild(grid);
+      })();
+
+      // --- Tab 2: Colored Dots & Packs ---
+      (function renderDotsTab() {
+        var root = document.getElementById('panel-dots');
+        root.appendChild(el('h2', '', 'Sidebar Colored Dots & 3-Tier Game Library Decoder'));
+        root.appendChild(el('p', 'lead', 'Notice the top 5 games in the sidebar screenshot (VALORANT cyan, Counter-Strike 2 green, Minecraft yellow, Roblox blue-indigo, Terraria no dot). Click each dot below to see exact mechanics & prerequisites.'));
+
+        var layout = el('div', 'grid-2');
+        var picker = el('div', 'card');
+        var detail = el('div', 'card');
+        var selectedId = 'A';
+
+        function drawDetail() {
+          clearNode(detail);
+          var item = DOT_DATA.find(function (d) { return d.id === selectedId; }) || DOT_DATA[0];
+          var head = el('div', '');
+          head.style.display = 'flex';
+          head.style.alignItems = 'center';
+          head.style.gap = '10px';
+          head.style.marginBottom = '10px';
+          var d = el('span', 'dot');
+          d.style.background = item.color;
+          head.appendChild(d);
+          head.appendChild(el('h3', '', item.title));
+          detail.appendChild(head);
+
+          detail.appendChild(el('p', 'muted-small', 'Confidence / Arbitrator Priority: ' + item.confidence));
+          detail.appendChild(el('p', '', item.summary));
+          detail.appendChild(el('div', 'code-box', item.mechanism));
+
+          var reqH = el('h3', '', 'Requirements & Setup');
+          reqH.style.marginTop = '12px';
+          detail.appendChild(reqH);
+          var ul = el('ul', 'list-clean');
+          item.prereqs.forEach(function (r) { ul.appendChild(el('li', '', r)); });
+          detail.appendChild(ul);
+
+          var exH = el('h3', '', 'Example Titles');
+          exH.style.marginTop = '12px';
+          detail.appendChild(exH);
+          var wrap = el('div', '');
+          item.examples.forEach(function (ex) { wrap.appendChild(el('span', 'sym-chip', ex)); });
+          detail.appendChild(wrap);
+        }
+
+        function drawPicker() {
+          clearNode(picker);
+          picker.appendChild(el('h3', '', 'Pick a Sidebar Indicator'));
+          DOT_DATA.forEach(function (dItem) {
+            var btn = el('button', 'dot-btn' + (dItem.id === selectedId ? ' selected' : ''));
+            var dotEl = el('span', 'dot');
+            dotEl.style.background = dItem.color;
+            btn.appendChild(dotEl);
+            btn.appendChild(el('span', '', dItem.title));
+            btn.appendChild(el('span', 'mini-pill', dItem.pill));
+            btn.addEventListener('click', function () {
+              selectedId = dItem.id;
+              drawPicker();
+              drawDetail();
+            });
+            picker.appendChild(btn);
+          });
+        }
+
+        drawPicker();
+        drawDetail();
+        layout.appendChild(picker);
+        layout.appendChild(detail);
+        root.appendChild(layout);
+
+        var tierCard = el('div', 'card section-block');
+        tierCard.appendChild(el('h3', '', '3-Tier Game Library Resolution & Filter Chips'));
+        tierCard.appendChild(el('p', 'muted-small', 'Resolution priority: 1. Custom & User Overrides (%APPDATA%\\game-presence-emulator\\packs, hot-reloaded with Ctrl+Shift+R) -> 2. 61 Curated Flagship Packs (packs/*.json) -> 3. 12 Universal Genre Archetypes & 19,000–25,000+ Discord Detectable Catalog entries (via savedGameToActivityPack). Library supports regional CJK/Romaji alias expansion, Add Custom Game, Scan Local Games, and legacy CustomRP .crp XML import.'));
+        root.appendChild(tierCard);
+      })();
+
+      // --- Tab 3: Every Feature ---
+      (function renderFeaturesTab() {
+        var root = document.getElementById('panel-features');
+        root.appendChild(el('h2', '', 'Complete Feature Manual: Stage, Bridge vs Stub, Flow, HUD & Shortcuts'));
+        root.appendChild(el('p', 'lead', 'Detailed step-by-step usage for every capability built into Presence Studio.'));
+
+        var grid = el('div', 'grid-2');
+        FEATURE_CARDS.forEach(function (fc) {
+          var card = el('div', 'card');
+          var top = el('div', '');
+          top.style.display = 'flex';
+          top.style.justifyContent = 'space-between';
+          top.style.alignItems = 'center';
+          top.style.gap = '8px';
+          top.style.marginBottom = '8px';
+          top.appendChild(el('h3', '', fc.name));
+          top.appendChild(el('span', 'badge', fc.tag));
+          card.appendChild(top);
+          card.appendChild(el('p', 'muted-small', fc.desc));
+          grid.appendChild(card);
+        });
+        root.appendChild(grid);
+
+        var cmp = el('div', 'section-block');
+        cmp.appendChild(el('h3', '', 'Side-by-Side Comparison: Pipe RPC vs Local Process Stub (Engine A) vs The Bridge (Engine B)'));
+        var tbl = el('table');
+        var thead = el('thead');
+        var hr = el('tr');
+        ['Behavior', 'Pipe RPC Only', 'Engine A · Process Stub (Opt-In)', 'Engine B · Console Bridge'].forEach(function (h) {
+          hr.appendChild(el('th', '', h));
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+
+        var tbody = el('tbody');
+        [
+          ['Shows Live Rich Presence Card', 'Yes (SET_ACTIVITY)', 'Yes (args.pid bound to stub)', 'Yes (Flux LOCAL_ACTIVITY_UPDATE)'],
+          ['Marks Discord Registered Games Green / "Last Played"', 'No (pipes never write RunningGameStore)', 'Yes on safe Win32 exes after 02:00', 'Yes immediately (<50 ms) for 100% of games'],
+          ['Works Under Kernel Anti-Cheat (Vanguard, EAC, etc.) or Empty Exes', 'Yes (pipe only)', 'Intentionally blocked by StubSafetyPolicy -> falls back cleanly to IPC', 'Yes (runs cleanly inside Discord store)'],
+          ['Switch Speed & Rate-Limit', '15s IPC trailing coalescer', '15s coalescer + process spawn', '<50 ms instant (bypasses pipe coalescer)'],
+          ['One-Time Setup', 'Discord Desktop running', 'Toggle Sync "Last Played" ON', 'Enable DevTools once in %APPDATA%\\discord\\settings.json & paste snippet']
+        ].forEach(function (row) {
+          var tr = el('tr');
+          row.forEach(function (cell) { tr.appendChild(el('td', '', cell)); });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        cmp.appendChild(tbl);
+        root.appendChild(cmp);
+
+        // Shortcut table
+        var scSec = el('div', 'section-block');
+        scSec.appendChild(el('h3', '', 'Every Keyboard Shortcut'));
+        var scTbl = el('table');
+        var scHead = el('thead');
+        var scHr = el('tr');
+        ['Shortcut', 'Action', 'Where'].forEach(function (h) { scHr.appendChild(el('th', '', h)); });
+        scHead.appendChild(scHr);
+        scTbl.appendChild(scHead);
+        var scBody = el('tbody');
+        [
+          ['Ctrl + K', 'Open Command Palette (>, @, / prefixes; Shift+Enter applies immediately)', 'Global inside app'],
+          ['Ctrl + Enter', 'Apply / Force Sync Presence Now', 'Stage & Global'],
+          ['Ctrl + 1 / 2 / 3', 'Switch Activity Stage / Flow Timeline / Vision ROI Studio', 'Workspace'],
+          ['F1', 'Start Interactive Guided Onboarding Tour', 'Titlebar & Welcome'],
+          ['Ctrl + B', 'Toggle Left Game Library Sidebar', 'Studio Shell'],
+          ['Ctrl + I', 'Toggle Right Live Discord Preview', 'Studio Shell'],
+          ['Ctrl + G', 'Switch Sidebar List vs Cover-Art Grid', 'Library'],
+          ['Ctrl + Shift + I', 'Toggle V4 Live Signal Inspector Drawer', 'App'],
+          ['Ctrl + Shift + L', 'Toggle Manual Lock (freeze custom Stage copy)', 'Arbitrator'],
+          ['Ctrl + Shift + Y', 'Toggle Yield to Native Discord RPC', 'Arbitrator'],
+          ['Ctrl + Shift + M', 'Pop Out / Restore 360x210 Companion Mini-Mode', 'Window'],
+          ['Ctrl + Shift + T', 'Cycle Studio Theme (Obsidian / Pure OLED / Discord Slate)', 'Appearance'],
+          ['Ctrl + Shift + R', 'Hot-Reload User Packs from %APPDATA%', 'Packs'],
+          ['Ctrl + Shift + Backspace', 'Clear Active Presence', 'Presence'],
+          ['Custom Global Hotkeys', 'OS-wide Toggle On/Off & AFK Toggle (Settings -> Automation)', 'Windows OS']
+        ].forEach(function (row) {
+          var tr = el('tr');
+          tr.appendChild(el('td', 'mono', row[0]));
+          tr.appendChild(el('td', '', row[1]));
+          tr.appendChild(el('td', 'muted-small', row[2]));
+          scBody.appendChild(tr);
+        });
+        scTbl.appendChild(scBody);
+        scSec.appendChild(scTbl);
+        root.appendChild(scSec);
+      })();
+
+      // --- Tab 4: Under the Hood & Wire Lab ---
+      (function renderInternalsTab() {
+        var root = document.getElementById('panel-internals');
+        root.appendChild(el('h2', '', 'Under the Hood Abstractions, Zero-Backdoor Audit & Live Binary Wire Lab'));
+        root.appendChild(el('p', 'lead', 'Understand every abstraction layer from Windows process polling to Discord\'s 8-byte binary pipe frame — plus test packet encoding live.'));
+
+        var archGrid = el('div', 'grid-2');
+        var listCard = el('div', 'card');
+        var detailCard = el('div', 'card');
+        var activeIdx = 0;
+
+        function renderStageDetail() {
+          clearNode(detailCard);
+          var st = ARCHITECTURE_STAGES[activeIdx];
+          detailCard.appendChild(el('h3', '', st.step));
+          detailCard.appendChild(el('p', 'ok-text', 'Plain-English Analogy:'));
+          detailCard.appendChild(el('p', '', st.plain));
+          var tLbl = el('p', 'muted-small', 'Exact Abstractions, Timings & Guardrails:');
+          tLbl.style.marginTop = '12px';
+          detailCard.appendChild(tLbl);
+          detailCard.appendChild(el('div', 'code-box', st.tech));
+        }
+
+        function renderStageList() {
+          clearNode(listCard);
+          listCard.appendChild(el('h3', '', 'Click Any Architectural Layer'));
+          ARCHITECTURE_STAGES.forEach(function (st, idx) {
+            var b = el('button', 'stage-btn' + (idx === activeIdx ? ' selected' : ''), st.step);
+            b.addEventListener('click', function () {
+              activeIdx = idx;
+              renderStageList();
+              renderStageDetail();
+            });
+            listCard.appendChild(b);
+          });
+        }
+
+        renderStageList();
+        renderStageDetail();
+        archGrid.appendChild(listCard);
+        archGrid.appendChild(detailCard);
+        root.appendChild(archGrid);
+
+        // Binary Frame & Sanitizer Lab
+        var lab = el('div', 'card section-block');
+        lab.appendChild(el('h3', '', 'Interactive Discord IPC Sanitizer & 8-Byte Binary Wire Simulator'));
+        lab.appendChild(el('p', 'muted-small', 'Try typing 1 char ("A"), >128 chars, or a raw IPv4 address like 192.168.1.50 to inspect composeActivity / sanitizeActivity rules and the exact 8-byte UInt32LE header written to \\\\.\\pipe\\discord-ipc-0.'));
+
+        var form = el('div', 'grid-3');
+        var detailsInput = el('input');
+        detailsInput.type = 'text';
+        detailsInput.value = 'Competitive · Ascent';
+        detailsInput.placeholder = 'Details (2..128 chars)';
+
+        var stateInput = el('input');
+        stateInput.type = 'text';
+        stateInput.value = 'Immortal II · 192.168.1.5';
+        stateInput.placeholder = 'State (try 1 char or IPv4)';
+
+        var dispSelect = el('select');
+        [
+          ['0', 'status_display_type = 0 (Game Name)'],
+          ['1', 'status_display_type = 1 (State Line)'],
+          ['2', 'status_display_type = 2 (Details Line)']
+        ].forEach(function (optPair) {
+          var opt = el('option', '', optPair[1]);
+          opt.value = optPair[0];
+          if (optPair[0] === '2') opt.selected = true;
+          dispSelect.appendChild(opt);
+        });
+
+        [
+          ['Details Line', detailsInput],
+          ['State Line', stateInput],
+          ['Friend List Display', dispSelect]
+        ].forEach(function (pair) {
+          var box = el('div', '');
+          box.appendChild(el('div', 'muted-small', pair[0]));
+          pair[1].style.width = '100%';
+          pair[1].style.marginTop = '4px';
+          box.appendChild(pair[1]);
+          form.appendChild(box);
+        });
+        lab.appendChild(form);
+
+        var flagsRow = el('div', '');
+        flagsRow.style.marginTop = '12px';
+        var bytesStrip = el('div', 'byte-strip');
+        var jsonOut = el('div', 'code-box');
+
+        function updateWireLab() {
+          clearNode(flagsRow);
+          clearNode(bytesStrip);
+
+          function clampDiscord(raw) {
+            var s = String(raw || '').trim().replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[redacted-ip]');
+            if (s.length === 1) s = s + ' ';
+            if (s.length > 128) s = s.slice(0, 125) + '...';
+            return s || undefined;
+          }
+
+          var rawD = detailsInput.value;
+          var rawS = stateInput.value;
+          var hasIp = /\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(rawD + ' ' + rawS);
+          flagsRow.appendChild(
+            hasIp
+              ? el('span', 'warn-text', 'Privacy Guard Triggered: Raw IPv4 masked before SET_ACTIVITY!')
+              : el('span', 'ok-text', 'Clean payload: passes 2..128 char clamp & IPv4 privacy check.')
+          );
+
+          var activity = {
+            type: 0,
+            status_display_type: Number(dispSelect.value)
+          };
+          var dClean = clampDiscord(rawD);
+          var sClean = clampDiscord(rawS);
+          if (dClean) activity.details = dClean;
+          if (sClean) activity.state = sClean;
+          activity.timestamps = { start: Math.floor(Date.now() / 1000) };
+
+          var frameObj = {
+            cmd: 'SET_ACTIVITY',
+            args: { pid: 12345, activity: activity },
+            nonce: 'demo-uuid-v4'
+          };
+          var jsonStr = JSON.stringify(frameObj, null, 2);
+          var payloadBytes = new TextEncoder().encode(JSON.stringify(frameObj));
+
+          var header = [
+            1, 0, 0, 0,
+            payloadBytes.length & 0xff,
+            (payloadBytes.length >> 8) & 0xff,
+            (payloadBytes.length >> 16) & 0xff,
+            (payloadBytes.length >> 24) & 0xff
+          ];
+          var labels = ['Op0', 'Op1', 'Op2', 'Op3', 'Len0', 'Len1', 'Len2', 'Len3'];
+          header.forEach(function (b, idx) {
+            var box = el('div', 'byte-box');
+            box.textContent = b.toString(16).padStart(2, '0').toUpperCase();
+            box.appendChild(el('span', 'lbl', labels[idx]));
+            bytesStrip.appendChild(box);
+          });
+          var bodyBox = el('div', 'byte-box');
+          bodyBox.textContent = payloadBytes.length + ' B';
+          bodyBox.appendChild(el('span', 'lbl', 'UTF-8 JSON'));
+          bytesStrip.appendChild(bodyBox);
+
+          jsonOut.textContent = 'SET_ACTIVITY JSON Frame (Total pipe write: ' + (8 + payloadBytes.length) + ' bytes)\n' + jsonStr;
+        }
+
+        detailsInput.addEventListener('input', updateWireLab);
+        stateInput.addEventListener('input', updateWireLab);
+        dispSelect.addEventListener('change', updateWireLab);
+        updateWireLab();
+
+        lab.appendChild(flagsRow);
+        lab.appendChild(bytesStrip);
+        lab.appendChild(jsonOut);
+        root.appendChild(lab);
+      })();
+
+      // --- Tab 5: Function Search ---
+      (function renderFunctionsTab() {
+        var root = document.getElementById('panel-functions');
+        root.appendChild(el('h2', '', 'Complete Function & Module Encyclopedia'));
+        root.appendChild(el('p', 'lead', 'Search every module, class, and exported function across the entire codebase (verified directly against TypeScript & Rust source files).'));
+
+        var layers = ['all', 'discord', 'shared', 'core', 'detectors', 'v4', 'games', 'electron', 'sidecar', 'ui', 'scripts'];
+        var currentLayer = 'all';
+        var query = '';
+
+        var qInput = el('input');
+        qInput.type = 'text';
+        qInput.placeholder = 'Search any file or function (e.g. PresenceManager, sanitizeActivity, ConsoleBridge, ocr, stub)...';
+        qInput.style.width = '100%';
+        qInput.style.marginBottom = '12px';
+        root.appendChild(qInput);
+
+        var chipRow = el('div', 'pill-row');
+        chipRow.style.marginBottom = '16px';
+        root.appendChild(chipRow);
+
+        var resultsGrid = el('div', 'grid-2');
+        root.appendChild(resultsGrid);
+
+        function renderChips() {
+          clearNode(chipRow);
+          layers.forEach(function (l) {
+            var c = el('button', 'filter-chip' + (l === currentLayer ? ' active' : ''), l.toUpperCase());
+            c.addEventListener('click', function () {
+              currentLayer = l;
+              renderChips();
+              renderResults();
+            });
+            chipRow.appendChild(c);
+          });
+        }
+
+        function renderResults() {
+          clearNode(resultsGrid);
+          var q = query.trim().toLowerCase();
+          var matches = FUNCTION_INDEX.filter(function (entry) {
+            if (currentLayer !== 'all' && entry.layer !== currentLayer) return false;
+            if (!q) return true;
+            return (entry.file + ' ' + entry.syms.join(' ') + ' ' + entry.desc).toLowerCase().indexOf(q) !== -1;
+          });
+          if (matches.length === 0) {
+            resultsGrid.appendChild(el('p', 'muted-small', 'No matching modules or exported symbols.'));
+            return;
+          }
+          matches.forEach(function (m) {
+            var card = el('div', 'card');
+            card.appendChild(el('div', 'mono', m.file));
+            var symsDiv = el('div', '');
+            symsDiv.style.margin = '6px 0';
+            m.syms.forEach(function (s) { symsDiv.appendChild(el('span', 'sym-chip', s)); });
+            card.appendChild(symsDiv);
+            card.appendChild(el('p', 'muted-small', m.desc));
+            resultsGrid.appendChild(card);
+          });
+        }
+
+        qInput.addEventListener('input', function () {
+          query = qInput.value;
+          renderResults();
+        });
+        renderChips();
+        renderResults();
+      })();
+
+      // --- Tab 6: Knowledge Sources & Maintenance ---
+      (function renderMaintenanceTab() {
+        var root = document.getElementById('panel-maintenance');
+        root.appendChild(el('h2', '', 'Where All Knowledge Came From & "What If Discord Changes?" Repair Playbook'));
+        root.appendChild(el('p', 'lead', 'Every protocol origin, DevTools / REST inspection method, and exact file-by-file repair steps if Discord, Windows, or a game updates.'));
+
+        var srcGrid = el('div', 'grid-2');
+        KNOWLEDGE_SOURCES.forEach(function (src) {
+          var card = el('div', 'card');
+          card.appendChild(el('h3', '', src.title));
+          var ul = el('ul', 'list-clean');
+          src.items.forEach(function (it) { ul.appendChild(el('li', '', it)); });
+          card.appendChild(ul);
+          srcGrid.appendChild(card);
+        });
+        root.appendChild(srcGrid);
+
+        var pbHeader = el('h2', '');
+        pbHeader.textContent = 'Interactive Symptom -> Exact Files -> Verify Playbook (8 Scenarios)';
+        pbHeader.style.marginTop = '24px';
+        root.appendChild(pbHeader);
+
+        var filterInput = el('input');
+        filterInput.type = 'text';
+        filterInput.placeholder = 'Filter by symptom (e.g. Disconnected, webpack, buttons, stub, icons, Forza)...';
+        filterInput.style.width = '100%';
+        filterInput.style.marginBottom = '14px';
+        root.appendChild(filterInput);
+
+        var pbList = el('div', '');
+        root.appendChild(pbList);
+
+        function drawPlaybook() {
+          clearNode(pbList);
+          var q = filterInput.value.trim().toLowerCase();
+          REPAIR_PLAYBOOK.filter(function (item) {
+            if (!q) return true;
+            return (item.symptom + ' ' + item.cause + ' ' + item.files + ' ' + item.fix).toLowerCase().indexOf(q) !== -1;
+          }).forEach(function (item) {
+            var card = el('div', 'card card-spaced');
+            card.appendChild(el('h3', '', item.symptom));
+            card.appendChild(el('p', 'muted-small', 'Root Cause: ' + item.cause));
+            card.appendChild(el('p', '', 'How to Fix: ' + item.fix));
+            card.appendChild(el('div', 'code-box', 'Files: ' + item.files + '\nVerify: ' + item.verify));
+            pbList.appendChild(card);
+          });
+        }
+
+        filterInput.addEventListener('input', drawPlaybook);
+        drawPlaybook();
+
+        var verifyCard = el('div', 'card section-block');
+        verifyCard.appendChild(el('h3', '', 'Required Verification Gate After Editing Any Code or Pack (pnpm-only)'));
+        verifyCard.appendChild(el('div', 'code-box', 'pnpm run audit:safety\npnpm run validate:packs\npnpm typecheck\npnpm test\npnpm run test:replays\npnpm build'));
+        root.appendChild(verifyCard);
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -12,14 +12,7 @@ import {
   type PendingDetectionOffer,
 } from '@/store/presenceTypes';
 
-export type {
-  ActiveFlowView,
-  ActivePresenceView,
-  ArbitratorViewState,
-  ClusterBadge,
-  IpcStatusState,
-  PendingDetectionOffer,
-} from '@/store/presenceTypes';
+export type { PendingDetectionOffer } from '@/store/presenceTypes';
 
 interface PresenceStoreState {
   hydrated: boolean;

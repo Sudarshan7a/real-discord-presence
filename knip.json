@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "electron/main/index.ts",
+    "electron/preload.ts",
+    "src/renderer/main.tsx",
+    "scripts/*.{js,mjs,ts}",
+    "tests/**/*.test.ts",
+    "electron.vite.config.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,js,mjs,cjs}",
+    "electron/**/*.{ts,tsx,js,mjs,cjs}",
+    "scripts/**/*.{ts,js,mjs,cjs}",
+    "tests/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "src/generated/**",
+    "src/renderer/types/presence-api.d.ts"
+  ],
+  "ignoreDependencies": [
+    "@fontsource-variable/inter",
+    "@tailwindcss/vite",
+    "tailwindcss",
+    "electron-builder",
+    "@types/ws"
+  ],
+  "ignoreExportsUsedInFile": true
+}

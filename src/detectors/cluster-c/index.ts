@@ -1,11 +1,10 @@
 import type { DetectedGameState, DetectorPlugin, GameActivityPack } from '../../shared/pack-schema';
-import { CfxLogDetector, type CfxLogDetectorOptions, maskRawIpAddresses } from './cfx-log-detector';
+import { CfxLogDetector, type CfxLogDetectorOptions } from './cfx-log-detector';
 import { ModBridgeWatcher, type ModBridgeWatcherOptions } from './mod-bridge-watcher';
 import { parseWindowTitle, WindowTitleDetector } from './window-title-detector';
 
 export {
   CfxLogDetector,
-  maskRawIpAddresses,
   ModBridgeWatcher,
   parseWindowTitle,
   WindowTitleDetector,

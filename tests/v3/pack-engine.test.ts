@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { composeActivity } from '../../src/core/activity-composer';
+import { composeActivity } from '../../src/shared/activity-composer';
 import { PackRegistry } from '../../src/core/pack-registry';
 import { GameActivityPack, GameActivityPackSchema } from '../../src/shared/pack-schema';
 

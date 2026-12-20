@@ -33,7 +33,7 @@ export interface ActionContext {
   manualLock: boolean;
   yieldToNative: boolean;
   libraryViewMode: 'grid' | 'list';
-  activeWorkspace: 'stage' | 'flows' | 'roi-studio' | 'settings';
+  activeWorkspace: 'stage' | 'flows' | 'roi-studio' | 'audio' | 'settings';
 }
 
 export interface StudioAction {

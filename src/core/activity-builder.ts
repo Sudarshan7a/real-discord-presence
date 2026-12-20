@@ -1,4 +1,5 @@
 import { sanitizeActivity } from '../discord/payload-sanitizer';
+import { resolveIpcAssetRef } from '../shared/discord-assets';
 import type {
   AppSettings,
   SanitizedActivityPayload,
@@ -65,6 +66,11 @@ export function buildPresencePayload(
     totalSteps,
   };
 
+  // Never send the Discord app-icons CDN URL as assets.large_image: omit it so
+  // Discord renders the official application icon for the App ID automatically.
+  const resolveLarge = (raw?: string | null): string | undefined =>
+    resolveIpcAssetRef(raw, game.clientId);
+
   if (snapshot.status === 'paused' && snapshot.pauseReason === 'system_idle' && settings.idleAfk.behavior === 'afk_status') {
     return sanitizeActivity({
       name: game.customNameOverride,
@@ -72,7 +78,7 @@ export function buildPresencePayload(
       statusDisplayType: snapshot.statusDisplayType,
       details: interpolateTemplate(settings.idleAfk.afkDetails, tplCtx),
       state: interpolateTemplate(settings.idleAfk.afkState, tplCtx),
-      largeImage: preset?.largeImageOverride ?? game.iconUrl ?? undefined,
+      largeImage: resolveLarge(preset?.largeImageOverride ?? game.iconUrl),
       largeText: game.largeText ?? game.name,
     });
   }
@@ -87,7 +93,7 @@ export function buildPresencePayload(
     stateUrl: snapshot.stateUrl ?? preset?.stateUrl,
     startTimestamp: snapshot.startTimestamp ?? undefined,
     endTimestamp: snapshot.endTimestamp ?? undefined,
-    largeImage: snapshot.largeImage ?? preset?.largeImageOverride ?? game.iconUrl ?? undefined,
+    largeImage: resolveLarge(snapshot.largeImage ?? preset?.largeImageOverride ?? game.iconUrl),
     largeText: preset?.largeText ?? game.largeText ?? game.name,
     largeUrl: snapshot.largeUrl ?? preset?.largeUrl ?? game.largeUrl,
     smallImage: snapshot.smallImage ?? preset?.smallImage ?? game.smallImage ?? undefined,

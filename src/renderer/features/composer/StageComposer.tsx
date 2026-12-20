@@ -36,7 +36,6 @@ export function StageComposer() {
   const hasDismissedWelcomeBanner = useShellStore((s) => s.hasDismissedWelcomeBanner);
   const dismissWelcomeBanner = useShellStore((s) => s.dismissWelcomeBanner);
   const startTour = useShellStore((s) => s.startTour);
-  const setWorkspace = useShellStore((s) => s.setWorkspace);
 
   const packs = usePresenceStore((s) => s.packs);
   const games = usePresenceStore((s) => s.games);

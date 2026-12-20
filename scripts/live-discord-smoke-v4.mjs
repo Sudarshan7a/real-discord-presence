@@ -34,7 +34,7 @@ async function main() {
     details: 'Spiral Abyss · Floor 12-3',
     state: 'Abyss Floor 12 · 36★',
     timestamps: { start: startSec },
-    assets: { large_image: 'genshin_cover', large_text: 'Genshin Impact V4 Smoke' },
+    // Omit assets.large_image so Discord renders Genshin's official app icon.
   });
 
   await new Promise((r) => setTimeout(r, holdMs));

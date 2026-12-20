@@ -1,0 +1,17 @@
+name: WinGet Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  winget:
+    runs-on: windows-latest
+    if: ${{ secrets.WINGET_TOKEN != '' }}
+    steps:
+      - name: Submit updated manifest to microsoft/winget-pkgs
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          identifier: Sudarshan7a.GamePresenceLauncher
+          token: ${{ secrets.WINGET_TOKEN }}

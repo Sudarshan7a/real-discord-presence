@@ -232,13 +232,13 @@ export function buildComposedDraft(
 
   if (draft.largeImageOverride.trim() && isValidAssetRef(draft.largeImageOverride)) {
     payload.assets = {
-      ...(payload.assets ?? {}),
+      ...payload.assets,
       large_image: draft.largeImageOverride.trim(),
     };
   }
   if (draft.smallImageOverride.trim() && isValidAssetRef(draft.smallImageOverride)) {
     payload.assets = {
-      ...(payload.assets ?? {}),
+      ...payload.assets,
       small_image: draft.smallImageOverride.trim(),
     };
   }

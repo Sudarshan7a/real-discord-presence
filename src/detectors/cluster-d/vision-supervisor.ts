@@ -254,6 +254,7 @@ export class VisionSupervisor {
     const child = this.spawnFn(this.sidecarPath, [], {
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
+      shell: false,
     });
     this.proc = child;
     this.stdoutBuf = '';

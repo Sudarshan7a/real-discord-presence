@@ -1,4 +1,5 @@
 import { sanitizeActivity } from '../discord/payload-sanitizer';
+import { resolveBridgeAssetRef } from '../shared/discord-assets';
 import type { DriverStatus, GameLaunchDescriptor, RpcActivityFrame } from '../shared/native-driver-schema';
 import type { ConsoleBridgeServer, BridgeGamePayload } from './console-bridge-server';
 import type { NativeDetectionDriver } from './native-detection-driver';
@@ -38,10 +39,10 @@ function buildBridgeActivityPayload(
     stateUrl: rpc.stateUrl,
     startTimestamp: rpc.startTimestamp ?? undefined,
     endTimestamp: rpc.endTimestamp ?? undefined,
-    largeImage: rpc.largeImage && !rpc.largeImage.startsWith('https://') ? rpc.largeImage : undefined,
+    largeImage: resolveBridgeAssetRef(rpc.largeImage, game.applicationId),
     largeText: rpc.largeText,
     largeUrl: rpc.largeUrl,
-    smallImage: rpc.smallImage && !rpc.smallImage.startsWith('https://') ? rpc.smallImage : undefined,
+    smallImage: resolveBridgeAssetRef(rpc.smallImage, game.applicationId),
     smallText: rpc.smallText,
     smallUrl: rpc.smallUrl,
     partySize: rpc.partySize,

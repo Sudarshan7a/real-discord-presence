@@ -11,15 +11,21 @@ serde_json = "1.0"
 strsim = "0.11"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-capture = "1.4"
-windows = { version = "0.58", features = [
+windows-capture = "1.5"
+windows = { version = "0.61", features = [
   "Foundation",
   "Globalization",
+  "Graphics_DirectX_Direct3D11",
   "Graphics_Imaging",
   "Media_Ocr",
   "Storage_Streams",
   "Win32_Foundation",
+  "Win32_Graphics_Direct3D11",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_System_Diagnostics_ToolHelp",
   "Win32_System_Memory",
+  "Win32_System_Threading",
+  "Win32_UI_Accessibility",
   "Win32_UI_WindowsAndMessaging",
 ] }
 

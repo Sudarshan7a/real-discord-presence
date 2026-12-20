@@ -16,7 +16,7 @@ fn make_badge_image(bg: [u8; 4], stripe: [u8; 4], diamond: [u8; 4]) -> RgbaImage
     let mut img = RgbaImage::from_pixel(32, 32, Rgba(bg));
     for y in 0..32 {
         for x in 0..32 {
-            if y >= 6 && y <= 12 {
+            if (6..=12).contains(&y) {
                 img.put_pixel(x, y, Rgba(stripe));
             }
             let dx = (x as i32 - 16).abs();
@@ -45,7 +45,7 @@ fn emblem_matcher_scores_high_on_reference_and_low_on_unrelated() {
         hsv_hist: sig.hsv_hist.to_vec(),
     };
 
-    let hit_match = match_emblem_crop(&noisy_copy, rect, &[tpl.clone()], 0.85)
+    let hit_match = match_emblem_crop(&noisy_copy, rect, std::slice::from_ref(&tpl), 0.85)
         .expect("matching badge should clear 0.85 composite score");
     assert!(hit_match.score >= 0.85, "expected >= 0.85, got {}", hit_match.score);
 
@@ -92,7 +92,7 @@ fn burst_ocr_triggers_only_on_anchor_transition_and_votes_majority() {
     // Anchor inactive -> should not invoke OCR
     let mut anchors = HashMap::from([("loading_banner".to_string(), false)]);
     let mut calls = 0;
-    let res0 = state.evaluate_burst_regions(&frame, &[region.clone()], &anchors, 100, |_| {
+    let res0 = state.evaluate_burst_regions(&frame, std::slice::from_ref(&region), &anchors, 100, |_| {
         calls += 1;
         Ok("ASCENT".to_string())
     });
@@ -101,7 +101,7 @@ fn burst_ocr_triggers_only_on_anchor_transition_and_votes_majority() {
 
     // Anchor transitions false -> true -> triggers OCR
     anchors.insert("loading_banner".to_string(), true);
-    let res1 = state.evaluate_burst_regions(&frame, &[region.clone()], &anchors, 200, |_| {
+    let res1 = state.evaluate_burst_regions(&frame, std::slice::from_ref(&region), &anchors, 200, |_| {
         calls += 1;
         Ok("ASCENT".to_string())
     });

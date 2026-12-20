@@ -107,7 +107,7 @@ export function runSafetyAudit(rootDir = process.cwd()) {
     const relFile = path.relative(rootDir, file).replace(/\\/g, '/');
     const content = fs.readFileSync(file, 'utf8');
     const lines = content.split(/\r?\n/);
-    const isRenderer = relFile.startsWith('src/renderer/') || relFile.startsWith('electron/renderer/');
+    const isRenderer = relFile.startsWith('src/renderer/');
 
     for (const rule of BANNED_RULES) {
       if (rule.rendererOnly && !isRenderer) continue;

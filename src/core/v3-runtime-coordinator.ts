@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import type { DiscordGameCatalog } from '../games/discord-catalog';
 import type { LibraryStore } from '../games/library-store';
 import { createClusterADetectors, type ClusterARegistry } from '../detectors/cluster-a';
@@ -7,13 +6,15 @@ import { ClusterBLogTailDetector } from '../detectors/cluster-b/log-rule-profile
 import { createClusterCDetectors, type ClusterCRegistry } from '../detectors/cluster-c';
 import type { VisionSupervisor } from '../detectors/cluster-d/vision-supervisor';
 import type { DetectedGameState, GameActivityPack, VisualRoiRule } from '../shared/pack-schema';
+import type { FocusSignal } from '../v4/audio/schemas';
 import { repairDiscordAppId, resolveGameIconUrl } from '../shared/bundled-icons';
+import { resolveIpcAssetRef } from '../shared/discord-assets';
 import { getDiscordMetadata } from '../shared/discord-game-metadata';
 import { dossierToActivityPack, savedGameToActivityPack } from '../shared/pack-fallback';
 import type { DossierRegistry } from './dossier-registry';
 import type { StubRuntimeState } from '../shared/stub-schema';
 import type { ActivityPreset, DiscoveredPipe, SanitizedActivityPayload, SavedGame } from '../shared/types';
-import { composeActivity } from './activity-composer';
+import { composeActivity } from '../shared/activity-composer';
 import type { StructuredLogger } from './logger';
 import type { PackRegistry } from './pack-registry';
 import type { PresenceManager } from './presence-manager';
@@ -38,6 +39,7 @@ export interface V3CoordinatorOptions {
   pollIntervalMs?: number;
   startNetworkListeners?: boolean;
   processProvider?: ProcessSnapshotProvider;
+  watcherSidecarPath?: string;
   stubManager?: StubProcessManager;
   stubPolicy?: StubSafetyPolicy;
   pipeDiscoverer?: () => Promise<DiscoveredPipe[]>;
@@ -111,7 +113,9 @@ export class V3RuntimeCoordinator {
   constructor(private readonly opts: V3CoordinatorOptions) {
     this.loadRoiRules(opts.roiPacksPath);
 
-    this.processWatcher = new ProcessWatcher(opts.packRegistry, opts.processProvider);
+    this.processWatcher = new ProcessWatcher(opts.packRegistry, opts.processProvider, {
+      watcherSidecarPath: opts.watcherSidecarPath,
+    });
     this.stubCoordinator = opts.stubManager
       ? new StubCoordinator({
           store: opts.store,
@@ -249,6 +253,10 @@ export class V3RuntimeCoordinator {
     return this.stubCoordinator;
   }
 
+  public setFocusSignalListener(listener?: (signal: FocusSignal) => void): void {
+    this.clusterA.valveGsi.setFocusSignalListener(listener);
+  }
+
   public async pollActiveGameDetectors(): Promise<DetectedGameState | null> {
     const matchedPack = this.latestProcessSnap?.matchedPack?.pack;
     if (!matchedPack) return null;
@@ -336,6 +344,9 @@ export class V3RuntimeCoordinator {
     const countdownMinutes = isCountdown && payload.timestamps?.end
       ? Math.max(1, Math.min(1440, Math.round((payload.timestamps.end - Math.floor(Date.now() / 1000)) / 60)))
       : undefined;
+    const resolvedLargeImage = resolveIpcAssetRef(payload.assets?.large_image, saved.clientId);
+    const resolvedSmallImage = resolveIpcAssetRef(payload.assets?.small_image, saved.clientId);
+
     const commonOpts = {
       presetId: arbState.currentState?.activityId,
       activityType: payload.type,
@@ -344,9 +355,9 @@ export class V3RuntimeCoordinator {
       detailsUrl: payload.details_url,
       state: payload.state ?? '',
       stateUrl: payload.state_url,
-      largeImage: payload.assets?.large_image,
+      largeImage: resolvedLargeImage,
       largeUrl: payload.assets?.large_url,
-      smallImage: payload.assets?.small_image,
+      smallImage: resolvedSmallImage,
       smallText: payload.assets?.small_text,
       smallUrl: payload.assets?.small_url,
       partySize: payload.party?.size,

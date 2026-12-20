@@ -117,6 +117,7 @@ const api = {
 
   // V4 Deep Intelligence Inspector & Calibration
   subscribeV4Inspector: () => invokeIpc('v4:inspector:subscribe'),
+  unsubscribeV4Inspector: () => invokeIpc('v4:inspector:unsubscribe'),
   getV4InspectorSnapshot: () => invokeIpc('v4:inspector:snapshot'),
   captureV4CalibrationFrame: (hwndTitleHint?: string) =>
     invokeIpc('v4:calibration:captureFrame', hwndTitleHint),
@@ -139,6 +140,23 @@ const api = {
   getBridgeSnippet: () => invokeIpc('bridge:getSnippet'),
   copyBridgeSnippet: () => invokeIpc('bridge:copySnippet'),
 
+  // V4 Audio Ducking, Spatial Voice & SMTC Dual-Aura
+  getAudioSnapshot: () => invokeIpc('audio:getSnapshot'),
+  updateAudioFocusConfig: (patch: IpcInvokeMap['audio:updateFocusConfig']['args'][0]) =>
+    invokeIpc('audio:updateFocusConfig', patch),
+  updateAudioSpatialConfig: (patch: IpcInvokeMap['audio:updateSpatialConfig']['args'][0]) =>
+    invokeIpc('audio:updateSpatialConfig', patch),
+  setAudioParticipants: (participants: IpcInvokeMap['audio:setParticipants']['args'][0]) =>
+    invokeIpc('audio:setParticipants', participants),
+  triggerAudioTestFocus: (signal: IpcInvokeMap['audio:triggerTestFocus']['args'][0]) =>
+    invokeIpc('audio:triggerTestFocus', signal),
+  restoreAllAudio: () => invokeIpc('audio:restoreAll'),
+  getNowPlayingMedia: () => invokeIpc('audio:getNowPlaying'),
+
+  // App metadata & allowlisted external GitHub links
+  getAppMeta: () => invokeIpc('app:getMeta'),
+  openExternalLink: (url: string) => invokeIpc('links:openExternal', url),
+
   // Push events from main
   onSessionChange: (cb: (snapshot: IpcEventMap['presence:changed']) => void): (() => void) =>
     onIpcEvent('presence:changed', cb),
@@ -158,6 +176,8 @@ const api = {
     onIpcEvent('stub:stateChanged', cb),
   onBridgeStateChanged: (cb: (state: IpcEventMap['bridge:stateChanged']) => void): (() => void) =>
     onIpcEvent('bridge:stateChanged', cb),
+  onAudioStateChanged: (cb: (state: IpcEventMap['audio:stateChanged']) => void): (() => void) =>
+    onIpcEvent('audio:stateChanged', cb),
 };
 
 contextBridge.exposeInMainWorld('presenceApi', api);

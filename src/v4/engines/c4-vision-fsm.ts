@@ -26,7 +26,7 @@ export function levenshteinDistance(a: string, b: string): number {
   if (blen === 0) return alen;
 
   let prev = Array.from({ length: blen + 1 }, (_, i) => i);
-  let curr = new Array<number>(blen + 1).fill(0);
+  let curr = Array.from<number>({ length: blen + 1 }).fill(0);
 
   for (let i = 1; i <= alen; i++) {
     curr[0] = i;
@@ -115,7 +115,7 @@ export class C4VisionFsmEngine {
 
     const fields: Record<string, unknown> = {
       mode: this.currentState,
-      ...(matchedRule?.staticFields ?? {}),
+      ...matchedRule?.staticFields,
     };
 
     for (const [k, text] of Object.entries(normalizedOcr)) {

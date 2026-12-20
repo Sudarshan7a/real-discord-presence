@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { z } from 'zod';
@@ -43,7 +43,12 @@ export interface V4IpcDependencies {
   logger: StructuredLogger;
 }
 
-export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
+export interface V4IpcHandle {
+  dispose: () => void;
+  unsubscribeInspector: () => void;
+}
+
+export function registerV4IpcHandlers(deps: V4IpcDependencies): V4IpcHandle {
   const {
     telemetryBus,
     fusionOrchestrator,
@@ -54,8 +59,12 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
     logger,
   } = deps;
 
-  let subscribed = false;
   let unsubscribeBus: (() => void) | null = null;
+
+  const unsubscribeInspector = () => {
+    unsubscribeBus?.();
+    unsubscribeBus = null;
+  };
 
   const getSnapshot = () => ({
     history: telemetryBus.getHistory(250),
@@ -66,13 +75,18 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
   handleIpc('dossiers:list', () => dossierRegistry.listAll());
 
   handleIpc('v4:inspector:subscribe', () => {
-    if (!subscribed) {
-      subscribed = true;
+    if (!unsubscribeBus) {
       unsubscribeBus = telemetryBus.subscribeInspector((entry) => {
         sendToRenderer('v4:inspector:event', entry);
       });
     }
     return getSnapshot();
+  });
+
+  handleIpc('v4:inspector:unsubscribe', () => {
+    const had = unsubscribeBus !== null;
+    unsubscribeInspector();
+    return { unsubscribed: had };
   });
 
   handleIpc('v4:inspector:snapshot', () => getSnapshot());
@@ -89,15 +103,15 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
     const res = await visionSupervisor.grabFrame(hwndTitleHint, tmpFile);
     if (!res.ok) return { ok: false, error: res.error };
     try {
-      const b64 = fs.readFileSync(tmpFile).toString('base64');
-      fs.rmSync(tmpFile, { force: true });
+      const b64 = (await fsp.readFile(tmpFile)).toString('base64');
+      await fsp.rm(tmpFile, { force: true });
       return { ok: true, dataUrl: `data:image/png;base64,${b64}`, width: res.width, height: res.height };
     } catch {
       return { ok: false, error: 'Failed to read captured calibration frame' };
     }
   });
 
-  handleIpc('v4:calibration:testPng', (_e, rawInput) => {
+  handleIpc('v4:calibration:testPng', async (_e, rawInput) => {
     const input = TestPngInputSchema.parse(rawInput);
     const cleanB64 = input.pngBase64.replace(/^data:image\/png;base64,/, '');
     const buf = Buffer.from(cleanB64, 'base64');
@@ -105,13 +119,16 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
       return { ok: false, tick: null, error: 'Invalid PNG buffer' };
     }
 
-    const tmpPng = path.join(os.tmpdir(), `gpe-v4-test-${Date.now()}.png`);
-    const tmpProf = path.join(os.tmpdir(), `gpe-v4-prof-${Date.now()}.json`);
+    const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const tmpPng = path.join(os.tmpdir(), `gpe-v4-test-${stamp}.png`);
+    const tmpProf = path.join(os.tmpdir(), `gpe-v4-prof-${stamp}.json`);
+    let hasProfile = false;
     try {
-      fs.writeFileSync(tmpPng, buf);
+      await fsp.writeFile(tmpPng, buf);
       const dossier = dossierRegistry.getByPackId(input.packId);
       if (dossier?.c4) {
-        fs.writeFileSync(
+        hasProfile = true;
+        await fsp.writeFile(
           tmpProf,
           JSON.stringify({
             v: 2,
@@ -124,9 +141,9 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
           'utf8'
         );
       }
-      const tick = visionSupervisorV2.replayFrameOffline(
+      const tick = await visionSupervisorV2.replayFrameOffline(
         tmpPng,
-        fs.existsSync(tmpProf) ? tmpProf : undefined
+        hasProfile ? tmpProf : undefined
       );
       return {
         ok: tick !== null,
@@ -134,8 +151,8 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
         error: tick ? undefined : 'Vision sidecar replay returned no tick (verify sidecar binary is built)',
       };
     } finally {
-      fs.rmSync(tmpPng, { force: true });
-      fs.rmSync(tmpProf, { force: true });
+      await fsp.rm(tmpPng, { force: true }).catch(() => {});
+      await fsp.rm(tmpProf, { force: true }).catch(() => {});
     }
   });
 
@@ -154,8 +171,8 @@ export function registerV4IpcHandlers(deps: V4IpcDependencies): () => void {
     return out;
   });
 
-  return () => {
-    unsubscribeBus?.();
-    unsubscribeBus = null;
+  return {
+    dispose: unsubscribeInspector,
+    unsubscribeInspector,
   };
 }

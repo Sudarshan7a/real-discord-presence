@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { app, powerMonitor } from 'electron';
+import { app, Menu, powerMonitor } from 'electron';
 import { StructuredLogger } from '../../src/core/logger';
 import { ConsoleBridgeDriver } from '../../src/core/console-bridge-driver';
 import { ConsoleBridgeServer } from '../../src/core/console-bridge-server';
@@ -15,16 +15,21 @@ import { DiscordGameCatalog } from '../../src/games/discord-catalog';
 import { LibraryStore } from '../../src/games/library-store';
 import type { SessionSnapshot } from '../../src/shared/types';
 import { FusionOrchestrator } from '../../src/v4/fusion-orchestrator';
+import { AudioAutomationCoordinator } from '../../src/v4/audio/audio-automation-coordinator';
+import { WasapiSidecarClient } from '../../src/v4/audio/wasapi-sidecar-client';
 import { TelemetryBus } from '../../src/v4/telemetry-bus';
 import { VisionSupervisorV2 } from '../../src/v4/vision-supervisor-v2';
 import { HotkeyManager } from './hotkeys';
+import { createVoiceBridgePort, registerAudioIpcHandlers } from './ipc-audio-handlers';
 import { registerIpcHandlers } from './ipc-handlers';
+import { registerLinksIpcHandlers } from './ipc-links-handlers';
 import { createPresenceBridgeAdapter, registerBridgeIpcHandlers, toBridgeStatusSummary } from './ipc-bridge-handlers';
 import { registerStubIpcHandlers } from './ipc-stub-handlers';
 import { registerV4IpcHandlers } from './ipc-v4-handlers';
 import { TrayController } from './tray';
 import { registerV3IpcHandlers, resolvePacksRoot } from './v3-ipc-handlers';
 import {
+  cancelTraySleepTimer,
   createMainWindow,
   getMainWindow,
   sendToRenderer,
@@ -49,11 +54,14 @@ let trayController: TrayController;
 let v3Coordinator: V3RuntimeCoordinator | null = null;
 let bridgeServer: ConsoleBridgeServer | null = null;
 let bridgeDriver: ConsoleBridgeDriver | null = null;
+let audioCoordinator: AudioAutomationCoordinator | null = null;
 let automationTimer: NodeJS.Timeout | null = null;
+let unsubscribeV4Inspector: (() => void) | null = null;
 
 const windowOptions: WindowLifecycleOptions = {
   shouldMinimizeToTray: () => store?.getSettings().minimizeToTray ?? true,
   isQuitting: () => isQuitting,
+  onWindowDestroyed: () => unsubscribeV4Inspector?.(),
 };
 
 function notifyGamesUpdated(): void {
@@ -76,6 +84,7 @@ if (gotLock) {
   });
 
   app.whenReady().then(async () => {
+    Menu.setApplicationMenu(null);
     const userDataDir = app.getPath('userData');
     logger = new StructuredLogger(userDataDir, { maxBuffer: 500, maxFileBytes: 5 * 1024 * 1024 });
     logger.info('main', 'Application starting', {
@@ -167,6 +176,7 @@ if (gotLock) {
       logger,
       userPacksDir: path.join(userDataDir, 'packs'),
       roiPacksPath: path.join(packsRoot, 'roi', 'core-cluster-d-rois.json'),
+      watcherSidecarPath: sidecarExePath,
       stubManager,
       onStubStateChanged: (stubState) => sendToRenderer('stub:stateChanged', stubState),
       onPacksReloaded: () => {
@@ -223,7 +233,7 @@ if (gotLock) {
     const telemetryBus = new TelemetryBus(250);
     const fusionOrchestrator = new FusionOrchestrator(telemetryBus);
     const visionSupervisorV2 = new VisionSupervisorV2({ sidecarPath: sidecarExePath });
-    registerV4IpcHandlers({
+    const v4Ipc = registerV4IpcHandlers({
       telemetryBus,
       fusionOrchestrator,
       dossierRegistry,
@@ -232,6 +242,7 @@ if (gotLock) {
       packRegistry,
       logger,
     });
+    unsubscribeV4Inspector = v4Ipc.unsubscribeInspector;
     registerStubIpcHandlers({
       getStubCoordinator: () => v3Coordinator?.getStubCoordinator() ?? null,
     });
@@ -244,6 +255,17 @@ if (gotLock) {
       .catch((err) => logger.warn('bridge', 'ConsoleBridgeServer start failed', { error: err instanceof Error ? err.message : String(err) }));
     presence.setNativeBridge(createPresenceBridgeAdapter({ server: bridgeServer, driver: bridgeDriver, catalog, packRegistry, dossierRegistry }));
     registerBridgeIpcHandlers({ bridgeServer });
+
+    const audioSidecarExePath = app.isPackaged
+      ? path.join(process.resourcesPath, 'sidecar', 'presence-audio-sidecar.exe')
+      : path.join(app.getAppPath(), 'sidecar', 'bin', 'presence-audio-sidecar.exe');
+    audioCoordinator = new AudioAutomationCoordinator({
+      wasapiClient: new WasapiSidecarClient({ binaryPath: audioSidecarExePath }),
+      bridgePort: createVoiceBridgePort(bridgeServer),
+    });
+    v3Coordinator.setFocusSignalListener((sig) => audioCoordinator?.ingestFocusSignal(sig));
+    registerAudioIpcHandlers({ coordinator: audioCoordinator, bridgeServer });
+    registerLinksIpcHandlers({ presence });
 
     createMainWindow(windowOptions);
     trayController.setup();
@@ -289,11 +311,15 @@ if (gotLock) {
 app.on('before-quit', async (e) => {
   if (!isQuitting) {
     isQuitting = true;
+    cancelTraySleepTimer();
+    unsubscribeV4Inspector?.();
+    catalog?.flushCacheNow();
     if (automationTimer) {
       clearInterval(automationTimer);
       automationTimer = null;
     }
     await v3Coordinator?.shutdown().catch(() => {});
+    await audioCoordinator?.shutdown().catch(() => {});
     await bridgeDriver?.stop().catch(() => {});
     await bridgeServer?.stop().catch(() => {});
     logger?.info('main', 'Application shutting down');

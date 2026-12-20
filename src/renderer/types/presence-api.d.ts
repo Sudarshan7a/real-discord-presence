@@ -123,6 +123,7 @@ export interface PresenceApi {
   checkElevationParity(): Promise<IpcInvokeMap['wizards:checkElevationParity']['result']>;
 
   subscribeV4Inspector(): Promise<IpcInvokeMap['v4:inspector:subscribe']['result']>;
+  unsubscribeV4Inspector(): Promise<IpcInvokeMap['v4:inspector:unsubscribe']['result']>;
   getV4InspectorSnapshot(): Promise<IpcInvokeMap['v4:inspector:snapshot']['result']>;
   captureV4CalibrationFrame(
     hwndTitleHint?: string
@@ -148,6 +149,25 @@ export interface PresenceApi {
   getBridgeSnippet(): Promise<IpcInvokeMap['bridge:getSnippet']['result']>;
   copyBridgeSnippet(): Promise<IpcInvokeMap['bridge:copySnippet']['result']>;
 
+  getAudioSnapshot(): Promise<IpcInvokeMap['audio:getSnapshot']['result']>;
+  updateAudioFocusConfig(
+    patch: IpcInvokeMap['audio:updateFocusConfig']['args'][0]
+  ): Promise<IpcInvokeMap['audio:updateFocusConfig']['result']>;
+  updateAudioSpatialConfig(
+    patch: IpcInvokeMap['audio:updateSpatialConfig']['args'][0]
+  ): Promise<IpcInvokeMap['audio:updateSpatialConfig']['result']>;
+  setAudioParticipants(
+    participants: IpcInvokeMap['audio:setParticipants']['args'][0]
+  ): Promise<IpcInvokeMap['audio:setParticipants']['result']>;
+  triggerAudioTestFocus(
+    signal: IpcInvokeMap['audio:triggerTestFocus']['args'][0]
+  ): Promise<IpcInvokeMap['audio:triggerTestFocus']['result']>;
+  restoreAllAudio(): Promise<IpcInvokeMap['audio:restoreAll']['result']>;
+  getNowPlayingMedia(): Promise<IpcInvokeMap['audio:getNowPlaying']['result']>;
+
+  getAppMeta(): Promise<IpcInvokeMap['app:getMeta']['result']>;
+  openExternalLink(url: string): Promise<IpcInvokeMap['links:openExternal']['result']>;
+
   onSessionChange(cb: (snapshot: IpcEventMap['presence:changed']) => void): () => void;
   onGamesUpdated(cb: () => void): () => void;
   onArbitratorChange(cb: (snapshot: IpcEventMap['arbitrator:changed']) => void): () => void;
@@ -157,6 +177,7 @@ export interface PresenceApi {
   onV4InspectorEvent(cb: (entry: IpcEventMap['v4:inspector:event']) => void): () => void;
   onStubStateChanged(cb: (state: IpcEventMap['stub:stateChanged']) => void): () => void;
   onBridgeStateChanged(cb: (state: IpcEventMap['bridge:stateChanged']) => void): () => void;
+  onAudioStateChanged(cb: (state: IpcEventMap['audio:stateChanged']) => void): () => void;
 }
 
 declare global {

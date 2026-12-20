@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>game-presence-emulator</id>
+    <version>4.0.0</version>
+    <title>Game Presence Launcher</title>
+    <authors>Sudarshan7a</authors>
+    <projectUrl>https://github.com/Sudarshan7a/real-discord-presence</projectUrl>
+    <projectSourceUrl>https://github.com/Sudarshan7a/real-discord-presence</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/Sudarshan7a/real-discord-presence/issues</bugTrackerUrl>
+    <docsUrl>https://sudarshan7a.github.io/real-discord-presence/</docsUrl>
+    <licenseUrl>https://github.com/Sudarshan7a/real-discord-presence/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Zero-intrusion Windows Discord Rich Presence launcher with read-only telemetry and Rust sidecars.</summary>
+    <description>
+      Game Presence Launcher is an open-source Windows desktop app for Discord Rich Presence.
+      It combines six read-only telemetry channels (C1-C6), a WGC pixel-anchor Rust sidecar,
+      and 63 compiled V4 game dossiers with zero memory reading, zero DLL injection, and
+      anti-cheat-safe stub suppression.
+    </description>
+    <tags>discord rich-presence gaming windows electron rust</tags>
+    <releaseNotes>https://github.com/Sudarshan7a/real-discord-presence/releases/latest</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

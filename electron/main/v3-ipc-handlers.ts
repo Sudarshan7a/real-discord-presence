@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { BrowserWindow } from 'electron';
-import { composeActivity } from '../../src/core/activity-composer';
+import { composeActivity } from '../../src/shared/activity-composer';
 import type { StructuredLogger } from '../../src/core/logger';
 import type { PackRegistry } from '../../src/core/pack-registry';
 import type { PriorityArbitrator } from '../../src/core/priority-arbitrator';

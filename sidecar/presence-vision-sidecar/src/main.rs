@@ -1,4 +1,9 @@
-use presence_vision_sidecar::capture::{capture_single_hwnd_frame, encode_png_bytes, is_foreground_window_matching};
+use presence_vision_sidecar::capture::{
+    capture_hwnd_roi_strips, capture_single_hwnd_frame, encode_png_bytes,
+    is_foreground_window_matching,
+};
+use presence_vision_sidecar::d3d_roi_copy::StagingRoiReader;
+use presence_vision_sidecar::eco_qos::enable_eco_qos;
 use presence_vision_sidecar::emblem_matcher::match_emblem_crop;
 use presence_vision_sidecar::hsv_mask::evaluate_pixel_anchor;
 use presence_vision_sidecar::ocr_burst::BurstOcrState;
@@ -10,6 +15,7 @@ use presence_vision_sidecar::protocol::{
 use presence_vision_sidecar::wgc_capture::{
     is_target_window_capturable, load_png_frame, project_anchor_roi,
 };
+use presence_vision_sidecar::win_watch::{run_window_watcher, ForegroundFocusSignal};
 use std::collections::HashMap;
 use std::io::{self, BufRead, Write};
 use std::path::PathBuf;
@@ -43,6 +49,90 @@ struct V2Profile {
     emblem_probes: Vec<EmblemProbeSpec>,
     shm_targets: Vec<String>,
     burst_ocr: BurstOcrState,
+}
+
+fn eval_v2_live_roi(profile: &mut V2Profile, staging: &mut StagingRoiReader) -> bool {
+    let mut specs = Vec::with_capacity(
+        profile.anchors.len() + profile.ocr_regions.len() + profile.emblem_probes.len(),
+    );
+    let mut anchor_idx = Vec::with_capacity(profile.anchors.len());
+    let mut ocr_idx = Vec::with_capacity(profile.ocr_regions.len());
+    let mut emblem_idx = Vec::with_capacity(profile.emblem_probes.len());
+    for a in &profile.anchors {
+        anchor_idx.push(specs.len());
+        specs.push((a.roi, a.anchor_mode));
+    }
+    for o in &profile.ocr_regions {
+        ocr_idx.push(specs.len());
+        specs.push((o.roi, o.anchor_mode));
+    }
+    for e in &profile.emblem_probes {
+        if e.templates.is_some() {
+            emblem_idx.push(Some(specs.len()));
+            specs.push((e.roi, e.anchor_mode));
+        } else {
+            emblem_idx.push(None);
+        }
+    }
+    if specs.is_empty() {
+        return false;
+    }
+
+    let Ok((fw, fh, crops)) = capture_hwnd_roi_strips(profile.title_hint.as_deref(), &specs, staging) else {
+        return false;
+    };
+    let mut anchors_out = HashMap::new();
+    for (i, a) in profile.anchors.iter().enumerate() {
+        if let Some(crop) = anchor_idx.get(i).and_then(|&idx| crops.get(idx)) {
+            let local = presence_vision_sidecar::roi::PixelRect {
+                x: 0,
+                y: 0,
+                w: crop.image.width(),
+                h: crop.image.height(),
+            };
+            let (hit, _) = evaluate_pixel_anchor(&crop.image, local, a.hsv_range[0], a.hsv_range[1], a.min_coverage);
+            anchors_out.insert(a.id.clone(), hit);
+        }
+    }
+    let ts = now_ms();
+    let mut ocr_out = HashMap::new();
+    for (i, o) in profile.ocr_regions.iter().enumerate() {
+        if let Some(crop) = ocr_idx.get(i).and_then(|&idx| crops.get(idx)) {
+            let mut local_spec = o.clone();
+            local_spec.roi = [0.0, 0.0, 1.0, 1.0];
+            local_spec.anchor_mode = presence_vision_sidecar::protocol::AnchorMode::FullFrame;
+            for (k, v) in profile.burst_ocr.evaluate_burst_winrt(&crop.image, &[local_spec], &anchors_out, ts) {
+                ocr_out.insert(k, v);
+            }
+        }
+    }
+    let mut emblems_out: HashMap<String, EmblemHit> = HashMap::new();
+    for (i, probe) in profile.emblem_probes.iter().enumerate() {
+        if let (Some(templates), Some(Some(idx))) = (probe.templates.as_deref(), emblem_idx.get(i)) {
+            if let Some(crop) = crops.get(*idx) {
+                let local = presence_vision_sidecar::roi::PixelRect {
+                    x: 0,
+                    y: 0,
+                    w: crop.image.width(),
+                    h: crop.image.height(),
+                };
+                if let Some(hit) = match_emblem_crop(&crop.image, local, templates, probe.min_score) {
+                    emblems_out.insert(probe.id.clone(), hit);
+                }
+            }
+        }
+    }
+    emit(&OutgoingEvent::VisionTick {
+        v: 2,
+        pack_id: &profile.pack_id,
+        ts_ms: ts,
+        frame_width: fw,
+        frame_height: fh,
+        anchors: &anchors_out,
+        ocr: &ocr_out,
+        emblems: &emblems_out,
+    });
+    true
 }
 
 fn eval_v2_frame(frame: &image::RgbaImage, profile: &mut V2Profile) {
@@ -81,7 +171,12 @@ fn eval_v2_frame(frame: &image::RgbaImage, profile: &mut V2Profile) {
 }
 
 fn main() {
+    enable_eco_qos();
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--watch-windows") {
+        run_window_watcher();
+        return;
+    }
     if let Some(idx) = args.iter().position(|a| a == "--replay-frame") {
         let Some(png_arg) = args.get(idx + 1) else {
             emit(&OutgoingEvent::Error { code: "MISSING_ARG", message: "--replay-frame requires PNG path" });
@@ -139,6 +234,11 @@ fn main() {
     let mut paused = true;
     let mut ticks: u64 = 0;
 
+    let fg_signal = ForegroundFocusSignal::start();
+    let mut staging_reader = StagingRoiReader::default();
+    let mut target_focused = false;
+    let mut last_heartbeat_ms: u64 = 0;
+
     loop {
         match rx.recv_timeout(Duration::from_millis(poll_ms)) {
             Ok(IncomingCommand::ConfigureProfile { pack_id, target_pid, hwnd_title_hint, poll_hz, anchors, ocr_regions, emblem_probes, shm_targets, .. }) => {
@@ -187,28 +287,54 @@ fn main() {
             Ok(IncomingCommand::Stop) | Err(RecvTimeoutError::Disconnected) => break,
             Err(RecvTimeoutError::Timeout) => {
                 ticks += 1;
-                if paused { emit(&OutgoingEvent::Heartbeat { paused: true, ticks }); continue; }
+                let now = now_ms();
+                if paused {
+                    if now.saturating_sub(last_heartbeat_ms) >= 30_000 {
+                        last_heartbeat_ms = now;
+                        emit(&OutgoingEvent::Heartbeat { paused: true, ticks });
+                    }
+                    continue;
+                }
+                if fg_signal.take_changed() {
+                    target_focused = if let Some(prof) = v2_profile.as_ref() {
+                        is_target_window_capturable(prof.target_pid, prof.title_hint.as_deref())
+                    } else if active_game.is_some() {
+                        is_foreground_window_matching(title_hint.as_deref())
+                    } else {
+                        false
+                    };
+                }
                 if let Some(prof) = v2_profile.as_mut() {
                     for shm in &prof.shm_targets {
                         if let Ok(fields) = read_allowlisted_shm(shm) {
                             emit(&OutgoingEvent::ShmSample { v: 2, shm_name: shm, fields: &fields });
                         }
                     }
-                    if is_target_window_capturable(prof.target_pid, prof.title_hint.as_deref()) {
-                        if let Ok(cap) = capture_single_hwnd_frame(prof.title_hint.as_deref()) {
-                            eval_v2_frame(&cap.image, prof);
+                    if target_focused {
+                        if !eval_v2_live_roi(prof, &mut staging_reader) {
+                            if let Ok(cap) = capture_single_hwnd_frame(prof.title_hint.as_deref()) {
+                                eval_v2_frame(&cap.image, prof);
+                            }
                         }
+                        last_heartbeat_ms = now;
+                        emit(&OutgoingEvent::Heartbeat { paused: false, ticks });
+                    } else if now.saturating_sub(last_heartbeat_ms) >= 30_000 {
+                        last_heartbeat_ms = now;
+                        emit(&OutgoingEvent::Heartbeat { paused: true, ticks });
                     }
-                    emit(&OutgoingEvent::Heartbeat { paused: false, ticks });
                 } else if let Some(game_id) = active_game.as_deref() {
-                    if is_foreground_window_matching(title_hint.as_deref()) {
+                    if target_focused {
                         if let Ok(cap) = capture_single_hwnd_frame(title_hint.as_deref()) {
                             for m in evaluate_frame_rules(&cap.image, &roi_rules, &mut previous_hashes) {
                                 emit(&OutgoingEvent::Detection { game_id, activity_id: &m.activity_id, slots: &m.slots, confidence: m.confidence, roi_id: &m.roi_id });
                             }
                         }
+                        last_heartbeat_ms = now;
+                        emit(&OutgoingEvent::Heartbeat { paused: false, ticks });
+                    } else if now.saturating_sub(last_heartbeat_ms) >= 30_000 {
+                        last_heartbeat_ms = now;
+                        emit(&OutgoingEvent::Heartbeat { paused: true, ticks });
                     }
-                    emit(&OutgoingEvent::Heartbeat { paused: false, ticks });
                 }
             }
         }

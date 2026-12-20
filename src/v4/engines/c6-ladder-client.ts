@@ -64,7 +64,7 @@ export class C6LadderClient {
         method: 'GET',
         headers: {
           'User-Agent': 'GamePresenceLauncher/4.0',
-          ...(spec.headers ?? {}),
+          ...spec.headers,
         },
       });
 

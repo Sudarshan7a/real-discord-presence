@@ -1,18 +1,33 @@
+import { resolveIpcAssetRef } from '../shared/discord-assets';
 import type { GameDossier } from '../shared/dossier-schema';
+import { isStrictHttpsUrl } from '../shared/pack-schema';
 import type { SanitizedActivityPayload } from '../shared/types';
 import type { FusedGameState, PrestigeVerdict } from './telemetry-types';
+
+export interface SmtcBlendTrack {
+  title: string;
+  artist: string;
+  positionMs: number;
+  durationMs: number;
+  playbackStatus: string;
+}
 
 type TemplateNode =
   | { kind: 'text'; value: string }
   | { kind: 'var'; name: string }
   | { kind: 'if'; condition: string; body: TemplateNode[] };
 
-const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f<>]/g;
-
 function sanitizeValue(raw: unknown): string {
   if (raw === null || raw === undefined) return '';
   const str = typeof raw === 'string' ? raw : typeof raw === 'number' || typeof raw === 'boolean' ? String(raw) : '';
-  return str.replace(CONTROL_CHARS_RE, '').trim();
+  let out = '';
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    const ch = str[i]!;
+    if (code <= 0x1f || code === 0x7f || ch === '<' || ch === '>') continue;
+    out += ch;
+  }
+  return out.trim();
 }
 
 function tokenizeTemplate(tpl: string): TemplateNode[] {
@@ -68,9 +83,9 @@ function evalNodes(nodes: TemplateNode[], ctx: Record<string, unknown>, prestige
 export function cleanAndClampDiscordField(raw: string, fallback: string): string {
   let cleaned = raw
     .replace(/\s+/g, ' ')
-    .replace(/(?:\s*[·|\-]\s*){2,}/g, ' · ')
-    .replace(/^\s*[·|\-]+\s*/g, '')
-    .replace(/\s*[·|\-]+\s*$/g, '')
+    .replace(/(?:\s*[·|-]\s*){2,}/g, ' · ')
+    .replace(/^\s*[·|-]+\s*/g, '')
+    .replace(/\s*[·|-]+\s*$/g, '')
     .replace(/\(\s*\)/g, '')
     .trim();
 
@@ -92,6 +107,18 @@ export interface CompileCopyOptions {
   verdict: PrestigeVerdict;
   previousStartEpochSec?: number | null;
   nowMs?: number;
+  smtcTrack?: SmtcBlendTrack | null;
+}
+
+const COMPETING_MODES_RE = /\b(ranked|competitive|premier|tournament|abyss|onslaught|championship|cup|arena|league)\b/i;
+
+function pickSafeHttpsUrl(candidates: Array<unknown>): string | undefined {
+  for (const c of candidates) {
+    if (typeof c === 'string' && isStrictHttpsUrl(c.trim())) {
+      return c.trim();
+    }
+  }
+  return undefined;
 }
 
 export class PrestigeCopyCompiler {
@@ -100,6 +127,9 @@ export class PrestigeCopyCompiler {
   public compile(opts: CompileCopyOptions): SanitizedActivityPayload {
     const { dossier, fused, verdict } = opts;
     const nowSec = Math.floor((opts.nowMs ?? Date.now()) / 1000);
+    const smtcPlaying = opts.smtcTrack && opts.smtcTrack.playbackStatus === 'playing' && opts.smtcTrack.title.trim().length > 0;
+    const isLobbyOrMenu = /\b(menu|lobby|queue|idle)\b/i.test(fused.mode);
+
     const ctx: Record<string, unknown> = {
       ...verdict.sanitizedFields,
       mode: fused.mode,
@@ -111,7 +141,10 @@ export class PrestigeCopyCompiler {
     const stateTpl = dossier.templates?.state ?? '{{#if prestige}}{{lobbyAvgRank}}{{#if rankTier}} · {{/if}}{{rankTier}}{{/if}}{{#if activity}} · {{activity}}{{/if}}';
 
     const rawDetails = evalNodes(tokenizeTemplate(detailsTpl), ctx, verdict.promoted);
-    const rawState = evalNodes(tokenizeTemplate(stateTpl), ctx, verdict.promoted);
+    let rawState = evalNodes(tokenizeTemplate(stateTpl), ctx, verdict.promoted);
+    if (isLobbyOrMenu && smtcPlaying && opts.smtcTrack) {
+      rawState = `♪ ${opts.smtcTrack.title}${opts.smtcTrack.artist ? ` — ${opts.smtcTrack.artist}` : ''}`;
+    }
 
     const details = cleanAndClampDiscordField(rawDetails, `${dossier.title} · ${fused.mode}`);
     const stateFallback = fused.mode === 'In Menus' ? 'In Menus' : 'In Match';
@@ -123,23 +156,59 @@ export class PrestigeCopyCompiler {
       (prev && prev.mode === fused.mode ? prev.startSec : nowSec);
     this.sessionStartSec.set(dossier.packId, { mode: fused.mode, startSec });
 
+    const explicitEnd = Number(ctx['endEpochSec']);
+    const remainingSec = Number(ctx['remainingSec']);
+    let timestamps: SanitizedActivityPayload['timestamps'] = { start: startSec };
+    if (Number.isFinite(explicitEnd) && explicitEnd > nowSec) {
+      timestamps = { end: Math.floor(explicitEnd) };
+    } else if (Number.isFinite(remainingSec) && remainingSec > 0) {
+      timestamps = { end: nowSec + Math.floor(remainingSec) };
+    } else if (isLobbyOrMenu && smtcPlaying && opts.smtcTrack && opts.smtcTrack.durationMs > opts.smtcTrack.positionMs) {
+      const remSec = Math.floor((opts.smtcTrack.durationMs - opts.smtcTrack.positionMs) / 1000);
+      if (remSec > 0) timestamps = { end: nowSec + remSec };
+    }
+
+    const activityType =
+      dossier.templates?.activityType ??
+      (verdict.promoted && COMPETING_MODES_RE.test(fused.mode) ? 5 : 0);
+
+    const statusDisplayType = dossier.templates?.statusDisplayType ?? 2;
+
     const payload: SanitizedActivityPayload = {
-      type: 0,
-      status_display_type: 2,
+      type: activityType,
+      status_display_type: statusDisplayType,
       details,
       state,
-      timestamps: { start: startSec },
+      timestamps,
     };
 
-    if (dossier.templates?.largeImage) {
-      const largeTextRaw = dossier.templates.largeImageText
-        ? evalNodes(tokenizeTemplate(dossier.templates.largeImageText), ctx, verdict.promoted)
-        : dossier.title;
-      payload.assets = {
-        large_image: dossier.templates.largeImage,
-        large_text: cleanAndClampDiscordField(largeTextRaw, dossier.title),
-        ...(dossier.templates.smallImage ? { small_image: dossier.templates.smallImage } : {}),
-      };
+    const detailsUrl = pickSafeHttpsUrl([ctx['detailsUrl'], ctx['profileUrl'], dossier.templates?.detailsUrl]);
+    if (detailsUrl) payload.details_url = detailsUrl;
+    const stateUrl = pickSafeHttpsUrl([ctx['stateUrl'], dossier.templates?.stateUrl, dossier.c6?.['profileUrl']]);
+    if (stateUrl) payload.state_url = stateUrl;
+
+    // Only verified portal keys or clean external HTTPS artwork go on the wire.
+    // Unverified *_cover keys and Discord CDN app-icons URLs are omitted so
+    // Discord displays the official game icon instead of a broken image.
+    const wireLarge = resolveIpcAssetRef(dossier.templates?.largeImage, dossier.appId);
+    const wireSmall = resolveIpcAssetRef(dossier.templates?.smallImage, dossier.appId);
+    if (wireLarge || wireSmall) {
+      const largeUrl = pickSafeHttpsUrl([ctx['largeUrl'], dossier.templates?.largeUrl]);
+      const smallUrl = pickSafeHttpsUrl([ctx['smallUrl'], dossier.templates?.smallUrl]);
+      const assets: NonNullable<SanitizedActivityPayload['assets']> = {};
+      if (wireLarge) {
+        const largeTextRaw = dossier.templates?.largeImageText
+          ? evalNodes(tokenizeTemplate(dossier.templates.largeImageText), ctx, verdict.promoted)
+          : dossier.title;
+        assets.large_image = wireLarge;
+        assets.large_text = cleanAndClampDiscordField(largeTextRaw, dossier.title);
+        if (largeUrl) assets.large_url = largeUrl;
+      }
+      if (wireSmall) {
+        assets.small_image = wireSmall;
+        if (smallUrl) assets.small_url = smallUrl;
+      }
+      if (Object.keys(assets).length > 0) payload.assets = assets;
     }
 
     if (!dossier.soloLocked) {

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { HardenedDiscordIpc, type DiscordIpcOptions } from '../discord/ipc-client';
 import type { LibraryStore } from '../games/library-store';
@@ -55,6 +56,7 @@ export class PresenceManager extends EventEmitter {
   private conflictTimer: NodeJS.Timeout | null = null;
   private reconnectAttempt = 0;
   private sessionGen = 0;
+  private lastSentDigest: string | null = null;
   private opQueue: Promise<void> = Promise.resolve();
   private logs: DiagnosticEvent[] = [];
 
@@ -90,12 +92,26 @@ export class PresenceManager extends EventEmitter {
 
     this.ipc.on('disconnected', () => {
       if (this.activeGame && this.snapshot.status !== 'paused') {
+        this.lastSentDigest = null;
         this.log('warn', 'Discord IPC pipe disconnected. Scheduling auto-reconnect...');
         this.snapshot.status = 'reconnecting';
         this.snapshot.pipeIndex = -1;
         this.snapshot.errorMessage = 'Discord closed or restarted. Waiting to reconnect...';
         this.emitChange();
         this.scheduleReconnect();
+      }
+    });
+
+    this.ipc.on('activityResponse', (info: { sent: SanitizedActivityPayload | null; response: unknown }) => {
+      const record = info.response && typeof info.response === 'object' ? (info.response as Record<string, unknown>) : null;
+      const replyAssets =
+        record?.assets && typeof record.assets === 'object' ? (record.assets as Record<string, unknown>) : null;
+      const sentLarge = info.sent?.assets?.large_image;
+      const replyLarge = typeof replyAssets?.large_image === 'string' ? replyAssets.large_image : undefined;
+      if (sentLarge && !replyLarge) {
+        this.log('warn', `SET_ACTIVITY reply dropped assets.large_image (${sentLarge}); Discord rejected or did not proxy it.`);
+      } else if (replyLarge) {
+        this.log('info', `SET_ACTIVITY reply assets.large_image: ${replyLarge}`);
       }
     });
   }
@@ -130,6 +146,7 @@ export class PresenceManager extends EventEmitter {
 
   public handleSystemResume(): void {
     if (!this.activeGame || this.snapshot.status === 'paused') return;
+    this.lastSentDigest = null;
     const gen = this.sessionGen;
     this.log('info', 'Windows resumed from sleep. Refreshing Discord IPC connection...');
     this.enqueue(() => this.ipc.disconnect()).finally(() => {
@@ -357,6 +374,7 @@ export class PresenceManager extends EventEmitter {
 
   public async reconnectPreferredPipe(): Promise<void> {
     if (!this.activeGame || this.snapshot.status === 'paused') return;
+    this.lastSentDigest = null;
     const gen = this.sessionGen;
     await this.enqueue(async () => {
       await this.ipc.disconnect();
@@ -367,6 +385,7 @@ export class PresenceManager extends EventEmitter {
   public async turnOff(): Promise<SessionSnapshot> {
     this.clearTimers();
     this.sessionGen++;
+    this.lastSentDigest = null;
     const prevName = this.activeGame?.name;
     this.activeGame = null;
 
@@ -436,6 +455,7 @@ export class PresenceManager extends EventEmitter {
     this.snapshot.pauseReason = reason;
     this.snapshot.rateLimitUntil = null;
     this.snapshot.conflictProcessName = conflictProcess;
+    this.lastSentDigest = null;
     this.log('info', `Paused presence (${reason}${conflictProcess ? `: ${conflictProcess}` : ''}).`);
     this.emitChange();
 
@@ -544,10 +564,26 @@ export class PresenceManager extends EventEmitter {
     const game = this.activeGame;
     if (!game || this.isPausedOrStale(gen)) return;
 
+    const computePayloadDigest = (
+      transport: 'bridge' | 'ipc',
+      clientId: string,
+      pid: number | null,
+      payload: SanitizedActivityPayload
+    ): string =>
+      crypto
+        .createHash('sha256')
+        .update(JSON.stringify({ transport, clientId, pid, payload }))
+        .digest('hex');
+
     const settings = this.store.getSettings();
     try {
       if (this.nativeBridge?.isConnected()) {
         const payload = buildPresencePayload(game, this.snapshot, settings, new Date(this.nowFn()));
+        const digest = computePayloadDigest('bridge', game.clientId, this.boundPid, payload);
+        if (digest === this.lastSentDigest && this.snapshot.status === 'active') {
+          this.snapshot.rateLimitUntil = null;
+          return;
+        }
         if (this.ipc.connected) {
           await this.ipc.setActivity(null, { pid: this.boundPid ?? undefined }).catch(() => {});
           await this.ipc.disconnect().catch(() => {});
@@ -555,6 +591,7 @@ export class PresenceManager extends EventEmitter {
         const t0 = this.nowFn();
         await this.nativeBridge.publish(game, payload, this.snapshot);
         if (this.isPausedOrStale(gen)) return;
+        this.lastSentDigest = digest;
         const ackMs = Math.max(1, this.nowFn() - t0);
         this.lastPushAt = this.nowFn();
         this.reconnectAttempt = 0;
@@ -585,9 +622,15 @@ export class PresenceManager extends EventEmitter {
         settings,
         new Date(this.nowFn())
       );
+      const digest = computePayloadDigest('ipc', game.clientId, this.boundPid, payload);
+      if (digest === this.lastSentDigest && this.snapshot.status === 'active') {
+        this.snapshot.rateLimitUntil = null;
+        return;
+      }
 
       const ackMs = await this.ipc.setActivity(payload, { pid: this.boundPid ?? undefined });
       if (this.isPausedOrStale(gen)) return;
+      this.lastSentDigest = digest;
 
       this.lastPushAt = this.nowFn();
       this.reconnectAttempt = 0;
@@ -598,19 +641,22 @@ export class PresenceManager extends EventEmitter {
       this.snapshot.errorCode = undefined;
       this.snapshot.errorMessage = undefined;
 
-      this.log('info', `SET_ACTIVITY ACK (${ackMs}ms) on discord-ipc-${info.pipeIndex}`, {
-        gameId: game.id,
-        clientId: game.clientId,
-        pipeIndex: info.pipeIndex,
-        ackMs,
-        discordUser: info.username,
-        details: payload.details,
-        state: payload.state,
-        statusDisplayType: payload.status_display_type,
-      });
+              this.log('info', `SET_ACTIVITY ACK (${ackMs}ms) on discord-ipc-${info.pipeIndex}`, {
+          gameId: game.id,
+          clientId: game.clientId,
+          pipeIndex: info.pipeIndex,
+          ackMs,
+          discordUser: info.username,
+          details: payload.details,
+          state: payload.state,
+          statusDisplayType: payload.status_display_type,
+          largeImage: payload.assets?.large_image,
+          smallImage: payload.assets?.small_image,
+        });
       this.emitChange();
     } catch (err) {
       if (this.isPausedOrStale(gen)) return;
+      this.lastSentDigest = null;
 
       const ipcErr = err instanceof DiscordIpcError ? err : null;
       this.snapshot.errorCode = ipcErr?.code ?? 'UNKNOWN';

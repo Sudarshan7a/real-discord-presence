@@ -35,7 +35,10 @@ export function LiveSignalInspector({ open, onClose }: LiveSignalInspectorProps)
     const unsub = api.onV4InspectorEvent((entry) => {
       setEvents((prev) => [...prev.slice(-249), entry]);
     });
-    return () => unsub();
+    return () => {
+      unsub();
+      void api.unsubscribeV4Inspector?.();
+    };
   }, [open]);
 
   const latestVerdict = useMemo(() => {

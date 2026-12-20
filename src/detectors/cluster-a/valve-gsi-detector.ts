@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import type { DetectedGameState, DetectorPlugin, GameActivityPack } from '../../shared/pack-schema';
+import type { FocusSignal } from '../../v4/audio/schemas';
 
 export function generateValveGsiConfig(port = 3713, authToken = 'gpe_local_token'): string {
   return `"GamePresenceEmulator Integration"
@@ -59,8 +60,15 @@ export class ValveGsiDetector implements DetectorPlugin {
   private server: http.Server | null = null;
   private boundPort = 0;
   private readonly latestStates = new Map<string, DetectedGameState>();
+  private onFocusSignal?: (signal: FocusSignal) => void;
 
-  constructor(private readonly port = 3713) {}
+  constructor(private readonly port = 3713, onFocusSignal?: (signal: FocusSignal) => void) {
+    this.onFocusSignal = onFocusSignal;
+  }
+
+  public setFocusSignalListener(listener?: (signal: FocusSignal) => void): void {
+    this.onFocusSignal = listener;
+  }
 
   public get listeningPort(): number {
     return this.boundPort;
@@ -136,6 +144,7 @@ export class ValveGsiDetector implements DetectorPlugin {
         sourceLabel: 'Valve GSI (CS2)',
       };
       this.latestStates.set('counter-strike-2', state);
+      this.emitCs2ClutchSignal(payload, player, now);
       return state;
     }
 
@@ -184,5 +193,37 @@ export class ValveGsiDetector implements DetectorPlugin {
     const srv = this.server;
     this.server = null;
     await new Promise<void>((resolve) => srv.close(() => resolve()));
+  }
+
+  private emitCs2ClutchSignal(
+    payload: Record<string, unknown>,
+    player: Record<string, unknown>,
+    now: number
+  ): void {
+    if (!this.onFocusSignal) return;
+    const allPlayers = payload.allplayers as Record<string, Record<string, unknown>> | undefined;
+    const myTeam = typeof player.team === 'string' ? player.team.toUpperCase() : null;
+    if (!allPlayers || (myTeam !== 'CT' && myTeam !== 'T')) return;
+
+    let allyAlive = 0;
+    let enemyAlive = 0;
+    for (const entry of Object.values(allPlayers)) {
+      const team = typeof entry?.team === 'string' ? entry.team.toUpperCase() : '';
+      const pState = entry?.state as Record<string, unknown> | undefined;
+      const health = Number(pState?.health ?? 0);
+      if (health <= 0) continue;
+      if (team === myTeam) allyAlive += 1;
+      else if (team === 'CT' || team === 'T') enemyAlive += 1;
+    }
+
+    this.onFocusSignal({
+      source: 'C1',
+      packId: 'counter-strike-2',
+      kind: 'clutch',
+      allyAlive,
+      enemyAlive,
+      focused: true,
+      tsMs: now,
+    });
   }
 }

@@ -43,6 +43,7 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
 
   let RunningGameStore = null;
   let FluxDispatcher = null;
+  let AssetUtils = null;
   let fallbackRgs = null;
   const notProxy = (c) => c && (typeof c === "object" || typeof c === "function") &&
     c.__gpeProbe_9f8e7d__ === undefined && c.__gpeProbe_2a3b4c__ === undefined;
@@ -53,11 +54,13 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
   const isDisp = (c) => notProxy(c) && typeof c.dispatch === "function" && typeof c.subscribe === "function" &&
     typeof c.register === "function" &&
     (Array.isArray(c._waitQueue) || typeof c.flushWaitQueue === "function" || (c.__proto__ && typeof c.__proto__.flushWaitQueue === "function"));
+  const isAssetUtils = (c) => notProxy(c) && typeof c.fetchAssetIds === "function";
   const scan = (obj) => {
     if (!notProxy(obj)) return;
     if (!RunningGameStore && isRgs(obj)) RunningGameStore = obj;
     else if (!fallbackRgs && typeof obj.getRunningGames === "function" && typeof obj.addChangeListener === "function") fallbackRgs = obj;
     if (!FluxDispatcher && isDisp(obj)) FluxDispatcher = obj;
+    if (!AssetUtils && isAssetUtils(obj)) AssetUtils = obj;
   };
   for (const req of wpReqs) {
     for (const mod of Object.values((req && req.c) || {})) {
@@ -71,16 +74,16 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
           }
         } catch {}
       }
-      if (RunningGameStore && FluxDispatcher) break;
+      if (RunningGameStore && FluxDispatcher && AssetUtils) break;
     }
-    if (RunningGameStore && FluxDispatcher) break;
+    if (RunningGameStore && FluxDispatcher && AssetUtils) break;
   }
   RunningGameStore = RunningGameStore || fallbackRgs;
   if (!RunningGameStore || !FluxDispatcher) {
     console.error("[GPE Bridge] Store resolution failed:", { RunningGameStore: Boolean(RunningGameStore), FluxDispatcher: Boolean(FluxDispatcher), chunks: chunkKeys, cCounts: wpReqs.map((r) => Object.keys((r && r.c) || {}).length), mCounts: wpReqs.map((r) => Object.keys((r && r.m) || {}).length) });
     return;
   }
-  console.log("[GPE Bridge] Stores resolved:", { store: (RunningGameStore.constructor && RunningGameStore.constructor.displayName) || "RunningGameStore", hasGameForPID: typeof RunningGameStore.getGameForPID === "function" });
+  console.log("[GPE Bridge] Stores resolved:", { store: (RunningGameStore.constructor && RunningGameStore.constructor.displayName) || "RunningGameStore", hasGameForPID: typeof RunningGameStore.getGameForPID === "function", hasAssetResolver: Boolean(AssetUtils && typeof AssetUtils.fetchAssetIds === "function") });
 
   const orig = {
     getRunningGames: RunningGameStore.getRunningGames.bind(RunningGameStore),
@@ -123,19 +126,70 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
     isLauncher: false, hidden: false,
   });
 
+  const assetCache = new Map();
+  let applyChain = Promise.resolve();
+  const isMpOrSnowflake = (v) => typeof v === "string" && (/^mp:/i.test(v) || /^\\d{15,22}$/.test(v));
+  const normalizeBridgeAsset = async (applicationId, rawImage) => {
+    if (!rawImage || typeof rawImage !== "string") return undefined;
+    const raw = rawImage.trim();
+    if (!raw || raw.length > 300) return undefined;
+    if (isMpOrSnowflake(raw)) return raw;
+    const appAsset = /^https:\\/\\/cdn\\.discordapp\\.com\\/app-assets\\/\\d+\\/(\\d{15,22})\\.(?:png|jpe?g|webp|gif)(?:\\?.*)?$/i.exec(raw);
+    if (appAsset && appAsset[1]) return appAsset[1];
+    if (/^https?:\\/\\//i.test(raw) && /^https?:\\/\\/([a-z0-9-]+\\.)*discordapp\\.(com|net)(\\/|$)/i.test(raw)) return undefined;
+    const cacheKey = applicationId + "::" + raw;
+    if (assetCache.has(cacheKey)) return assetCache.get(cacheKey);
+    let resolved;
+    if (AssetUtils && typeof AssetUtils.fetchAssetIds === "function") {
+      try {
+        const ids = await AssetUtils.fetchAssetIds(applicationId, [raw]);
+        const first = Array.isArray(ids) ? ids[0] : ids;
+        if (isMpOrSnowflake(first)) resolved = first;
+        else if (typeof first === "string" && /^https:\\/\\//i.test(first) && !/discordapp\\.(com|net)(\\/|$)/i.test(first)) resolved = first;
+      } catch {}
+    }
+    assetCache.set(cacheKey, resolved);
+    return resolved;
+  };
+  const normalizeBridgeAssets = async (activity) => {
+    if (!activity || typeof activity !== "object" || !activity.assets) return activity;
+    const large = await normalizeBridgeAsset(activity.application_id, activity.assets.large_image);
+    const small = await normalizeBridgeAsset(activity.application_id, activity.assets.small_image);
+    const next = Object.assign({}, activity);
+    if (!large && !small) { delete next.assets; return next; }
+    const nextAssets = Object.assign({}, activity.assets);
+    if (large) nextAssets.large_image = large;
+    else { delete nextAssets.large_image; delete nextAssets.large_text; delete nextAssets.large_url; }
+    if (small) nextAssets.small_image = small;
+    else { delete nextAssets.small_image; delete nextAssets.small_text; delete nextAssets.small_url; }
+    next.assets = nextAssets;
+    return next;
+  };
+
   const applyMessage = (msg) => {
     if (!msg || msg.bridgeId !== CFG.bridgeId) return;
     if (typeof msg.pid === "number") lastPid = msg.pid;
     const prev = activeGame;
     if (msg.type === "SET_STATE" && msg.game) {
       activeGame = toEntry(msg);
-      FluxDispatcher.dispatch({
-        type: "RUNNING_GAMES_CHANGE",
-        removed: prev && prev.id !== activeGame.id ? [prev] : [],
-        added: prev && prev.id === activeGame.id ? [] : [activeGame],
-        games: RunningGameStore.getRunningGames(),
-      });
-      FluxDispatcher.dispatch({ type: "LOCAL_ACTIVITY_UPDATE", socketId: CFG.socketId, pid: msg.pid, activity: msg.activity || null });
+      const baseActivity = msg.activity || null;
+      const finish = (activity) => {
+        FluxDispatcher.dispatch({
+          type: "RUNNING_GAMES_CHANGE",
+          removed: prev && prev.id !== activeGame.id ? [prev] : [],
+          added: prev && prev.id === activeGame.id ? [] : [activeGame],
+          games: RunningGameStore.getRunningGames(),
+        });
+        FluxDispatcher.dispatch({ type: "LOCAL_ACTIVITY_UPDATE", socketId: CFG.socketId, pid: msg.pid, activity: activity || null });
+      };
+      if (baseActivity && baseActivity.assets) {
+        applyChain = applyChain
+          .then(() => normalizeBridgeAssets(baseActivity))
+          .then(finish)
+          .catch(() => { const fallback = Object.assign({}, baseActivity); delete fallback.assets; finish(fallback); });
+      } else {
+        finish(baseActivity);
+      }
     } else if (msg.type === "CLEAR") {
       activeGame = null;
       FluxDispatcher.dispatch({ type: "RUNNING_GAMES_CHANGE", removed: prev ? [prev] : [], added: [], games: RunningGameStore.getRunningGames() });

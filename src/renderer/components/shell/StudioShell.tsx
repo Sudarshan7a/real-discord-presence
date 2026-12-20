@@ -1,16 +1,28 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Group, Panel, useDefaultLayout, usePanelRef } from 'react-resizable-panels';
 import { PaneSeparator } from '@/components/shell/PaneSeparator';
 import { StageComposer } from '@/features/composer/StageComposer';
-import { FlowTimeline } from '@/features/flow/FlowTimeline';
 import { LibraryToolbar } from '@/features/library/LibraryToolbar';
 import { type LibraryFilterMode } from '@/features/library/types';
 import { useLibraryCatalog } from '@/features/library/useLibraryCatalog';
 import { VirtualCoverGrid } from '@/features/library/VirtualCoverGrid';
 import { VirtualSidebarList } from '@/features/library/VirtualSidebarList';
 import { DiscordLivePreview } from '@/features/preview/DiscordLivePreview';
-import { RoiCalibrationStudio } from '@/features/vision/RoiCalibrationStudio';
 import { useShellStore } from '@/store/useShellStore';
+
+const FlowTimeline = lazy(() =>
+  import('@/features/flow/FlowTimeline').then((m) => ({ default: m.FlowTimeline }))
+);
+const RoiCalibrationStudio = lazy(() =>
+  import('@/features/vision/RoiCalibrationStudio').then((m) => ({
+    default: m.RoiCalibrationStudio,
+  }))
+);
+const FocusDuckingPanel = lazy(() =>
+  import('@/components/audio/FocusDuckingPanel').then((m) => ({
+    default: m.FocusDuckingPanel,
+  }))
+);
 
 export function StudioShell() {
   const sidebarRef = usePanelRef();
@@ -103,9 +115,17 @@ export function StudioShell() {
             <VirtualCoverGrid items={filteredItems} />
           </div>
         ) : activeWorkspace === 'flows' ? (
-          <FlowTimeline />
+          <Suspense fallback={null}>
+            <FlowTimeline />
+          </Suspense>
         ) : activeWorkspace === 'roi-studio' ? (
-          <RoiCalibrationStudio />
+          <Suspense fallback={null}>
+            <RoiCalibrationStudio />
+          </Suspense>
+        ) : activeWorkspace === 'audio' ? (
+          <Suspense fallback={null}>
+            <FocusDuckingPanel />
+          </Suspense>
         ) : (
           <StageComposer />
         )}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { GitBranch, Pin, Radio } from 'lucide-react';
+import { GitBranch, Headphones, Pin, Radio } from 'lucide-react';
 import type { GameActivityPack } from '@shared/pack-schema';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { useChameleonTheme } from '@/hooks/useChameleonTheme';
 import { useResolvedGameIcon } from '@/hooks/useResolvedGameIcon';
 import {
   SegmentedControl,
@@ -41,6 +42,7 @@ export function StageHeader({
     pack.discordAppId,
     iconUrl
   );
+  useChameleonTheme(pack.discordAppId, resolvedIconUrl);
   const [imgFailed, setImgFailed] = useState(false);
   useEffect(() => {
     setImgFailed(false);
@@ -126,6 +128,14 @@ export function StageHeader({
           >
             <GitBranch className="size-3" strokeWidth={1.75} />
             <span>Flow Timeline</span>
+          </SegmentedControlItem>
+          <SegmentedControlItem
+            aria-pressed={activeWorkspace === 'audio'}
+            data-selected={activeWorkspace === 'audio' ? '' : undefined}
+            onClick={() => setWorkspace('audio')}
+          >
+            <Headphones className="size-3" strokeWidth={1.75} />
+            <span>Audio</span>
           </SegmentedControlItem>
         </SegmentedControl>
       </div>

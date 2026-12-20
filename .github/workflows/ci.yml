@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            sidecar/presence-stub
+            sidecar/presence-vision-sidecar
+            sidecar/presence-audio-sidecar
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Release verification (V4)
+        run: pnpm run release:verify:v4
+
+      - name: Validate packs
+        run: pnpm run validate:packs
+
+      - name: Build Electron app
+        run: pnpm build
+
+      - name: Rust clippy & tests (presence-stub)
+        working-directory: sidecar/presence-stub
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - name: Rust clippy & tests (presence-vision-sidecar)
+        working-directory: sidecar/presence-vision-sidecar
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - name: Rust clippy & tests (presence-audio-sidecar)
+        working-directory: sidecar/presence-audio-sidecar
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+
+      - name: Install website dependencies
+        run: pnpm --dir website install --frozen-lockfile
+
+      - name: Build landing page
+        run: pnpm --dir website build

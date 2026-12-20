@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest an improvement, integration, or UI change.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To request a specific game pack or V4 dossier, use the **New Game Dossier** template instead.
+        **Never paste Discord tokens or personal credentials.**
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: Windows Version
+      options:
+        - "Windows 11 (x64)"
+        - "Windows 10 (x64)"
+        - "Other"
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      placeholder: "4.0.0"
+  - type: input
+    id: game_title
+    attributes:
+      label: Game Title (if applicable)
+      placeholder: "e.g., Elden Ring"
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal
+      description: Describe the feature and the concrete problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: safety_notes
+    attributes:
+      label: Safety / Read-Only Considerations
+      description: Confirm whether this stays strictly read-only without memory reading, injection, or anti-cheat interaction.

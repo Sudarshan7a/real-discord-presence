@@ -1,0 +1,664 @@
+[
+  {
+    "packId": "2xko",
+    "title": "2XKO",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1417993715611467826"
+  },
+  {
+    "packId": "age-of-empires-4",
+    "title": "Age of Empires IV",
+    "category": "competitive",
+    "channels": [
+      "C3",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "1129504181414273136"
+  },
+  {
+    "packId": "apex-legends",
+    "title": "Apex Legends",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "542075586886107149"
+  },
+  {
+    "packId": "arena-breakout-infinite",
+    "title": "Arena Breakout: Infinite",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1238113262969557002"
+  },
+  {
+    "packId": "assetto-corsa-competizione",
+    "title": "Assetto Corsa Competizione",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "1124351838666375228"
+  },
+  {
+    "packId": "balatro",
+    "title": "Balatro",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1209665818464358430"
+  },
+  {
+    "packId": "black-myth-wukong",
+    "title": "Black Myth: Wukong",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1272842103910699040"
+  },
+  {
+    "packId": "call-of-duty-warzone",
+    "title": "Call of Duty: Warzone",
+    "category": "competitive",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1500967742772215959"
+  },
+  {
+    "packId": "celeste",
+    "title": "Celeste",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C3",
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1402416901551816837"
+  },
+  {
+    "packId": "chess-desktop",
+    "title": "Chess.com",
+    "category": "competitive",
+    "channels": [
+      "C6"
+    ],
+    "soloLocked": true,
+    "appId": "1440130993343168602"
+  },
+  {
+    "packId": "counter-strike-2",
+    "title": "Counter-Strike 2",
+    "category": "competitive",
+    "channels": [
+      "C1",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "1158877933042143272"
+  },
+  {
+    "packId": "cyberpunk-2077",
+    "title": "Cyberpunk 2077",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C3",
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "787443973538971748"
+  },
+  {
+    "packId": "deadlock",
+    "title": "Deadlock",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "1276737795012165766"
+  },
+  {
+    "packId": "deep-rock-galactic",
+    "title": "Deep Rock Galactic",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4",
+      "C5"
+    ],
+    "soloLocked": false,
+    "appId": "428054228511227914"
+  },
+  {
+    "packId": "delta-force",
+    "title": "Delta Force",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1314682894106497096"
+  },
+  {
+    "packId": "destiny-2",
+    "title": "Destiny 2",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C6",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "372438022647578634"
+  },
+  {
+    "packId": "diablo-4",
+    "title": "Diablo IV",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1113966530531704943"
+  },
+  {
+    "packId": "dota-2",
+    "title": "Dota 2",
+    "category": "competitive",
+    "channels": [
+      "C1",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "356875988589740042"
+  },
+  {
+    "packId": "elden-ring",
+    "title": "ELDEN RING",
+    "category": "arpg_extraction",
+    "channels": [
+      "C3",
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1402418436809953330"
+  },
+  {
+    "packId": "escape-from-tarkov",
+    "title": "Escape from Tarkov",
+    "category": "arpg_extraction",
+    "channels": [
+      "C2",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "406637848297472017"
+  },
+  {
+    "packId": "f1-25",
+    "title": "F1 25",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "1376968272905371698"
+  },
+  {
+    "packId": "final-fantasy-xiv",
+    "title": "Final Fantasy XIV",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4",
+      "C5"
+    ],
+    "soloLocked": false,
+    "appId": "356889262362329098"
+  },
+  {
+    "packId": "fortnite",
+    "title": "Fortnite",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "1402418703554842694"
+  },
+  {
+    "packId": "forza-motorsport",
+    "title": "Forza Motorsport",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "1161181430911598633"
+  },
+  {
+    "packId": "fragpunk",
+    "title": "FragPunk",
+    "category": "competitive",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1346600025110614026"
+  },
+  {
+    "packId": "genshin-impact",
+    "title": "Genshin Impact",
+    "category": "flagship",
+    "channels": [
+      "C4",
+      "C6"
+    ],
+    "soloLocked": true,
+    "appId": "762434991303950386"
+  },
+  {
+    "packId": "gta-v-fivem",
+    "title": "GTA V / FiveM",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C2",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1402418714716143646"
+  },
+  {
+    "packId": "guild-wars-2",
+    "title": "Guild Wars 2",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "359511228445491200"
+  },
+  {
+    "packId": "guilty-gear-strive",
+    "title": "Guilty Gear -Strive-",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1161796385562177627"
+  },
+  {
+    "packId": "hearthstone",
+    "title": "Hearthstone",
+    "category": "competitive",
+    "channels": [
+      "C2"
+    ],
+    "soloLocked": true,
+    "appId": "356875890958925834"
+  },
+  {
+    "packId": "helldivers-2",
+    "title": "HELLDIVERS 2",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1205090671527071784"
+  },
+  {
+    "packId": "hollow-knight-silksong",
+    "title": "Hollow Knight: Silksong",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C3",
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1413176957381771337"
+  },
+  {
+    "packId": "honkai-star-rail",
+    "title": "Honkai: Star Rail",
+    "category": "flagship",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1121201675240210523"
+  },
+  {
+    "packId": "iracing",
+    "title": "iRacing",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "454810317705314334"
+  },
+  {
+    "packId": "last-epoch",
+    "title": "Last Epoch",
+    "category": "arpg_extraction",
+    "channels": [
+      "C2",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1124352037560266782"
+  },
+  {
+    "packId": "league-of-legends",
+    "title": "League of Legends",
+    "category": "competitive",
+    "channels": [
+      "C1"
+    ],
+    "soloLocked": false,
+    "appId": "1402418696126992445"
+  },
+  {
+    "packId": "magic-arena",
+    "title": "MTG Arena",
+    "category": "competitive",
+    "channels": [
+      "C2"
+    ],
+    "soloLocked": true,
+    "appId": "505142532297064468"
+  },
+  {
+    "packId": "marathon",
+    "title": "Marathon",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1451409609632911453"
+  },
+  {
+    "packId": "marvel-rivals",
+    "title": "Marvel Rivals",
+    "category": "competitive",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1314395942253756416"
+  },
+  {
+    "packId": "minecraft",
+    "title": "Minecraft",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C2",
+      "C5"
+    ],
+    "soloLocked": false,
+    "appId": "1402418491272986635"
+  },
+  {
+    "packId": "monster-hunter-wilds",
+    "title": "Monster Hunter Wilds",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1344912009807794256"
+  },
+  {
+    "packId": "osu",
+    "title": "osu!",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C6",
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1402418239342120960"
+  },
+  {
+    "packId": "overwatch-2",
+    "title": "Overwatch 2",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "356875221078245376"
+  },
+  {
+    "packId": "path-of-exile",
+    "title": "Path of Exile",
+    "category": "arpg_extraction",
+    "channels": [
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "356888453796986880"
+  },
+  {
+    "packId": "path-of-exile-2",
+    "title": "Path of Exile 2",
+    "category": "arpg_extraction",
+    "channels": [
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "1328876348361412619"
+  },
+  {
+    "packId": "petit-planet",
+    "title": "Petit Planet",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1555078804370890823"
+  },
+  {
+    "packId": "pubg-battlegrounds",
+    "title": "PUBG: BATTLEGROUNDS",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "1402418717781921935"
+  },
+  {
+    "packId": "rainbow-six-siege",
+    "title": "Rainbow Six Siege",
+    "category": "competitive",
+    "channels": [
+      "C4",
+      "C3"
+    ],
+    "soloLocked": false,
+    "appId": "356876590342340608"
+  },
+  {
+    "packId": "roblox",
+    "title": "Roblox",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C2"
+    ],
+    "soloLocked": false,
+    "appId": "363445589247131668"
+  },
+  {
+    "packId": "rocket-league",
+    "title": "Rocket League",
+    "category": "competitive",
+    "channels": [
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "soloLocked": false,
+    "appId": "356877880938070016"
+  },
+  {
+    "packId": "sekiro",
+    "title": "Sekiro: Shadows Die Twice",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1402416796874834143"
+  },
+  {
+    "packId": "stalzone",
+    "title": "STALZONE",
+    "category": "arpg_extraction",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1124351909235539978"
+  },
+  {
+    "packId": "starcraft-2",
+    "title": "StarCraft II",
+    "category": "competitive",
+    "channels": [
+      "C1",
+      "C3"
+    ],
+    "soloLocked": false,
+    "appId": "358425800766128128"
+  },
+  {
+    "packId": "street-fighter-6",
+    "title": "Street Fighter 6",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1129504307851567196"
+  },
+  {
+    "packId": "teamfight-tactics",
+    "title": "Teamfight Tactics",
+    "category": "competitive",
+    "channels": [
+      "C1",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1549082450502623313"
+  },
+  {
+    "packId": "tekken-8",
+    "title": "Tekken 8",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1200228630245159032"
+  },
+  {
+    "packId": "the-finals",
+    "title": "The Finals",
+    "category": "competitive",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1182713227491147776"
+  },
+  {
+    "packId": "valorant",
+    "title": "VALORANT",
+    "category": "flagship",
+    "channels": [
+      "C1",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "700136079562375258"
+  },
+  {
+    "packId": "warframe",
+    "title": "Warframe",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C2",
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1402418586244612216"
+  },
+  {
+    "packId": "where-winds-meet",
+    "title": "Where Winds Meet",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": false,
+    "appId": "1437509662303059998"
+  },
+  {
+    "packId": "world-of-warcraft",
+    "title": "World of Warcraft",
+    "category": "mmo_sim_indie",
+    "channels": [
+      "C2",
+      "C5",
+      "C6"
+    ],
+    "soloLocked": false,
+    "appId": "356875762940379136"
+  },
+  {
+    "packId": "wuthering-waves",
+    "title": "Wuthering Waves",
+    "category": "flagship",
+    "channels": [
+      "C4",
+      "C2"
+    ],
+    "soloLocked": true,
+    "appId": "1247227126416146462"
+  },
+  {
+    "packId": "zenless-zone-zero",
+    "title": "Zenless Zone Zero",
+    "category": "flagship",
+    "channels": [
+      "C4"
+    ],
+    "soloLocked": true,
+    "appId": "1257819671114289184"
+  }
+]

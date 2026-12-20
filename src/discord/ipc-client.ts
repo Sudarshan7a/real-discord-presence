@@ -304,7 +304,7 @@ export class HardenedDiscordIpc extends EventEmitter {
     const nonce = crypto.randomUUID();
     const pid = options?.pid && Number.isInteger(options.pid) && options.pid > 0 ? options.pid : process.pid;
 
-    await new Promise<unknown>((resolve, reject) => {
+    const response = await new Promise<unknown>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(nonce);
         reject(new DiscordIpcError('HANDSHAKE_TIMEOUT', 'Discord did not acknowledge activity update.'));
@@ -324,6 +324,10 @@ export class HardenedDiscordIpc extends EventEmitter {
         reject(err instanceof Error ? err : new Error(String(err)));
       }
     });
+
+    // Discord echoes the accepted activity (including its rejected/proxied assets)
+    // in the SET_ACTIVITY reply; surface it so dropped images are never silent.
+    this.emit('activityResponse', { sent: activity, response });
 
     return Date.now() - startedAt;
   }

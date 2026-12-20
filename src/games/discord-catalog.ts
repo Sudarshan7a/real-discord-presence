@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { DetectableExecutable } from '../shared/stub-schema';
 import type { CatalogGame, CatalogStatus } from '../shared/types';
 import { resolveGameIconUrl } from './bundled-icons';
+import { resolveCatalogIconWithFallback } from './icon-fallback';
 import { expandCatalogQuery, normalizeCatalogQuery } from './regional-aliases';
 
 interface RawDetectableApp {
@@ -23,8 +24,6 @@ interface IndexedCatalogGame {
 
 const DETECTABLE_URL = 'https://discord.com/api/v10/applications/detectable';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-
-const RPC_APP_BASE_URL = 'https://discord.com/api/v10/applications';
 
 const OFFLINE_SEED_GAMES: CatalogGame[] = [
   {
@@ -63,6 +62,8 @@ export class DiscordGameCatalog {
   private updatedAt: number | null = null;
   private loading = false;
   private lastError?: string;
+  private cacheDirty = false;
+  private cacheFlushTimer: NodeJS.Timeout | null = null;
 
   constructor(userDataDir: string) {
     fs.mkdirSync(userDataDir, { recursive: true });
@@ -295,32 +296,29 @@ export class DiscordGameCatalog {
   }
 
   public findBestMatch(names: string[]): CatalogGame | undefined {
-    const pickBest = (matches: IndexedCatalogGame[]): CatalogGame | undefined => {
-      if (matches.length === 0) return undefined;
-      return (
-        matches.find((e) => (e.game.executables?.length ?? 0) > 0)?.game ??
-        matches[0]!.game
-      );
+    const pickBest = (matches: CatalogGame[] | undefined): CatalogGame | undefined => {
+      if (!matches || matches.length === 0) return undefined;
+      return matches.find((g) => (g.executables?.length ?? 0) > 0) ?? matches[0];
     };
 
     for (const target of names) {
       const q = target.trim().toLowerCase();
       if (!q) continue;
-      const hit = pickBest(this.indexed.filter((e) => e.nameLower === q));
+      const hit = pickBest(this.exactNameMap.get(q));
       if (hit) return hit;
     }
 
     for (const target of names) {
       const qNorm = normalizeCatalogQuery(target);
       if (!qNorm) continue;
-      const hit = pickBest(this.indexed.filter((e) => e.nameNormalized === qNorm));
+      const hit = pickBest(this.normalizedNameMap.get(qNorm));
       if (hit) return hit;
     }
 
     for (const target of names) {
       const q = target.trim().toLowerCase();
       if (!q) continue;
-      const hit = pickBest(this.indexed.filter((e) => e.aliasesLower.includes(q)));
+      const hit = pickBest(this.exactAliasMap.get(q));
       if (hit) return hit;
     }
 
@@ -334,9 +332,33 @@ export class DiscordGameCatalog {
     return undefined;
   }
 
+  public flushCacheNow(): void {
+    if (this.cacheFlushTimer) {
+      clearTimeout(this.cacheFlushTimer);
+      this.cacheFlushTimer = null;
+    }
+    if (!this.cacheDirty) return;
+    this.cacheDirty = false;
+    try {
+      this.writeCacheAtomic({ updatedAt: this.updatedAt || Date.now(), games: this.games });
+    } catch {
+      // Best-effort debounced persistence
+    }
+  }
+
+  private scheduleCacheFlush(): void {
+    this.cacheDirty = true;
+    if (this.cacheFlushTimer) return;
+    this.cacheFlushTimer = setTimeout(() => {
+      this.cacheFlushTimer = null;
+      this.flushCacheNow();
+    }, 2_000);
+    this.cacheFlushTimer.unref();
+  }
+
   /**
-   * Resolves a Discord application's real icon URL, falling back to Discord's
-   * `/api/v10/applications/{id}/rpc` endpoint (since `/detectable` omits `icon`).
+   * Resolves a Discord application's icon URL with multi-tier fallback:
+   * bundled icon -> Discord `/rpc` -> base-game sibling `/rpc` -> Steam CDN.
    */
   public async resolveAppIcon(appId: string): Promise<string | null> {
     const cleanId = appId.trim();
@@ -347,31 +369,23 @@ export class DiscordGameCatalog {
     if (bundled) {
       if (existing && existing.iconUrl !== bundled) {
         existing.iconUrl = bundled;
-        this.writeCacheAtomic({ updatedAt: this.updatedAt || Date.now(), games: this.games });
+        this.scheduleCacheFlush();
       }
       return bundled;
     }
 
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
-      const res = await fetch(`${RPC_APP_BASE_URL}/${cleanId}/rpc`, {
-        signal: controller.signal,
-        headers: { Accept: 'application/json' },
-      });
-      clearTimeout(timer);
-      if (!res.ok) return null;
-      const body = (await res.json()) as { icon?: string | null };
-      if (!body.icon) return null;
-      const url = `https://cdn.discordapp.com/app-icons/${cleanId}/${body.icon}.png?size=256`;
-      if (existing) {
-        existing.iconUrl = url;
-        this.writeCacheAtomic({ updatedAt: this.updatedAt || Date.now(), games: this.games });
-      }
-      return url;
-    } catch {
-      return null;
+    const url = await resolveCatalogIconWithFallback(cleanId, existing, (baseName) => {
+      const lower = baseName.toLowerCase();
+      const norm = normalizeCatalogQuery(baseName);
+      const exact = this.exactNameMap.get(lower)?.find((g) => g.id !== cleanId);
+      if (exact) return exact;
+      return this.normalizedNameMap.get(norm)?.find((g) => g.id !== cleanId);
+    });
+    if (url && existing) {
+      existing.iconUrl = url;
+      this.scheduleCacheFlush();
     }
+    return url;
   }
 
   private readCache(): { updatedAt: number; games: CatalogGame[] } | null {

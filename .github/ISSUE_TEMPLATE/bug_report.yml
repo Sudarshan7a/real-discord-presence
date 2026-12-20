@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug in Game Presence Launcher.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue.
+        **Never paste Discord tokens, Riot lockfile passwords, API keys, or unredacted local paths.**
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      placeholder: "4.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: Windows Version
+      options:
+        - "Windows 11 (x64)"
+        - "Windows 10 (x64)"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: game_title
+    attributes:
+      label: Game Title (if applicable)
+      placeholder: "e.g., Valorant, Counter-Strike 2"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      description: Clear steps to reproduce the issue.
+      placeholder: |
+        1. Launch ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted Debug Bundle (Optional)
+      description: Use Settings -> Export Debug Bundle (strips usernames and secrets automatically).
+      render: json

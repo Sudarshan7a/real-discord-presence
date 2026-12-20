@@ -1,16 +1,31 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useGlobalHotkeys } from '@/actions/useGlobalHotkeys';
-import { LiveSignalInspector } from '@/components/live-signal-inspector';
 import { StatusBarSlot } from '@/components/shell/StatusBarSlot';
 import { StudioShell } from '@/components/shell/StudioShell';
 import { Titlebar } from '@/components/shell/Titlebar';
-import { CommandPalette } from '@/features/command/CommandPalette';
-import { CompanionMiniWindow } from '@/features/mini/CompanionMiniWindow';
-import { OnboardingTour } from '@/features/onboarding/OnboardingTour';
-import { SettingsDialog } from '@/features/settings/SettingsDialog';
-import { DsWorkbench } from '@/features/workbench/DsWorkbench';
-import { SetupHealthWizard } from '@/features/wizards/SetupHealthWizard';
 import { useShellStore } from '@/store/useShellStore';
+
+const LiveSignalInspector = lazy(() =>
+  import('@/components/live-signal-inspector').then((m) => ({ default: m.LiveSignalInspector }))
+);
+const CommandPalette = lazy(() =>
+  import('@/features/command/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
+const CompanionMiniWindow = lazy(() =>
+  import('@/features/mini/CompanionMiniWindow').then((m) => ({ default: m.CompanionMiniWindow }))
+);
+const OnboardingTour = lazy(() =>
+  import('@/features/onboarding/OnboardingTour').then((m) => ({ default: m.OnboardingTour }))
+);
+const SettingsDialog = lazy(() =>
+  import('@/features/settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog }))
+);
+const DsWorkbench = lazy(() =>
+  import('@/features/workbench/DsWorkbench').then((m) => ({ default: m.DsWorkbench }))
+);
+const SetupHealthWizard = lazy(() =>
+  import('@/features/wizards/SetupHealthWizard').then((m) => ({ default: m.SetupHealthWizard }))
+);
 
 function useHashRoute(): string {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -29,6 +44,9 @@ export function App() {
   const setSettingsOpen = useShellStore((s) => s.setSettingsOpen);
   const inspectorOpen = useShellStore((s) => s.isSignalInspectorOpen);
   const setInspectorOpen = useShellStore((s) => s.setSignalInspectorOpen);
+  const paletteOpen = useShellStore((s) => s.isCommandPaletteOpen);
+  const activeWizard = useShellStore((s) => s.activeWizard);
+  const isTourOpen = useShellStore((s) => s.isTourOpen);
 
   useGlobalHotkeys();
 
@@ -62,14 +80,20 @@ export function App() {
   }, []);
 
   if (isMini) {
-    return <CompanionMiniWindow />;
+    return (
+      <Suspense fallback={null}>
+        <CompanionMiniWindow />
+      </Suspense>
+    );
   }
 
   if (import.meta.env.DEV && hash === '#/workbench') {
     return (
       <>
         <Titlebar />
-        <DsWorkbench />
+        <Suspense fallback={null}>
+          <DsWorkbench />
+        </Suspense>
       </>
     );
   }
@@ -79,11 +103,15 @@ export function App() {
       <Titlebar />
       <StudioShell />
       <StatusBarSlot onOpenSettings={() => setSettingsOpen(true)} />
-      <LiveSignalInspector open={inspectorOpen} onClose={() => setInspectorOpen(false)} />
-      <CommandPalette />
-      <SetupHealthWizard />
-      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
-      <OnboardingTour />
+      <Suspense fallback={null}>
+        {inspectorOpen ? (
+          <LiveSignalInspector open={inspectorOpen} onClose={() => setInspectorOpen(false)} />
+        ) : null}
+        {paletteOpen ? <CommandPalette /> : null}
+        {activeWizard ? <SetupHealthWizard /> : null}
+        {settingsOpen ? <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} /> : null}
+        {isTourOpen ? <OnboardingTour /> : null}
+      </Suspense>
     </>
   );
 }

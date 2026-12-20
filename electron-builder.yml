@@ -32,8 +32,21 @@ win:
       arch:
         - x64
 nsis:
+  artifactName: GamePresenceStudio-Windows-Setup.exe
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
   deleteAppDataOnUninstall: false
+portable:
+  artifactName: GamePresenceStudio-Windows-Portable.exe
+# Microsoft Store / MSIX target metadata (opt-in via `electron-builder --win appx`).
+# Keep any future auto-updater logic guarded behind `if (!process.windowsStore)`.
+appx:
+  identityName: Sudarshan7a.GamePresenceLauncher
+  publisher: CN=PLACEHOLDER_REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID
+  publisherDisplayName: Sudarshan7a
+  applicationId: GamePresenceLauncher
+  displayName: Game Presence Launcher
+  languages:
+    - en-US

@@ -18,11 +18,11 @@ export const ModBridgePayloadSchema = z.object({
 export type ModBridgePayload = z.infer<typeof ModBridgePayloadSchema>;
 
 function clampString(raw: string): string {
-  return raw
-    .replace(/[\u0000-\u001f\u007f]/g, '')
-    .replace(IPV4_RE, '[redacted-ip]')
-    .trim()
-    .slice(0, 128);
+  const noCtl = Array.from(raw, (ch) => {
+    const code = ch.charCodeAt(0);
+    return code <= 0x1f || code === 0x7f ? '' : ch;
+  }).join('');
+  return noCtl.replace(IPV4_RE, '[redacted-ip]').trim().slice(0, 128);
 }
 
 export function defaultModBridgeDir(localAppData?: string): string {

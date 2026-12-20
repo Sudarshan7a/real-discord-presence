@@ -12,7 +12,11 @@ export const WINDOW_TITLE_GAME_IDS = [
 ] as const;
 
 export function sanitizeWindowText(value: string, maxLen = 96): string {
-  return value.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+  const noCtl = Array.from(value, (ch) => {
+    const code = ch.charCodeAt(0);
+    return code <= 0x1f || code === 0x7f ? ' ' : ch;
+  }).join('');
+  return noCtl.replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
 function makeState(

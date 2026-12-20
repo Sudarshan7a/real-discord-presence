@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            sidecar/presence-stub
+            sidecar/presence-vision-sidecar
+            sidecar/presence-audio-sidecar
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Full verification gate
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm run release:verify:v4
+          pnpm run validate:packs
+
+      - name: Build Rust sidecars (release)
+        run: pnpm run build:sidecars
+
+      - name: Build Windows release artifacts
+        run: pnpm run dist:win
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $artifacts = Get-ChildItem -Path release -File -Filter "*.exe"
+          $lines = foreach ($f in $artifacts) {
+            $hash = (Get-FileHash -Path $f.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($f.Name)"
+          }
+          $lines | Set-Content -Path release/SHA256SUMS.txt -Encoding ascii
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            release/GamePresenceStudio-Windows-Setup.exe
+            release/GamePresenceStudio-Windows-Portable.exe
+            release/SHA256SUMS.txt
+
+      - name: Optional VirusTotal upload
+        if: ${{ env.VT_API_KEY != '' }}
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path release -File -Filter "*.exe" | Select-Object -First 1
+          if ($null -eq $exe) {
+            Write-Host "No .exe artifact found; skipping VirusTotal upload."
+            exit 0
+          }
+          Write-Host "Uploading $($exe.Name) to VirusTotal..."
+          curl.exe --fail --silent --show-error `
+            -X POST "https://www.virustotal.com/api/v3/files" `
+            -H "x-apikey: $env:VT_API_KEY" `
+            -F "file=@$($exe.FullName)" | Out-Null
+          Write-Host "VirusTotal upload submitted."
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/GamePresenceStudio-Windows-Setup.exe
+            release/GamePresenceStudio-Windows-Portable.exe
+            release/SHA256SUMS.txt

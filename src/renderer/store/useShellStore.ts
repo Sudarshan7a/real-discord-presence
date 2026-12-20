@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'settings';
+export type WorkspaceView = 'stage' | 'flows' | 'roi-studio' | 'audio' | 'settings';
 export type LibraryViewMode = 'grid' | 'list';
 export type WizardId = 'valve-gsi' | 'forza-loopback' | 'elevation-parity';
 

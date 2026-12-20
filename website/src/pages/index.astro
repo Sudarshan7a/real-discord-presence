@@ -1,0 +1,483 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DiscordCardPlayground from '../components/DiscordCardPlayground';
+import GamesExplorer from '../components/GamesExplorer';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const REPO = 'https://github.com/Sudarshan7a/real-discord-presence';
+const RELEASES = `${REPO}/releases/latest`;
+const DOWNLOAD_SETUP = `${REPO}/releases/latest/download/GamePresenceStudio-Windows-Setup.exe`;
+const DOWNLOAD_PORTABLE = `${REPO}/releases/latest/download/GamePresenceStudio-Windows-Portable.exe`;
+const CHECKSUMS = `${REPO}/releases/latest/download/SHA256SUMS.txt`;
+const ATTESTATIONS = `${REPO}/attestations`;
+
+const channels = [
+  { id: 'C1', label: 'Loopback HTTP / WS', note: 'Official local APIs on 127.0.0.1' },
+  { id: 'C2', label: 'Logs & replays', note: 'Read-only tail, never locked' },
+  { id: 'C3', label: 'Window titles', note: 'Passive process and title watch' },
+  { id: 'C4', label: 'WGC pixel anchors', note: 'Rust vision sidecar, exits when idle' },
+  { id: 'C5', label: 'Opt-in mod bridges', note: 'User-enabled local feeds only' },
+  { id: 'C6', label: 'Public ladder clients', note: 'Read-only public endpoints' },
+];
+
+const safetyPoints = [
+  {
+    title: 'Zero memory access',
+    body: 'No ReadProcessMemory, WriteProcessMemory, or OpenProcess on game processes.',
+  },
+  {
+    title: 'No injection or hooks',
+    body: 'No DLL injection, no DirectX or Vulkan hooks, no kernel anti-cheat tampering.',
+  },
+  {
+    title: 'Read-only file I/O',
+    body: 'Logs, saves, replays, and lockfiles open read-only and never lock the game.',
+  },
+  {
+    title: 'Loopback only',
+    body: 'Local bridges bind to 127.0.0.1 with Origin, Host, and per-session token checks.',
+  },
+  {
+    title: 'Hardened child processes',
+    body: 'Rust sidecars spawn with shell: false and path-containment checks.',
+  },
+  {
+    title: 'Anti-cheat aware',
+    body: 'Stubs stay off while kernel anti-cheat runs. No Discord token reads, no self-bots.',
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Download and run the .exe',
+    body: 'Install with the Windows setup or run the portable build. No account or sign-in needed.',
+  },
+  {
+    n: '02',
+    title: 'Pick a game or enable auto-detection',
+    body: 'Choose from 63 curated dossiers, or let read-only channels detect the match for you.',
+  },
+  {
+    n: '03',
+    title: 'Launch Discord and play',
+    body: 'Presence updates over local Discord IPC. Default game icons render natively.',
+  },
+];
+---
+
+<Layout
+  title="Game Presence Launcher — Read-Only Discord Rich Presence for Windows"
+  description="Live Discord Rich Presence for 60+ games on Windows. Read-only telemetry, zero memory reading, no DLL injection, and Rust sidecars that exit when idle."
+>
+  <div class="relative overflow-hidden">
+    <div class="grid-backdrop pointer-events-none absolute inset-x-0 top-0 h-[720px]" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-40 border-b border-hairline bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-5">
+        <a href="#top" class="flex items-center gap-2.5 text-sm font-bold tracking-tight">
+          <span class="flex size-6 items-center justify-center rounded-md border border-hairline bg-surface">
+            <span class="size-2 rounded-full bg-accent"></span>
+          </span>
+          <span class="hidden sm:inline">Game Presence Launcher</span>
+          <span class="sm:hidden">Presence</span>
+        </a>
+
+        <nav class="hidden items-center gap-6 text-sm text-muted md:flex" aria-label="Primary">
+          <a href="#features" class="transition-colors hover:text-ink">Features</a>
+          <a href="#safety" class="transition-colors hover:text-ink">Safety</a>
+          <a href="#games" class="transition-colors hover:text-ink">Games</a>
+          <a href={`${REPO}#readme`} class="transition-colors hover:text-ink" rel="noopener noreferrer">Docs</a>
+          <a href={REPO} class="transition-colors hover:text-ink" rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+        <a
+          href={DOWNLOAD_SETUP}
+          class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-sm font-semibold text-obsidian transition-colors hover:bg-emerald-400"
+        >
+          <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Download
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="relative mx-auto flex min-h-[85dvh] w-full max-w-6xl items-center px-5 py-14 lg:py-20">
+        <div class="grid w-full items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+          <div>
+            <div class="mono inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1 text-[11px] text-muted">
+              <span class="size-1.5 rounded-full bg-accent"></span>
+              v4.0.0 · Windows 10/11 x64 · GPL-3.0
+            </div>
+
+            <h1 class="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              Discord Rich Presence for Windows.
+              <span class="block text-accent">Read-only by design.</span>
+            </h1>
+
+            <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+              Live match and endgame status for 60+ games. No memory reading, no DLL injection.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={DOWNLOAD_SETUP}
+                class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-emerald-400"
+              >
+                <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Download for Windows (.exe)
+              </a>
+              <a
+                href={REPO}
+                class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent/50"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 16 16" class="size-4" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+
+            <p class="mono mt-4 text-[11px] text-muted">
+              Free · Installer + portable .exe · SHA-256 checksums and build attestations on every release
+            </p>
+          </div>
+
+          <div class="relative">
+            <div class="pointer-events-none absolute -inset-8 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+            <div class="relative">
+              <DiscordCardPlayground client:load />
+              <p class="mono mt-3 text-center text-[11px] text-muted">
+                Interactive preview · click a game pill, move your cursor to tilt
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-16">
+        <div class="mono text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">Inside the studio</div>
+        <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+          Built for accurate presence without touching the game.
+        </h2>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-6">
+          <article class="rounded-2xl border border-hairline bg-surface p-5 md:col-span-4">
+            <h3 class="text-base font-semibold">Real-Time Read-Only Telemetry</h3>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Six isolated channels feed one arbitration engine. Each channel is passive, local, and
+              independently testable with deterministic replays.
+            </p>
+            <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+              {channels.map((channel) => (
+                <li key={channel.id} class="flex items-start gap-2.5 rounded-lg border border-hairline/70 bg-raised/60 px-3 py-2">
+                  <span class="mono mt-0.5 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                    {channel.id}
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold">{channel.label}</span>
+                    <span class="block text-[11px] text-muted">{channel.note}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-hairline bg-surface p-5 md:col-span-2">
+            <h3 class="text-base font-semibold">Dual-Engine Native Detection</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Engine A uses a zero-dependency Win32 stub. Engine B uses a hardened 127.0.0.1 console
+              bridge. Switch instantly and keep "Last Played" history.
+            </p>
+            <div class="mt-auto flex gap-2 pt-5">
+              <span class="mono rounded-lg border border-hairline bg-raised px-2.5 py-1.5 text-[11px]">Engine A · Stub</span>
+              <span class="mono rounded-lg border border-hairline bg-raised px-2.5 py-1.5 text-[11px]">Engine B · Bridge</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-hairline bg-surface p-5 md:col-span-2">
+            <h3 class="text-base font-semibold">Zero-Idle-RAM Rust Sidecars</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Vision and audio sidecars run only while a game is active, then exit cleanly.
+            </p>
+            <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+              <div class="rounded-lg border border-hairline bg-raised px-3 py-2.5">
+                <div class="mono text-xl font-bold text-accent">0 MB</div>
+                <div class="text-[11px] text-muted">idle RAM</div>
+              </div>
+              <div class="rounded-lg border border-hairline bg-raised px-3 py-2.5">
+                <div class="mono text-xl font-bold text-accent">&lt; 1.5%</div>
+                <div class="text-[11px] text-muted">CPU while active</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-hairline bg-surface p-5 md:col-span-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-semibold">Live Studio Demo</h3>
+              <a href={`${base}media/demo-preview.gif`} class="mono text-[11px] text-accent hover:underline">
+                Open GIF preview
+              </a>
+            </div>
+            <div class="mt-4 overflow-hidden rounded-xl border border-hairline bg-obsidian">
+              <video
+                class="aspect-video w-full"
+                poster={`${base}media/hero-studio.webp`}
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Presence Studio walkthrough: selecting VALORANT, browsing the game library, and opening the Live Signal Inspector"
+              >
+                <source src={`${base}media/demo-walkthrough.mp4`} type="video/mp4" />
+              </video>
+            </div>
+            <p class="mt-3 text-xs text-muted">
+              Recorded from the real Electron app: VALORANT composer, 63-game library, Genshin Impact
+              endgame state, and the Live Signal Inspector.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-hairline bg-surface p-5 md:col-span-3">
+            <h3 class="text-base font-semibold">63 V4 Dossiers, 61 Curated Packs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Every flagship game ships with compiled endgame rules, prestige gates, and deterministic
+              replay fixtures validated in CI.
+            </p>
+            <div class="mono mt-4 flex flex-wrap gap-2 text-[11px] text-muted">
+              <span class="rounded-lg border border-hairline bg-raised px-2.5 py-1.5">63 dossiers</span>
+              <span class="rounded-lg border border-hairline bg-raised px-2.5 py-1.5">61 packs</span>
+              <span class="rounded-lg border border-hairline bg-raised px-2.5 py-1.5">92 verified App IDs</span>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-hairline bg-surface p-5 md:col-span-3">
+            <h3 class="text-base font-semibold">Calibration Studio &amp; Signal Inspector</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Tune WGC ROI anchors on captured frames, replay them deterministically, and watch live
+              C1–C6 events with sanitized JSON export.
+            </p>
+            <div class="mt-4 flex gap-2">
+              <img
+                src={`${base}media/signal-inspector.webp`}
+                alt="Live Signal Inspector panel inside Presence Studio"
+                class="h-24 w-1/2 rounded-lg border border-hairline object-cover object-left-top"
+                decoding="async"
+              />
+              <img
+                src={`${base}media/game-library.webp`}
+                alt="Game library grid inside Presence Studio"
+                class="h-24 w-1/2 rounded-lg border border-hairline object-cover object-left-top"
+                decoding="async"
+              />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="safety" class="scroll-mt-20 border-y border-hairline bg-surface/50">
+        <div class="mx-auto w-full max-w-6xl px-5 py-16">
+          <div class="mono text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">Anti-cheat &amp; security proof</div>
+          <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+            What it never does.
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            Safety rules are enforced by an automated audit in CI, not just by a promise in a README.
+          </p>
+
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {safetyPoints.map((point) => (
+              <div class="rounded-xl border border-hairline bg-surface p-4">
+                <div class="flex items-center gap-2">
+                  <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                    <svg viewBox="0 0 16 16" class="size-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <h3 class="text-sm font-semibold">{point.title}</h3>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-muted">{point.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 rounded-xl border border-accent/25 bg-accent/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-sm font-semibold">Verify the binary before you run it</div>
+              <p class="mt-1 text-xs text-muted">
+                Every release publishes SHA256SUMS.txt and SLSA build provenance attestations from GitHub Actions.
+              </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-2">
+              <a href={CHECKSUMS} class="mono rounded-lg border border-hairline bg-surface px-3 py-1.5 text-[11px] hover:border-accent/50" rel="noopener noreferrer">
+                SHA256SUMS.txt
+              </a>
+              <a href={ATTESTATIONS} class="mono rounded-lg border border-hairline bg-surface px-3 py-1.5 text-[11px] hover:border-accent/50" rel="noopener noreferrer">
+                Attestations
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-16">
+        <div class="mono text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">How to use</div>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Three steps to live presence.</h2>
+
+        <div class="mt-8 grid gap-3 md:grid-cols-3">
+          {steps.map((step) => (
+            <div class="rounded-2xl border border-hairline bg-surface p-5">
+              <div class="mono text-xs font-semibold text-accent">{step.n}</div>
+              <h3 class="mt-2 text-base font-semibold">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 overflow-hidden rounded-2xl border border-hairline bg-surface">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3">
+            <div class="flex gap-1" role="tablist" aria-label="Install options">
+              <button type="button" role="tab" aria-selected="true" data-install-tab="release" class="rounded-lg bg-raised px-3 py-1.5 text-xs font-semibold text-ink">
+                GitHub Release
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-install-tab="winget" class="rounded-lg px-3 py-1.5 text-xs font-medium text-muted hover:text-ink">
+                WinGet
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-install-tab="scoop" class="rounded-lg px-3 py-1.5 text-xs font-medium text-muted hover:text-ink">
+                Scoop
+              </button>
+            </div>
+            <a href={RELEASES} class="mono text-[11px] text-accent hover:underline" rel="noopener noreferrer">
+              All releases &amp; checksums →
+            </a>
+          </div>
+
+          <div data-install-panel="release" class="p-4">
+            <p class="text-sm text-muted">
+              Download the installer or portable build. Both use stable filenames, so these links always
+              point to the newest release.
+            </p>
+            <div class="mt-4 grid gap-2 sm:grid-cols-2">
+              <a href={DOWNLOAD_SETUP} class="flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold transition-colors hover:bg-accent/15">
+                <span>Windows Installer (.exe)</span>
+                <span class="mono text-[11px] text-accent">Setup</span>
+              </a>
+              <a href={DOWNLOAD_PORTABLE} class="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-raised px-4 py-3 text-sm font-semibold transition-colors hover:border-accent/40">
+                <span>Windows Portable (.exe)</span>
+                <span class="mono text-[11px] text-muted">Portable</span>
+              </a>
+            </div>
+            <div class="mono mt-3 flex items-center justify-between gap-2 rounded-lg border border-hairline bg-obsidian px-3 py-2 text-[11px] text-muted">
+              <span class="truncate">{DOWNLOAD_SETUP}</span>
+              <button type="button" data-copy={DOWNLOAD_SETUP} class="shrink-0 rounded border border-hairline px-2 py-0.5 text-ink hover:border-accent/50">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div data-install-panel="winget" class="hidden p-4">
+            <p class="text-sm text-muted">
+              Install through Windows Package Manager once the manifest is published:
+            </p>
+            <div class="mono mt-3 flex items-center justify-between gap-2 rounded-lg border border-hairline bg-obsidian px-3 py-2 text-xs text-ink">
+              <span class="truncate">winget install Sudarshan7a.GamePresenceLauncher</span>
+              <button type="button" data-copy="winget install Sudarshan7a.GamePresenceLauncher" class="shrink-0 rounded border border-hairline px-2 py-0.5 text-[11px] text-muted hover:border-accent/50 hover:text-ink">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div data-install-panel="scoop" class="hidden p-4">
+            <p class="text-sm text-muted">Install from the Scoop bucket:</p>
+            <div class="mono mt-3 flex items-center justify-between gap-2 rounded-lg border border-hairline bg-obsidian px-3 py-2 text-xs text-ink">
+              <span class="truncate">scoop bucket add sudarshan https://github.com/Sudarshan7a/scoop-bucket &amp;&amp; scoop install game-presence-emulator</span>
+              <button type="button" data-copy="scoop bucket add sudarshan https://github.com/Sudarshan7a/scoop-bucket && scoop install game-presence-emulator" class="shrink-0 rounded border border-hairline px-2 py-0.5 text-[11px] text-muted hover:border-accent/50 hover:text-ink">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-16">
+        <div class="mono text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">Supported games</div>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">63 curated games. One read-only engine.</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+          Generated from the compiled V4 dossier registry. Search by title, or filter by category and
+          telemetry channel.
+        </p>
+        <div class="mt-8">
+          <GamesExplorer client:visible />
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-hairline">
+      <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-2xl leading-relaxed">
+          Independent open-source project. Not affiliated with, endorsed by, or sponsored by Discord Inc.,
+          Riot Games, Valve Corporation, HoYoverse, or any listed game publisher. All trademarks belong to
+          their respective owners. Licensed under GPL-3.0.
+        </p>
+        <div class="flex shrink-0 flex-wrap gap-4">
+          <a href={REPO} class="hover:text-ink" rel="noopener noreferrer">GitHub</a>
+          <a href={RELEASES} class="hover:text-ink" rel="noopener noreferrer">Releases</a>
+          <a href={`${REPO}/blob/main/SECURITY.md`} class="hover:text-ink" rel="noopener noreferrer">Security</a>
+          <a href={`${REPO}/blob/main/CONTRIBUTING.md`} class="hover:text-ink" rel="noopener noreferrer">Contributing</a>
+          <a href={`${REPO}/blob/main/LICENSE`} class="hover:text-ink" rel="noopener noreferrer">License</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-install-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-install-panel]'));
+
+  function activateInstallTab(id: string) {
+    for (const tab of tabs) {
+      const selected = tab.dataset.installTab === id;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.classList.toggle('bg-raised', selected);
+      tab.classList.toggle('text-ink', selected);
+      tab.classList.toggle('font-semibold', selected);
+      tab.classList.toggle('text-muted', !selected);
+      tab.classList.toggle('font-medium', !selected);
+    }
+    for (const panel of panels) {
+      panel.classList.toggle('hidden', panel.dataset.installPanel !== id);
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.installTab;
+      if (id) activateInstallTab(id);
+    });
+  }
+
+  for (const button of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy]'))) {
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy ?? '';
+      const original = button.textContent ?? 'Copy';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1400);
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+    });
+  }
+</script>

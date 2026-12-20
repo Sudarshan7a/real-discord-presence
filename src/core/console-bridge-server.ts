@@ -69,6 +69,7 @@ export class ConsoleBridgeServer extends EventEmitter {
   private activePort: number | null = null;
   private readonly clients = new Set<WebSocket>();
   private lastPayload: BridgeWireMessage | null = null;
+  private voiceCapable = false;
 
   constructor(opts: ConsoleBridgeServerOptions = {}) {
     super();
@@ -78,6 +79,23 @@ export class ConsoleBridgeServer extends EventEmitter {
 
   public isConnected(): boolean {
     return this.clients.size > 0;
+  }
+
+  public isVoiceCapable(): boolean {
+    return this.clients.size > 0 && this.voiceCapable;
+  }
+
+  public sendRawJson(payload: object): void {
+    const raw = JSON.stringify(payload);
+    for (const client of this.clients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(raw);
+        } catch {
+          // Ignore send errors on closing sockets
+        }
+      }
+    }
   }
 
   public getStatus(): BridgeConnectionStatus {
@@ -171,12 +189,27 @@ export class ConsoleBridgeServer extends EventEmitter {
         if (this.lastPayload) {
           try { ws.send(JSON.stringify(this.lastPayload)); } catch { /* ignore */ }
         }
+        ws.on('message', (data) => {
+          const text = typeof data === 'string' ? data : data.toString('utf8');
+          this.emit('clientMessage', text);
+          try {
+            const parsed = JSON.parse(text) as { type?: string; capable?: boolean };
+            if (parsed.type === 'voice:channelSnapshot' && typeof parsed.capable === 'boolean') {
+              this.voiceCapable = parsed.capable;
+              this.emitStatus();
+            }
+          } catch {
+            // Ignore non-JSON inbound frame
+          }
+        });
         ws.on('close', () => {
           this.clients.delete(ws);
+          if (this.clients.size === 0) this.voiceCapable = false;
           this.emitStatus();
         });
         ws.on('error', () => {
           this.clients.delete(ws);
+          if (this.clients.size === 0) this.voiceCapable = false;
           this.emitStatus();
         });
       });

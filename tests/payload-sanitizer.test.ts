@@ -56,15 +56,31 @@ describe('sanitizeActivity', () => {
     expect(full.assets?.small_url).toBe('https://example.com/small');
   });
 
-  it('blocks http:// image URLs, rejects invalid keys, and keeps animated https:// GIF/WebP/AVIF URLs', () => {
+  it('blocks http:// image URLs, rejects invalid keys, drops Discord CDN URLs, and keeps animated external https:// GIF/WebP/AVIF URLs', () => {
     expect(sanitizeActivity({ largeImage: 'http://bad.test/a.png' }).assets).toBeUndefined();
     expect(sanitizeActivity({ largeImage: 'invalid key with spaces' }).assets).toBeUndefined();
 
     for (const ext of ['gif', 'webp', 'avif', 'png']) {
-      const url = `https://cdn.discordapp.com/app-icons/1/art.${ext}`;
+      const url = `https://cdn.example.com/art.${ext}`;
       const ok = sanitizeActivity({ largeImage: url });
       expect(ok.assets?.large_image).toBe(url);
     }
+
+    // Discord CDN asset URLs render blank as wire images; omit for official icon fallback.
+    expect(
+      sanitizeActivity({ largeImage: 'https://cdn.discordapp.com/app-icons/1/art.png' }).assets
+    ).toBeUndefined();
+    expect(
+      sanitizeActivity({ largeImage: 'https://cdn.discordapp.com/app-assets/1/2.png' }).assets
+    ).toBeUndefined();
+    expect(
+      sanitizeActivity({ largeImage: 'https://media.discordapp.net/external/abc/art.png' }).assets
+    ).toBeUndefined();
+
+    // Discord's 300-char asset limit and mp: tokens.
+    expect(sanitizeActivity({ largeImage: `https://cdn.example.com/${'a'.repeat(300)}` }).assets).toBeUndefined();
+    const mp = 'mp:external/abc/https/cdn.example.com/art.png';
+    expect(sanitizeActivity({ largeImage: mp }).assets?.large_image).toBe(mp);
   });
 
   it('supports elapsed, countdown, and progress timestamps', () => {

@@ -1,4 +1,4 @@
-import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import fs from 'node:fs';
 import type { GameDossier } from '../shared/dossier-schema';
 import type { ShmSampleEvent, VisionTickEvent } from './telemetry-types';
@@ -99,32 +99,61 @@ export class VisionSupervisorV2 {
     this.emitStatus();
   }
 
-  public replayFrameOffline(pngPath: string, profilePath?: string): VisionTickEvent | null {
-    if (!this.isSidecarInstalled()) return null;
+  public replayFrameOffline(pngPath: string, profilePath?: string): Promise<VisionTickEvent | null> {
+    if (!this.isSidecarInstalled()) return Promise.resolve(null);
     const args = ['--replay-frame', pngPath];
     if (profilePath) {
       args.push('--profile', profilePath);
     }
-    const res = spawnSync(this.opts.sidecarPath, args, {
-      encoding: 'utf8',
-      windowsHide: true,
-      shell: false,
-      timeout: 10_000,
-    });
-    if (res.status !== 0 || !res.stdout) return null;
-    for (const line of res.stdout.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      try {
-        const ev = JSON.parse(trimmed) as { event?: string };
-        if (ev.event === 'vision_tick') {
-          return ev as VisionTickEvent;
+    return new Promise((resolve) => {
+      let stdout = '';
+      let settled = false;
+      const done = (tick: VisionTickEvent | null) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(tick);
+      };
+      const proc = spawn(this.opts.sidecarPath, args, {
+        stdio: ['ignore', 'pipe', 'ignore'],
+        windowsHide: true,
+        shell: false,
+      });
+      const timer = setTimeout(() => {
+        try {
+          proc.kill();
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore non-json line
-      }
-    }
-    return null;
+        done(null);
+      }, 10_000);
+      timer.unref();
+      proc.stdout.setEncoding('utf8');
+      proc.stdout.on('data', (chunk: string) => {
+        stdout += chunk;
+      });
+      proc.on('error', () => done(null));
+      proc.on('close', (code) => {
+        if (code !== 0 || !stdout) {
+          done(null);
+          return;
+        }
+        for (const line of stdout.split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          try {
+            const ev = JSON.parse(trimmed) as { event?: string };
+            if (ev.event === 'vision_tick') {
+              done(ev as VisionTickEvent);
+              return;
+            }
+          } catch {
+            // ignore non-json line
+          }
+        }
+        done(null);
+      });
+    });
   }
 
   private spawnSidecar(): void {

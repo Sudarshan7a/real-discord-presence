@@ -14,11 +14,6 @@ export interface PixelBounds {
 
 const MIN_SIZE = 0.01;
 
-export function clamp01(val: number): number {
-  if (!Number.isFinite(val)) return 0;
-  return Math.max(0, Math.min(1, val));
-}
-
 export function clampNormalizedRect(rect: NormalizedRect): NormalizedRect {
   const w = Math.max(MIN_SIZE, Math.min(1, Number.isFinite(rect.w) ? rect.w : MIN_SIZE));
   const h = Math.max(MIN_SIZE, Math.min(1, Number.isFinite(rect.h) ? rect.h : MIN_SIZE));

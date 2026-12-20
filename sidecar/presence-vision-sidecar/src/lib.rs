@@ -1,4 +1,7 @@
+pub mod anchors;
 pub mod capture;
+pub mod d3d_roi_copy;
+pub mod eco_qos;
 pub mod emblem_matcher;
 pub mod hsv_mask;
 pub mod ocr_burst;
@@ -7,3 +10,4 @@ pub mod pipeline;
 pub mod protocol;
 pub mod roi;
 pub mod wgc_capture;
+pub mod win_watch;

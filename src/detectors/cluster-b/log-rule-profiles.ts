@@ -188,7 +188,7 @@ export function matchLogLines(
     for (const rule of rules) {
       const m = rule.regex.exec(line);
       if (!m) continue;
-      const slots: Record<string, string> = { ...(rule.staticSlots ?? {}) };
+      const slots: Record<string, string> = { ...rule.staticSlots };
       if (rule.slots) {
         for (const [slotId, groupIdx] of Object.entries(rule.slots)) {
           if (m[groupIdx]) slots[slotId] = m[groupIdx]!.trim();

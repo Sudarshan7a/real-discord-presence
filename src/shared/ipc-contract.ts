@@ -1,3 +1,11 @@
+import type {
+  AudioAutomationSnapshot,
+  FocusModeConfig,
+  FocusSignal,
+  SmtcNowPlaying,
+  SpatialVoiceConfig,
+  VoiceParticipant,
+} from '../v4/audio/schemas';
 import type { InspectorEventEntry, PrestigePolicy, VisionTickEvent } from '../v4/telemetry-types';
 import type { GameDossier } from './dossier-schema';
 import type { GameActivityPack, VisualRoiRule } from './pack-schema';
@@ -27,7 +35,6 @@ import type {
   SessionSnapshot,
   SmallBadgePreset,
   StatusDisplayType,
-  TimerMode,
   TurnOnOptions,
   UpdateActivityOptions,
   VisionSidecarStatus,
@@ -169,6 +176,10 @@ export interface IpcInvokeMap {
     args: [];
     result: { history: InspectorEventEntry[]; prestigePolicy: PrestigePolicy; activeDossiers: number };
   };
+  'v4:inspector:unsubscribe': {
+    args: [];
+    result: { unsubscribed: boolean };
+  };
   'v4:inspector:snapshot': {
     args: [];
     result: { history: InspectorEventEntry[]; prestigePolicy: PrestigePolicy; activeDossiers: number };
@@ -201,6 +212,20 @@ export interface IpcInvokeMap {
   'bridge:getStatus': { args: []; result: BridgeStatusSummary };
   'bridge:getSnippet': { args: []; result: { snippet: string; port: number | null } };
   'bridge:copySnippet': { args: []; result: { copied: boolean; port: number | null; connected: boolean } };
+
+  'audio:getSnapshot': { args: []; result: AudioAutomationSnapshot };
+  'audio:updateFocusConfig': { args: [patch: Partial<FocusModeConfig>]; result: AudioAutomationSnapshot };
+  'audio:updateSpatialConfig': { args: [patch: Partial<SpatialVoiceConfig>]; result: AudioAutomationSnapshot };
+  'audio:setParticipants': { args: [participants: VoiceParticipant[]]; result: AudioAutomationSnapshot };
+  'audio:triggerTestFocus': { args: [signal: FocusSignal]; result: AudioAutomationSnapshot };
+  'audio:restoreAll': { args: []; result: AudioAutomationSnapshot };
+  'audio:getNowPlaying': { args: []; result: SmtcNowPlaying | null };
+
+  'app:getMeta': {
+    args: [];
+    result: { appVersion: string; osPlatform: string; activeGameId: string | null };
+  };
+  'links:openExternal': { args: [url: string]; result: { opened: boolean } };
 }
 
 export interface IpcEventMap {
@@ -213,6 +238,7 @@ export interface IpcEventMap {
   'v4:inspector:event': InspectorEventEntry;
   'stub:stateChanged': StubRuntimeState;
   'bridge:stateChanged': BridgeStatusSummary;
+  'audio:stateChanged': AudioAutomationSnapshot;
 }
 
 export type IpcInvokeChannel = keyof IpcInvokeMap;

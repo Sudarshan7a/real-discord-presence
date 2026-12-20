@@ -17,7 +17,7 @@ export type PriorityLevel =
   | 'DETECTOR_TIER_D'
   | 'SESSION_FLOW_FALLBACK';
 
-const ASSET_KEY_RE = /^[a-zA-Z0-9_-]{1,256}$/;
+const ASSET_KEY_RE = /^[a-zA-Z0-9_-]{1,300}$/;
 
 export function isStrictHttpsUrl(value: string): boolean {
   try {
@@ -30,7 +30,7 @@ export function isStrictHttpsUrl(value: string): boolean {
 
 export function isValidAssetRef(value: string): boolean {
   const trimmed = value.trim();
-  if (!trimmed || trimmed.length > 256) return false;
+  if (!trimmed || trimmed.length > 300) return false;
   if (trimmed.includes('://') || trimmed.includes(':')) {
     return isStrictHttpsUrl(trimmed);
   }
@@ -46,7 +46,7 @@ export const HttpsUrlSchema = z
 export const AssetRefSchema = z
   .string()
   .min(1)
-  .max(256)
+  .max(300)
   .refine(isValidAssetRef, {
     message: 'Asset must be a valid portal key or https:// URL',
   });

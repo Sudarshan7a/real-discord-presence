@@ -1,0 +1,44 @@
+name: New Game Dossier
+description: Request a new game pack or V4 dossier.
+title: "[Dossier]: "
+labels: ["dossier", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit details below so a maintainer or contributor can add a read-only pack and V4 dossier.
+        **Never paste Discord tokens, game credentials, or personal file paths.**
+  - type: input
+    id: game_name
+    attributes:
+      label: Game Name
+      placeholder: "e.g., Helldivers 2"
+    validations:
+      required: true
+  - type: input
+    id: discord_app_id
+    attributes:
+      label: Official Discord Application ID (if known)
+      placeholder: "e.g., 1234567890123456789"
+  - type: input
+    id: exe_name
+    attributes:
+      label: Primary Executable Name (.exe)
+      placeholder: "e.g., helldivers2.exe"
+    validations:
+      required: true
+  - type: dropdown
+    id: kernel_anticheat
+    attributes:
+      label: Uses Kernel Anti-Cheat?
+      options:
+        - "Unknown"
+        - "No"
+        - "Yes (e.g., Vanguard, EAC, BattlEye, Ricochet)"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Read-Only Telemetry Hints (Optional)
+      description: Mention any official local telemetry API (e.g. GSI, loopback JSON, log files, or distinctive HUD regions).

@@ -6,6 +6,8 @@ import type { IpcEventChannel, IpcEventMap } from '../../src/shared/ipc-contract
 export interface WindowLifecycleOptions {
   shouldMinimizeToTray: () => boolean;
   isQuitting: () => boolean;
+  traySleepGraceMs?: number;
+  onWindowDestroyed?: () => void;
 }
 
 interface MiniModeState {
@@ -14,10 +16,20 @@ interface MiniModeState {
   alwaysOnTop?: boolean;
 }
 
+const DEFAULT_TRAY_SLEEP_GRACE_MS = 15_000;
+
 let mainWindow: BrowserWindow | null = null;
 let isMiniMode = false;
 let savedFullBounds: Rectangle | null = null;
 let savedWasMaximized = false;
+let sleepTimer: NodeJS.Timeout | null = null;
+
+export function cancelTraySleepTimer(): void {
+  if (sleepTimer) {
+    clearTimeout(sleepTimer);
+    sleepTimer = null;
+  }
+}
 
 function getMiniStatePath(): string {
   return path.join(app.getPath('userData'), 'mini-mode.json');
@@ -147,10 +159,13 @@ export function isMainWindowMaximized(): { maximized: boolean } {
 }
 
 export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow {
+  cancelTraySleepTimer();
   const iconPath = getAssetPath('icon.png');
+  const initialBounds = savedFullBounds && !isMiniMode ? clampRectToScreen(savedFullBounds) : null;
   mainWindow = new BrowserWindow({
-    width: 1180,
-    height: 760,
+    width: initialBounds?.width ?? 1180,
+    height: initialBounds?.height ?? 760,
+    ...(initialBounds ? { x: initialBounds.x, y: initialBounds.y } : {}),
     minWidth: 980,
     minHeight: 640,
     frame: false,
@@ -167,6 +182,9 @@ export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow
     },
   });
 
+  if (savedWasMaximized && !isMiniMode) {
+    mainWindow.maximize();
+  }
   mainWindow.setMenuBarVisibility(false);
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
@@ -181,6 +199,7 @@ export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow
   mainWindow.on('blur', () => sendToRenderer('window:focus-changed', false));
   mainWindow.on('maximize', () => sendToRenderer('window:maximized-changed', true));
   mainWindow.on('unmaximize', () => sendToRenderer('window:maximized-changed', false));
+  mainWindow.on('show', () => cancelTraySleepTimer());
   mainWindow.webContents.on('did-finish-load', () => {
     if (mainWindow && !mainWindow.isDestroyed()) {
       sendToRenderer('window:focus-changed', mainWindow.isFocused());
@@ -191,20 +210,47 @@ export function createMainWindow(options: WindowLifecycleOptions): BrowserWindow
   mainWindow.on('close', (e) => {
     if (!options.isQuitting() && options.shouldMinimizeToTray()) {
       e.preventDefault();
-      mainWindow?.hide();
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (!isMiniMode) {
+          savedWasMaximized = mainWindow.isMaximized();
+          savedFullBounds = savedWasMaximized ? mainWindow.getNormalBounds() : mainWindow.getBounds();
+        }
+        mainWindow.hide();
+        options.onWindowDestroyed?.();
+        cancelTraySleepTimer();
+        // Zero-Chromium Tray Sleep: destroy BrowserWindow after grace timer so renderer/GPU drop to 0 MB.
+        const winRef = mainWindow;
+        const graceMs = options.traySleepGraceMs ?? DEFAULT_TRAY_SLEEP_GRACE_MS;
+        sleepTimer = setTimeout(() => {
+          sleepTimer = null;
+          if (!options.isQuitting() && mainWindow === winRef && !winRef.isDestroyed() && !winRef.isVisible()) {
+            winRef.destroy();
+          }
+        }, graceMs);
+        sleepTimer.unref();
+      }
     }
   });
 
   mainWindow.on('closed', () => {
+    cancelTraySleepTimer();
     mainWindow = null;
+    options.onWindowDestroyed?.();
   });
 
   return mainWindow;
 }
 
 export function showMainWindow(options: WindowLifecycleOptions): void {
-  if (!mainWindow) {
-    createMainWindow(options);
+  cancelTraySleepTimer();
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    const win = createMainWindow(options);
+    if (isMiniMode) {
+      isMiniMode = false;
+      setMiniMode(true);
+    }
+    win.show();
+    win.focus();
     return;
   }
   if (mainWindow.isMinimized()) {

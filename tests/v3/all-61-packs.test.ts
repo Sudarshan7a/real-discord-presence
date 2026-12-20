@@ -93,7 +93,11 @@ describe('V3-04: All 61 Flagship Packs, 12 Archetypes, Search Index & Privacy Gu
       sample.title = 'Petit Planet HotReloaded';
       fs.writeFileSync(path.join(userDir, 'petit.json'), JSON.stringify(sample), 'utf8');
 
-      await new Promise((r) => setTimeout(r, 220));
+      const deadline = Date.now() + 2500;
+      while (Date.now() < deadline) {
+        if (reloaded || registry.resolveByGameId('petit-planet')?.tier === 'user') break;
+        await new Promise((r) => setTimeout(r, 25));
+      }
       expect(reloaded || registry.resolveByGameId('petit-planet')?.tier === 'user').toBe(true);
       registry.reloadFromDisk();
       expect(registry.resolveByGameId('petit-planet')?.pack.title).toBe('Petit Planet HotReloaded');

@@ -42,13 +42,13 @@ export class StubCoordinator {
   private eligibilityTimer: NodeJS.Timeout | null = null;
   private readonly policy: StubSafetyPolicy;
   private readonly nowFn: () => number;
-  private readonly discoverPipes: () => Promise<DiscoveredPipe[]>;
+  private readonly discoverPipes: (clientId: string) => Promise<DiscoveredPipe[]>;
 
   constructor(private readonly deps: StubCoordinatorDeps) {
     this.nowFn = deps.now ?? (() => Date.now());
     this.discoverPipes =
       deps.pipeDiscoverer ??
-      (() => discoverDiscordPipes('1247227126416146462', { timeoutMs: 250 }));
+      ((clientId) => discoverDiscordPipes(clientId, { timeoutMs: 250 }));
     this.policy =
       deps.stubPolicy ??
       new StubSafetyPolicy({
@@ -78,9 +78,7 @@ export class StubCoordinator {
 
   public async refreshPipeCount(clientId = '1247227126416146462'): Promise<boolean> {
     try {
-      const pipes = await (this.deps.pipeDiscoverer
-        ? this.deps.pipeDiscoverer()
-        : discoverDiscordPipes(clientId, { timeoutMs: 250 }));
+      const pipes = await this.discoverPipes(clientId);
       this.multiDiscordClientWarning = pipes.length > 1;
     } catch {
       this.multiDiscordClientWarning = false;

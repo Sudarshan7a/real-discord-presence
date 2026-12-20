@@ -21,6 +21,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { anchoredToastManager } from '@/components/ui/toast';
 import { useShellStore } from '@/store/useShellStore';
+import { HelpFeedbackTab } from './HelpFeedbackTab';
 import {
   type ReducedMotionPreference,
   type StudioDensity,
@@ -108,6 +109,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               <TabsTab value="automation">Automation &amp; Quiet</TabsTab>
               <TabsTab value="packs">Detection &amp; Packs</TabsTab>
               <TabsTab value="privacy">Diagnostics &amp; Privacy</TabsTab>
+              <TabsTab value="help">Help &amp; Feedback</TabsTab>
             </TabsList>
 
             <TabsPanel value="appearance" className="flex flex-col gap-4">
@@ -276,6 +278,10 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                   <span>Export Debug Bundle</span>
                 </Button>
               </div>
+            </TabsPanel>
+
+            <TabsPanel value="help" className="flex flex-col gap-3">
+              <HelpFeedbackTab />
             </TabsPanel>
           </Tabs>
         </DialogPanel>

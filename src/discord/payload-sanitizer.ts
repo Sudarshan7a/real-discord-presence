@@ -1,4 +1,10 @@
 import {
+  ASSET_KEY_RE,
+  DISCORD_ASSET_MAX_LENGTH,
+  DISCORD_SNOWFLAKE_RE,
+  isDiscordCdnUrl,
+} from '../shared/discord-assets';
+import {
   ActivityType,
   RawActivityInput,
   SanitizedActivityPayload,
@@ -7,7 +13,6 @@ import {
 
 const VALID_ACTIVITY_TYPES = new Set<ActivityType>([0, 2, 3, 5]);
 const VALID_STATUS_DISPLAY_TYPES = new Set<StatusDisplayType>([0, 1, 2]);
-const ASSET_KEY_RE = /^[a-zA-Z0-9_-]+$/;
 
 function cleanText(value?: string): string | undefined {
   if (!value) return undefined;
@@ -33,15 +38,20 @@ function cleanUrl(value?: string): string | undefined {
 function cleanImage(value?: string): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim();
-  if (!trimmed || trimmed.length > 256) return undefined;
+  if (!trimmed || trimmed.length > DISCORD_ASSET_MAX_LENGTH) return undefined;
+  if (/^mp:/i.test(trimmed)) return trimmed;
+  if (DISCORD_SNOWFLAKE_RE.test(trimmed)) return trimmed;
   if (trimmed.startsWith('http://')) return undefined;
   if (trimmed.startsWith('https://')) {
     try {
       const parsed = new URL(trimmed);
-      return parsed.protocol === 'https:' ? trimmed : undefined;
+      if (parsed.protocol !== 'https:') return undefined;
     } catch {
       return undefined;
     }
+    // Discord CDN URLs (app-icons/app-assets) are rejected or render blank as wire
+    // asset images; omit them so Discord falls back to the app's official icon.
+    return isDiscordCdnUrl(trimmed) ? undefined : trimmed;
   }
   return ASSET_KEY_RE.test(trimmed) ? trimmed : undefined;
 }

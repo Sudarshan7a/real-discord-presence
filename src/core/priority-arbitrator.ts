@@ -1,10 +1,9 @@
-import { clampDiscordString, composeActivity } from './activity-composer';
+import { clampDiscordString, composeActivity } from '../shared/activity-composer';
 import {
   isStrictHttpsUrl,
   isValidAssetRef,
   type DetectedGameState,
   type GameActivityPack,
-  type PresenceArbitrationState,
   type PriorityLevel,
 } from '../shared/pack-schema';
 import type {
@@ -399,10 +398,10 @@ export class PriorityArbitrator {
       else delete payload.state_url;
     }
     if (ov.largeImageOverride?.trim() && isValidAssetRef(ov.largeImageOverride)) {
-      payload.assets = { ...(payload.assets ?? {}), large_image: ov.largeImageOverride.trim() };
+      payload.assets = { ...payload.assets, large_image: ov.largeImageOverride.trim() };
     }
     if (ov.smallImageOverride?.trim() && isValidAssetRef(ov.smallImageOverride)) {
-      payload.assets = { ...(payload.assets ?? {}), small_image: ov.smallImageOverride.trim() };
+      payload.assets = { ...payload.assets, small_image: ov.smallImageOverride.trim() };
     }
     if (ov.largeUrl?.trim() && isStrictHttpsUrl(ov.largeUrl.trim()) && payload.assets?.large_image) {
       payload.assets = { ...payload.assets, large_url: ov.largeUrl.trim() };
