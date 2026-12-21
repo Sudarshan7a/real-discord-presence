@@ -82,6 +82,7 @@ app.on('second-instance', () => {
 });
 
 if (gotLock) {
+  app.setAppUserModelId('com.sudarshan.gamepresenceemulator');
   process.on('uncaughtException', (err) => {
     logger?.error('main', 'Uncaught exception', { message: err.message, stack: err.stack });
   });

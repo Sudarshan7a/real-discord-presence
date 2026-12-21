@@ -132,6 +132,36 @@ describe('release pipeline regressions', () => {
   });
 });
 
+describe('Windows app branding', () => {
+  it('embeds the custom multi-size icon in the executable and installers', () => {
+    const yml = read('electron-builder.yml');
+    expect(yml).toContain('icon: assets/icon.ico');
+    expect(yml).not.toContain('signAndEditExecutable: false');
+    expect(yml).toContain('installerIcon: assets/icon.ico');
+    expect(yml).toContain('uninstallerIcon: assets/icon.ico');
+
+    const ico = fs.readFileSync(path.join(root, 'assets', 'icon.ico'));
+    expect(ico.readUInt16LE(0)).toBe(0);
+    expect(ico.readUInt16LE(2)).toBe(1);
+    const count = ico.readUInt16LE(4);
+    expect(count).toBeGreaterThanOrEqual(5);
+    const sizes: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const entry = 6 + i * 16;
+      sizes.push(ico[entry] === 0 ? 256 : ico[entry]);
+    }
+    expect(sizes).toContain(16);
+    expect(sizes).toContain(48);
+    expect(sizes).toContain(256);
+  });
+
+  it('sets the same AppUserModelId that electron-builder uses for Start Menu identity', () => {
+    const main = read('electron/main/index.ts');
+    expect(main).toContain("app.setAppUserModelId('com.sudarshan.gamepresenceemulator')");
+    expect(read('electron-builder.yml')).toContain('appId: com.sudarshan.gamepresenceemulator');
+  });
+});
+
 describe('priority snippet regression guards', () => {
   it('keeps store discovery by name first and fallback shapes without SelfPresenceStore collision', () => {
     const stores = read('src/core/console-snippet-priority-stores.ts');

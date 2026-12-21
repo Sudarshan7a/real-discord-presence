@@ -22,8 +22,7 @@ extraResources:
       - "v4-dossiers.json"
 afterPack: scripts/sign-release.mjs
 win:
-  icon: assets/icon.png
-  signAndEditExecutable: false
+  icon: assets/icon.ico
   target:
     - target: nsis
       arch:
@@ -33,6 +32,8 @@ win:
         - x64
 nsis:
   artifactName: GamePresenceStudio-Windows-Setup.exe
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
