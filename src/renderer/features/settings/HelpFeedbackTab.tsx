@@ -31,7 +31,7 @@ function buildDossierRequestUrl(): string {
 
 export function HelpFeedbackTab() {
   const [meta, setMeta] = useState<AppMeta>({
-    appVersion: '4.0.0',
+    appVersion: '4.0.1',
     osPlatform: 'win32',
     activeGameId: null,
   });

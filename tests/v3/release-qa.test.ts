@@ -57,6 +57,6 @@ describe('Phase V3-13: Safety Audit, Native Yield & Release QA Matrix', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8')) as {
       version: string;
     };
-    expect(pkg.version).toMatch(/^[34]\.0\.0$/);
+    expect(pkg.version).toMatch(/^4\.\d+\.\d+$/);
   });
 });

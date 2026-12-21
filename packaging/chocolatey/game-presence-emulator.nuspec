@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>game-presence-emulator</id>
-    <version>4.0.0</version>
+    <version>4.0.1</version>
     <title>Game Presence Launcher</title>
     <authors>Sudarshan7a</authors>
     <projectUrl>https://github.com/Sudarshan7a/real-discord-presence</projectUrl>

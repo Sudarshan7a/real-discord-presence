@@ -1,17 +1,17 @@
 {
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Zero-intrusion Windows desktop Discord Rich Presence launcher with read-only telemetry and Rust sidecars.",
   "homepage": "https://github.com/Sudarshan7a/real-discord-presence",
   "license": "GPL-3.0-only",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Sudarshan7a/real-discord-presence/releases/download/v4.0.0/Game.Presence.Launcher.4.0.0.exe",
+      "url": "https://github.com/Sudarshan7a/real-discord-presence/releases/download/v4.0.1/Game.Presence.Launcher.4.0.1.exe",
       "hash": "REPLACE_WITH_SHA256_FROM_RELEASE_SHA256SUMS_TXT"
     }
   },
   "shortcuts": [
     [
-      "Game.Presence.Launcher.4.0.0.exe",
+      "Game.Presence.Launcher.4.0.1.exe",
       "Game Presence Launcher"
     ]
   ],
