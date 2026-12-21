@@ -13,6 +13,8 @@ permissions:
 jobs:
   build-and-release:
     runs-on: windows-latest
+    env:
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,8 +79,6 @@ jobs:
 
       - name: Optional VirusTotal upload
         if: ${{ env.VT_API_KEY != '' }}
-        env:
-          VT_API_KEY: ${{ secrets.VT_API_KEY }}
         shell: pwsh
         run: |
           $exe = Get-ChildItem -Path release -File -Filter "*.exe" | Select-Object -First 1

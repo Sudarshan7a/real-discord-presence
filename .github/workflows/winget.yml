@@ -8,9 +8,11 @@ on:
 jobs:
   winget:
     runs-on: windows-latest
+    env:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
     steps:
       - name: Submit updated manifest to microsoft/winget-pkgs
-        if: ${{ secrets.WINGET_TOKEN != '' }}
+        if: ${{ env.WINGET_TOKEN != '' }}
         uses: vedantmgoyal9/winget-releaser@v2
         with:
           identifier: Sudarshan7a.GamePresenceLauncher

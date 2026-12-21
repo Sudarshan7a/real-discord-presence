@@ -8,12 +8,14 @@ on:
 jobs:
   publish-itch:
     runs-on: windows-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
     steps:
       - name: Download release artifacts
         uses: actions/checkout@v4
 
       - name: Download latest GitHub Release assets
-        if: ${{ secrets.BUTLER_API_KEY != '' }}
+        if: ${{ env.BUTLER_API_KEY != '' }}
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -22,7 +24,7 @@ jobs:
           gh release download "${{ github.event.release.tag_name }}" --pattern "*.exe" --dir dist-itch
 
       - name: Install butler
-        if: ${{ secrets.BUTLER_API_KEY != '' }}
+        if: ${{ env.BUTLER_API_KEY != '' }}
         shell: pwsh
         run: |
           Invoke-WebRequest -Uri "https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default" -OutFile butler.zip
@@ -30,7 +32,7 @@ jobs:
           echo "$PWD/butler-bin" >> $env:GITHUB_PATH
 
       - name: Push Windows build to itch.io
-        if: ${{ secrets.BUTLER_API_KEY != '' }}
+        if: ${{ env.BUTLER_API_KEY != '' }}
         shell: pwsh
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
