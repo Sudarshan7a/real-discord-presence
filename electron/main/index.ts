@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { app, Menu, powerMonitor } from 'electron';
+import { app, ipcMain, Menu, powerMonitor } from 'electron';
 import { StructuredLogger } from '../../src/core/logger';
 import { ConsoleBridgeDriver } from '../../src/core/console-bridge-driver';
 import { ConsoleBridgeServer } from '../../src/core/console-bridge-server';
@@ -8,6 +8,13 @@ import { PackRegistry } from '../../src/core/pack-registry';
 import { PresenceManager } from '../../src/core/presence-manager';
 import { PriorityArbitrator } from '../../src/core/priority-arbitrator';
 import { StubProcessManager } from '../../src/core/stub-process-manager';
+import { registerPriorityRegistryIpc } from '../../src/main/ipc-priority-registry';
+import {
+  DEFAULT_PRIORITY_REGISTRY_CONFIG,
+  type BridgeStoreHookStatus,
+  type PriorityRegistryDiagnostics,
+  type RegisteredGamesSyncResult,
+} from '../../src/native-engine/priority-registry-types';
 import { V3RuntimeCoordinator } from '../../src/core/v3-runtime-coordinator';
 import { VisionSupervisor } from '../../src/detectors/cluster-d/vision-supervisor';
 import { AssetInspector } from '../../src/games/asset-inspector';
@@ -57,6 +64,7 @@ let bridgeDriver: ConsoleBridgeDriver | null = null;
 let audioCoordinator: AudioAutomationCoordinator | null = null;
 let automationTimer: NodeJS.Timeout | null = null;
 let unsubscribeV4Inspector: (() => void) | null = null;
+let priorityRegistryIpc: ReturnType<typeof registerPriorityRegistryIpc> | null = null;
 
 const windowOptions: WindowLifecycleOptions = {
   shouldMinimizeToTray: () => store?.getSettings().minimizeToTray ?? true,
@@ -253,8 +261,42 @@ if (gotLock) {
     await bridgeServer.start()
       .then(({ port }) => logger.info('bridge', `ConsoleBridgeServer listening on 127.0.0.1:${port}`))
       .catch((err) => logger.warn('bridge', 'ConsoleBridgeServer start failed', { error: err instanceof Error ? err.message : String(err) }));
+    const getPriorityConfig = () =>
+      store.getSettings().priorityRegistry ?? DEFAULT_PRIORITY_REGISTRY_CONFIG;
+    bridgeServer.setPriorityConfig(getPriorityConfig());
+    const getPriorityDiagnostics = (): PriorityRegistryDiagnostics => ({
+      activePidSource: bridgeServer?.isConnected() ? 'engine-b' : 'electron',
+      activePid: presence.getBoundPid() ?? process.pid,
+      storeHooks: (bridgeServer?.getHookStatus() as BridgeStoreHookStatus | null) ?? null,
+      lastRegisteredGamesSync:
+        (bridgeServer?.getLastRegisteredGamesResult() as RegisteredGamesSyncResult | null) ?? null,
+    });
+    priorityRegistryIpc = registerPriorityRegistryIpc(ipcMain, {
+      getConfig: getPriorityConfig,
+      saveConfig: (next) => {
+        store.updateSettings({ priorityRegistry: next });
+      },
+      getDiagnostics: getPriorityDiagnostics,
+      onConfigApplied: (next) => {
+        bridgeServer?.setPriorityConfig(next);
+        priorityRegistryIpc?.broadcastDiagnostics(getPriorityDiagnostics());
+      },
+      getRendererWebContents: () => getMainWindow()?.webContents ?? null,
+    });
+    bridgeServer.on('priorityHookStatus', () => {
+      priorityRegistryIpc?.broadcastDiagnostics(getPriorityDiagnostics());
+    });
+    bridgeServer.on('registeredGamesResult', () => {
+      priorityRegistryIpc?.broadcastDiagnostics(getPriorityDiagnostics());
+    });
+    presence.on('change', () => {
+      priorityRegistryIpc?.broadcastDiagnostics(getPriorityDiagnostics());
+    });
     presence.setNativeBridge(createPresenceBridgeAdapter({ server: bridgeServer, driver: bridgeDriver, catalog, packRegistry, dossierRegistry }));
-    registerBridgeIpcHandlers({ bridgeServer });
+    registerBridgeIpcHandlers({
+      bridgeServer,
+      getPriorityConfig,
+    });
 
     const audioSidecarExePath = app.isPackaged
       ? path.join(process.resourcesPath, 'sidecar', 'presence-audio-sidecar.exe')
@@ -322,6 +364,8 @@ app.on('before-quit', async (e) => {
     await audioCoordinator?.shutdown().catch(() => {});
     await bridgeDriver?.stop().catch(() => {});
     await bridgeServer?.stop().catch(() => {});
+    priorityRegistryIpc?.dispose();
+    priorityRegistryIpc = null;
     logger?.info('main', 'Application shutting down');
     if (presence && presence.getSnapshot().activeGameId) {
       e.preventDefault();

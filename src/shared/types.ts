@@ -1,5 +1,6 @@
 import type { DetectedGameState, PresenceArbitrationState } from './pack-schema';
 import type { DetectableExecutable } from './stub-schema';
+import type { PriorityRegistryConfig } from '../native-engine/priority-registry-types';
 
 export type ActivityType = 0 | 2 | 3 | 5;
 export type StatusDisplayType = 0 | 1 | 2; // 0 = App Name, 1 = State, 2 = Details
@@ -242,6 +243,7 @@ export interface AppSettings {
   quietHours: QuietHoursConfig;
   idleAfk: IdleAfkConfig;
   conflictPause: ConflictPauseConfig;
+  priorityRegistry?: PriorityRegistryConfig;
 }
 
 export interface DiagnosticEvent {

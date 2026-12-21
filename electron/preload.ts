@@ -140,6 +140,17 @@ const api = {
   getBridgeSnippet: () => invokeIpc('bridge:getSnippet'),
   copyBridgeSnippet: () => invokeIpc('bridge:copySnippet'),
 
+  // Activity Priority & Registered Games
+  priorityRegistry: {
+    getConfig: () => invokeIpc('priority-registry:get-config'),
+    updateConfig: (patch: IpcInvokeMap['priority-registry:update-config']['args'][0]) =>
+      invokeIpc('priority-registry:update-config', patch),
+    getDiagnostics: () => invokeIpc('priority-registry:get-diagnostics'),
+    onDiagnosticsUpdated: (
+      cb: (snapshot: IpcEventMap['priority-registry:diagnostics-updated']) => void
+    ): (() => void) => onIpcEvent('priority-registry:diagnostics-updated', cb),
+  },
+
   // V4 Audio Ducking, Spatial Voice & SMTC Dual-Aura
   getAudioSnapshot: () => invokeIpc('audio:getSnapshot'),
   updateAudioFocusConfig: (patch: IpcInvokeMap['audio:updateFocusConfig']['args'][0]) =>

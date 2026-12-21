@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Download, FolderOpen, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
 import type { AppSettings } from '@shared/types';
+import { PriorityRegistrySettingsCard } from '@/components/PriorityRegistrySettingsCard';
+import {
+  DEFAULT_PRIORITY_REGISTRY_CONFIG,
+  type PriorityRegistryConfig,
+} from '../../../native-engine/priority-registry-types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -56,6 +61,11 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
   const [quietStart, setQuietStart] = useState('23:00');
   const [quietEnd, setQuietEnd] = useState('07:00');
   const [launchToTray, setLaunchToTray] = useState(false);
+  const [priorityConfig, setPriorityConfig] = useState<PriorityRegistryConfig>(() => ({
+    ...DEFAULT_PRIORITY_REGISTRY_CONFIG,
+    priorityMode: 'top_priority',
+  }));
+  const [prioritySaving, setPrioritySaving] = useState(false);
   const exportBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -69,7 +79,21 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
       setQuietEnd(s.quietHours.endHHMM);
       setLaunchToTray(s.minimizeToTray);
     });
+    void window.presenceApi?.priorityRegistry?.getConfig().then((cfg) => {
+      if (cfg) setPriorityConfig(cfg);
+    });
   }, [open]);
+
+  const savePriorityConfig = (patch: Partial<PriorityRegistryConfig>) => {
+    setPriorityConfig((prev) => ({ ...prev, ...patch }));
+    setPrioritySaving(true);
+    void window.presenceApi?.priorityRegistry
+      ?.updateConfig(patch)
+      .then((next) => {
+        if (next) setPriorityConfig(next);
+      })
+      .finally(() => setPrioritySaving(false));
+  };
 
   const saveQuiet = (enabled: boolean, startHHMM: string, endHHMM: string) => {
     void window.presenceApi?.updateSettings({ quietHours: { enabled, startHHMM, endHHMM } });
@@ -107,6 +131,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             <TabsList variant="underline" className="mb-4">
               <TabsTab value="appearance">Appearance</TabsTab>
               <TabsTab value="automation">Automation &amp; Quiet</TabsTab>
+              <TabsTab value="priority">Activity Priority</TabsTab>
               <TabsTab value="packs">Detection &amp; Packs</TabsTab>
               <TabsTab value="privacy">Diagnostics &amp; Privacy</TabsTab>
               <TabsTab value="help">Help &amp; Feedback</TabsTab>
@@ -227,6 +252,14 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                   }}
                 />
               </div>
+            </TabsPanel>
+
+            <TabsPanel value="priority" className="flex flex-col gap-3">
+              <PriorityRegistrySettingsCard
+                config={priorityConfig}
+                saving={prioritySaving}
+                onChange={savePriorityConfig}
+              />
             </TabsPanel>
 
             <TabsPanel value="packs" className="flex flex-col gap-3">

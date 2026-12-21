@@ -149,6 +149,17 @@ export interface PresenceApi {
   getBridgeSnippet(): Promise<IpcInvokeMap['bridge:getSnippet']['result']>;
   copyBridgeSnippet(): Promise<IpcInvokeMap['bridge:copySnippet']['result']>;
 
+  priorityRegistry: {
+    getConfig(): Promise<IpcInvokeMap['priority-registry:get-config']['result']>;
+    updateConfig(
+      patch: IpcInvokeMap['priority-registry:update-config']['args'][0]
+    ): Promise<IpcInvokeMap['priority-registry:update-config']['result']>;
+    getDiagnostics(): Promise<IpcInvokeMap['priority-registry:get-diagnostics']['result']>;
+    onDiagnosticsUpdated(
+      cb: (snapshot: IpcEventMap['priority-registry:diagnostics-updated']) => void
+    ): () => void;
+  };
+
   getAudioSnapshot(): Promise<IpcInvokeMap['audio:getSnapshot']['result']>;
   updateAudioFocusConfig(
     patch: IpcInvokeMap['audio:updateFocusConfig']['args'][0]
@@ -177,6 +188,9 @@ export interface PresenceApi {
   onV4InspectorEvent(cb: (entry: IpcEventMap['v4:inspector:event']) => void): () => void;
   onStubStateChanged(cb: (state: IpcEventMap['stub:stateChanged']) => void): () => void;
   onBridgeStateChanged(cb: (state: IpcEventMap['bridge:stateChanged']) => void): () => void;
+  onPriorityRegistryDiagnosticsUpdated(
+    cb: (snapshot: IpcEventMap['priority-registry:diagnostics-updated']) => void
+  ): () => void;
   onAudioStateChanged(cb: (state: IpcEventMap['audio:stateChanged']) => void): () => void;
 }
 

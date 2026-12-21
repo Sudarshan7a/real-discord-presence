@@ -10,12 +10,14 @@ import { repairDiscordAppId } from '../../src/shared/bundled-icons';
 import { getDiscordMetadata } from '../../src/shared/discord-game-metadata';
 import { STARTER10_BY_PACK_ID, STARTER10_MANIFEST } from '../../src/shared/starter10-manifest';
 import type { BridgeStatusSummary } from '../../src/shared/ipc-contract';
+import type { PriorityRegistryConfig } from '../../src/native-engine/priority-registry-types';
 import type { GameLaunchDescriptor, RpcActivityFrame } from '../../src/shared/native-driver-schema';
 import type { SanitizedActivityPayload, SavedGame, SessionSnapshot } from '../../src/shared/types';
 import { handleIpc } from './ipc-handlers';
 
 export interface BridgeIpcDependencies {
   bridgeServer: ConsoleBridgeServer;
+  getPriorityConfig?: () => PriorityRegistryConfig;
 }
 
 export function toBridgeStatusSummary(server: ConsoleBridgeServer): BridgeStatusSummary {
@@ -25,19 +27,24 @@ export function toBridgeStatusSummary(server: ConsoleBridgeServer): BridgeStatus
 
 export function registerBridgeIpcHandlers(deps: BridgeIpcDependencies): void {
   const { bridgeServer } = deps;
+  const snippetOpts = (port: number, token: string) => ({
+    port,
+    token,
+    priority: deps.getPriorityConfig?.(),
+  });
 
   handleIpc('bridge:getStatus', () => toBridgeStatusSummary(bridgeServer));
 
   handleIpc('bridge:getSnippet', async () => {
     const status = bridgeServer.getStatus();
     const { port, token } = status.port ? { port: status.port, token: status.token } : await bridgeServer.start();
-    return { snippet: generateConsoleBridgeSnippet({ port, token }), port };
+    return { snippet: generateConsoleBridgeSnippet(snippetOpts(port, token)), port };
   });
 
   handleIpc('bridge:copySnippet', async () => {
     const status = bridgeServer.getStatus();
     const { port, token } = status.port ? { port: status.port, token: status.token } : await bridgeServer.start();
-    clipboard.writeText(generateConsoleBridgeSnippet({ port, token }));
+    clipboard.writeText(generateConsoleBridgeSnippet(snippetOpts(port, token)));
     return { copied: true, port, connected: bridgeServer.isConnected() };
   });
 }

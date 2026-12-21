@@ -2,6 +2,7 @@
   "name": "game-presence-emulator",
   "version": "4.0.0",
   "private": true,
+  "author": "Sudarshan7a",
   "description": "Lightweight Windows Discord Rich Presence desktop launcher",
   "main": "dist/electron/main/index.js",
   "scripts": {

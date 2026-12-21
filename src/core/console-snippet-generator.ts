@@ -1,17 +1,32 @@
+import { CONSOLE_PRIORITY_ENGINE_JS } from './console-snippet-priority';
+
+export interface ConsoleSnippetPriorityOptions {
+  priorityMode: 'merged' | 'top_priority' | 'exclusive';
+  suppressedAppNames: readonly string[];
+  priorityKeepaliveMs: number;
+}
+
 export interface ConsoleSnippetOptions {
   port: number;
   token: string;
   ports?: readonly number[];
+  priority?: ConsoleSnippetPriorityOptions;
 }
 
 export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): string {
   const orderedPorts = Array.from(new Set([opts.port, ...(opts.ports ?? [23210, 43210])]));
+  const priority: ConsoleSnippetPriorityOptions = opts.priority ?? {
+    priorityMode: 'top_priority',
+    suppressedAppNames: [],
+    priorityKeepaliveMs: 30_000,
+  };
   const cfg = JSON.stringify({
     bridgeId: 'game-presence-emulator',
     token: opts.token,
     ports: orderedPorts,
     reconnectMs: 2500,
     socketId: 'gpe-console-bridge',
+    priority,
   });
 
   return `(() => {
@@ -117,6 +132,7 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
     if (res instanceof Set || (res && typeof res.has === "function" && typeof res.add === "function")) return new Set([...res, activeGame.id]);
     return Array.isArray(res) ? Array.from(new Set([...res, activeGame.id])) : [activeGame.id];
   };
+${CONSOLE_PRIORITY_ENGINE_JS}
 
   const toEntry = (msg) => ({
     id: msg.game.applicationId, name: msg.game.name, exeName: msg.game.exeName, exePath: msg.game.exePath,
@@ -169,11 +185,17 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
   const applyMessage = (msg) => {
     if (!msg || msg.bridgeId !== CFG.bridgeId) return;
     if (typeof msg.pid === "number") lastPid = msg.pid;
+    if (msg.type === "SET_PRIORITY_CONFIG") {
+      gpePriority.onConfig(msg.priority);
+      return;
+    }
     const prev = activeGame;
     if (msg.type === "SET_STATE" && msg.game) {
       activeGame = toEntry(msg);
+      gpePriority.onSetState(activeGame.id);
       const baseActivity = msg.activity || null;
       const finish = (activity) => {
+        gpePriority.setActivity(activity);
         FluxDispatcher.dispatch({
           type: "RUNNING_GAMES_CHANGE",
           removed: prev && prev.id !== activeGame.id ? [prev] : [],
@@ -192,6 +214,7 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
       }
     } else if (msg.type === "CLEAR") {
       activeGame = null;
+      gpePriority.onClear();
       FluxDispatcher.dispatch({ type: "RUNNING_GAMES_CHANGE", removed: prev ? [prev] : [], added: [], games: RunningGameStore.getRunningGames() });
       FluxDispatcher.dispatch({ type: "LOCAL_ACTIVITY_UPDATE", socketId: CFG.socketId, pid: msg.pid || lastPid, activity: null });
     }
@@ -208,7 +231,7 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
     const port = CFG.ports[portIdx];
     try { ws = new WebSocket("ws://127.0.0.1:" + port + "/?token=" + encodeURIComponent(CFG.token)); }
     catch { scheduleReconnect(); return; }
-    ws.onopen = () => console.log("[GPE Bridge] Linked to Electron on 127.0.0.1:" + port);
+    ws.onopen = () => { console.log("[GPE Bridge] Linked to Electron on 127.0.0.1:" + port); gpePriority.sendStatus(); };
     ws.onmessage = (ev) => { try { applyMessage(JSON.parse(String(ev.data))); } catch {} };
     ws.onclose = () => { ws = null; scheduleReconnect(); };
     ws.onerror = () => {};
@@ -220,6 +243,7 @@ export function generateConsoleBridgeSnippet(opts: ConsoleSnippetOptions): strin
     if (ws) { try { ws.close(); } catch {} ws = null; }
     const prev = activeGame;
     activeGame = null;
+    gpePriority.dispose();
     for (const [key, fn] of Object.entries(orig)) RunningGameStore[key] = fn;
     try {
       FluxDispatcher.dispatch({ type: "RUNNING_GAMES_CHANGE", removed: prev ? [prev] : [], added: [], games: RunningGameStore.getRunningGames() });

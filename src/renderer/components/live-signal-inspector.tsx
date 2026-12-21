@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, Copy, ShieldCheck, ShieldOff, X } from 'lucide-react';
 import type { InspectorEventEntry, PrestigePolicy } from '../../v4/telemetry-types';
+import type { PriorityRegistryDiagnostics } from '../../native-engine/priority-registry-types';
+import { PriorityRegistryInspectorStrip } from './PriorityRegistryInspectorStrip';
 import { sanitizeInspectorExport } from '../../v4/inspector-utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,6 +22,8 @@ export function LiveSignalInspector({ open, onClose }: LiveSignalInspectorProps)
   const [events, setEvents] = useState<InspectorEventEntry[]>([]);
   const [policy, setPolicy] = useState<PrestigePolicy>('strict');
   const [activeDossiers, setActiveDossiers] = useState(0);
+  const [priorityDiagnostics, setPriorityDiagnostics] =
+    useState<PriorityRegistryDiagnostics | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -35,8 +39,15 @@ export function LiveSignalInspector({ open, onClose }: LiveSignalInspectorProps)
     const unsub = api.onV4InspectorEvent((entry) => {
       setEvents((prev) => [...prev.slice(-249), entry]);
     });
+    void api.priorityRegistry?.getDiagnostics().then((d) => {
+      if (d) setPriorityDiagnostics(d);
+    });
+    const unsubPriority = api.priorityRegistry?.onDiagnosticsUpdated((d) => {
+      setPriorityDiagnostics(d);
+    });
     return () => {
       unsub();
+      unsubPriority?.();
       void api.unsubscribeV4Inspector?.();
     };
   }, [open]);
@@ -114,6 +125,12 @@ export function LiveSignalInspector({ open, onClose }: LiveSignalInspectorProps)
           <span className="truncate font-medium">
             {latestVerdict.suppressed ? 'Suppressed' : 'Promoted'} · {latestVerdict.reason}
           </span>
+        </div>
+      ) : null}
+
+      {priorityDiagnostics ? (
+        <div className="border-b border-border px-3 py-2">
+          <PriorityRegistryInspectorStrip diagnostics={priorityDiagnostics} />
         </div>
       ) : null}
 

@@ -10,6 +10,10 @@ import type { InspectorEventEntry, PrestigePolicy, VisionTickEvent } from '../v4
 import type { GameDossier } from './dossier-schema';
 import type { GameActivityPack, VisualRoiRule } from './pack-schema';
 import type { StubRuntimeState } from './stub-schema';
+import type {
+  PriorityRegistryConfig,
+  PriorityRegistryDiagnostics,
+} from '../native-engine/priority-registry-types';
 
 export interface BridgeStatusSummary {
   running: boolean;
@@ -213,6 +217,13 @@ export interface IpcInvokeMap {
   'bridge:getSnippet': { args: []; result: { snippet: string; port: number | null } };
   'bridge:copySnippet': { args: []; result: { copied: boolean; port: number | null; connected: boolean } };
 
+  'priority-registry:get-config': { args: []; result: PriorityRegistryConfig };
+  'priority-registry:update-config': {
+    args: [patch: Partial<PriorityRegistryConfig>];
+    result: PriorityRegistryConfig;
+  };
+  'priority-registry:get-diagnostics': { args: []; result: PriorityRegistryDiagnostics };
+
   'audio:getSnapshot': { args: []; result: AudioAutomationSnapshot };
   'audio:updateFocusConfig': { args: [patch: Partial<FocusModeConfig>]; result: AudioAutomationSnapshot };
   'audio:updateSpatialConfig': { args: [patch: Partial<SpatialVoiceConfig>]; result: AudioAutomationSnapshot };
@@ -238,6 +249,7 @@ export interface IpcEventMap {
   'v4:inspector:event': InspectorEventEntry;
   'stub:stateChanged': StubRuntimeState;
   'bridge:stateChanged': BridgeStatusSummary;
+  'priority-registry:diagnostics-updated': PriorityRegistryDiagnostics;
   'audio:stateChanged': AudioAutomationSnapshot;
 }
 

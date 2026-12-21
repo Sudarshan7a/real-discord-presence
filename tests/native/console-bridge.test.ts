@@ -206,4 +206,134 @@ describe('Phase N2: Console Loopback Bridge (Engine B)', () => {
     expect(rgs.getRunningGames()).toEqual([]);
     expect(rgs.getRunningDiscordApplicationIds().has('762434991303950386')).toBe(false);
   });
+
+  it('intercepts competing RPC updates and keeps emulated game primary across all activity stores', () => {
+    const snippet = generateConsoleBridgeSnippet({ port: 23210, token: 'tok', ports: [23210] });
+    type Act = Record<string, unknown>;
+    const selfId = 'user-self';
+    const gtaId = '762434991303950386';
+    const socketActivities = new Map<string, Act>();
+    const buildList = (): Act[] => [
+      ...Array.from(socketActivities.entries()).reverse().map(([socketId, activity]) => ({ ...activity, socketId })),
+      { type: 4, name: 'Custom Status', state: 'Grinding' },
+    ];
+    const firstPlaying = (list: Act[]) => list.find((a) => a.type !== 4 && a.type !== 6) ?? null;
+
+    class FakeRgs {
+      getRunningGames() { return []; }
+      getGameForPID() { return null; }
+      addChangeListener() {}
+    }
+    Object.defineProperty(FakeRgs, 'displayName', { value: 'RunningGameStore' });
+    const rgs = new FakeRgs();
+
+    const localStore = {
+      getName: () => 'LocalActivityStore',
+      getActivities: () => buildList(),
+      getPrimaryActivity: () => firstPlaying(buildList()),
+      getCustomStatusActivity: () => ({ type: 4, name: 'Custom Status' }),
+      getUnfilteredActivities: () => buildList(),
+      findActivity: (pred: (a: Act) => boolean) => buildList().find(pred),
+      getApplicationActivity: (appId: string) => buildList().find((a) => a.application_id === appId) ?? null,
+    };
+    const selfStore = {
+      getName: () => 'SelfPresenceStore',
+      getActivities: () => buildList(),
+      getPrimaryActivity: () => firstPlaying(buildList()),
+      getUnfilteredActivities: () => buildList(),
+      getLocalPresence: () => ({ status: 'online', since: 0, activities: buildList(), afk: false }),
+      findActivity: (pred: (a: Act) => boolean) => buildList().find(pred),
+      getApplicationActivity: (appId: string) => buildList().find((a) => a.application_id === appId) ?? null,
+    };
+    const presenceStore = {
+      getName: () => 'PresenceStore',
+      getActivities: (userId: string) => (userId === selfId ? buildList() : []),
+      getPrimaryActivity: (userId: string) => (userId === selfId ? firstPlaying(buildList()) : null),
+      getUnfilteredActivities: (userId: string) => (userId === selfId ? buildList() : []),
+      getStatus: () => 'online',
+      getUserIds: () => [selfId],
+    };
+    const userStore = {
+      getName: () => 'UserStore',
+      getCurrentUser: () => ({ id: selfId }),
+      getUser: (id: string) => ({ id }),
+    };
+    const dispatcher = {
+      _waitQueue: [],
+      register() {},
+      subscribe() {},
+      dispatch(action: Act) {
+        if (action.type !== 'LOCAL_ACTIVITY_UPDATE') return;
+        const socketId = action.socketId as string;
+        const activity = action.activity as Act | null;
+        if (activity) socketActivities.set(socketId, activity);
+        else socketActivities.delete(socketId);
+      },
+    };
+
+    const origLocalGet = localStore.getActivities;
+    const req = Object.assign(() => ({}), {
+      c: {
+        a: { exports: { localStore } },
+        b: { exports: { selfStore } },
+        c: { exports: { presenceStore } },
+        d: { exports: { userStore } },
+        e: { exports: { dispatcher } },
+        f: { exports: { rgs } },
+      },
+    });
+    type MockSocket = { readyState: number; onopen?: () => void; onmessage?: (e: { data: string }) => void; send?: (d: string) => void; close: () => void };
+    let socket: MockSocket | null = null;
+    const windowObj: Record<string, unknown> = {
+      webpackChunkdiscord_app: {
+        push(chunk: unknown[]) { (chunk[2] as (r: unknown) => unknown)(req); },
+        pop() {},
+      },
+    };
+    const ctx = vm.createContext({
+      window: windowObj, Set, Map, console: { log() {}, warn() {}, error() {} }, setTimeout, clearTimeout,
+      WebSocket: class { readyState = 1; constructor() { socket = this as unknown as MockSocket; } send() {} close() {} },
+    });
+    vm.runInContext(snippet, ctx);
+    const send = (msg: Record<string, unknown>) => socket!.onmessage?.({ data: JSON.stringify(msg) });
+    const inspect = () => (windowObj.__gpePriority as { inspect: () => Record<string, unknown> }).inspect();
+
+    socket!.onopen?.();
+    send({ bridgeId: BRIDGE_ID, type: 'SET_PRIORITY_CONFIG', priority: { priorityMode: 'top_priority', suppressedAppNames: [], priorityKeepaliveMs: 30000 } });
+    send({
+      bridgeId: BRIDGE_ID, type: 'SET_STATE', pid: 14820, startedAtMs: 1000,
+      game: { applicationId: gtaId, name: 'Grand Theft Auto VI', exeName: 'gta.exe', exePath: 'c:/gta/gta.exe', steamAppId: null },
+      activity: { application_id: gtaId, name: 'Grand Theft Auto VI', type: 0, details: 'Vice City' },
+    });
+    dispatcher.dispatch({
+      type: 'LOCAL_ACTIVITY_UPDATE', socketId: 'freebuff-socket', pid: 777,
+      activity: { type: 0, application_id: '999999999999999999', name: 'Freebuff', details: 'Coding with Freebuff' },
+    });
+
+    const info = inspect();
+    expect(info.hooked).toHaveLength(5);
+    expect(info.missing).toEqual([]);
+    expect(info.local).toEqual(['0:Grand Theft Auto VI', '0:Freebuff', '4:Custom Status']);
+    expect(localStore.getPrimaryActivity()?.name).toBe('Grand Theft Auto VI');
+    expect(selfStore.getPrimaryActivity()?.name).toBe('Grand Theft Auto VI');
+    expect(selfStore.getLocalPresence().activities[0]?.name).toBe('Grand Theft Auto VI');
+    expect(presenceStore.getPrimaryActivity(selfId)?.name).toBe('Grand Theft Auto VI');
+    const stable = localStore.getActivities();
+    expect(localStore.getActivities()).toBe(stable);
+
+    send({ bridgeId: BRIDGE_ID, type: 'SET_PRIORITY_CONFIG', priority: { priorityMode: 'top_priority', suppressedAppNames: ['Freebuff'], priorityKeepaliveMs: 30000 } });
+    dispatcher.dispatch({
+      type: 'LOCAL_ACTIVITY_UPDATE', socketId: 'freebuff-socket', pid: 777,
+      activity: { type: 0, application_id: '999999999999999999', name: 'Freebuff', details: 'Coding with Freebuff' },
+    });
+    expect(socketActivities.has('freebuff-socket')).toBe(false);
+    expect(inspect().blockedSockets).toEqual(['freebuff-socket']);
+
+    send({ bridgeId: BRIDGE_ID, type: 'CLEAR', pid: 14820, game: null, activity: null });
+    expect(socketActivities.get('freebuff-socket')?.name).toBe('Freebuff');
+
+    (windowObj.__gpeBridgeStop as () => void)();
+    expect(localStore.getActivities).toBe(origLocalGet);
+    expect(windowObj.__gpePriority).toBeUndefined();
+  });
 });

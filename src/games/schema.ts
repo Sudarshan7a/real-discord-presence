@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import {
+  DEFAULT_PRIORITY_REGISTRY_CONFIG,
+  PriorityRegistryConfigSchema,
+} from '../native-engine/priority-registry-types';
 
 const ActivityTypeSchema = z.union([z.literal(0), z.literal(2), z.literal(3), z.literal(5)]);
 const StatusDisplayTypeSchema = z.union([z.literal(0), z.literal(1), z.literal(2)]);
@@ -93,4 +97,8 @@ export const AppSettingsSchema = z.object({
   quietHours: QuietHoursSchema.default({}),
   idleAfk: IdleAfkSchema.default({}),
   conflictPause: ConflictPauseSchema.default({}),
+  priorityRegistry: PriorityRegistryConfigSchema.default({
+    ...DEFAULT_PRIORITY_REGISTRY_CONFIG,
+    priorityMode: 'top_priority',
+  }),
 });

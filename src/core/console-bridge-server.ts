@@ -45,6 +45,12 @@ export interface BridgeConnectionStatus {
   token: string;
 }
 
+export interface BridgePriorityConfigWire {
+  priorityMode: 'merged' | 'top_priority' | 'exclusive';
+  suppressedAppNames: readonly string[];
+  priorityKeepaliveMs: number;
+}
+
 export interface ConsoleBridgeServerOptions {
   ports?: readonly number[];
   token?: string;
@@ -69,6 +75,9 @@ export class ConsoleBridgeServer extends EventEmitter {
   private activePort: number | null = null;
   private readonly clients = new Set<WebSocket>();
   private lastPayload: BridgeWireMessage | null = null;
+  private lastPriorityConfig: BridgePriorityConfigWire | null = null;
+  private latestHookStatus: unknown = null;
+  private lastRegisteredGamesResult: unknown = null;
   private voiceCapable = false;
 
   constructor(opts: ConsoleBridgeServerOptions = {}) {
@@ -96,6 +105,31 @@ export class ConsoleBridgeServer extends EventEmitter {
         }
       }
     }
+  }
+
+  public setPriorityConfig(config: BridgePriorityConfigWire): void {
+    this.lastPriorityConfig = {
+      priorityMode: config.priorityMode,
+      suppressedAppNames: [...config.suppressedAppNames],
+      priorityKeepaliveMs: config.priorityKeepaliveMs,
+    };
+    this.sendRawJson({
+      bridgeId: BRIDGE_ID,
+      type: 'SET_PRIORITY_CONFIG',
+      priority: this.lastPriorityConfig,
+    });
+  }
+
+  public getPriorityConfig(): BridgePriorityConfigWire | null {
+    return this.lastPriorityConfig ? { ...this.lastPriorityConfig } : null;
+  }
+
+  public getHookStatus(): unknown {
+    return this.latestHookStatus;
+  }
+
+  public getLastRegisteredGamesResult(): unknown {
+    return this.lastRegisteredGamesResult;
   }
 
   public getStatus(): BridgeConnectionStatus {
@@ -189,14 +223,35 @@ export class ConsoleBridgeServer extends EventEmitter {
         if (this.lastPayload) {
           try { ws.send(JSON.stringify(this.lastPayload)); } catch { /* ignore */ }
         }
+        if (this.lastPriorityConfig) {
+          try {
+            ws.send(
+              JSON.stringify({
+                bridgeId: BRIDGE_ID,
+                type: 'SET_PRIORITY_CONFIG',
+                priority: this.lastPriorityConfig,
+              }),
+            );
+          } catch { /* ignore */ }
+        }
         ws.on('message', (data) => {
           const text = typeof data === 'string' ? data : data.toString('utf8');
           this.emit('clientMessage', text);
           try {
-            const parsed = JSON.parse(text) as { type?: string; capable?: boolean };
+            const parsed = JSON.parse(text) as {
+              type?: string;
+              capable?: boolean;
+              payload?: unknown;
+            };
             if (parsed.type === 'voice:channelSnapshot' && typeof parsed.capable === 'boolean') {
               this.voiceCapable = parsed.capable;
               this.emitStatus();
+            } else if (parsed.type === 'bridge:store_hook_status') {
+              this.latestHookStatus = parsed.payload ?? null;
+              this.emit('priorityHookStatus', this.latestHookStatus);
+            } else if (parsed.type === 'bridge:registered_games_result') {
+              this.lastRegisteredGamesResult = parsed.payload ?? null;
+              this.emit('registeredGamesResult', this.lastRegisteredGamesResult);
             }
           } catch {
             // Ignore non-JSON inbound frame
